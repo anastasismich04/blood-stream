@@ -15,12 +15,12 @@
 		},
 		"lead": {
 			"speaker": "Derrick",
-			"text": "There's a side door. No light under it.",
+			"text": "There's a side door. No light under it. No Rook.",
 			"next": "lead_1"
 		},
 		"lead_1": {
 			"speaker": "Derrick",
-			"text": "Rook's gone home, or he never stays long. Tomorrow night."
+			"text": "I can wait. Waiting's cheaper than asking."
 		},
 		"l0": {
 			"speaker": "Derrick",

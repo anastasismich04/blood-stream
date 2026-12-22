@@ -20,7 +20,7 @@
 				{
 					"text": "Buy one.",
 					"next": "read",
-					"cost": 2
+					"cost": "newspaper"
 				},
 				{
 					"text": "Take one.",

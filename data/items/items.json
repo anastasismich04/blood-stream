@@ -41,5 +41,11 @@
 		"document": "odile_notebook",
 		"icon": "res://assets/ui/icons/notebook.png",
 		"description": "Thirty years of shorthand habit. She wants it back."
+	},
+	"halloran_crate": {
+		"name": "Halloran's Crate",
+		"kind": "errand",
+		"icon": "res://assets/ui/icons/crate.png",
+		"description": "Sealed bottles for the first stoop on Tallow Street. Keep it level."
 	}
 }

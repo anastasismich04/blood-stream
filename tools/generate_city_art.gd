@@ -350,6 +350,13 @@ func _bar_props() -> void:
 	_r(table, 25, 2, 1, 4, Color("8a7440"))
 	_save(table, PROPS + "odile_table.png")
 
+	var cup := _img(5, 6)   # one of Osk's, left lying about
+	_r(cup, 0, 0, 4, 5, Color("b8b2a2"))
+	_r(cup, 0, 0, 4, 1, Color("6a1418"))
+	_r(cup, 4, 1, 1, 2, Color("8a8478"))
+	_r(cup, 0, 5, 4, 1, Color("6a665c"))
+	_save(cup, PROPS + "cup.png")
+
 	var stool := _img(12, 14)
 	_r(stool, 1, 0, 10, 3, Color("4a5c50"))
 	_r(stool, 1, 0, 10, 1, Color("6a7c6c"))
@@ -369,6 +376,17 @@ func _icons() -> void:
 		_r(news, 8, y, 6, 1, Color("6a665c"))
 	_r(news, 1, 13, 14, 1, Color("8a867a"))
 	_save(news, ICONS + "newspaper.png")
+
+	var crate := _img(16, 16)
+	_r(crate, 1, 4, 14, 11, Color("6a4c34"))
+	for y in [4, 8, 12]:
+		_r(crate, 1, y, 14, 1, Color("8a6848"))
+	_r(crate, 1, 4, 2, 11, Color("4a3424"))
+	_r(crate, 13, 4, 2, 11, Color("4a3424"))
+	for x in [4, 7, 10]:
+		_r(crate, x, 1, 2, 4, Color("5a1418"))
+	_r(crate, 6, 9, 4, 3, Color("b8b4a8"))
+	_save(crate, ICONS + "crate.png")
 
 	var letter := _img(16, 16)
 	_r(letter, 2, 1, 12, 14, Color("d0c8b0"))

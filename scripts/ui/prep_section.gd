@@ -33,6 +33,7 @@ static func all() -> Array[PrepSection]:
 		PrepSection.new("harlequin", "HARLEQUIN", _harlequin),
 		PrepSection.new("city", "THE CITY", _notes.bind("city", "Nothing yet. I know how to park here. That's about it.")),
 		PrepSection.new("people", "PEOPLE", _notes.bind("people", "Nobody yet. A stranger with no friends gets noticed.")),
+		PrepSection.new("money", "MONEY", _money),
 		PrepSection.new("map", "MAP", _map, true),
 		PrepSection.new("documents", "DOCUMENTS", _documents),
 		PrepSection.new("room", "THE ROOM", _room),
@@ -62,6 +63,20 @@ static func _notes(subject: String, empty: String) -> Array:
 	for n in Investigation.known(subject):
 		out.append({ "title": n.title, "text": n.text })
 	return out if not out.is_empty() else [{ "title": "Blank page", "text": empty }]
+
+
+static func _money() -> Array:
+	var now := "In hand: %s\nRoom six, each day: %s\n" % [Wallet.text(), Wallet.text(Wallet.rent())]
+	if GameState.rent_owed > 0:
+		now += "Owed to the motel: %s\n" % Wallet.text(GameState.rent_owed)
+	if GameState.get_flag("owes_tomas_wine") == true:
+		now += "Owed to Tomas: two crates of red\n"
+	now += "Owed to me: two million. Eventually."
+	var spent := ""
+	for line in GameState.ledger:
+		spent += "%+d  %s\n" % [int(line.by), line.label]
+	return [{ "title": "What I'm worth", "text": now },
+		{ "title": "Where it went", "text": spent.strip_edges() if spent != "" else "Nowhere yet. Give it an hour." }]
 
 
 static func _map() -> Array:

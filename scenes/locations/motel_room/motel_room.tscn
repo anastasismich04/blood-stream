@@ -86,13 +86,16 @@ footprint = Vector2(30, 6)
 [node name="door" type="Marker2D" parent="Spawns"]
 position = Vector2(274, 61)
 
+[node name="bed" type="Marker2D" parent="Spawns"]
+position = Vector2(72, 112)
+
 [node name="Interactables" type="Node2D" parent="."]
 
 [node name="Bed" type="Area2D" parent="Interactables"]
 position = Vector2(38, 98)
 script = ExtResource("11")
-prompt = "Examine"
-dialogue_id = "motel_bed"
+prompt = "Lie down"
+dialogue_id = ""
 size = Vector2(40, 34)
 
 [node name="Nightstand" type="Area2D" parent="Interactables"]

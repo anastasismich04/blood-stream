@@ -7,18 +7,22 @@ const ENTRY_TO := Vector2(274, 86)
 
 @onready var door_open: Sprite2D = $DoorOpen
 @onready var door: Interactable = $Interactables/Door
+@onready var bed: Interactable = $Interactables/Bed
 @onready var desk: Interactable = $Interactables/Desk
 
 
 func _ready() -> void:
 	door.interacted.connect(func(_by): _leave())
 	desk.interacted.connect(func(_by): _use_desk())
+	bed.interacted.connect(func(_by): _use_bed())
 	super()
 
 
 func _arrive(_from_save: bool, spawn: String) -> void:
 	if spawn == "door":
 		_walk_in()
+	elif spawn == "bed":
+		_wake()
 	else:
 		GameState.mode = GameState.Mode.EXPLORE
 
@@ -41,6 +45,26 @@ func _walk_in() -> void:
 		if not await pause(0.4):
 			return
 		await talk("motel_after_lead")
+	GameState.mode = GameState.Mode.EXPLORE
+	SaveManager.save_game()
+
+
+## He can sleep once the night's work is done. Rent is charged by the day.
+func _use_bed() -> void:
+	await talk("motel_bed")
+	if not is_inside_tree() or GameState.get_flag("sleep_now") != true:
+		return
+	GameState.flags.erase("sleep_now")
+	Wallet.new_night()
+	leave_to(ScenePaths.MOTEL_ROOM, "bed", 1.2)
+
+
+func _wake() -> void:
+	GameState.mode = GameState.Mode.CUTSCENE
+	player.face(Vector2.DOWN)
+	if not await pause(1.6):
+		return
+	await talk("motel_wake_owing" if GameState.rent_owed > 0 else "motel_wake")
 	GameState.mode = GameState.Mode.EXPLORE
 	SaveManager.save_game()
 

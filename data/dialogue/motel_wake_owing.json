@@ -1,0 +1,25 @@
+{
+	"id": "motel_wake_owing",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Dark again. Good morning.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "There's a slip on the nightstand. \"Rent outstanding.\" Very neat handwriting.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "The chain's still on the door.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "I should find some work."
+		}
+	}
+}

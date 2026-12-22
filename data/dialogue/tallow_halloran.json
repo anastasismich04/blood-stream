@@ -1,0 +1,141 @@
+{
+	"id": "tallow_halloran",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"nightly_crate_paid": true
+					},
+					"next": "done"
+				},
+				{
+					"requires": {
+						"nightly_crate_done": true,
+						"crate_before": false
+					},
+					"next": "pay_first"
+				},
+				{
+					"requires": {
+						"nightly_crate_done": true
+					},
+					"next": "pay"
+				},
+				{
+					"requires": {
+						"nightly_crate_taken": true
+					},
+					"next": "waiting"
+				},
+				{
+					"requires": {
+						"crate_before": true
+					},
+					"next": "again"
+				}
+			],
+			"next": "ask"
+		},
+		"ask": {
+			"speaker": "Miss Halloran",
+			"text": "We're not open to the front. Unless you've got arms.",
+			"next": "ask_1"
+		},
+		"ask_1": {
+			"speaker": "Derrick",
+			"text": "Two. Both mine.",
+			"next": "ask_2"
+		},
+		"ask_2": {
+			"speaker": "Miss Halloran",
+			"text": "There's a crate wants carrying. Three doors with stoops, along the street. The first one.",
+			"next": "ask_3"
+		},
+		"ask_3": {
+			"speaker": "Miss Halloran",
+			"text": "Our usual boy's stopped coming. Twelve marks, when it's there.",
+			"choices": [
+				{
+					"text": "I'll take it.",
+					"next": "take"
+				},
+				{
+					"text": "Another time.",
+					"next": ""
+				}
+			]
+		},
+		"again": {
+			"speaker": "Miss Halloran",
+			"text": "You again. Good. Same crate, same door. Eight marks.",
+			"next": "again_1"
+		},
+		"again_1": {
+			"speaker": "Derrick",
+			"text": "It was twelve.",
+			"next": "again_2"
+		},
+		"again_2": {
+			"speaker": "Miss Halloran",
+			"text": "It was an emergency.",
+			"choices": [
+				{
+					"text": "I'll take it.",
+					"next": "take"
+				},
+				{
+					"text": "Another time.",
+					"next": ""
+				}
+			]
+		},
+		"take": {
+			"speaker": "Miss Halloran",
+			"text": "Keep it level. And don't knock at the other two.",
+			"effects": {
+				"give": [
+					"halloran_crate"
+				]
+			},
+			"set_flags": {
+				"nightly_crate_taken": true
+			}
+		},
+		"waiting": {
+			"speaker": "Miss Halloran",
+			"text": "First stoop along. It won't walk there."
+		},
+		"pay_first": {
+			"speaker": "Miss Halloran",
+			"text": "Twelve. Count it, I would.",
+			"next": "pay_first_1"
+		},
+		"pay_first_1": {
+			"speaker": "Derrick",
+			"text": "I count it. I like her.",
+			"effects": {
+				"earn": "crate_first"
+			},
+			"set_flags": {
+				"nightly_crate_paid": true,
+				"crate_before": true
+			}
+		},
+		"pay": {
+			"speaker": "Miss Halloran",
+			"text": "Eight. Same time tomorrow, if we're all still here.",
+			"effects": {
+				"earn": "crate"
+			},
+			"set_flags": {
+				"nightly_crate_paid": true
+			}
+		},
+		"done": {
+			"speaker": "Miss Halloran",
+			"text": "Nothing more tonight."
+		}
+	}
+}

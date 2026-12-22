@@ -21,10 +21,13 @@ var spawn_point: String = ""
 var playtime_seconds: float = 0.0
 ## Item ids. Managed through the Inventory autoload; stored here so it saves.
 var inventory: Array = []
-## What's left in Derrick's wallet when he reaches the City.
-const START_MONEY := 45
-## Money, note ids and people's opinions. Managed through Investigation.
-var money: int = START_MONEY
+## Money, unpaid rent and recent spending. Managed through Wallet.
+var money: int = 0
+var rent_owed: int = 0
+var ledger: Array = []        # newest first: { "label", "by" }
+## Which night in the City this is.
+var night: int = 1
+## Note ids and people's opinions. Managed through Investigation.
 var intel: Array = []
 var people: Dictionary = {}   # { "odile": { "trust": 1, "suspicion": 0 } }
 
@@ -63,7 +66,10 @@ func reset() -> void:
 	spawn_point = ""
 	playtime_seconds = 0.0
 	inventory.clear()
-	money = START_MONEY
+	money = Wallet.start_money()
+	rent_owed = 0
+	ledger.clear()
+	night = 1
 	intel.clear()
 	people.clear()
 	mode = Mode.MENU
@@ -77,6 +83,9 @@ func to_dict() -> Dictionary:
 		"playtime_seconds": playtime_seconds,
 		"inventory": inventory.duplicate(),
 		"money": money,
+		"rent_owed": rent_owed,
+		"ledger": ledger.duplicate(true),
+		"night": night,
 		"intel": intel.duplicate(),
 		"people": people.duplicate(true),
 	}
@@ -90,6 +99,9 @@ func from_dict(data: Dictionary) -> void:
 	playtime_seconds = float(data.get("playtime_seconds", 0.0))
 	inventory = (data.get("inventory", []) as Array).duplicate()
 	# older saves don't have these
-	money = int(data.get("money", START_MONEY))
+	money = int(data.get("money", Wallet.start_money()))
+	rent_owed = int(data.get("rent_owed", 0))
+	ledger = (data.get("ledger", []) as Array).duplicate(true)
+	night = int(data.get("night", 1))
 	intel = (data.get("intel", []) as Array).duplicate()
 	people = (data.get("people", {}) as Dictionary).duplicate(true)

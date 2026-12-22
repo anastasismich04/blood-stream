@@ -42,9 +42,9 @@ func _ready() -> void:
 
 	_list = MenuList.new()
 	_list.align_left = true
-	_list.line_height = 15
+	_list.line_height = 14
 	_list.position = Vector2(14, 38)
-	_list.size = Vector2(86, 110)
+	_list.size = Vector2(86, 114)
 	_list.active = false
 	add_child(_list)
 	_list.selection_changed.connect(func(_i): _show_section())
@@ -79,7 +79,7 @@ func _on_open(_args: Dictionary) -> void:
 	sections = PrepSection.all()
 	Fonts.restyle_body(_title)
 	Fonts.restyle_body(_text)
-	_money.text = Investigation.money_text().to_upper()
+	_money.text = Wallet.text().to_upper()
 	var items: Array = []
 	for s in sections:
 		items.append({ "text": s.title, "enabled": true })

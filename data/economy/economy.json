@@ -1,0 +1,18 @@
+{
+	"start": 45,
+	"prices": {
+		"newspaper": { "amount": 2, "label": "Newspaper" },
+		"dark_glass": { "amount": 3, "label": "Something dark" },
+		"cup": { "amount": 4, "label": "Hot cup" },
+		"wine": { "amount": 5, "label": "Red wine" },
+		"odile_tab": { "amount": 20, "label": "Odile's tab" },
+		"odile_price": { "amount": 25, "label": "Odile's price" }
+	},
+	"wages": {
+		"cups": { "amount": 6, "label": "Cups, for Osk" },
+		"crate": { "amount": 8, "label": "Crate, Halloran's" },
+		"crate_first": { "amount": 12, "label": "Crate, Halloran's" }
+	},
+	"rent": 10,
+	"late_fee": 2
+}

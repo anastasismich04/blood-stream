@@ -20,7 +20,7 @@
 				{
 					"text": "Red wine. The real kind.",
 					"next": "wine",
-					"cost": 5,
+					"cost": "wine",
 					"set_flags": {
 						"had_drink": true
 					}
@@ -28,7 +28,7 @@
 				{
 					"text": "Whatever they're having.",
 					"next": "same",
-					"cost": 3,
+					"cost": "dark_glass",
 					"set_flags": {
 						"had_drink": true
 					}
@@ -174,7 +174,7 @@
 				{
 					"text": "Pay her tab.",
 					"next": "paid",
-					"cost": 20
+					"cost": "odile_tab"
 				},
 				{
 					"text": "What if I could get you wine?",

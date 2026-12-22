@@ -15,12 +15,20 @@
 		},
 		"done": {
 			"speaker": "Derrick",
-			"text": "Sunrise in an hour. The whole city's going to bed, and so am I.",
-			"next": "done_1"
-		},
-		"done_1": {
-			"speaker": "Derrick",
-			"text": "First time in years I've kept the same hours as my neighbours."
+			"text": "Sunrise soon. The whole city's going to bed. Ten marks says I do too.",
+			"choices": [
+				{
+					"text": "Sleep.",
+					"next": "",
+					"set_flags": {
+						"sleep_now": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
 		},
 		"l0": {
 			"speaker": "Derrick",

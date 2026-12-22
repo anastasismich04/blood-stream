@@ -19,7 +19,8 @@ extends Node
 ##   }
 ## }
 ## Lines and choices may also carry "effects", choices and branches "needs"
-## (money, notes, trust...): see Investigation. A choice with "cost": 20 is
+## (money, notes, trust...): see Investigation. A choice with "cost": "wine"
+## (a price id from data/economy/economy.json, see Wallet) is
 ## shown with its price, greyed out when he can't afford it, and paid on pick.
 
 signal dialogue_started(id: String)
@@ -78,8 +79,8 @@ func choose(index: int) -> void:
 	for c in get_visible_choices():
 		if c.index == index and c.enabled:
 			var choice: Dictionary = _current()["choices"][index]
-			if choice.has("cost"):
-				Investigation.pay(int(choice.cost))
+			if choice.has("cost") and not Wallet.pay(str(choice.cost)):
+				return
 			Investigation.apply(choice.get("effects", {}))
 			_apply_flags(choice.get("set_flags", {}))
 			_enter(str(choice.get("next", "")))
@@ -97,9 +98,10 @@ func get_visible_choices() -> Array:
 		var text := str(c.get("text", ""))
 		var enabled := true
 		if c.has("cost"):
-			text += " (%d %s)" % [int(c.cost), Investigation.CURRENCY]
-			enabled = Investigation.can_afford(int(c.cost))
-		out.append({ "text": text, "index": i, "enabled": enabled })
+			var cost := Wallet.price(str(c.cost))
+			text += " (%s)" % Wallet.text(cost)
+			enabled = Wallet.can_afford(cost)
+		out.append({ "text": text, "index": i, "enabled": enabled, "priced": c.has("cost") })
 	return out
 
 

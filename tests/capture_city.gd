@@ -17,6 +17,13 @@ func _shots() -> void:
 		GameUI.prep_screen.open_section(id)
 		await _wait(0.2)
 		await _shot("40_desk_" + id)
+	Wallet.pay("wine")
+	Wallet.earn("crate_first")
+	GameUI.prep_screen.open_section("money")
+	await _wait(0.2)
+	await _shot("40_desk_money")
+	GameUI.prep_screen._turn(1)
+	await _shot("40_desk_money_log")
 	GameUI.close_all()
 	GameState.spawn_point = "east"
 	await _load(ScenePaths.CITY_MOTEL)

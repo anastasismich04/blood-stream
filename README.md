@@ -18,7 +18,8 @@ scripts/autoload/   always-loaded systems
   scene_router.gd     scene changes with fade
   display_manager.gd  window / fullscreen (F11)
   inventory.gd        held items (ids live in GameState so they save)
-  investigation.gd    money, notes, trust and suspicion; "needs"/"effects" in dialogue
+  wallet.gd           money: prices, wages, rent, ledger
+  investigation.gd    notes, trust and suspicion; "needs"/"effects" in dialogue
   game_ui.gd          dialogue box, toasts, overlay stack (inventory, documents, desk, pause)
 scenes/menus/       main menu, settings (key rebinding)
 scenes/cinematics/  apple opening, Derrick's monologue, the drive to the City
@@ -42,6 +43,7 @@ tools/              generate_placeholders.gd (office/opening art),
 data/dialogue/      conversations (Derrick's lines, examine text)
 data/narration/     cinematic narration (apple lines + cue times, monologues)
 data/intel/         notes Derrick can collect, and the blanks in Harlequin's file
+data/economy/       every price, wage and the rent, in one file
 data/map/           places on the desk map, and the flag that reveals each
 data/documents/     readable documents (contract, papers, newspaper, letters)
 data/items/         item definitions (name, icon, description, document)
@@ -98,6 +100,17 @@ These places save after any conversation that changed something.
    conversation for dead links, unknown ids and answers that don't fit.
 New desk tab: one line in `PrepSection.all()`. New street: a `Location`
 scene plus a `StreetExit` on each side.
+
+## Money
+All amounts are in `data/economy/economy.json`. Dialogue refers to them by id:
+`"cost": "wine"` on a choice, `"effects": { "earn": "crate" }` for pay.
+A few lines also say an amount out loud (Halloran, Osk, Tomas, Odile, the bed):
+change those too if you change the number.
+Balance: the lead is affordable without working; doing both jobs still can't
+buy everything on night one; later nights earn 4 more than the rent. Unpaid
+rent goes on a slate with a late fee. `test_city.tscn` fails if a change to
+the file breaks this.
+Flags starting `nightly_` are cleared when he sleeps, so jobs come back.
 
 ## Art slots (replace the PNG, keep size/layout)
 - `assets/sprites/characters/derrick_sheet.png` 64x128: 4 walk frames x 4 rows

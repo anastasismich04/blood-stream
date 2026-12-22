@@ -1,5 +1,6 @@
 extends Node
-## What Derrick has found out, what it cost, and what people think of him.
+## What Derrick has found out, and what people think of him.
+## (Money itself is in Wallet.)
 ## Definitions live in data (notes, people); progress lives in GameState so
 ## it saves. Conversations use it through two optional JSON blocks:
 ##
@@ -11,14 +12,12 @@ extends Node
 ##       "suspicion": { "odile": 2 },    at least this much
 ##       "calm": { "odile": 2 } }        suspicion still below this
 ##   "effects": results, on a line or a choice
-##     { "money": -20, "learn": ["id"], "give": ["id"], "take": ["id"],
+##     { "earn": "wage id", "learn": ["id"], "give": ["id"], "take": ["id"],
 ##       "trust": { "odile": 1 }, "suspicion": { "odile": 1 } }
 
 signal learned(id: String)
-signal money_changed(amount: int)
 
 const NOTES_PATH := "res://data/intel/intel.json"
-const CURRENCY := "marks"
 
 ## True when something changed since the last save.
 var dirty := false
@@ -100,26 +99,6 @@ func _shift(who: String, what: String, by: int) -> void:
 	dirty = true
 
 
-# --- money ----------------------------------------------------------------
-
-func can_afford(amount: int) -> bool:
-	return GameState.money >= amount
-
-
-func pay(amount: int) -> void:
-	_change_money(-amount)
-
-
-func money_text() -> String:
-	return "%d %s" % [GameState.money, CURRENCY]
-
-
-func _change_money(by: int) -> void:
-	GameState.money = maxi(0, GameState.money + by)
-	dirty = true
-	money_changed.emit(GameState.money)
-
-
 # --- used by DialogueManager ----------------------------------------------
 
 func meets(needs: Dictionary) -> bool:
@@ -127,7 +106,7 @@ func meets(needs: Dictionary) -> bool:
 		var v: Variant = needs[key]
 		var ok := true
 		match key:
-			"money": ok = can_afford(int(v))
+			"money": ok = Wallet.can_afford(int(v))
 			"item": ok = Inventory.has(str(v))
 			"no_item": ok = not Inventory.has(str(v))
 			"intel": ok = knows(str(v))
@@ -153,7 +132,7 @@ func apply(effects: Dictionary) -> void:
 	for key in effects:
 		var v: Variant = effects[key]
 		match key:
-			"money": _change_money(int(v))
+			"earn": Wallet.earn(str(v))
 			"learn":
 				for id in v:
 					learn(str(id))

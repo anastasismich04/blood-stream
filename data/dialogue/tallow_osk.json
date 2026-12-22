@@ -30,7 +30,7 @@
 				{
 					"text": "Go on, then.",
 					"next": "cup",
-					"cost": 4,
+					"cost": "cup",
 					"requires": {
 						"osk_cup": false
 					}
@@ -40,12 +40,61 @@
 					"next": "bell"
 				},
 				{
+					"text": "Got any work going?",
+					"next": "work",
+					"requires": {
+						"cups_job": false
+					},
+					"set_flags": {
+						"cups_job": true
+					}
+				},
+				{
+					"text": "Three cups, as promised.",
+					"next": "cups",
+					"requires": {
+						"nightly_cup_1": true,
+						"nightly_cup_2": true,
+						"nightly_cup_3": true,
+						"nightly_cups_paid": false
+					}
+				},
+				{
 					"text": "I've eaten.",
 					"next": "eaten"
 				}
 			],
 			"set_flags": {
 				"osk_met": true
+			}
+		},
+		"work": {
+			"speaker": "Osk",
+			"text": "Work? Ha. Well. People walk off with my cups. Leave them all down the street.",
+			"next": "work_1"
+		},
+		"work_1": {
+			"speaker": "Osk",
+			"text": "Three gone tonight already. Two marks each, if you've got the knees for it.",
+			"next": "work_2"
+		},
+		"work_2": {
+			"speaker": "Derrick",
+			"text": "I've killed things with titles. And now I collect cups."
+		},
+		"cups": {
+			"speaker": "Osk",
+			"text": "All three! Look at that. Six marks, and worth it.",
+			"next": "cups_1"
+		},
+		"cups_1": {
+			"speaker": "Osk",
+			"text": "There used to be more than three to lose, you know.",
+			"effects": {
+				"earn": "cups"
+			},
+			"set_flags": {
+				"nightly_cups_paid": true
 			}
 		},
 		"again": {
@@ -65,7 +114,7 @@
 				{
 					"text": "Go on, then.",
 					"next": "cup",
-					"cost": 4,
+					"cost": "cup",
 					"requires": {
 						"osk_cup": false
 					}
@@ -73,6 +122,26 @@
 				{
 					"text": "Where do people go to sit down?",
 					"next": "bell"
+				},
+				{
+					"text": "Got any work going?",
+					"next": "work",
+					"requires": {
+						"cups_job": false
+					},
+					"set_flags": {
+						"cups_job": true
+					}
+				},
+				{
+					"text": "Three cups, as promised.",
+					"next": "cups",
+					"requires": {
+						"nightly_cup_1": true,
+						"nightly_cup_2": true,
+						"nightly_cup_3": true,
+						"nightly_cups_paid": false
+					}
 				},
 				{
 					"text": "I've eaten.",
@@ -107,7 +176,7 @@
 				{
 					"text": "Go on, then.",
 					"next": "cup",
-					"cost": 4,
+					"cost": "cup",
 					"requires": {
 						"osk_cup": false
 					}
@@ -115,6 +184,26 @@
 				{
 					"text": "Where do people go to sit down?",
 					"next": "bell"
+				},
+				{
+					"text": "Got any work going?",
+					"next": "work",
+					"requires": {
+						"cups_job": false
+					},
+					"set_flags": {
+						"cups_job": true
+					}
+				},
+				{
+					"text": "Three cups, as promised.",
+					"next": "cups",
+					"requires": {
+						"nightly_cup_1": true,
+						"nightly_cup_2": true,
+						"nightly_cup_3": true,
+						"nightly_cups_paid": false
+					}
 				},
 				{
 					"text": "I've eaten.",

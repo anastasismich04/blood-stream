@@ -7,6 +7,7 @@ signal document_closed(id: String)
 
 var dialogue_box: DialogueBox
 var toast: Toast
+var money_tag: MoneyTag
 var inventory_screen: InventoryScreen
 var document_viewer: DocumentViewer
 var pause_menu: PauseMenu
@@ -23,6 +24,8 @@ func _ready() -> void:
 	add_child(dialogue_box)
 	toast = Toast.new()
 	add_child(toast)
+	money_tag = MoneyTag.new()
+	add_child(money_tag)
 	inventory_screen = InventoryScreen.new()
 	add_child(inventory_screen)
 	prep_screen = PrepScreen.new()

@@ -299,7 +299,7 @@
 				{
 					"text": "Name a price. There it is.",
 					"next": "pay",
-					"cost": 25
+					"cost": "odile_price"
 				},
 				{
 					"text": "I've brought your notebook.",

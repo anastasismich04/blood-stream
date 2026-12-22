@@ -12,6 +12,7 @@ func _run(_part_name: String) -> void:
 	_test_story_data()
 	_test_investigation()
 	_test_ways_to_the_lead()
+	_test_money()
 	await _test_evening()
 
 
@@ -44,6 +45,10 @@ func _test_story_data() -> void:
 				if l.get("next", "") != "" and not nodes.has(l.next):
 					bad.append("%s/%s -> %s" % [file, key, l.next])
 				var fx: Dictionary = l.get("effects", {})
+				if l.has("cost") and not Wallet.has_entry("prices", str(l.cost)):
+					bad.append("%s/%s: price %s" % [file, key, l.cost])
+				if fx.has("earn") and not Wallet.has_entry("wages", str(fx.earn)):
+					bad.append("%s/%s: wage %s" % [file, key, fx.earn])
 				var needs: Dictionary = l.get("needs", {})
 				for id in fx.get("learn", []) + [needs.get("intel"), needs.get("no_intel")]:
 					if id != null and Investigation.note(id).is_empty():
@@ -55,7 +60,7 @@ func _test_story_data() -> void:
 				var free := false
 				for c in n.choices:
 					free = free or not (c.has("cost") or c.has("needs") or c.has("requires"))
-					var t: String = c.text + (" (%d marks)" % c.cost if c.has("cost") else "")
+					var t: String = c.text + (" (%s)" % Wallet.text(Wallet.price(c.cost)) if c.has("cost") else "")
 					if Fonts.BODY.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, Fonts.body_size).x + 32 > box.box.size.x:
 						bad.append("%s/%s: too wide: %s" % [file, key, t])
 				if not free:
@@ -71,7 +76,10 @@ func _test_story_data() -> void:
 	for id in ["contract_harlequin", "fake_id", "newspaper", "odile_letter", "odile_notebook"]:
 		Inventory.add(id)
 		check(DocumentViewer.load_document(id).has("body"), "document %s loads" % id)
-	for f in ["tallow_seen", "bar_seen", "lead_rook"]:
+	GameState.rent_owed = 12
+	for i in Wallet.LEDGER_LINES:
+		Wallet.earn("crate_first")
+	for f in ["tallow_seen", "bar_seen", "lead_rook", "owes_tomas_wine"]:
 		GameState.set_flag(f)
 	GameState.mode = GameState.Mode.EXPLORE
 	var desk: PrepScreen = GameUI.prep_screen
@@ -96,21 +104,22 @@ func _test_story_data() -> void:
 func _test_investigation() -> void:
 	print("Investigation")
 	GameState.reset()
-	check(GameState.money == GameState.START_MONEY and GameState.intel.is_empty(), "fresh start: some money, no notes")
+	check(GameState.money == Wallet.start_money() and GameState.intel.is_empty(), "fresh start: some money, no notes")
 	check(Investigation.learn("c_cover") and not Investigation.learn("c_cover"), "a note is learned once")
-	Investigation.apply({ "money": -5, "trust": { "odile": 2 }, "suspicion": { "tomas": 1 } })
+	Wallet.pay("wine")
+	Investigation.apply({ "trust": { "odile": 2 }, "suspicion": { "tomas": 1 } })
 	check(Investigation.meets({ "trust": { "odile": 2 }, "calm": { "odile": 1 } }), "conditions met")
 	check(not Investigation.meets({ "calm": { "tomas": 1 } }), "suspicion blocks")
 	check(not Investigation.meets({ "money": 999 }), "can't afford it")
 	var d: Dictionary = JSON.parse_string(JSON.stringify(GameState.to_dict()))
 	GameState.reset()
 	GameState.from_dict(d)
-	check(GameState.money == GameState.START_MONEY - 5 and Investigation.knows("c_cover") \
+	check(GameState.money == Wallet.start_money() - 5 and Investigation.knows("c_cover") \
 		and Investigation.trust("odile") == 2 and Investigation.suspicion("tomas") == 1, "all of it survives a save")
-	for key in ["money", "intel", "people"]:
+	for key in ["money", "intel", "people", "ledger", "night", "rent_owed"]:
 		d.erase(key)
 	GameState.from_dict(d)
-	check(GameState.money == GameState.START_MONEY and GameState.intel.is_empty(), "saves from before this section still load")
+	check(GameState.money == Wallet.start_money() and GameState.intel.is_empty(), "saves from before this section still load")
 	GameState.reset()
 
 
@@ -206,6 +215,70 @@ func _test_ways_to_the_lead() -> void:
 	_say("tallow_news", ["Take one"])
 	_say("tallow_ilse", [])
 	check(Inventory.has("newspaper") and GameState.money == 45 and not Investigation.knows("h_loved"), "steal the paper: Ilse won't chat")
+	GameState.reset()
+
+
+# --- money -------------------------------------------------------------------
+
+func _work() -> bool:
+	var ok := true
+	if not GameState.get_flag("cups_job"):
+		ok = _say("tallow_osk", ["Got any work"])
+	for i in 3:
+		GameState.set_flag("nightly_cup_%d" % (i + 1))
+	ok = _say("tallow_osk", ["Three cups"]) and ok
+	ok = _say("tallow_halloran", ["I'll take it"]) and Inventory.has("halloran_crate") and ok
+	_say("tallow_first_door", [])
+	_say("tallow_halloran", [])
+	return ok and not Inventory.has("halloran_crate")
+
+
+func _test_money() -> void:
+	print("Money")
+	var cheapest := mini(Wallet.price("wine"), Wallet.price("dark_glass"))
+	var night_one := Wallet.wage("cups") + Wallet.wage("crate_first")
+	var later := Wallet.wage("cups") + Wallet.wage("crate")
+	var everything := Wallet.rent()
+	for key in ["newspaper", "cup", "wine", "odile_tab", "odile_price"]:
+		everything += Wallet.price(key)
+	var small := Wallet.price("newspaper") + Wallet.price("cup") + Wallet.price("wine")
+	check(Wallet.start_money() >= small + Wallet.price("odile_price"), "even after every small treat he can still pay Odile")
+	check(Wallet.start_money() >= cheapest + Wallet.price("odile_price") + Wallet.rent(), "careful player: lead and rent without working")
+	check(Wallet.start_money() + night_one < everything, "hard worker: still can't have everything")
+	check(later > Wallet.rent() + int(Wallet._db.late_fee) and later - Wallet.rent() <= 5, "later nights: a little over the rent, no more")
+
+	GameState.reset()
+	check(_work() and GameState.money == Wallet.start_money() + night_one, "both jobs pay")
+	check(not _say("tallow_halloran", ["I'll take it"]) and not _say("tallow_osk", ["Three cups"]), "once a night (expected misses above)")
+	Wallet.new_night()
+	check(GameState.night == 2 and GameState.money == Wallet.start_money() + night_one - Wallet.rent() and GameState.rent_owed == 0, "sleep: rent paid")
+	var before := GameState.money
+	check(_work() and GameState.money == before + later, "jobs come round again, for the usual rate")
+	for i in 3:
+		Wallet.pay("newspaper")
+	check(GameState.ledger.size() == Wallet.LEDGER_LINES and int(GameState.ledger[0].by) == -Wallet.price("newspaper"), "ledger keeps the latest lines only")
+
+	# flat broke: the slate grows, work clears it, nothing goes negative
+	GameState.reset()
+	GameState.money = 0
+	Wallet.new_night()
+	Wallet.new_night()
+	check(GameState.money == 0 and GameState.rent_owed == 22, "can't pay: goes on the slate, with a late fee")
+	check(not Wallet.pay("wine") and GameState.money == 0, "no money, no wine")
+	var nights := 0
+	while GameState.rent_owed > 0 and nights < 20:
+		_work()
+		Wallet.new_night()
+		nights += 1
+	check(GameState.rent_owed == 0 and nights <= 10, "honest work clears the debt (%d nights)" % nights)
+	var d: Dictionary = JSON.parse_string(JSON.stringify(GameState.to_dict()))
+	var n := GameState.night
+	GameState.reset()
+	GameState.from_dict(d)
+	check(GameState.night == n and GameState.ledger.size() > 0, "night and ledger survive a save")
+	_say("tallow_halloran", ["I'll take it"])
+	Wallet.new_night()
+	check(not Inventory.has("halloran_crate"), "sleeping on the crate: it goes back")
 	GameState.reset()
 
 
@@ -321,10 +394,11 @@ func _test_evening() -> void:
 
 	# Everything on the street can be reached and answers.
 	place.overhear._fired = true
-	for spot in [["Provisions", 64], ["Tailor", 188], ["Ribbons", 318], ["Board", 406], ["Statue", 459], ["BarWindow", 548]]:
+	for spot in [["Provisions", 64], ["Tailor", 188], ["Ribbons", 318], ["ShopDoor", 117], ["FirstDoor", 273], ["Board", 406], ["Statue", 459], ["BarWindow", 548]]:
 		await _use(Vector2(spot[1], 82), Vector2.UP)
 		check(DialogueManager.is_active() and _used and _used.name == spot[0], "%s answers" % spot[0])
-		await _talk_through()
+		await _to_choice()
+		DialogueManager.stop()
 	for who in ["Pim", "Osk", "Maret", "Bastian", "Ilse"]:
 		var n: NPC = place.get_node("World/" + who)
 		await _use(n.position + Vector2(0, 12), Vector2.UP)
@@ -338,6 +412,15 @@ func _test_evening() -> void:
 	check(GameUI.dialogue_box.current_text().contains("Dorsey"), "neighbours overheard")
 	await _talk_through()
 
+	# Cups: litter until Osk asks for them.
+	var cup: Pickup = place.get_node("Interactables/Cup1")
+	check(cup._sprite.visible and not cup.enabled, "a cup nobody wants yet")
+	GameState.set_flag("cups_job")
+	for i in 3:
+		cup = place.get_node("Interactables/Cup%d" % (i + 1))
+		await _use(cup.position + Vector2(0, 8), Vector2.UP)
+		check(GameState.get_flag("nightly_cup_%d" % (i + 1)) == true and not cup._sprite.visible, "cup %d picked up" % (i + 1))
+
 	# Buy a paper with the mouse.
 	await _use(Vector2(476, 90), Vector2.UP)
 	await _to_choice()
@@ -347,6 +430,7 @@ func _test_evening() -> void:
 	await _click(at)
 	await _seconds(0.1)
 	check(GameState.money == 43, "clicking an answer picks it, and pays")
+	check(GameUI.money_tag.is_shown() and GameUI.money_tag._change.text == "-2", "the purse shows what it cost")
 	await _talk_through()
 	check(Inventory.has("newspaper"), "he has the paper")
 
@@ -409,4 +493,17 @@ func _test_evening() -> void:
 	check(GameUI.dialogue_box.current_text().begins_with("One name"), "back in room six")
 	await _talk_through()
 	check(GameState.get_flag("night_one_done") == true and GameState.can_move(), "a reason to go back out tomorrow")
+
+	# Bed: rent, and a new night.
+	await _use(Vector2(70, 104), Vector2.LEFT)
+	await _to_choice()
+	_press(KEY_SPACE)
+	await _until(func(): return SceneRouter.is_busy(), 2.0)
+	await _wait_router()
+	await _until(func(): return DialogueManager.is_active(), 4.0)
+	check(GameUI.dialogue_box.current_text().begins_with("Dark again"), "he sleeps through the day")
+	await _talk_through()
+	check(GameState.night == 2 and GameState.money == 3 and GameState.can_move(), "ten marks lighter")
+	GameState.reset()
+	check(SaveManager.load_game() and GameState.night == 2 and GameState.money == 3, "and it's saved")
 	SaveManager.delete_save()

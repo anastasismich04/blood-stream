@@ -1,0 +1,48 @@
+{
+	"id": "tallow_first_door",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"needs": {
+						"item": "halloran_crate"
+					},
+					"next": "drop"
+				}
+			],
+			"next": "l0"
+		},
+		"drop": {
+			"speaker": "Voice",
+			"text": "Leave it on the step.",
+			"next": "drop_1"
+		},
+		"drop_1": {
+			"speaker": "Voice",
+			"text": "Is there a ribbon on next door?",
+			"next": "drop_2"
+		},
+		"drop_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "drop_3"
+		},
+		"drop_3": {
+			"speaker": "Voice",
+			"text": "No. Don't tell me.",
+			"effects": {
+				"take": [
+					"halloran_crate"
+				]
+			},
+			"set_flags": {
+				"nightly_crate_done": true
+			}
+		},
+		"l0": {
+			"speaker": "Derrick",
+			"text": "No ribbon on this one. No answer, either."
+		}
+	}
+}

@@ -76,7 +76,7 @@ func _on_open(_args: Dictionary) -> void:
 	Fonts.restyle_body(_name)
 	Fonts.restyle_body(_desc)
 	_ids = Inventory.items()
-	_money.text = Investigation.money_text().to_upper()
+	_money.text = Wallet.text().to_upper()
 	var entries: Array = []
 	for id in _ids:
 		entries.append({ "text": str(Inventory.get_item(id).get("name", id)), "enabled": true })

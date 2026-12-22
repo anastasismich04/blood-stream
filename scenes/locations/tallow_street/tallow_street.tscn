@@ -20,11 +20,13 @@
 [ext_resource type="Script" path="res://scripts/world/neon_sign.gd" id="18"]
 [ext_resource type="Script" path="res://scripts/world/street_exit.gd" id="19"]
 [ext_resource type="Script" path="res://scripts/world/interactable.gd" id="20"]
-[ext_resource type="Script" path="res://scripts/world/trigger_zone.gd" id="21"]
-[ext_resource type="Script" path="res://scripts/world/flicker_light.gd" id="22"]
-[ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="23"]
-[ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="24"]
-[ext_resource type="Script" path="res://scripts/audio/ambience.gd" id="25"]
+[ext_resource type="Script" path="res://scripts/world/pickup.gd" id="21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/city/cup.png" id="22"]
+[ext_resource type="Script" path="res://scripts/world/trigger_zone.gd" id="23"]
+[ext_resource type="Script" path="res://scripts/world/flicker_light.gd" id="24"]
+[ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="25"]
+[ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="26"]
+[ext_resource type="Script" path="res://scripts/audio/ambience.gd" id="27"]
 
 [sub_resource type="Gradient" id="light_grad"]
 offsets = PackedFloat32Array(0, 1)
@@ -222,7 +224,48 @@ position = Vector2(64, 74)
 script = ExtResource("20")
 prompt = "Look"
 dialogue_id = "tallow_provisions"
-size = Vector2(60, 8)
+size = Vector2(56, 8)
+
+[node name="ShopDoor" type="Area2D" parent="Interactables"]
+position = Vector2(117, 74)
+script = ExtResource("20")
+prompt = "Knock"
+dialogue_id = "tallow_halloran"
+size = Vector2(16, 8)
+
+[node name="FirstDoor" type="Area2D" parent="Interactables"]
+position = Vector2(273, 74)
+script = ExtResource("20")
+prompt = "Knock"
+dialogue_id = "tallow_first_door"
+size = Vector2(16, 8)
+
+[node name="Cup1" type="Area2D" parent="Interactables"]
+position = Vector2(158, 96)
+script = ExtResource("21")
+prompt = "Pick up"
+size = Vector2(8, 8)
+texture = ExtResource("22")
+flag = "nightly_cup_1"
+wanted_flag = "cups_job"
+
+[node name="Cup2" type="Area2D" parent="Interactables"]
+position = Vector2(396, 104)
+script = ExtResource("21")
+prompt = "Pick up"
+size = Vector2(8, 8)
+texture = ExtResource("22")
+flag = "nightly_cup_2"
+wanted_flag = "cups_job"
+
+[node name="Cup3" type="Area2D" parent="Interactables"]
+position = Vector2(536, 96)
+script = ExtResource("21")
+prompt = "Pick up"
+size = Vector2(8, 8)
+texture = ExtResource("22")
+flag = "nightly_cup_3"
+wanted_flag = "cups_job"
 
 [node name="Tailor" type="Area2D" parent="Interactables"]
 position = Vector2(188, 74)
@@ -277,7 +320,7 @@ size = Vector2(22, 8)
 
 [node name="Overhear" type="Area2D" parent="Triggers"]
 position = Vector2(300, 124)
-script = ExtResource("21")
+script = ExtResource("23")
 size = Vector2(16, 110)
 done_flag = "overheard_stair"
 
@@ -287,7 +330,7 @@ color = Color(0.7, 0.55, 0.95, 1)
 energy = 0.9
 texture = SubResource("light_tex")
 texture_scale = 2.0
-script = ExtResource("22")
+script = ExtResource("24")
 steady = 0.9
 
 [node name="LampLight2" type="PointLight2D" parent="."]
@@ -296,7 +339,7 @@ color = Color(0.7, 0.55, 0.95, 1)
 energy = 0.9
 texture = SubResource("light_tex")
 texture_scale = 2.0
-script = ExtResource("22")
+script = ExtResource("24")
 steady = 0.5
 
 [node name="LampLight3" type="PointLight2D" parent="."]
@@ -305,7 +348,7 @@ color = Color(0.7, 0.55, 0.95, 1)
 energy = 0.9
 texture = SubResource("light_tex")
 texture_scale = 2.0
-script = ExtResource("22")
+script = ExtResource("24")
 steady = 0.85
 
 [node name="ShopLight" type="PointLight2D" parent="."]
@@ -336,18 +379,18 @@ energy = 0.9
 texture = SubResource("light_tex")
 texture_scale = 1.6
 
-[node name="Derrick" parent="World" instance=ExtResource("23")]
+[node name="Derrick" parent="World" instance=ExtResource("25")]
 position = Vector2(32, 100)
 
 [node name="Bounds" type="StaticBody2D" parent="."]
-script = ExtResource("24")
+script = ExtResource("26")
 walk_rect = Rect2(6, 76, 628, 96)
 
 [node name="Gloom" type="CanvasModulate" parent="."]
 color = Color(0.4, 0.39, 0.5, 1)
 
 [node name="Ambience" type="AudioStreamPlayer" parent="."]
-script = ExtResource("25")
+script = ExtResource("27")
 wind = 0.18
 drone = 0.35
 drone_hz = 52.0

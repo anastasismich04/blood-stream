@@ -1,0 +1,15 @@
+{
+	"id": "street_notices",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Funeral notices. Layers of them, stapled on top of each other.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "Somebody's going to run out of lamppost."
+		}
+	}
+}

@@ -1,0 +1,30 @@
+{
+	"id": "office_take_revolver",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Bottom drawer. Under the overdue notices.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "There she is.",
+			"next": "l2"
+		},
+		"l2": {
+			"speaker": "Derrick",
+			"text": "Gold-plated. Six rounds. Older than I am.",
+			"next": "l3"
+		},
+		"l3": {
+			"speaker": "Derrick",
+			"text": "Everything else in this room has a price on it by now.",
+			"next": "l4"
+		},
+		"l4": {
+			"speaker": "Derrick",
+			"text": "Not this."
+		}
+	}
+}

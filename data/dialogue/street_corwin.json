@@ -1,0 +1,15 @@
+{
+	"id": "street_corwin",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Corwin",
+			"text": "Paper's two coins. The obituaries are free, apparently. Plenty of them to go round.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "I'll pass."
+		}
+	}
+}

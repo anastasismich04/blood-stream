@@ -1,0 +1,15 @@
+{
+	"id": "city_car",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "She'll keep. Nobody's stealing that.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "I've tried to give her away. Twice."
+		}
+	}
+}

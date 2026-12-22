@@ -1,0 +1,15 @@
+{
+	"id": "motel_window",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "The sign outside buzzes off and on every four seconds.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "I've already counted. That's a bad sign."
+		}
+	}
+}

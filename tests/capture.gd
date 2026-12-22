@@ -76,6 +76,47 @@ func _ready() -> void:
 	await _wait(0.3)
 	await _shot("08_pause")
 	_key(KEY_ESCAPE)
+	await _wait(0.2)
+
+	# Gear up: revolver from the desk drawer, papers from the coat.
+	office.desk_spot.interact(player)
+	await _wait(0.4)
+	await _shot("09_drawer")
+	while DialogueManager.is_active():
+		DialogueManager.advance()
+		await _wait(0.05)
+	await _wait(0.4)
+	await _shot("10_revolver_toast")
+	office.coat_spot.interact(player)
+	while DialogueManager.is_active():
+		DialogueManager.advance()
+		await _wait(0.05)
+	await _wait(0.3)
+	GameUI.open_inventory()
+	await _wait(0.2)
+	GameUI.inventory_screen._list.select(1)
+	await _wait(0.1)
+	await _shot("11_inventory_revolver")
+	_key(KEY_SPACE)
+	await _wait(0.1)
+	GameUI.inventory_screen._list.select(2)
+	_key(KEY_SPACE)
+	await _wait(0.5)
+	await _shot("12_papers")
+	GameUI.close_all()
+	await _wait(0.2)
+	office.door_spot.interact(player)
+	await _wait(0.4)
+	await _shot("13_door_ready")
+	while DialogueManager.is_active():
+		DialogueManager.advance()
+		await _wait(0.05)
+	await _wait(0.8)
+	await _shot("14_walking_out")
+	while get_tree().current_scene == null or get_tree().current_scene.name != "Street" or SceneRouter.is_busy():
+		await get_tree().process_frame
+	await _wait(0.5)
+	await _shot("15_out_on_the_street")
 
 	DirAccess.remove_absolute(SaveManager.save_path)
 	DirAccess.remove_absolute(InputManager.settings_path)

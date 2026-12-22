@@ -1,0 +1,15 @@
+{
+	"id": "city_billboard",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "\"VESPERTINE. For the hours that matter.\"",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "No idea what they're selling. It's working, though."
+		}
+	}
+}

@@ -20,16 +20,21 @@ scripts/autoload/   always-loaded systems
   inventory.gd        held items (ids live in GameState so they save)
   game_ui.gd          dialogue box, toasts, overlay stack (inventory, documents, pause)
 scenes/menus/       main menu, settings (key rebinding)
-scenes/cinematics/  apple opening, Derrick's monologue (narration scenes)
-scenes/locations/   playable rooms (office)
+scenes/cinematics/  apple opening, Derrick's monologue, the drive to the City
+scenes/locations/   playable places: office, street, city_motel, motel_room
 scenes/player/      Derrick
 scripts/core/       scene_paths.gd: every scene path in one place
 scripts/ui/         palette, fonts, heartbeat, menu list, dialogue box, document
                     viewer, inventory screen, pause, narration player, skip control
 scripts/player/     movement + animation, interaction reach
-scripts/world/      Prop, Interactable, RoomBounds, room scripts
+scripts/world/      Location (base for every place: save position, spawn points,
+                    follow camera), Prop, Interactable, NPC, TriggerZone,
+                    RoomBounds, FlickerLight, FogLayer, Walker, NeonSign,
+                    one script per place
+scripts/audio/      ambience.gd: synthesised wind/drone/engine/hum until real audio
 scripts/cinematics/ apple cinematic, blood stream, narration scene
-tools/              generate_placeholders.gd (redraws all placeholder art)
+tools/              generate_placeholders.gd (office/opening art),
+                    generate_world_art.gd (street, car, NPCs, road, City, motel)
 data/dialogue/      conversations (Derrick's lines, examine text)
 data/narration/     cinematic narration (apple lines + cue times, monologues)
 data/documents/     readable documents (the contract)
@@ -51,6 +56,19 @@ speeds up text. F11 toggles fullscreen (also in Settings > Display); the
 window starts maximized. Saves happen on reaching the office, after taking the
 contract, and on "Save and quit". Continue returns to the office.
 
+## After the office
+Gear up (revolver in the desk drawer, papers in the coat) -> door -> street:
+Derrick steps out, walks past three neighbours (Corwin, Nell, Toby) whose
+conversation about the rising deaths plays when he gets near (TriggerZone);
+E on each of them for a line more -> E at his car's driver door -> the drive
+(journey.tscn, cinematic, hold SPACE skips) -> City: the car pulls up at the
+motel, Derrick gets out -> E at the motel entrance -> room six (his base for
+now; bed, desk, wardrobe are placeholders for later features).
+Autosaves: on the street, after overhearing, on arrival in the City, on
+entering the motel room. Every place remembers Derrick's position on save.
+Moving between places: `Location.leave_to(path, spawn)`; spawn names are
+Marker2D nodes under each scene's `Spawns`.
+
 ## Art slots (replace the PNG, keep size/layout)
 - `assets/sprites/characters/derrick_sheet.png` 64x128: 4 walk frames x 4 rows
   (down, left, right, up), 16x32 per frame. Frame 0 = idle.
@@ -60,9 +78,17 @@ contract, and on "Save and quit". Continue returns to the office.
 - `assets/backgrounds/apple_scene.png` 320x360 (sky top, grass bottom),
   `apple_grass_front.png` 320x36, `sprites/props/apple.png` 9x10.
 - `assets/ui/document_paper.png` 232x172, `wax_seal.png`, `icons/*.png` 16x16.
-The blood stream and rain are drawn in code (`blood_stream.gd`, `window_rain.gd`).
-`tools/generate_placeholders.gd` OVERWRITES these files: don't run it after
-real art is in.
+- `assets/backgrounds/street_outside_office.png`, `city_motel.png` 480x180
+  (wider than the screen: the camera follows Derrick), `motel_room.png` 320x180.
+- `assets/backgrounds/road/*.png`: sky 320x180, city_silhouette 200x90, and
+  layers that tile sideways (hills, roadside 640x80, posts, road).
+- `assets/sprites/characters/npc_*.png`, `city_resident.png` 32x32: two 16x32
+  frames (idle breathing / walking).
+- `assets/sprites/props/world/*.png`: street and motel props, `car_side.png`
+  60x26 and `car_side_drive.png` 120x26 (two frames, wheels turning).
+The blood stream, rain, fog, neon signs and city lights are drawn in code.
+Both generators in `tools/` OVERWRITE their files: don't run them after real
+art is in.
 
 ## Look: "Flesh"
 Colours live only in `scripts/ui/palette.gd`. Everything that throbs reads

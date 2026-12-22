@@ -1,0 +1,15 @@
+{
+	"id": "street_newsstand",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "The front page is about road repairs.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "The obituaries are three pages long."
+		}
+	}
+}

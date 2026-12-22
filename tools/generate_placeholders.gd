@@ -14,6 +14,7 @@ func _init() -> void:
 	_office_props()
 	_apple_scene()
 	_ui()
+	_item_icons()
 	print("placeholders written")
 	quit()
 
@@ -566,3 +567,40 @@ func _ui() -> void:
 	_line(seal, Vector2(4, 8), Vector2(8, 4), Color("5a0a0e"))
 	_p(seal, 6, 5, Color("b0303a"))
 	_save(seal, "res://assets/ui/wax_seal.png")
+
+
+## 16x16 inventory icons for carried gear. Drawn last so earlier art keeps
+## the same random speckle.
+func _item_icons() -> void:
+	# Forged papers: a small folded identity card with a photo square.
+	var id := _img(16, 16)
+	_r(id, 1, 3, 14, 10, Color("3a1418"))          # leather cover
+	_r(id, 2, 4, 12, 8, Color("d8c9b1"))           # card
+	_r(id, 2, 4, 12, 1, Color("6e1218"))           # red band
+	_r(id, 3, 6, 4, 5, Color("8f7c60"))            # photo
+	_r(id, 4, 7, 2, 2, Color("5a4a3a"))
+	for y in [6, 8, 10]:
+		_r(id, 8, y, 5 if y != 10 else 3, 1, Color("6a604e"))
+	_p(id, 12, 10, Color("8c1418"))                # stamp
+	_save(id, "res://assets/ui/icons/fake_id.png")
+
+	# Golden revolver, side view, barrel to the right.
+	var gun := _img(16, 16)
+	var gold := Color("d4a62a")
+	var gold_lit := Color("f2d37a")
+	var gold_dark := Color("8a6414")
+	_r(gun, 5, 5, 10, 2, gold)                     # barrel
+	_r(gun, 5, 5, 10, 1, gold_lit)
+	_r(gun, 4, 5, 2, 5, gold_dark)                 # frame
+	_r(gun, 6, 7, 4, 3, gold)                      # cylinder
+	_r(gun, 6, 7, 4, 1, gold_lit)
+	_p(gun, 7, 8, gold_dark)
+	_p(gun, 9, 8, gold_dark)
+	_r(gun, 3, 4, 2, 1, gold_dark)                 # hammer
+	_r(gun, 2, 9, 4, 5, Color("4a2a18"))           # wooden grip
+	_r(gun, 2, 9, 1, 5, Color("6a3e22"))
+	_p(gun, 7, 11, gold_dark)                      # trigger guard
+	_r(gun, 7, 10, 1, 1, gold_dark)
+	_p(gun, 8, 11, gold_dark)
+	_p(gun, 14, 4, gold_lit)                       # front sight
+	_save(gun, "res://assets/ui/icons/golden_revolver.png")

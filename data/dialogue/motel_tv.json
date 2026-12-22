@@ -1,0 +1,20 @@
+{
+	"id": "motel_tv",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Static. And somewhere under the static, somebody talking.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l2"
+		},
+		"l2": {
+			"speaker": "Derrick",
+			"text": "I turn it off."
+		}
+	}
+}

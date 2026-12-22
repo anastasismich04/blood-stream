@@ -6,6 +6,28 @@
 			"branches": [
 				{
 					"requires": {
+						"contract_read": true,
+						"has_fake_id": true,
+						"has_revolver": true
+					},
+					"next": "go0"
+				},
+				{
+					"requires": {
+						"contract_read": true,
+						"has_fake_id": true
+					},
+					"next": "gun0"
+				},
+				{
+					"requires": {
+						"contract_read": true,
+						"has_revolver": true
+					},
+					"next": "id0"
+				},
+				{
+					"requires": {
 						"contract_read": true
 					},
 					"next": "after0"
@@ -29,7 +51,39 @@
 		},
 		"after1": {
 			"speaker": "Derrick",
-			"text": "If I'm doing this, I'm doing it properly. I need a plan first."
+			"text": "I'm not walking into a city full of vampires as myself. And I'm not walking in there unarmed."
+		},
+		"id0": {
+			"speaker": "Derrick",
+			"text": "Gun, yes. Face, also yes. Name... that's the problem.",
+			"next": "id1"
+		},
+		"id1": {
+			"speaker": "Derrick",
+			"text": "I need my papers before anyone asks who I am."
+		},
+		"gun0": {
+			"speaker": "Derrick",
+			"text": "Papers, yes. Revolver, no.",
+			"next": "gun1"
+		},
+		"gun1": {
+			"speaker": "Derrick",
+			"text": "I've done stupid things for money. Not that stupid."
+		},
+		"go0": {
+			"speaker": "Derrick",
+			"text": "Papers. Revolver. Contract.",
+			"next": "go1"
+		},
+		"go1": {
+			"speaker": "Derrick",
+			"text": "Everything a man needs to commit a crime of historic importance.",
+			"next": "go2"
+		},
+		"go2": {
+			"speaker": "Derrick",
+			"text": "Right. Time to go meet the neighbours."
 		}
 	}
 }

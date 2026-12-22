@@ -1,0 +1,15 @@
+{
+	"id": "motel_bed",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Later.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "Sleep is for people with a plan. I'm working on it."
+		}
+	}
+}

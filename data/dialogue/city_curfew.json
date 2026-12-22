@@ -1,0 +1,15 @@
+{
+	"id": "city_curfew",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "\"Curfew begins at sunrise. Residents are reminded to be indoors.\"",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "...Of course it does."
+		}
+	}
+}

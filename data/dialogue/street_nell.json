@@ -1,0 +1,20 @@
+{
+	"id": "street_nell",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Nell",
+			"text": "Sorry, love. We're in your way, aren't we?",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Nell",
+			"text": "It's just... it's been a week.",
+			"next": "l2"
+		},
+		"l2": {
+			"speaker": "Derrick",
+			"text": "Hasn't it always."
+		}
+	}
+}

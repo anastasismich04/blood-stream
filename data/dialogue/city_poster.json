@@ -1,0 +1,20 @@
+{
+	"id": "city_poster",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "No face. Just a mask and three words.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "ORDER. QUIET. NIGHT.",
+			"next": "l2"
+		},
+		"l2": {
+			"speaker": "Derrick",
+			"text": "Harlequin, I assume. Saves me remembering a face."
+		}
+	}
+}

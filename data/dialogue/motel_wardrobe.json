@@ -1,0 +1,15 @@
+{
+	"id": "motel_wardrobe",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Room for everything I own.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "Lots of room."
+		}
+	}
+}

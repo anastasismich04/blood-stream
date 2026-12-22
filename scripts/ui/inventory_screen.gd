@@ -8,6 +8,7 @@ var _list: MenuList
 var _icon: TextureRect
 var _name: Label
 var _desc: Label
+var _tag: Label
 var _hint: Label
 var _ids: Array = []
 
@@ -47,6 +48,10 @@ func _ready() -> void:
 	_name.size = Vector2(136, 24)
 	add_child(_name)
 
+	_tag = Fonts.ui("EQUIPPED", Palette.BLOOD_LIT)
+	_tag.position = Vector2(172, 60)
+	add_child(_tag)
+
 	_desc = Fonts.body("", Palette.FLESH)
 	_desc.position = Vector2(134, 76)
 	_desc.size = Vector2(172, 76)
@@ -83,11 +88,13 @@ func _show_selected() -> void:
 		_icon.texture = null
 		_name.text = ""
 		_desc.text = "Empty pockets. Emptier wallet."
+		_tag.visible = false
 		return
 	var item := Inventory.get_item(_ids[_list.selected])
 	_icon.texture = load(item.icon) if item.has("icon") and ResourceLoader.exists(item.icon) else null
 	_name.text = str(item.get("name", ""))
 	_desc.text = str(item.get("description", ""))
+	_tag.visible = bool(item.get("equip", false))
 
 
 func _on_activated(index: int) -> void:

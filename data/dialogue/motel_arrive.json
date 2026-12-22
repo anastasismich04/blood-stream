@@ -1,0 +1,20 @@
+{
+	"id": "motel_arrive",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Room six. One bed, one desk, one window that doesn't open.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "Paid cash. The clerk didn't look up once. I appreciated that.",
+			"next": "l2"
+		},
+		"l2": {
+			"speaker": "Derrick",
+			"text": "Home sweet home. Again."
+		}
+	}
+}

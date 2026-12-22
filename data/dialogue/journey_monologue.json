@@ -1,0 +1,30 @@
+{
+	"id": "journey_monologue",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Two hours of road and not one other car.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "Either everyone else knows something I don't, or they've got somewhere better to be.",
+			"next": "l2"
+		},
+		"l2": {
+			"speaker": "Derrick",
+			"text": "Doesn't matter. Get in. Find a bed. Learn the streets.",
+			"next": "l3"
+		},
+		"l3": {
+			"speaker": "Derrick",
+			"text": "Find the big man.",
+			"next": "l4"
+		},
+		"l4": {
+			"speaker": "Derrick",
+			"text": "Then get paid."
+		}
+	}
+}

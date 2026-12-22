@@ -246,8 +246,8 @@ size = Vector2(26, 14)
 [node name="CoatRack" type="Area2D" parent="Interactables"]
 position = Vector2(300, 64)
 script = ExtResource("22")
-prompt = "Examine"
-dialogue_id = "office_coat_rack"
+prompt = "Search"
+dialogue_id = ""
 size = Vector2(12, 14)
 
 [node name="Bin" type="Area2D" parent="Interactables"]

@@ -8,3 +8,8 @@ const SETTINGS := "res://scenes/menus/settings_menu.tscn"
 const OPENING := "res://scenes/cinematics/apple_cinematic.tscn"
 const MONOLOGUE_BROKE := "res://scenes/cinematics/monologue_broke.tscn"
 const OFFICE := "res://scenes/locations/office/office.tscn"
+const STREET := "res://scenes/locations/street/street.tscn"
+## Cinematic: the drive to the City.
+const JOURNEY := "res://scenes/cinematics/journey.tscn"
+const CITY_MOTEL := "res://scenes/locations/city_motel/city_motel.tscn"
+const MOTEL_ROOM := "res://scenes/locations/motel_room/motel_room.tscn"

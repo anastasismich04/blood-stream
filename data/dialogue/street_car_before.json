@@ -1,0 +1,15 @@
+{
+	"id": "street_car_before",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Fifteen years old. Three colours. One working headlight.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "She's perfect."
+		}
+	}
+}

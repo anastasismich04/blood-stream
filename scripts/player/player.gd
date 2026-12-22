@@ -21,6 +21,7 @@ var _target = null  # Vector2 while walking a script path
 
 
 func _ready() -> void:
+	add_to_group("player")
 	_sprite = AnimatedSprite2D.new()
 	_sprite.sprite_frames = _build_frames()
 	_sprite.centered = false

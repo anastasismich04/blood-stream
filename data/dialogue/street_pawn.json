@@ -1,0 +1,15 @@
+{
+	"id": "street_pawn",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Ezra's Pawn. Half my old kit is sitting in that window.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "He's pricing it like the crown jewels. He paid me like it was scrap."
+		}
+	}
+}

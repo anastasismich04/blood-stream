@@ -1,0 +1,15 @@
+{
+	"id": "motel_painting",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "A lighthouse.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "Somebody thought this would cheer people up."
+		}
+	}
+}

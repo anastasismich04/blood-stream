@@ -1,0 +1,10 @@
+{
+	"id": "street_office_door",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "I've seen enough of that office for one lifetime."
+		}
+	}
+}

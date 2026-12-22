@@ -15,6 +15,9 @@ var mode: Mode = Mode.MENU:
 var flags: Dictionary = {}
 var current_scene: String = ""
 var player_position: Vector2 = Vector2.ZERO
+## Where to put Derrick in the next location ("office_door", "arrival"...).
+## Set by the location he leaves; not saved (a save stores his position).
+var spawn_point: String = ""
 var playtime_seconds: float = 0.0
 ## Item ids. Managed through the Inventory autoload; stored here so it saves.
 var inventory: Array = []
@@ -51,6 +54,7 @@ func reset() -> void:
 	flags.clear()
 	current_scene = ""
 	player_position = Vector2.ZERO
+	spawn_point = ""
 	playtime_seconds = 0.0
 	inventory.clear()
 	mode = Mode.MENU

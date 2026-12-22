@@ -1,0 +1,30 @@
+{
+	"id": "city_arrive",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "So this is it. The City.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "Cleaner than I expected. Quieter, too.",
+			"next": "l2"
+		},
+		"l2": {
+			"speaker": "Derrick",
+			"text": "Lights on in every window, and nobody in any of them.",
+			"next": "l3"
+		},
+		"l3": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l4"
+		},
+		"l4": {
+			"speaker": "Derrick",
+			"text": "Motel. Bed. Plan. In that order."
+		}
+	}
+}

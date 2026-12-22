@@ -1,0 +1,100 @@
+{
+	"id": "street_overheard",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Corwin",
+			"text": "Three pages.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Nell",
+			"text": "What is?",
+			"next": "l2"
+		},
+		"l2": {
+			"speaker": "Corwin",
+			"text": "Obituaries. Three pages today. Used to be half a page, and that was in winter.",
+			"next": "l3"
+		},
+		"l3": {
+			"speaker": "Toby",
+			"text": "Could be the flu going round.",
+			"next": "l4"
+		},
+		"l4": {
+			"speaker": "Corwin",
+			"text": "Flu doesn't empty a whole street in a week, son.",
+			"next": "l5"
+		},
+		"l5": {
+			"speaker": "Nell",
+			"text": "The Hallorans. Both of them. Went to bed Tuesday and never got up.",
+			"next": "l6"
+		},
+		"l6": {
+			"speaker": "Nell",
+			"text": "Not a mark on them, Ada said. Like they'd just... stopped.",
+			"next": "l7"
+		},
+		"l7": {
+			"speaker": "Toby",
+			"text": "My cousin drives for the morgue. He says they've stopped writing a cause on half the forms.",
+			"next": "l8"
+		},
+		"l8": {
+			"speaker": "Nell",
+			"text": "Stopped? Who told them to stop?",
+			"next": "l9"
+		},
+		"l9": {
+			"speaker": "Toby",
+			"text": "Nobody. That's the thing. They just don't know what to put.",
+			"next": "l10"
+		},
+		"l10": {
+			"speaker": "Corwin",
+			"text": "When it's normal, the papers can't shut up about it. This, they print the names and nothing else.",
+			"next": "l11"
+		},
+		"l11": {
+			"speaker": "Nell",
+			"text": "My mother used to say the world keeps a ledger. Every birth, every burial. It all balances out in the end.",
+			"next": "l12"
+		},
+		"l12": {
+			"speaker": "Corwin",
+			"text": "Then somebody's cooking the books.",
+			"next": "l13"
+		},
+		"l13": {
+			"speaker": "Toby",
+			"text": "......",
+			"next": "l14"
+		},
+		"l14": {
+			"speaker": "Toby",
+			"text": "You feel it too, though. Don't you? Like the whole place is leaning.",
+			"next": "l15"
+		},
+		"l15": {
+			"speaker": "Derrick",
+			"text": "More deaths. More rumours. More people sure the world's about to end.",
+			"next": "l16"
+		},
+		"l16": {
+			"speaker": "Derrick",
+			"text": "People die. It's the one thing they've always been reliable about.",
+			"next": "l17"
+		},
+		"l17": {
+			"speaker": "Derrick",
+			"text": "And if the world really is going to hell, I hope somebody's put a price on it.",
+			"next": "l18"
+		},
+		"l18": {
+			"speaker": "Derrick",
+			"text": "Not my problem. My problem has a name, a bounty, and two million reasons to get moving."
+		}
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"id": "city_motel_door",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Room six. Mine, for now."
+		}
+	}
+}

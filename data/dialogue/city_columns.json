@@ -1,0 +1,15 @@
+{
+	"id": "city_columns",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Columns, steps, no lights, no sign.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "Something official. The kind of building that has a lot of filing."
+		}
+	}
+}

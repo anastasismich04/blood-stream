@@ -537,11 +537,41 @@ func _test_opening() -> void:
 	await _seconds(0.1)
 	check(not GameUI.is_overlay_open() and GameState.mode == GameState.Mode.EXPLORE, "I closes the inventory")
 
-	_press(KEY_E)  # desk again: no second contract
+	# The door won't let him go yet.
+	player.global_position = Vector2(274, 66)
+	player.face(Vector2.UP)
+	await _seconds(0.2)
+	check(reach.target == office.door_spot, "standing under the door targets it")
+	_press(KEY_E)
 	await _seconds(0.1)
-	check(not GameUI.is_overlay_open() and DialogueManager.is_active(), "desk now just gets a comment")
+	check(GameUI.dialogue_box.current_text() == "Not yet.", "door refuses: no papers, no gun")
 	await _talk_through()
-	check(Inventory.items().size() == 1, "still exactly one contract")
+	check(_scene_name() == "Office" and GameState.mode == GameState.Mode.EXPLORE, "still in the office")
+
+	player.global_position = Vector2(152, 106)
+	player.face(Vector2.UP)
+	await _seconds(0.2)
+	check(office.desk_spot.prompt == "Search", "desk prompt is now Search")
+	_press(KEY_E)  # desk again: the drawer and the revolver, no second contract
+	await _seconds(0.1)
+	check(not GameUI.is_overlay_open() and DialogueManager.is_active(), "desk now opens the drawer")
+	await _talk_through()
+	check(Inventory.has("golden_revolver"), "golden revolver equipped from the drawer")
+	check(Inventory.items().count("contract_harlequin") == 1, "still exactly one contract")
+	check(GameUI.toast.current_text() == "Equipped: Golden Revolver", "toast says it's equipped")
+	_press(KEY_E)
+	await _seconds(0.1)
+	await _talk_through()
+	check(Inventory.items().size() == 2, "searching the desk again gives nothing new")
+
+	player.global_position = Vector2(274, 66)
+	player.face(Vector2.UP)
+	await _seconds(0.2)
+	_press(KEY_E)
+	await _seconds(0.1)
+	check(GameUI.dialogue_box.current_text().begins_with("Gun, yes"), "door: still needs the papers")
+	await _talk_through()
+	check(_scene_name() == "Office", "can't leave without papers")
 
 	player.global_position = Vector2(200, 140)
 	await _seconds(0.1)
@@ -564,7 +594,191 @@ func _test_opening() -> void:
 	player = get_tree().current_scene.player
 	check(player.global_position.distance_to(Vector2(200, 140)) < 2.0, "Derrick is where he was saved")
 	check(not get_tree().current_scene.contract_sprite.visible, "desk stays empty after loading")
+	check(Inventory.has("golden_revolver"), "revolver survives save and continue")
+
+	# Papers from the coat on the rack, then out the door.
+	var office2 := get_tree().current_scene
+	player.global_position = Vector2(300, 80)
+	player.face(Vector2.UP)
+	await _seconds(0.2)
+	var reach2: Interactor = player.get_node("Interactor")
+	check(reach2.target == office2.coat_spot, "standing at the coat rack targets it")
+	_press(KEY_E)
+	await _seconds(0.1)
+	check(DialogueManager.is_active(), "searching the coat starts Derrick talking")
+	await _talk_through()
+	check(Inventory.has("fake_id"), "forged papers equipped")
+	check(GameState.get_flag("has_fake_id") == true, "papers flag set")
+	check(office2.ready_to_leave(), "ready to leave with contract, papers and gun")
+	_press(KEY_I)
+	await _seconds(0.1)
+	var inv: InventoryScreen = GameUI.inventory_screen
+	check(inv._ids.size() == 3, "inventory lists contract, revolver and papers")
+	inv._list.select(inv._ids.find("fake_id"))
+	check(inv._tag.visible, "papers show as EQUIPPED")
+	inv._list.select(inv._ids.find("contract_harlequin"))
+	check(not inv._tag.visible, "the contract isn't something you equip")
+	inv._list.select(inv._ids.find("fake_id"))
+	_press(KEY_SPACE)
+	await _seconds(0.1)
+	check(GameUI.top_overlay() == GameUI.document_viewer and GameUI.document_viewer.document_id == "fake_id",
+		"the papers can be read like the contract")
+	_press(KEY_ESCAPE)
+	_press(KEY_ESCAPE)
+	await _seconds(0.1)
+	check(not GameUI.is_overlay_open(), "back to the office")
+
+	player.global_position = Vector2(274, 66)
+	player.face(Vector2.UP)
+	await _seconds(0.2)
+	_press(KEY_E)
+	await _seconds(0.1)
+	check(GameUI.dialogue_box.current_text() == "Papers. Revolver. Contract.", "door: all set")
+	await _talk_through()
+	check(GameState.mode == GameState.Mode.CUTSCENE, "Derrick walks out on his own")
+	await _until(func(): return _scene_name() == "Street", 8.0)
+	await _wait_router()
+	await _test_after_office()
 	SaveManager.delete_save()
+
+
+## Street -> neighbours -> car -> road -> City -> motel, with saves.
+func _test_after_office() -> void:
+	print("After the office")
+	check(_scene_name() == "Street", "leaving the office goes out to the street")
+	var street := get_tree().current_scene
+	var player: Player = street.player
+	await _until(func(): return DialogueManager.is_active(), 5.0)
+	check(GameUI.dialogue_box.current_text() == "Fresh air.", "Derrick steps outside")
+	await _talk_through()
+	check(GameState.mode == GameState.Mode.EXPLORE, "control on the street")
+	check(Inventory.items().size() == 3, "contract, papers and revolver came along")
+	check(street.camera != null, "the street is wider than the screen: camera follows")
+	check(SaveManager.has_save() and GameState.current_scene == ScenePaths.STREET, "autosaved on the street")
+
+	# Walking towards the neighbours: they talk, he overhears.
+	player.global_position = Vector2(190, 100)
+	await _seconds(0.1)
+	Input.action_press("move_right")
+	await _until(func(): return DialogueManager.is_active(), 3.0)
+	Input.action_release("move_right")
+	check(DialogueManager.is_active(), "walking up to the neighbours starts their conversation")
+	var speakers := {}
+	var on_line := func(sp, _t, _c): speakers[sp] = true
+	DialogueManager.line_shown.connect(on_line)
+	check(GameUI.dialogue_box.current_text() == "Three pages.", "overheard: Corwin opens")
+	var stood := player.global_position
+	await _talk_through()
+	DialogueManager.line_shown.disconnect(on_line)
+	check(player.global_position.distance_to(stood) < 1.0, "Derrick stands still while listening")
+	check(speakers.has("Nell") and speakers.has("Toby") and speakers.has("Derrick"), "three voices, then Derrick")
+	check(GameState.get_flag("overheard_deaths") == true, "overheard flag set")
+	player.global_position = Vector2(190, 100)
+	await _seconds(0.2)
+	player.global_position = Vector2(230, 100)
+	await _seconds(0.3)
+	check(not DialogueManager.is_active(), "they don't repeat it when he walks past again")
+
+	# Talking to one of them.
+	var nell: NPC = street.get_node("World/Nell")
+	player.global_position = nell.position + Vector2(0, 12)
+	player.face(Vector2.UP)
+	await _seconds(0.2)
+	var reach: Interactor = player.get_node("Interactor")
+	check(reach.target == nell.interactable, "Nell can be approached")
+	_press(KEY_E)
+	await _seconds(0.1)
+	check(GameUI.dialogue_box.current_text().begins_with("Sorry, love"), "E: Nell talks")
+	await _talk_through()
+
+	# Into the car.
+	player.global_position = Vector2(408, 116)
+	player.face(Vector2.DOWN)
+	await _seconds(0.2)
+	check(reach.target == street.car_door, "standing by the car targets the driver's door")
+	_press(KEY_E)
+	await _seconds(0.1)
+	check(GameUI.dialogue_box.current_text().begins_with("Fifteen years old"), "Derrick admires the car")
+	await _talk_through()
+	await _until(func(): return _scene_name() == "Journey", 6.0)
+	await _wait_router()
+	check(_scene_name() == "Journey", "getting in the car starts the drive")
+
+	# The road: wait for the monologue, then let it play a while.
+	await _until(func(): return DialogueManager.is_active(), 6.0)
+	check(GameUI.dialogue_box.current_text().begins_with("Two hours of road"), "Derrick thinks on the road")
+	var journey := get_tree().current_scene
+	var city_alpha_early: float = journey._city.modulate.a
+	await _talk_through()
+	await _until(func(): return journey._t > 9.0, 8.0)
+	check(journey._city.modulate.a > city_alpha_early, "the City appears on the horizon over time")
+	await _hold_confirm(1.3)
+	await _until(func(): return _scene_name() == "CityMotel", 6.0)
+	await _wait_router()
+	check(_scene_name() == "CityMotel", "the drive ends at the motel in the City")
+
+	# Arrival: the car pulls in, Derrick gets out.
+	var city := get_tree().current_scene
+	check(GameState.mode == GameState.Mode.CUTSCENE and not city.player.visible, "car pulls up with Derrick inside")
+	await _until(func(): return DialogueManager.is_active(), 9.0)
+	check(city.car.position == city.PARK, "car parked outside the motel")
+	check(GameUI.dialogue_box.current_text() == "So this is it. The City.", "first words in the City")
+	await _talk_through()
+	check(GameState.mode == GameState.Mode.EXPLORE and city.player.visible, "control in the City")
+	check(GameState.current_scene == ScenePaths.CITY_MOTEL and GameState.get_flag("city_arrived") == true, "arrival saved")
+	var walker: Walker = city.get_node("World/Resident")
+	city.player.global_position = walker.global_position + Vector2(-20, 6)
+	await _seconds(0.1)
+	check(walker.watching, "a resident stops and watches when Derrick gets close")
+
+	# The motel.
+	player = city.player
+	player.global_position = Vector2(243, 84)
+	player.face(Vector2.UP)
+	await _seconds(0.2)
+	reach = player.get_node("Interactor")
+	check(reach.target == city.entrance, "the motel entrance can be used")
+	_press(KEY_E)
+	await _until(func(): return _scene_name() == "MotelRoom", 4.0)
+	await _wait_router()
+	check(_scene_name() == "MotelRoom", "E at the entrance goes inside")
+	await _until(func(): return DialogueManager.is_active(), 4.0)
+	check(GameUI.dialogue_box.current_text().begins_with("Room six"), "Derrick sizes up the room")
+	await _talk_through()
+	check(GameState.mode == GameState.Mode.EXPLORE, "control in the motel room")
+	check(GameState.current_scene == ScenePaths.MOTEL_ROOM, "the motel room is now the save point")
+
+	# Save, quit, continue: back in the room with everything.
+	var room := get_tree().current_scene
+	room.player.global_position = Vector2(150, 130)
+	await _seconds(0.1)
+	_press(KEY_ESCAPE)
+	await _seconds(0.1)
+	_press(KEY_S)
+	_press(KEY_SPACE)
+	await _wait_router()
+	check(_scene_name() == "MainMenu", "save and quit from the motel")
+	GameState.reset()
+	await _seconds(0.1)
+	_press(KEY_SPACE)
+	await _wait_router()
+	check(_scene_name() == "MotelRoom", "Continue returns to the motel room")
+	check(Inventory.items().size() == 3, "inventory survives the whole journey")
+	check(get_tree().current_scene.player.global_position.distance_to(Vector2(150, 130)) < 2.0, "where he stood")
+	check(GameState.mode == GameState.Mode.EXPLORE, "no repeat of the walk-in")
+
+	# Back out: no second arrival scene, car already parked.
+	room = get_tree().current_scene
+	room.player.global_position = Vector2(274, 66)
+	room.player.face(Vector2.UP)
+	await _seconds(0.2)
+	_press(KEY_E)
+	await _until(func(): return _scene_name() == "CityMotel", 4.0)
+	await _wait_router()
+	city = get_tree().current_scene
+	check(_scene_name() == "CityMotel" and city.car.position == city.PARK, "out again: car still parked")
+	check(city.player.global_position.distance_to(Vector2(243, 82)) < 1.0, "outside the motel door")
+	check(GameState.mode == GameState.Mode.EXPLORE and not DialogueManager.is_active(), "no repeat of the arrival")
 
 
 func _take_over_current_scene() -> void:
@@ -636,6 +850,18 @@ func _test_dialogue_branches() -> void:
 	lines.clear()
 	DialogueManager.start("office_door")
 	check(lines == ["Not yet."], "door after the contract")
+	while DialogueManager.is_active():
+		DialogueManager.advance()
+	GameState.set_flag("has_fake_id")
+	lines.clear()
+	DialogueManager.start("office_door")
+	check(lines == ["Papers, yes. Revolver, no."], "door with papers only")
+	while DialogueManager.is_active():
+		DialogueManager.advance()
+	GameState.set_flag("has_revolver")
+	lines.clear()
+	DialogueManager.start("office_door")
+	check(lines == ["Papers. Revolver. Contract."], "door with everything")
 	while DialogueManager.is_active():
 		DialogueManager.advance()
 	DialogueManager.line_shown.disconnect(on_line)

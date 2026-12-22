@@ -1,0 +1,45 @@
+{
+	"id": "office_take_id",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "My spare coat. And in the inside pocket...",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "My papers. Well. Somebody's papers.",
+			"next": "l2"
+		},
+		"l2": {
+			"speaker": "Derrick",
+			"text": "Lucien Marrow. Importer of fine wines.",
+			"next": "l3"
+		},
+		"l3": {
+			"speaker": "Derrick",
+			"text": "Every vampire I've ever met had a name like an expensive cologne. So.",
+			"next": "l4"
+		},
+		"l4": {
+			"speaker": "Derrick",
+			"text": "Forged, obviously. Cost me the last of the rent money.",
+			"next": "l5"
+		},
+		"l5": {
+			"speaker": "Derrick",
+			"text": "Funny. I paid for these before I ever opened that envelope.",
+			"next": "l6"
+		},
+		"l6": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l7"
+		},
+		"l7": {
+			"speaker": "Derrick",
+			"text": "Planning ahead. That's all that was."
+		}
+	}
+}

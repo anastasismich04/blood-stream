@@ -5,5 +5,20 @@
 		"document": "contract_harlequin",
 		"icon": "res://assets/ui/icons/contract.png",
 		"description": "A notice of contract for Harlequin's death. Two million on proof."
+	},
+	"fake_id": {
+		"name": "Forged Papers",
+		"kind": "document",
+		"document": "fake_id",
+		"equip": true,
+		"icon": "res://assets/ui/icons/fake_id.png",
+		"description": "Residency papers for one Lucien Marrow, importer. Lucien Marrow does not exist."
+	},
+	"golden_revolver": {
+		"name": "Golden Revolver",
+		"kind": "weapon",
+		"equip": true,
+		"icon": "res://assets/ui/icons/golden_revolver.png",
+		"description": "Gold-plated, six rounds, older than Derrick. The one thing in the office he never tried to sell."
 	}
 }

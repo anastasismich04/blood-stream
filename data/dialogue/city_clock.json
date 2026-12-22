@@ -1,0 +1,15 @@
+{
+	"id": "city_clock",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "A clock with no hands.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "Either they're very relaxed about time here, or very serious."
+		}
+	}
+}

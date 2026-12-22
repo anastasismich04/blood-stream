@@ -1,0 +1,15 @@
+{
+	"id": "motel_desk",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "A desk, a chair, a lamp that works.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "This is where the plan goes. Once there's a plan."
+		}
+	}
+}

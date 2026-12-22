@@ -1,0 +1,15 @@
+{
+	"id": "motel_nightstand",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "A lamp and a drawer. The drawer has a pen in it.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "The pen doesn't work. It's that kind of place."
+		}
+	}
+}

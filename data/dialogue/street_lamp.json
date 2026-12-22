@@ -1,0 +1,15 @@
+{
+	"id": "street_lamp",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "The streetlight's been dying since I moved in.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "We have that in common."
+		}
+	}
+}

@@ -1,0 +1,27 @@
+{
+	"heading": "Resident's Papers",
+	"subheading": "Issued under the authority of the City.",
+	"seal": true,
+	"body": [
+		{
+			"label": "Name",
+			"text": "Lucien Marrow."
+		},
+		{
+			"label": "Standing",
+			"text": "Resident. Registered with the Office of Records."
+		},
+		{
+			"label": "Occupation",
+			"text": "Importer of wines and spirits."
+		},
+		{
+			"label": "Residence",
+			"text": "On file."
+		},
+		{
+			"text": "The holder is to be shown every courtesy owed to a citizen of the night. Loss of these papers is to be reported at once."
+		}
+	],
+	"signature": "Office of Records"
+}

@@ -1,0 +1,120 @@
+{
+	"id": "tallow_third_door",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"rook_ribbon": true,
+						"rook_met": true,
+						"rook_ribbon_met": false
+					},
+					"next": "click"
+				},
+				{
+					"requires": {
+						"rook_ribbon": true
+					},
+					"next": "again"
+				},
+				{
+					"requires": {
+						"rook_met": true
+					},
+					"next": "met"
+				},
+				{
+					"requires": {
+						"lead_rook": true
+					},
+					"next": "lead"
+				}
+			],
+			"next": "l0"
+		},
+		"l0": {
+			"speaker": "Derrick",
+			"text": "This ribbon's gone yellow. It's been up since spring, by the date.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "\"ROOK, E. Registered.\"",
+			"set_flags": {
+				"rook_ribbon": true
+			}
+		},
+		"lead": {
+			"speaker": "Derrick",
+			"text": "Yellow ribbon. Up since spring, by the date.",
+			"next": "lead_1"
+		},
+		"lead_1": {
+			"speaker": "Derrick",
+			"text": "\"ROOK, E. Registered.\"",
+			"next": "lead_2"
+		},
+		"lead_2": {
+			"speaker": "Derrick",
+			"text": "Rook. Well. That's worth knowing before I meet him.",
+			"set_flags": {
+				"rook_ribbon": true
+			}
+		},
+		"met": {
+			"speaker": "Derrick",
+			"text": "Yellow ribbon. Up since spring, by the date.",
+			"next": "met_1"
+		},
+		"met_1": {
+			"speaker": "Derrick",
+			"text": "\"ROOK, E. Registered.\"",
+			"next": "met_2"
+		},
+		"met_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "met_3"
+		},
+		"met_3": {
+			"speaker": "Derrick",
+			"text": "There's a lamp lit in the window. Fresh oil. One chair.",
+			"effects": {
+				"learn": [
+					"p_rook_wife"
+				]
+			},
+			"set_flags": {
+				"rook_ribbon": true,
+				"rook_ribbon_met": true
+			}
+		},
+		"click": {
+			"speaker": "Derrick",
+			"text": "\"ROOK, E. Registered.\"",
+			"next": "click_1"
+		},
+		"click_1": {
+			"speaker": "Derrick",
+			"text": "E. for Elspeth.",
+			"next": "click_2"
+		},
+		"click_2": {
+			"speaker": "Derrick",
+			"text": "There's a lamp lit in the window. Fresh oil. One chair.",
+			"effects": {
+				"learn": [
+					"p_rook_wife"
+				]
+			},
+			"set_flags": {
+				"rook_ribbon_met": true
+			}
+		},
+		"again": {
+			"speaker": "Derrick",
+			"text": "The ribbon's still up. So is the lamp."
+		}
+	}
+}

@@ -1,0 +1,38 @@
+{
+	"id": "motel_board",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"board_lifted": true
+					},
+					"next": "again"
+				}
+			],
+			"next": "l0"
+		},
+		"l0": {
+			"speaker": "Derrick",
+			"text": "The carpet's been cut here. Neatly. And the board under it lifts.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Nothing in there.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "No dust, either.",
+			"set_flags": {
+				"board_lifted": true
+			}
+		},
+		"again": {
+			"speaker": "Derrick",
+			"text": "Still empty. Still clean."
+		}
+	}
+}

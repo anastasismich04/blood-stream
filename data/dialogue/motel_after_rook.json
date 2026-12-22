@@ -1,0 +1,64 @@
+{
+	"id": "motel_after_rook",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "An appointment with the Secretary, date to be confirmed. One door away from him.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "And a clerk who's tired, decent, and has nobody looking out for him. I've built whole jobs on less.",
+			"next": "how"
+		},
+		"how": {
+			"branches": [
+				{
+					"requires": {
+						"rook_used": true
+					},
+					"next": "used"
+				},
+				{
+					"requires": {
+						"rook_kind": true
+					},
+					"next": "kind"
+				}
+			],
+			"next": "wine"
+		},
+		"used": {
+			"speaker": "Derrick",
+			"text": "I could have asked him nicely. It would have taken all night.",
+			"next": "used_1"
+		},
+		"used_1": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "used_2"
+		},
+		"used_2": {
+			"speaker": "Derrick",
+			"text": "It would have taken an hour.",
+			"set_flags": {
+				"rook_thoughts": true
+			}
+		},
+		"kind": {
+			"speaker": "Derrick",
+			"text": "I let him talk about his wife. That's technique. That's all that was.",
+			"set_flags": {
+				"rook_thoughts": true
+			}
+		},
+		"wine": {
+			"speaker": "Derrick",
+			"text": "Twelve marks for all that. Best wine I ever sold.",
+			"set_flags": {
+				"rook_thoughts": true
+			}
+		}
+	}
+}

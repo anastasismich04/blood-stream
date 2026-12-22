@@ -5,6 +5,7 @@
 		"dark_glass": { "amount": 3, "label": "Something dark" },
 		"cup": { "amount": 4, "label": "Hot cup" },
 		"wine": { "amount": 5, "label": "Red wine" },
+		"bottle": { "amount": 12, "label": "Bottle of red" },
 		"odile_tab": { "amount": 20, "label": "Odile's tab" },
 		"odile_price": { "amount": 25, "label": "Odile's price" }
 	},

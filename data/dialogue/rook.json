@@ -1,0 +1,612 @@
+{
+	"id": "rook",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"nightly_rook_talked": true
+					},
+					"next": "night"
+				},
+				{
+					"requires": {
+						"rook_gave": true,
+						"rook_v1": false,
+						"rook_used": true
+					},
+					"next": "v1_used"
+				},
+				{
+					"requires": {
+						"rook_gave": true,
+						"rook_v1": false
+					},
+					"next": "v1"
+				},
+				{
+					"requires": {
+						"rook_gave": true,
+						"rook_v2": false
+					},
+					"next": "v2"
+				},
+				{
+					"requires": {
+						"rook_gave": true
+					},
+					"next": "v_more"
+				},
+				{
+					"needs": {
+						"suspicion": {
+							"rook": 1
+						}
+					},
+					"requires": {
+						"rook_met": true,
+						"rook_debt": true
+					},
+					"next": "back_sore"
+				},
+				{
+					"requires": {
+						"rook_met": true
+					},
+					"next": "back"
+				}
+			],
+			"next": "first"
+		},
+		"first": {
+			"speaker": "Derrick",
+			"text": "The side door opens. A thin man comes out, with a case under one arm and a bottle under the other.",
+			"next": "first_1"
+		},
+		"first_1": {
+			"speaker": "Derrick",
+			"text": "He sits down on the step, opens the bottle, and doesn't drink.",
+			"next": "first_2"
+		},
+		"first_2": {
+			"speaker": "Rook",
+			"text": "There's room, if you're stopping. I only need the one step.",
+			"choices": [
+				{
+					"text": "Long night?",
+					"next": "f_long",
+					"effects": {
+						"trust": {
+							"rook": 1
+						}
+					}
+				},
+				{
+					"text": "Lucien Marrow. I sell wine.",
+					"next": "f_wine",
+					"effects": {
+						"trust": {
+							"rook": 1
+						}
+					},
+					"set_flags": {
+						"cover_wine": true
+					}
+				},
+				{
+					"text": "You're Ansel Rook.",
+					"next": "f_name",
+					"effects": {
+						"suspicion": {
+							"rook": 1
+						}
+					}
+				}
+			]
+		},
+		"f_long": {
+			"speaker": "Rook",
+			"text": "They're all the same length. We measure them.",
+			"next": "wife"
+		},
+		"f_wine": {
+			"speaker": "Rook",
+			"text": "Oh. Oh, dear. Then I expect I owe you something.",
+			"next": "wife"
+		},
+		"f_name": {
+			"speaker": "Rook",
+			"text": "......",
+			"next": "f_name_1"
+		},
+		"f_name_1": {
+			"speaker": "Rook",
+			"text": "People who know my name usually want money.",
+			"next": "wife"
+		},
+		"wife": {
+			"speaker": "Rook",
+			"text": "I can't stay long, anyway. My wife waits up.",
+			"next": "wife_1"
+		},
+		"wife_1": {
+			"speaker": "Rook",
+			"text": "Elspeth. She says she doesn't. But the lamp's always on.",
+			"next": "wife_2"
+		},
+		"wife_2": {
+			"speaker": "Derrick",
+			"text": "That must be nice.",
+			"next": "wife_3"
+		},
+		"wife_3": {
+			"speaker": "Rook",
+			"text": "Yes.",
+			"next": "wife_4"
+		},
+		"wife_4": {
+			"speaker": "Derrick",
+			"text": "He still hasn't touched the wine.",
+			"next": "ask",
+			"effects": {
+				"learn": [
+					"p_rook_met"
+				]
+			},
+			"set_flags": {
+				"rook_met": true
+			}
+		},
+		"back": {
+			"speaker": "Rook",
+			"text": "You came back. Sit down. It's a dull step on your own.",
+			"next": "ask"
+		},
+		"back_sore": {
+			"speaker": "Rook",
+			"text": "If it's the bottles, I haven't got it.",
+			"next": "back_sore_1"
+		},
+		"back_sore_1": {
+			"speaker": "Derrick",
+			"text": "It isn't the bottles.",
+			"next": "ask"
+		},
+		"ask": {
+			"speaker": "Rook",
+			"text": "You want something. It's all right. Most people who sit here do.",
+			"choices": [
+				{
+					"text": "I brought you a better bottle.",
+					"next": "wine",
+					"needs": {
+						"item": "red_bottle"
+					},
+					"effects": {
+						"take": [
+							"red_bottle"
+						],
+						"trust": {
+							"rook": 1
+						}
+					},
+					"set_flags": {
+						"rook_wine": true
+					}
+				},
+				{
+					"text": "Tell me about Elspeth.",
+					"next": "kind",
+					"effects": {
+						"trust": {
+							"rook": 2
+						}
+					},
+					"set_flags": {
+						"rook_kind": true
+					}
+				},
+				{
+					"text": "I've seen the ribbon on your door.",
+					"next": "used",
+					"requires": {
+						"rook_ribbon": true
+					},
+					"effects": {
+						"suspicion": {
+							"rook": 1
+						}
+					},
+					"set_flags": {
+						"rook_used": true
+					}
+				},
+				{
+					"text": "Tomas says eleven bottles.",
+					"next": "debt",
+					"requires": {
+						"rook_debt": false
+					},
+					"effects": {
+						"suspicion": {
+							"rook": 1
+						}
+					},
+					"set_flags": {
+						"rook_debt": true
+					}
+				},
+				{
+					"text": "Another night.",
+					"next": ""
+				}
+			]
+		},
+		"wine": {
+			"speaker": "Rook",
+			"text": "That's real. That's from outside.",
+			"next": "wine_1"
+		},
+		"wine_1": {
+			"speaker": "Derrick",
+			"text": "He holds it up to the lamp as if there's something written in it.",
+			"next": "wine_2"
+		},
+		"wine_2": {
+			"speaker": "Rook",
+			"text": "You shouldn't have. Now I'll have to be useful.",
+			"next": "gives"
+		},
+		"kind": {
+			"speaker": "Rook",
+			"text": "She does the crossword in ink. She hums when she's got one wrong, so I always know.",
+			"next": "kind_1"
+		},
+		"kind_1": {
+			"speaker": "Rook",
+			"text": "She had a cough in the spring. It's much better now.",
+			"next": "kind_r"
+		},
+		"kind_r": {
+			"branches": [
+				{
+					"requires": {
+						"rook_ribbon": true
+					},
+					"next": "kind_know"
+				}
+			],
+			"next": "kind_not"
+		},
+		"kind_know": {
+			"speaker": "Derrick",
+			"text": "The ribbon on that door has been up since spring.",
+			"next": "kind_know_1"
+		},
+		"kind_know_1": {
+			"speaker": "Derrick",
+			"text": "\"I'm glad,\" I say.",
+			"next": "kind_end"
+		},
+		"kind_not": {
+			"speaker": "Derrick",
+			"text": "Good. That's good.",
+			"next": "kind_end"
+		},
+		"kind_end": {
+			"speaker": "Rook",
+			"text": "Nobody asks, you know. They only ask about the diary.",
+			"next": "kind_end_1"
+		},
+		"kind_end_1": {
+			"speaker": "Derrick",
+			"text": "I was going to ask about the diary.",
+			"next": "kind_end_2"
+		},
+		"kind_end_2": {
+			"speaker": "Derrick",
+			"text": "I give it a minute.",
+			"next": "gives"
+		},
+		"used": {
+			"speaker": "Rook",
+			"text": "......",
+			"next": "used_1"
+		},
+		"used_1": {
+			"speaker": "Rook",
+			"text": "You've been past the house.",
+			"next": "used_2"
+		},
+		"used_2": {
+			"speaker": "Derrick",
+			"text": "It went up in spring. And tonight she's waiting up.",
+			"next": "used_3"
+		},
+		"used_3": {
+			"speaker": "Rook",
+			"text": "Please don't say it. If nobody says it, I can go home.",
+			"next": "used_4"
+		},
+		"used_4": {
+			"speaker": "Rook",
+			"text": "What do you want?",
+			"next": "used_5"
+		},
+		"used_5": {
+			"speaker": "Derrick",
+			"text": "It works. It nearly always works.",
+			"next": "gives"
+		},
+		"debt": {
+			"speaker": "Rook",
+			"text": "You're from Tomas. Of course you are.",
+			"next": "debt_1"
+		},
+		"debt_1": {
+			"speaker": "Rook",
+			"text": "I'll pay him. Tell him I will.",
+			"next": "debt_2"
+		},
+		"debt_2": {
+			"speaker": "Derrick",
+			"text": "He's round the corner before the bottle stops rocking.",
+			"next": "debt_3"
+		},
+		"debt_3": {
+			"speaker": "Derrick",
+			"text": "Wrong handle. That's a night gone.",
+			"set_flags": {
+				"nightly_rook_gone": true
+			}
+		},
+		"gives": {
+			"speaker": "Rook",
+			"text": "I carry the diary. Third floor to second, second to first. I'm not supposed to read it.",
+			"next": "gives_1"
+		},
+		"gives_1": {
+			"speaker": "Derrick",
+			"text": "And?",
+			"next": "gives_2"
+		},
+		"gives_2": {
+			"speaker": "Rook",
+			"text": "It falls open.",
+			"next": "gives_3"
+		},
+		"gives_3": {
+			"speaker": "Rook",
+			"text": "His appointments don't have times. Only names. You're told when he's ready for you.",
+			"next": "gives_4"
+		},
+		"gives_4": {
+			"speaker": "Derrick",
+			"text": "I'd have thought there'd be guards on a book like that.",
+			"next": "gives_5"
+		},
+		"gives_5": {
+			"speaker": "Rook",
+			"text": "On the book, two. On him, none. I've never seen one.",
+			"next": "gives_6"
+		},
+		"gives_6": {
+			"speaker": "Rook",
+			"text": "I used to think that was confidence.",
+			"next": "gives2",
+			"effects": {
+				"learn": [
+					"h_times",
+					"h_guards"
+				]
+			}
+		},
+		"gives2": {
+			"speaker": "Rook",
+			"text": "And there are people in it who... whose ribbons are up. They're still booked in. And afterwards they're ticked. Attended.",
+			"next": "gives2_1"
+		},
+		"gives2_1": {
+			"speaker": "Derrick",
+			"text": "Clerical error.",
+			"next": "gives2_2"
+		},
+		"gives2_2": {
+			"speaker": "Rook",
+			"text": "That's what I said. The Secretary said it was very good of me to worry.",
+			"next": "gives2_3"
+		},
+		"gives2_3": {
+			"speaker": "Derrick",
+			"text": "Dead men keeping appointments. Not my department. I only want the one at the end of the corridor.",
+			"next": "gives3",
+			"effects": {
+				"learn": [
+					"c_diary"
+				]
+			}
+		},
+		"gives3": {
+			"speaker": "Derrick",
+			"text": "Who would a wine merchant have to see?",
+			"next": "gives3_1"
+		},
+		"gives3_1": {
+			"speaker": "Rook",
+			"text": "The Secretary. I could write you in. It won't be soon.",
+			"next": "gives3_2"
+		},
+		"gives3_2": {
+			"speaker": "Derrick",
+			"text": "Marrow. Lucien Marrow. Two Rs.",
+			"next": "gives3_3"
+		},
+		"gives3_3": {
+			"speaker": "Derrick",
+			"text": "He opens the case, finds the page, and stops.",
+			"next": "gives3_4"
+		},
+		"gives3_4": {
+			"speaker": "Rook",
+			"text": "That's odd.",
+			"next": "gives3_5"
+		},
+		"gives3_5": {
+			"speaker": "Derrick",
+			"text": "What is?",
+			"next": "gives3_6"
+		},
+		"gives3_6": {
+			"speaker": "Rook",
+			"text": "Nothing. My handwriting.",
+			"next": "gives3_7"
+		},
+		"gives3_7": {
+			"speaker": "Rook",
+			"text": "I should go. She'll worry. Mind the loose board in room six, Mr. Marrow. By the window.",
+			"next": "gives3_8"
+		},
+		"gives3_8": {
+			"speaker": "Derrick",
+			"text": "He's halfway up the street before I hear it.",
+			"next": "gives3_9"
+		},
+		"gives3_9": {
+			"speaker": "Derrick",
+			"text": "I never told him which room.",
+			"effects": {
+				"learn": [
+					"p_pell_booked",
+					"p_rook_odd"
+				]
+			},
+			"set_flags": {
+				"rook_gave": true,
+				"nightly_rook_gone": true
+			}
+		},
+		"v1": {
+			"speaker": "Rook",
+			"text": "I told Elspeth about you. She says you sound tired.",
+			"next": "v1_1"
+		},
+		"v1_1": {
+			"speaker": "Derrick",
+			"text": "She's never met me.",
+			"next": "v1_2"
+		},
+		"v1_2": {
+			"speaker": "Rook",
+			"text": "No. She's usually right, though.",
+			"next": "v1_3"
+		},
+		"v1_3": {
+			"speaker": "Rook",
+			"text": "Nothing from the Secretary yet. These things take the time they take.",
+			"next": "v1_4"
+		},
+		"v1_4": {
+			"speaker": "Derrick",
+			"text": "The bottle's full again. Or still.",
+			"effects": {
+				"trust": {
+					"rook": 1
+				}
+			},
+			"set_flags": {
+				"rook_v1": true,
+				"nightly_rook_talked": true
+			}
+		},
+		"v1_used": {
+			"speaker": "Rook",
+			"text": "I went home the long way last night. So I wouldn't come to the door too soon.",
+			"next": "v1_used_1"
+		},
+		"v1_used_1": {
+			"speaker": "Rook",
+			"text": "You needn't look like that. You only said what's on the card.",
+			"next": "v1_used_2"
+		},
+		"v1_used_2": {
+			"speaker": "Derrick",
+			"text": "I look for something clever to say. I look twice.",
+			"next": "v1_used_3"
+		},
+		"v1_used_3": {
+			"speaker": "Rook",
+			"text": "Nothing from the Secretary yet.",
+			"set_flags": {
+				"rook_v1": true,
+				"nightly_rook_talked": true
+			}
+		},
+		"v2": {
+			"speaker": "Rook",
+			"text": "Do you ever find you've written something down, and you don't remember doing it?",
+			"next": "v2_1"
+		},
+		"v2_1": {
+			"speaker": "Derrick",
+			"text": "No.",
+			"next": "v2_2"
+		},
+		"v2_2": {
+			"speaker": "Rook",
+			"text": "No. Nor do I, usually.",
+			"choices": [
+				{
+					"text": "What did you write?",
+					"next": "v2_what"
+				},
+				{
+					"text": "Get some sleep, Ansel.",
+					"next": "v2_sleep",
+					"effects": {
+						"trust": {
+							"rook": 1
+						}
+					}
+				}
+			]
+		},
+		"v2_what": {
+			"speaker": "Rook",
+			"text": "An appointment.",
+			"next": "v2_what_1"
+		},
+		"v2_what_1": {
+			"speaker": "Derrick",
+			"text": "He shuts the case. Both catches.",
+			"set_flags": {
+				"rook_v2": true,
+				"nightly_rook_talked": true
+			}
+		},
+		"v2_sleep": {
+			"speaker": "Rook",
+			"text": "That's what Elspeth says.",
+			"set_flags": {
+				"rook_v2": true,
+				"nightly_rook_talked": true
+			}
+		},
+		"v_more": {
+			"speaker": "Rook",
+			"text": "Nothing yet. Sit, if you like.",
+			"next": "v_more_1"
+		},
+		"v_more_1": {
+			"speaker": "Derrick",
+			"text": "I sit. Neither of us drinks.",
+			"set_flags": {
+				"nightly_rook_talked": true
+			}
+		},
+		"night": {
+			"speaker": "Rook",
+			"text": "Good night, Mr. Marrow."
+		}
+	}
+}

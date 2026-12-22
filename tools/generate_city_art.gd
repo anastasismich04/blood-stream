@@ -242,6 +242,21 @@ func _people() -> void:
 		_r(im, 6, 12 + b, 4, 2, Color("c8c4b8"))         # high collar
 		_r(im, 3, 19, 10, 10, Color("5e563e"))
 		_p(im, 12, 21 + b, Color("e8e0c0")))             # pencil
+	# Ansel Rook, sitting on a step: thin, case on his knees, a full bottle
+	_sheet("npc_rook", Color("3c4046"), Color("5e564c"), Color("22242a"), false, func(im, b):
+		var top: Image = im.get_region(Rect2i(0, 0, 16, 23))
+		im.fill(Color(0, 0, 0, 0))
+		im.blit_rect(top, Rect2i(0, 0, 16, 23), Vector2i(0, 5))
+		_p(im, 6, 11 + b, Color("7a6a70"))               # tired eyes
+		_p(im, 9, 11 + b, Color("7a6a70"))
+		_r(im, 7, 18 + b, 2, 5, Color("b8b4a8"))
+		_r(im, 4, 26, 8, 3, Color("22242a"))
+		_r(im, 4, 29, 3, 2, Color("0d0b0b"))
+		_r(im, 9, 29, 3, 2, Color("0d0b0b"))
+		_r(im, 4, 23, 8, 4, Color("5a3a26"))             # the case
+		_r(im, 7, 23, 2, 1, Color("c8a860"))
+		_r(im, 13, 24, 2, 7, Color("2a4a34"))            # the bottle
+		_r(im, 13, 22, 1, 2, Color("2a4a34")))
 	_sheet("npc_patron_a", Color("28303a"), Color("3a2a1e"), Color("1a1c20"), false, func(_im, _b): pass)
 	_sheet("npc_patron_b", Color("4a3a26"), Color("a8a094"), Color("241e18"), false, func(im, b):
 		_r(im, 4, 2 + b, 8, 2, Color("302618")))
@@ -387,6 +402,15 @@ func _icons() -> void:
 		_r(crate, x, 1, 2, 4, Color("5a1418"))
 	_r(crate, 6, 9, 4, 3, Color("b8b4a8"))
 	_save(crate, ICONS + "crate.png")
+
+	var bottle := _img(16, 16)
+	_r(bottle, 5, 6, 6, 10, Color("2a4a34"))
+	_r(bottle, 7, 1, 2, 5, Color("2a4a34"))
+	_r(bottle, 7, 0, 2, 2, Color("6e1218"))
+	_r(bottle, 5, 9, 6, 4, Color("d0c8b0"))
+	_r(bottle, 6, 10, 4, 1, Color("6e1218"))
+	_r(bottle, 6, 7, 1, 2, Color("5a8a68"))
+	_save(bottle, ICONS + "bottle.png")
 
 	var letter := _img(16, 16)
 	_r(letter, 2, 1, 12, 14, Color("d0c8b0"))

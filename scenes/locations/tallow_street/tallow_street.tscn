@@ -281,6 +281,13 @@ prompt = "Examine"
 dialogue_id = "tallow_ribbons"
 size = Vector2(20, 8)
 
+[node name="ThirdDoor" type="Area2D" parent="Interactables"]
+position = Vector2(361, 72)
+script = ExtResource("20")
+prompt = "Examine"
+dialogue_id = "tallow_third_door"
+size = Vector2(16, 6)
+
 [node name="Board" type="Area2D" parent="Interactables"]
 position = Vector2(406, 74)
 script = ExtResource("20")

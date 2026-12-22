@@ -13,6 +13,7 @@ func _run(_part_name: String) -> void:
 	_test_investigation()
 	_test_ways_to_the_lead()
 	_test_money()
+	_test_ways_with_rook()
 	await _test_evening()
 
 
@@ -282,6 +283,66 @@ func _test_money() -> void:
 	GameState.reset()
 
 
+# --- Ansel Rook ---------------------------------------------------------------
+
+func _meet_rook() -> void:
+	GameState.reset()
+	GameState.set_flag("lead_rook")
+	GameState.set_flag("had_drink")
+	GameState.set_flag("asked_who")
+	GameState.night = 2
+
+
+func _test_ways_with_rook() -> void:
+	print("Ansel Rook")
+	_meet_rook()
+	GameState.night = 1
+	check(not _say("city_columns", ["Wait for him"]), "not on the first night (expected miss)")
+	GameState.night = 2
+	check(_say("city_columns", ["Wait for him"]) and GameState.get_flag("wait_rook") == true, "second night: he can be waited for")
+
+	check(_say("rook", ["Long night", "Tell me about"]), "kindness")
+	check(GameState.get_flag("rook_gave") == true and Investigation.trust("rook") == 3 and GameState.money == Wallet.start_money(), "free, and he likes you")
+	for id in ["h_times", "h_guards", "c_diary", "p_rook_met", "p_rook_odd", "p_pell_booked"]:
+		check(Investigation.knows(id), "learned " + id)
+
+	_meet_rook()
+	check(_say("rook", ["Lucien", "Another night"]) and _say("bar_tomas", ["A bottle", "That's all"]), "buying him a bottle")
+	check(_say("rook", ["I brought"]) and not Inventory.has("red_bottle") and Investigation.knows("h_guards"), "wine works")
+	check(GameState.money == Wallet.start_money() - Wallet.price("bottle"), "and costs what it says")
+	var tight := Wallet.start_money() - Wallet.price("wine") - Wallet.price("odile_price") - Wallet.rent()
+	check(tight + Wallet.wage("cups") + Wallet.wage("crate") >= Wallet.price("bottle"), "affordable on night two after a day's work")
+
+	_meet_rook()
+	_say("rook", ["Long night", "Another night"])
+	check(not _say("rook", ["I've seen"]), "no threat before he knows (expected miss)")
+	_say("tallow_third_door", [])
+	check(GameState.get_flag("rook_ribbon") == true and Investigation.knows("p_rook_wife"), "the third door tells him")
+	check(_say("rook", ["I've seen"]) and Investigation.knows("h_guards"), "using her works too")
+	check(GameState.get_flag("rook_used") == true and Investigation.suspicion("rook") == 1, "and is remembered")
+	Wallet.new_night()
+	DialogueManager.start("rook")
+	check(DialogueManager.get_current_node_id() == "v1_used", "he hasn't forgotten the next night")
+	DialogueManager.stop()
+
+	_meet_rook()
+	check(_say("rook", ["You're Ansel", "Tomas says"]) and GameState.get_flag("nightly_rook_gone") == true, "mention the debt: he leaves")
+	check(not GameState.get_flag("rook_gave"), "with nothing learned")
+	Wallet.new_night()
+	check(not GameState.get_flag("nightly_rook_gone") and _say("rook", ["Tell me about"]) and GameState.get_flag("rook_gave") == true, "but can be won back tomorrow")
+	for want in ["v1", "v2", "v_more", "v_more"]:
+		Wallet.new_night()
+		DialogueManager.start("rook")
+		check(DialogueManager.get_current_node_id() == want, "visit: " + want)
+		DialogueManager.stop()
+		_say("rook", ["Get some"] if want == "v2" else [])
+		GameState.mode = GameState.Mode.EXPLORE
+		DialogueManager.start("rook")
+		check(DialogueManager.get_current_node_id() == "night", "one talk a night")
+		DialogueManager.stop()
+	GameState.reset()
+
+
 # --- played with real keys --------------------------------------------------
 
 ## What Derrick was about to use when E was pressed.
@@ -506,4 +567,55 @@ func _test_evening() -> void:
 	check(GameState.night == 2 and GameState.money == 3 and GameState.can_move(), "ten marks lighter")
 	GameState.reset()
 	check(SaveManager.load_game() and GameState.night == 2 and GameState.money == 3, "and it's saved")
+
+	# Night two: Rook.
+	await _go(ScenePaths.MOTEL_ROOM)  # as Continue does
+	await _use(Vector2(274, 66), Vector2.UP)
+	await _enter("CityMotel")
+	check(get_tree().current_scene.get_node_or_null("World/Rook") == null, "no Rook until he's waited for")
+	await _use(Vector2(362, 82), Vector2.UP)
+	await _to_choice()
+	_press(KEY_SPACE)
+	await _until(func(): return SceneRouter.is_busy(), 2.0)
+	await _wait_router()
+	await _until(func(): return DialogueManager.is_active(), 4.0)
+	check(GameUI.dialogue_box.current_text().begins_with("The side door opens"), "he waits, and Rook comes out")
+	place = get_tree().current_scene
+	check(place.rook != null and place.rook.is_here(), "Rook is on his step")
+	await _to_choice()
+	_press(KEY_SPACE)
+	await _to_choice()
+	_press(KEY_S)
+	_press(KEY_S)
+	_press(KEY_SPACE)  # third answer: Another night
+	await _seconds(0.1)
+	await _talk_through()
+	check(GameState.get_flag("rook_met") == true and GameState.can_move(), "met, and control back")
+	SaveManager.load_game()
+	check(GameState.get_flag("rook_met") == true and GameState.get_flag("nightly_rook_here") == true, "meeting saved")
+	await _go(ScenePaths.CITY_MOTEL)
+	place = get_tree().current_scene
+	await _use(Vector2(352, 94), Vector2.UP)
+	check(_used == place.rook.interactable and DialogueManager.is_active(), "he can be spoken to again")
+	await _to_choice()
+	_press(KEY_SPACE)  # Tell me about Elspeth
+	await _talk_through()
+	check(GameState.get_flag("rook_gave") == true, "he helps")
+	await _seconds(1.6)
+	check(not is_instance_valid(place.rook), "and goes home")
+	GameState.spawn_point = "west"
+	await _go(ScenePaths.TALLOW_STREET)
+	await _until(func(): return GameState.can_move(), 3.0)
+	await _use(Vector2(361, 80), Vector2.UP)
+	check(_used and _used.name == "ThirdDoor", "his door can be looked at")
+	await _talk_through()
+	check(Investigation.knows("p_rook_wife"), "and there's the ribbon")
+	GameState.spawn_point = "door"
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _until(func(): return DialogueManager.is_active(), 4.0)
+	check(GameUI.dialogue_box.current_text().begins_with("An appointment"), "thinking it over in room six")
+	await _talk_through()
+	await _use(Vector2(96, 76), Vector2.UP)
+	check(_used and _used.name == "LooseBoard", "the board is where he said")
+	await _talk_through()
 	SaveManager.delete_save()

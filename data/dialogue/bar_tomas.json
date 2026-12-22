@@ -132,6 +132,19 @@
 					}
 				},
 				{
+					"text": "A bottle of red, to take away.",
+					"next": "bottle",
+					"cost": "bottle",
+					"requires": {
+						"rook_met": true,
+						"rook_gave": false,
+						"asked_who": true
+					},
+					"needs": {
+						"no_item": "red_bottle"
+					}
+				},
+				{
 					"text": "That's all.",
 					"next": ""
 				}
@@ -149,6 +162,31 @@
 			"effects": {
 				"learn": [
 					"p_odile"
+				]
+			}
+		},
+		"bottle": {
+			"speaker": "Tomas",
+			"text": "Twelve. It's robbery, and I'm the one doing it.",
+			"next": "bottle_1"
+		},
+		"bottle_1": {
+			"speaker": "Tomas",
+			"text": "Who's it for?",
+			"next": "bottle_2"
+		},
+		"bottle_2": {
+			"speaker": "Derrick",
+			"text": "A friend.",
+			"next": "bottle_3"
+		},
+		"bottle_3": {
+			"speaker": "Tomas",
+			"text": "Tell your friend I can still count.",
+			"next": "hub",
+			"effects": {
+				"give": [
+					"red_bottle"
 				]
 			}
 		},

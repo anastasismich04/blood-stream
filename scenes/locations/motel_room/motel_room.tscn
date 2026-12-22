@@ -105,6 +105,13 @@ prompt = "Examine"
 dialogue_id = "motel_nightstand"
 size = Vector2(12, 8)
 
+[node name="LooseBoard" type="Area2D" parent="Interactables"]
+position = Vector2(96, 64)
+script = ExtResource("11")
+prompt = "Lift"
+dialogue_id = "motel_board"
+size = Vector2(12, 8)
+
 [node name="Wardrobe" type="Area2D" parent="Interactables"]
 position = Vector2(124, 70)
 script = ExtResource("11")

@@ -1,24 +1,55 @@
 extends Location
 ## First look at the City: Derrick's car pulls up outside the motel, he
 ## gets out, takes it in, and can walk the block before going inside.
+## From the second night on, Ansel Rook can be waited for by the columns.
 
 const PARK := Vector2(214, 150)       # the car's resting place
 const CAR_DOOR := Vector2(200, 120)   # where Derrick stands when he gets out
 
 @onready var car: Node2D = $World/Car
 @onready var entrance: Interactable = $Interactables/MotelEntrance
+@onready var rook: NPC = $World/Rook
 
 
 func _ready() -> void:
 	entrance.interacted.connect(func(_by): leave_to(ScenePaths.MOTEL_ROOM, "door"))
+	DialogueManager.dialogue_ended.connect(_on_talked)
+	if rook.is_here():
+		$World/Resident.queue_free()  # nobody else walks this stretch now
 	super()
 
 
 func _arrive(_from_save: bool, spawn: String) -> void:
 	if spawn == "arrival":
 		_arrival()
+	elif spawn == "columns":
+		_rook_comes_out()
 	else:
 		GameState.mode = GameState.Mode.EXPLORE
+
+
+func _exit_tree() -> void:
+	DialogueManager.dialogue_ended.disconnect(_on_talked)
+	super()
+
+
+func _on_talked(id: String) -> void:
+	if id == "city_columns" and GameState.get_flag("wait_rook") == true:
+		GameState.flags.erase("wait_rook")
+		GameState.set_flag("nightly_rook_here")
+		leave_to(ScenePaths.CITY_MOTEL, "columns", 1.2)  # hours go by
+	elif id == "rook" and GameState.get_flag("nightly_rook_gone") == true:
+		rook.depart()
+
+
+func _rook_comes_out() -> void:
+	GameState.mode = GameState.Mode.CUTSCENE
+	player.face(Vector2.RIGHT)
+	if not await pause(1.4):
+		return
+	await talk("rook")
+	GameState.mode = GameState.Mode.EXPLORE
+	SaveManager.save_game()
 
 
 func _arrival() -> void:

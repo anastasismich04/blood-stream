@@ -101,6 +101,14 @@ These places save after any conversation that changed something.
 New desk tab: one line in `PrepSection.all()`. New street: a `Location`
 scene plus a `StreetExit` on each side.
 
+## Ansel Rook (from night two)
+Look at the columns building and wait -> he comes out and sits on the step.
+Ways in: ask about his wife (free), bring wine from Tomas, or use the ribbon on
+the third door of Tallow Street. Mentioning his debt loses the night. After
+that he's there every night with something new to say (`rook.json`: v1, v2,
+v_more; add visits there). People who come and go use NPC `here_flag` /
+`gone_flag`. Three oddities about him are planted and deliberately unexplained.
+
 ## Money
 All amounts are in `data/economy/economy.json`. Dialogue refers to them by id:
 `"cost": "wine"` on a choice, `"effects": { "earn": "crate" }` for pay.

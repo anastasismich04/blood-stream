@@ -22,6 +22,10 @@ extends StaticBody2D
 ## Played on Interact (empty = only the `interacted` signal fires).
 @export var dialogue_id := ""
 @export var prompt := "Listen"
+## Only here while this flag is true (empty = always) and until the other
+## one is. Use "nightly_" flags for people who come and go each night.
+@export var here_flag := ""
+@export var gone_flag := ""
 
 var interactable: Interactable
 var _sprite: Sprite2D
@@ -29,6 +33,9 @@ var _t := 0.0
 
 
 func _ready() -> void:
+	if not Engine.is_editor_hint() and not is_here():
+		queue_free()
+		return
 	collision_layer = 1
 	collision_mask = 0
 	_t = randf() * 10.0
@@ -43,6 +50,20 @@ func _ready() -> void:
 	interactable.position = Vector2(0, -12)
 	interactable.prompt_offset = Vector2(0, -24)
 	add_child(interactable)
+
+
+func is_here() -> bool:
+	return (here_flag == "" or GameState.get_flag(here_flag) == true) \
+		and (gone_flag == "" or GameState.get_flag(gone_flag) != true)
+
+
+## Walk off into the dark.
+func depart() -> void:
+	interactable.enabled = false
+	collision_layer = 0
+	var tw := create_tween()
+	tw.tween_property(self, "modulate:a", 0.0, 1.2)
+	tw.tween_callback(queue_free)
 
 
 func _rebuild() -> void:

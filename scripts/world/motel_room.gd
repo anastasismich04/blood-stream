@@ -14,6 +14,7 @@ const ENTRY_TO := Vector2(274, 86)
 func _ready() -> void:
 	door.interacted.connect(func(_by): _leave())
 	desk.interacted.connect(func(_by): _use_desk())
+	$Interactables/LooseBoard.enabled = GameState.get_flag("rook_gave") == true
 	bed.interacted.connect(func(_by): _use_bed())
 	super()
 
@@ -45,6 +46,10 @@ func _walk_in() -> void:
 		if not await pause(0.4):
 			return
 		await talk("motel_after_lead")
+	elif GameState.get_flag("rook_gave") and not GameState.get_flag("rook_thoughts"):
+		if not await pause(0.4):
+			return
+		await talk("motel_after_rook")
 	GameState.mode = GameState.Mode.EXPLORE
 	SaveManager.save_game()
 

@@ -6,6 +6,7 @@ extends Node
 ##
 ##   "needs":   conditions, on a choice or a branch
 ##     { "money": 20,                    he can afford it
+##       "night": 2,                     this night or later
 ##       "item": "id" / "no_item": "id",
 ##       "intel": "id" / "no_intel": "id",
 ##       "trust": { "odile": 2 },        at least this much
@@ -107,6 +108,7 @@ func meets(needs: Dictionary) -> bool:
 		var ok := true
 		match key:
 			"money": ok = Wallet.can_afford(int(v))
+			"night": ok = GameState.night >= int(v)
 			"item": ok = Inventory.has(str(v))
 			"no_item": ok = not Inventory.has(str(v))
 			"intel": ok = knows(str(v))

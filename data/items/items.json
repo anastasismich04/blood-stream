@@ -47,5 +47,11 @@
 		"kind": "errand",
 		"icon": "res://assets/ui/icons/crate.png",
 		"description": "Sealed bottles for the first stoop on Tallow Street. Keep it level."
+	},
+	"red_bottle": {
+		"name": "Bottle of Red",
+		"kind": "gift",
+		"icon": "res://assets/ui/icons/bottle.png",
+		"description": "Real wine, from outside. Twelve marks. Somebody had better enjoy it."
 	}
 }

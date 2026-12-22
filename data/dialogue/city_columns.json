@@ -6,12 +6,90 @@
 			"branches": [
 				{
 					"requires": {
+						"nightly_rook_gone": true
+					},
+					"next": "gone"
+				},
+				{
+					"requires": {
+						"nightly_rook_here": true
+					},
+					"next": "here"
+				},
+				{
+					"requires": {
+						"lead_rook": true,
+						"rook_met": true
+					},
+					"needs": {
+						"night": 2
+					},
+					"next": "wait_again"
+				},
+				{
+					"requires": {
+						"lead_rook": true
+					},
+					"needs": {
+						"night": 2
+					},
+					"next": "wait"
+				},
+				{
+					"requires": {
 						"lead_rook": true
 					},
 					"next": "lead"
 				}
 			],
 			"next": "l0"
+		},
+		"gone": {
+			"speaker": "Derrick",
+			"text": "Side door's shut. He's gone home, or wherever he goes."
+		},
+		"here": {
+			"speaker": "Derrick",
+			"text": "He's on his step. No need to stare at the building."
+		},
+		"wait": {
+			"speaker": "Derrick",
+			"text": "There's a light under the side door tonight.",
+			"next": "wait_1"
+		},
+		"wait_1": {
+			"speaker": "Derrick",
+			"text": "Last hour, or near enough.",
+			"choices": [
+				{
+					"text": "Wait for him.",
+					"next": "",
+					"set_flags": {
+						"wait_rook": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"wait_again": {
+			"speaker": "Derrick",
+			"text": "Light's on under the side door. He keeps good time.",
+			"choices": [
+				{
+					"text": "Wait for him.",
+					"next": "",
+					"set_flags": {
+						"wait_rook": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
 		},
 		"lead": {
 			"speaker": "Derrick",

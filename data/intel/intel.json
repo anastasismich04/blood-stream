@@ -56,6 +56,43 @@
 			"text": "The paper says he attended the Assembly. It leaves out when, and that is the only part I need.",
 			"slot": "routine"
 		},
+		"h_times": {
+			"subject": "harlequin",
+			"title": "Names, no times",
+			"text": "His diary has names in it and no times. You are told when he is ready for you. So he chooses. Always.",
+			"slot": "routine"
+		},
+		"h_guards": {
+			"subject": "harlequin",
+			"title": "No guards",
+			"text": "Two guards on the diary. None on him. Rook has never seen one. I would feel better if there were six.",
+			"slot": "security"
+		},
+		"c_diary": {
+			"subject": "city",
+			"title": "Attended",
+			"text": "People with ribbons on their doors are still booked in to see the President, and ticked off after. Bad filing, I expect."
+		},
+		"p_rook_met": {
+			"subject": "people",
+			"title": "Ansel, on his step",
+			"text": "Tired, polite, lonely. Drinks on the steps so his wife will not see. Except he does not drink. She waits up for him."
+		},
+		"p_rook_wife": {
+			"subject": "people",
+			"title": "The third door",
+			"text": "ROOK, E. Registered in spring. There is a lamp in the window and one chair. He says she waits up."
+		},
+		"p_rook_odd": {
+			"subject": "people",
+			"title": "Room six",
+			"text": "Rook told me to mind a loose board in my room. I never told him which room. I never told him I had one."
+		},
+		"p_pell_booked": {
+			"subject": "people",
+			"title": "An appointment",
+			"text": "Lucien Marrow, to see Secretary Pell. No date. Rook wrote it in himself, and something about it bothered him."
+		},
 		"h_chair": {
 			"subject": "harlequin",
 			"title": "A blank line",

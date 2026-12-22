@@ -1,0 +1,69 @@
+extends Node
+## Live state of the current playthrough: story flags, location, input mode.
+## Holds data only. File I/O lives in SaveManager.
+
+signal mode_changed(new_mode: Mode, old_mode: Mode)
+signal flag_changed(flag: String, value: Variant)
+
+## Who owns the keyboard right now. Player movement only runs in EXPLORE,
+## so dialogue navigation can never move Derrick.
+enum Mode { MENU, EXPLORE, DIALOGUE, CUTSCENE, PAUSED }
+
+var mode: Mode = Mode.MENU:
+	set = set_mode
+var flags: Dictionary = {}
+var current_scene: String = ""
+var player_position: Vector2 = Vector2.ZERO
+var playtime_seconds: float = 0.0
+
+
+func _process(delta: float) -> void:
+	if mode == Mode.EXPLORE or mode == Mode.DIALOGUE or mode == Mode.CUTSCENE:
+		playtime_seconds += delta
+
+
+func set_mode(new_mode: Mode) -> void:
+	if new_mode == mode:
+		return
+	var old := mode
+	mode = new_mode
+	mode_changed.emit(new_mode, old)
+
+
+func can_move() -> bool:
+	return mode == Mode.EXPLORE
+
+
+func set_flag(flag: String, value: Variant = true) -> void:
+	flags[flag] = value
+	flag_changed.emit(flag, value)
+
+
+func get_flag(flag: String, default: Variant = false) -> Variant:
+	return flags.get(flag, default)
+
+
+## Fresh playthrough.
+func reset() -> void:
+	flags.clear()
+	current_scene = ""
+	player_position = Vector2.ZERO
+	playtime_seconds = 0.0
+	mode = Mode.MENU
+
+
+func to_dict() -> Dictionary:
+	return {
+		"flags": flags.duplicate(true),
+		"current_scene": current_scene,
+		"player_position": [player_position.x, player_position.y],
+		"playtime_seconds": playtime_seconds,
+	}
+
+
+func from_dict(data: Dictionary) -> void:
+	flags = (data.get("flags", {}) as Dictionary).duplicate(true)
+	current_scene = str(data.get("current_scene", ""))
+	var pos: Array = data.get("player_position", [0, 0])
+	player_position = Vector2(float(pos[0]), float(pos[1])) if pos.size() == 2 else Vector2.ZERO
+	playtime_seconds = float(data.get("playtime_seconds", 0.0))

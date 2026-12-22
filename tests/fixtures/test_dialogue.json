@@ -1,0 +1,16 @@
+{
+	"id": "test_dialogue",
+	"start": "a",
+	"nodes": {
+		"a": { "speaker": "Derrick", "text": "Line one.", "next": "b" },
+		"b": {
+			"speaker": "Derrick",
+			"text": "Pick one.",
+			"choices": [
+				{ "text": "Always shown", "next": "c", "set_flags": { "picked_first": true } },
+				{ "text": "Hidden unless flag", "next": "c", "requires": { "secret_known": true } }
+			]
+		},
+		"c": { "speaker": "Derrick", "text": "The end.", "set_flags": { "reached_end": true } }
+	}
+}

@@ -1,0 +1,195 @@
+extends Control
+## Title screen: Continue / Start New Game / Settings.
+
+enum Item { CONTINUE, NEW_GAME, SETTINGS }
+
+const TITLE := "BLOOD STREAM"
+const TITLE_Y := 44
+const TITLE_FONT := preload("res://assets/fonts/Silkscreen-Bold.ttf")
+const TITLE_SIZE := 16
+
+var _title: Label
+var _menu: MenuList
+var _info: Label
+var _hint: Label
+var _confirm_box: Control
+var _confirm_menu: MenuList
+
+
+func _ready() -> void:
+	GameState.mode = GameState.Mode.MENU
+	add_child(FleshBackground.new())
+	_build_title()
+	_build_menu()
+	_build_footer()
+	_build_confirm()
+	_refresh_info()
+
+
+func _build_title() -> void:
+	_title = Label.new()
+	_title.text = TITLE
+	_title.add_theme_font_override("font", TITLE_FONT)
+	_title.add_theme_font_size_override("font_size", TITLE_SIZE)
+	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_title.position = Vector2(0, TITLE_Y)
+	_title.size = Vector2(320, 20)
+	add_child(_title)
+
+	# Drops fall from the bottom of real letters.
+	var text_w := TITLE_FONT.get_string_size(TITLE, HORIZONTAL_ALIGNMENT_LEFT, -1, TITLE_SIZE).x
+	var left := floorf((320.0 - text_w) / 2.0)
+	var cols := PackedInt32Array()
+	for i in TITLE.length():
+		if TITLE[i] == " ":
+			continue
+		var before := TITLE_FONT.get_string_size(TITLE.substr(0, i), HORIZONTAL_ALIGNMENT_LEFT, -1, TITLE_SIZE).x
+		var cw := TITLE_FONT.get_char_size(TITLE.unicode_at(i), TITLE_SIZE).x
+		cols.append(int(left + before + floorf(cw / 2.0)))
+	var drip := BloodDrip.new()
+	drip.drip_columns = cols
+	drip.position = Vector2(0, TITLE_Y + _title_baseline())
+	drip.size = Vector2(320, 180)
+	add_child(drip)
+
+
+## Pixel offset from the label top to the bottom of the letters.
+func _title_baseline() -> float:
+	var line_h := TITLE_FONT.get_height(TITLE_SIZE)
+	var top_pad := floorf((20.0 - line_h) / 2.0)  # Label centres the line vertically
+	return top_pad + TITLE_FONT.get_ascent(TITLE_SIZE)
+
+
+func _build_menu() -> void:
+	_menu = MenuList.new()
+	_menu.position = Vector2(0, 98)
+	_menu.size = Vector2(320, 40)
+	add_child(_menu)
+	_menu.set_items([
+		{ "text": "CONTINUE GAME", "enabled": SaveManager.has_save() and not SaveManager.get_save_info().is_empty() },
+		{ "text": "START NEW GAME", "enabled": true },
+		{ "text": "SETTINGS", "enabled": true },
+	])
+	_menu.activated.connect(_on_activated)
+	_menu.selection_changed.connect(func(_i): _refresh_info())
+
+
+func _build_footer() -> void:
+	_info = _small_label(Vector2(0, 140), Palette.FLESH)
+	_hint = _small_label(Vector2(0, 166), Palette.SCAR)
+	var up := InputManager.key_name(InputManager.get_keys("dialogue_up")[0])
+	var down := InputManager.key_name(InputManager.get_keys("dialogue_down")[0])
+	var ok := InputManager.key_name(InputManager.get_keys("dialogue_confirm")[0])
+	_hint.text = "%s/%s  CHOOSE      %s  CONFIRM" % [up, down, ok]
+
+
+func _small_label(pos: Vector2, col: Color) -> Label:
+	var l := Label.new()
+	l.position = pos
+	l.size = Vector2(320, 10)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.add_theme_color_override("font_color", col)
+	add_child(l)
+	return l
+
+
+func _process(_delta: float) -> void:
+	# Title throbs with the heartbeat.
+	_title.add_theme_color_override("font_color", Palette.BLOOD.lerp(Palette.BLOOD_LIT, Heartbeat.intensity()))
+
+
+func _refresh_info() -> void:
+	if _menu.selected == Item.CONTINUE:
+		var info := SaveManager.get_save_info()
+		_info.text = "LAST SAVE  -  %s PLAYED" % _format_time(float(info.get("playtime_seconds", 0)))
+	else:
+		_info.text = ""
+
+
+func _format_time(seconds: float) -> String:
+	var m := int(seconds) / 60
+	if m < 60:
+		return "%dM" % m
+	return "%dH %02dM" % [m / 60, m % 60]
+
+
+func _on_activated(index: int) -> void:
+	match index:
+		Item.CONTINUE:
+			_continue_game()
+		Item.NEW_GAME:
+			if SaveManager.has_save():
+				_show_confirm(true)
+			else:
+				_start_new_game()
+		Item.SETTINGS:
+			_menu.active = false
+			SceneRouter.change_scene(ScenePaths.SETTINGS)
+
+
+func _continue_game() -> void:
+	if not SaveManager.load_game():
+		_menu.set_item_enabled(Item.CONTINUE, false)
+		_info.text = "SAVE COULD NOT BE READ"
+		return
+	var path := GameState.current_scene
+	if not ResourceLoader.exists(path):
+		path = ScenePaths.INTRO
+	_menu.active = false
+	SceneRouter.change_scene(path)
+
+
+func _start_new_game() -> void:
+	_menu.active = false
+	GameState.reset()
+	SceneRouter.change_scene(ScenePaths.INTRO)
+
+
+# --- "Start over?" prompt -------------------------------------------------
+
+func _build_confirm() -> void:
+	_confirm_box = Control.new()
+	_confirm_box.visible = false
+	_confirm_box.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_confirm_box)
+
+	var shade := ColorRect.new()
+	shade.color = Color(Palette.VOID, 0.85)
+	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_confirm_box.add_child(shade)
+
+	var q := Label.new()
+	q.text = "START OVER?\n\nYOUR OLD SAVE WILL BE REPLACED\nTHE NEXT TIME THE GAME SAVES."
+	q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	q.add_theme_color_override("font_color", Palette.FLESH_LIT)
+	q.position = Vector2(0, 58)
+	q.size = Vector2(320, 40)
+	_confirm_box.add_child(q)
+
+	_confirm_menu = MenuList.new()
+	_confirm_menu.position = Vector2(0, 108)
+	_confirm_menu.size = Vector2(320, 24)
+	_confirm_box.add_child(_confirm_menu)
+	_confirm_menu.set_items([
+		{ "text": "BEGIN AGAIN", "enabled": true },
+		{ "text": "GO BACK", "enabled": true },
+	])
+	_confirm_menu.select(1)  # safe default
+	_confirm_menu.activated.connect(func(i):
+		_show_confirm(false)
+		if i == 0:
+			_start_new_game())
+
+
+func _show_confirm(show: bool) -> void:
+	_confirm_box.visible = show
+	_confirm_menu.active = show
+	_menu.active = not show
+	if show:
+		_confirm_menu.select(1)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _confirm_box.visible and (event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")):
+		_show_confirm(false)
+		get_viewport().set_input_as_handled()

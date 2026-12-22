@@ -1,6 +1,7 @@
 class_name MenuList
 extends Control
-## Vertical keyboard menu. Skips disabled items, wraps around.
+## Vertical menu for keyboard and mouse. Skips disabled items, wraps around.
+## Mouse: hovering an item selects it, left click picks it.
 ## Reused by the main menu, confirm prompts and (later) the pause menu.
 ## Arrow keys always work, even if the player rebinds dialogue keys,
 ## so nobody can lock themselves out of a menu.
@@ -87,9 +88,53 @@ func _select_first() -> void:
 			return
 
 
+## Index of the item under a mouse event, or -1. Only the text itself
+## (plus a little margin) counts, not the whole empty row.
+func item_at(event: InputEventMouse) -> int:
+	var p: Vector2 = make_input_local(event).position
+	if p.y < 0:
+		return -1
+	var i := int(p.y / line_height)
+	if i >= _labels.size():
+		return -1
+	var label := _labels[i]
+	var w := label.get_theme_font("font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1,
+		label.get_theme_font_size("font_size")).x
+	var x0 := 0.0 if align_left else size.x / 2.0 - w / 2.0 - 10
+	var x1 := (label.position.x + w + 6) if align_left else size.x / 2.0 + w / 2.0 + 10
+	return i if p.x >= x0 and p.x <= x1 else -1
+
+
+## Mouse handling, also called by owners that route input themselves
+## (dialogue choices). Returns true when a click picked an item.
+func handle_mouse(event: InputEvent) -> bool:
+	if not (event is InputEventMouse) or not is_visible_in_tree():
+		return false
+	var i := item_at(event)
+	if i < 0 or not _items[i].enabled:
+		return false
+	if event is InputEventMouseMotion:
+		select(i)
+		return false
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		select(i)
+		activated.emit(i)
+		return true
+	return false
+
+
+## Mouse comes in through _input, before full-screen backgrounds can
+## swallow it.
+func _input(event: InputEvent) -> void:
+	if active and event is InputEventMouse and handle_mouse(event):
+		get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not active or not is_visible_in_tree() or event.is_echo():
 		return
+	if event is InputEventMouse:
+		return  # handled in _input
 	if event.is_action_pressed("dialogue_up") or event.is_action_pressed("ui_up"):
 		move(-1)
 	elif event.is_action_pressed("dialogue_down") or event.is_action_pressed("ui_down"):

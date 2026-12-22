@@ -49,6 +49,8 @@ func _ready() -> void:
 	await _test_menu_list()
 	await _test_main_menu()
 	await _test_settings_menu()
+	_test_text_size()
+	await _test_mouse()
 	await _test_scene_router()
 	await _test_full_flow()
 	await _test_opening()
@@ -265,6 +267,99 @@ func _test_settings_menu() -> void:
 	await get_tree().process_frame
 
 
+func _test_text_size() -> void:
+	print("Text size")
+	DisplayManager.load_settings()
+	check(DisplayManager.text_size == "MEDIUM" and Fonts.body_size == 12, "text size defaults to MEDIUM (12)")
+	var heights := {}
+	for k in ["SMALL", "MEDIUM", "LARGE"]:
+		DisplayManager.set_text_size(k)
+		GameUI.dialogue_box._layout()
+		heights[k] = GameUI.dialogue_box.box.size.y
+		check(GameUI.dialogue_box.box.end.y <= 180 and GameUI.dialogue_box.box.position.y > 90,
+			"%s box sits at the bottom, under half the screen" % k)
+	check(heights.SMALL < heights.MEDIUM and heights.MEDIUM < heights.LARGE, "box shrinks with smaller text %s" % str(heights))
+	check(heights.MEDIUM <= 36, "medium box is short (%d px of 180)" % heights.MEDIUM)
+	DisplayManager.set_text_size("SMALL")
+	DisplayManager.text_size = "LARGE"
+	DisplayManager.load_settings()
+	check(DisplayManager.text_size == "SMALL" and Fonts.body_size == 10, "text size is saved and reloaded")
+	var cfg := ConfigFile.new()
+	cfg.load(InputManager.settings_path)
+	cfg.set_value("video", "text_size", "HUGE")
+	cfg.save(InputManager.settings_path)
+	DisplayManager.load_settings()
+	check(DisplayManager.text_size == "MEDIUM", "unknown text size falls back to MEDIUM")
+	DisplayManager.set_text_size("MEDIUM")
+	GameUI.dialogue_box._layout()
+
+
+func _mouse_move(pos: Vector2) -> void:
+	var m := InputEventMouseMotion.new()
+	m.position = pos
+	m.global_position = pos
+	get_viewport().push_input(m, true)
+
+
+func _click(pos: Vector2, button := MOUSE_BUTTON_LEFT) -> void:
+	var b := InputEventMouseButton.new()
+	b.position = pos
+	b.global_position = pos
+	b.button_index = button
+	b.pressed = true
+	get_viewport().push_input(b, true)
+	var up := b.duplicate()
+	up.pressed = false
+	get_viewport().push_input(up, true)
+
+
+func _test_mouse() -> void:
+	print("Mouse")
+	var list := MenuList.new()
+	list.line_height = 20
+	list.font_size = 16
+	list.position = Vector2(0, 50)
+	list.size = Vector2(320, 60)
+	add_child(list)
+	list.set_items([{ "text": "ALPHA", "enabled": true }, { "text": "BETA", "enabled": false }, { "text": "GAMMA", "enabled": true }])
+	var picked := [-1]
+	list.activated.connect(func(i): picked[0] = i)
+	_mouse_move(Vector2(160, 100))
+	check(list.selected == 2, "hovering an item selects it")
+	_mouse_move(Vector2(160, 80))
+	check(list.selected == 2, "hovering a disabled item does nothing")
+	_mouse_move(Vector2(5, 60))
+	check(list.selected == 2, "hovering empty space beside the text does nothing")
+	_click(Vector2(160, 60))
+	check(picked[0] == 0 and list.selected == 0, "left click picks the item")
+	list.queue_free()
+
+	InputManager.reset_to_defaults()
+	var s: Control = load(ScenePaths.SETTINGS).instantiate()
+	add_child(s)
+	await get_tree().process_frame
+	_mouse_move(Vector2(60, s._row_y[2] + 4))
+	check(s._row == 2, "Settings: hovering a row selects it")
+	_click(Vector2(250, s._row_y[0] + 4))
+	check(s._waiting and s._row == 0 and s._slot == 1, "Settings: clicking a key cell starts listening for it")
+	_click(Vector2(160, 100), MOUSE_BUTTON_RIGHT)
+	check(not s._waiting and not s._leaving, "Settings: right click cancels listening")
+	var before := DisplayManager.text_size
+	_click(Vector2(60, s._row_y[s._text_row()] + 4))
+	check(DisplayManager.text_size != before, "Settings: clicking TEXT SIZE changes it")
+	DisplayManager.set_text_size("MEDIUM")
+	s.queue_free()
+	await get_tree().process_frame
+
+	GameUI.open_document("contract_harlequin")
+	await _seconds(0.1)
+	_click(Vector2(160, 90), MOUSE_BUTTON_WHEEL_DOWN)
+	check(GameUI.document_viewer._line == 1, "mouse wheel scrolls the contract")
+	_click(Vector2(160, 90))
+	check(not GameUI.is_overlay_open(), "left click closes the contract")
+	GameUI.close_all()
+
+
 func _has_key(action: String, key: int) -> bool:
 	for ev in InputMap.action_get_events(action):
 		if ev is InputEventKey and ev.physical_keycode == key:
@@ -370,9 +465,9 @@ func _test_opening() -> void:
 	await _seconds(0.1)
 	check(GameUI.dialogue_box.current_text().begins_with("Funny how"), "Space moves the monologue on")
 	var pages := TextPager.pages("Funny how something so stupid gets to decide practically every part of your existence.",
-		Fonts.BODY, Fonts.BODY_SIZE, DialogueBox.TEXT_W)
-	check(pages.size() == 2 and pages[0].count("\n") == 1, "a long line fills two lines, then continues on a second page")
-	var long_pages := TextPager.pages("word ".repeat(60), Fonts.BODY, Fonts.BODY_SIZE, DialogueBox.TEXT_W)
+		Fonts.BODY, Fonts.body_size, DialogueBox.TEXT_W)
+	check(pages.size() >= 1 and pages[0].count("\n") <= 1, "a page never holds more than two lines")
+	var long_pages := TextPager.pages("word ".repeat(60), Fonts.BODY, Fonts.body_size, DialogueBox.TEXT_W)
 	check(long_pages.size() > 1, "very long text splits into pages")
 	await _hold_confirm(1.3)
 	await _wait_router()

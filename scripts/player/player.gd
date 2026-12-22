@@ -73,6 +73,9 @@ func _physics_process(_delta: float) -> void:
 		dir = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = dir * speed
 	move_and_slide()
+	# Text is drawn at screen resolution, but art should still step in
+	# whole game pixels: draw the sprite at the rounded position.
+	_sprite.position = global_position.round() - global_position
 	_animate(dir)
 
 

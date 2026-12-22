@@ -199,7 +199,13 @@ func _show_confirm(show: bool) -> void:
 		_confirm_menu.select(1)
 
 
+func _input(event: InputEvent) -> void:
+	if _confirm_box.visible and Overlay.is_right_click(event):
+		_show_confirm(false)
+		get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if _confirm_box.visible and (event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")):
+	if _confirm_box.visible and Overlay.is_close_event(event):
 		_show_confirm(false)
 		get_viewport().set_input_as_handled()

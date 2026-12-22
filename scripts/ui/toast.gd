@@ -25,6 +25,10 @@ func _ready() -> void:
 
 func show_text(text: String, seconds := 3.5) -> void:
 	_label.text = text
+	Fonts.restyle_body(_label)
+	var h := Fonts.body_font_h() + 2
+	_bg.size.y = h
+	_label.size.y = h
 	var w := _label.get_minimum_size().x + 16
 	_bg.size.x = w
 	_bg.position.x = floorf((320 - w) / 2.0)

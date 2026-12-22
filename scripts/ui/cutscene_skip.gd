@@ -15,7 +15,7 @@ var _label: Label
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	position = Vector2(220, 166)
+	position = Vector2(220, 4)  # top right, clear of the text box
 	size = Vector2(96, 10)
 	_label = Fonts.ui("", Palette.SCAR)
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT

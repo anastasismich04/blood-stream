@@ -49,7 +49,15 @@ func _on_close() -> void:
 
 
 static func is_close_event(event: InputEvent) -> bool:
-	return event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")
+	return event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel") or is_right_click(event)
+
+
+static func is_right_click(event: InputEvent) -> bool:
+	return event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT
+
+
+static func is_left_click(event: InputEvent) -> bool:
+	return event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
 
 
 static func dim_rect(alpha := 0.85) -> ColorRect:

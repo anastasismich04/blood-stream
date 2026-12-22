@@ -28,9 +28,7 @@ func _ready() -> void:
 
 	_list = MenuList.new()
 	_list.align_left = true
-	_list.line_height = 18
 	_list.font = Fonts.BODY
-	_list.font_size = Fonts.BODY_SIZE
 	_list.position = Vector2(14, 36)
 	_list.size = Vector2(108, 116)
 	add_child(_list)
@@ -61,6 +59,10 @@ func _ready() -> void:
 
 
 func _on_open(_args: Dictionary) -> void:
+	_list.font_size = Fonts.body_size
+	_list.line_height = Fonts.body_line_h() + 2
+	Fonts.restyle_body(_name)
+	Fonts.restyle_body(_desc)
 	_ids = Inventory.items()
 	var entries: Array = []
 	for id in _ids:

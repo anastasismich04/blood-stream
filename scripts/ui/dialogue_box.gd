@@ -3,12 +3,17 @@ extends Control
 ## The text box for every conversation and inner monologue.
 ## Light parchment, blood-red frame, name tab, two lines per page.
 ## Confirm: finish typing -> next page -> next line. Choices pop up above.
+## The box height follows the text size setting (Fonts.body_size).
 
 const CPS := 40.0  # characters per second
-const BOX := Rect2(4, 122, 312, 55)
-const TEXT_POS := Vector2(11, 6)
-const TEXT_W := 290.0
+const MARGIN := 6           # gap to the screen edges
+const PAD := Vector2(9, 4)  # text inset inside the frame
+const SCREEN := Vector2(320, 180)
+const TEXT_W := SCREEN.x - MARGIN * 2 - PAD.x * 2
 const LINES := 2
+
+## Recomputed from the font each time a conversation starts.
+var box := Rect2()
 
 const FILL := Color("d8c9b1")
 const FILL_SHADE := Color("c4b399")
@@ -37,9 +42,8 @@ func _ready() -> void:
 	_tab = Fonts.label("", Fonts.UI, Fonts.UI_SIZE, TAB_TEXT)
 	add_child(_tab)
 	_text = Fonts.body("", INK)
-	_text.position = BOX.position + TEXT_POS
-	_text.size = Vector2(TEXT_W, BOX.size.y - TEXT_POS.y * 2)
 	add_child(_text)
+	_layout()
 
 	_choice_panel = Control.new()
 	_choice_panel.visible = false
@@ -59,16 +63,26 @@ func current_text() -> String:
 	return _text.text if visible else ""
 
 
+## Size the box to fit exactly LINES lines at the current text size.
+func _layout() -> void:
+	var h := Fonts.body_lines_h(LINES) + int(PAD.y) * 2
+	box = Rect2(MARGIN, SCREEN.y - MARGIN - h, SCREEN.x - MARGIN * 2, h)
+	Fonts.restyle_body(_text)
+	_text.position = box.position + PAD
+	_text.size = Vector2(TEXT_W, Fonts.body_lines_h(LINES))
+
+
 func _on_started(_id: String) -> void:
+	_layout()
 	visible = true
 	_opened_frame = Engine.get_process_frames()
 
 
 func _on_line(speaker: String, text: String, choices: Array) -> void:
 	_tab.text = speaker.to_upper()
-	_tab.position = BOX.position + Vector2(8, -9)
+	_tab.position = box.position + Vector2(8, -9)
 	_choices = choices
-	_pages = TextPager.pages(text, Fonts.BODY, Fonts.BODY_SIZE, TEXT_W, LINES)
+	_pages = TextPager.pages(text, Fonts.BODY, Fonts.body_size, TEXT_W, LINES)
 	_page = 0
 	_show_page()
 
@@ -97,16 +111,16 @@ func _build_choices() -> void:
 	_choice_panel.visible = false
 	if _choices.is_empty() or not _last_page():
 		return
-	var line_h := 18
+	var line_h := Fonts.body_line_h() + 2
 	var h := _choices.size() * line_h + 8
 	var w := 200.0
 	_choice_panel.add_child(_panel(Rect2(0, 0, w, h)))
-	_choice_panel.position = Vector2(BOX.end.x - w, BOX.position.y - h - 3)
+	_choice_panel.position = Vector2(box.end.x - w, box.position.y - h - 14)
 	_choice_list = MenuList.new()
 	_choice_list.align_left = true
 	_choice_list.line_height = line_h
 	_choice_list.font = Fonts.BODY
-	_choice_list.font_size = Fonts.BODY_SIZE
+	_choice_list.font_size = Fonts.body_size
 	_choice_list.color_normal = Color("6a4a40")
 	_choice_list.color_selected = INK
 	_choice_list.color_marker = FRAME
@@ -160,7 +174,7 @@ func _finish_typing() -> void:
 
 
 func _draw() -> void:
-	var b := BOX
+	var b := box
 	draw_rect(b, FRAME_DARK)
 	draw_rect(b.grow(-1), FRAME)
 	draw_rect(b.grow(-2), FRAME_DARK)
@@ -184,7 +198,19 @@ func _draw() -> void:
 func handle_input(event: InputEvent) -> bool:
 	if Engine.get_process_frames() == _opened_frame:
 		return true  # the key that started the talk shouldn't also skip it
-	var confirm := event.is_action_pressed("dialogue_confirm") or event.is_action_pressed("ui_accept") \
+	if event is InputEventMouseMotion:
+		if _choice_list and not _typing and _last_page():
+			_choice_list.handle_mouse(event)
+		return false
+	var click := Overlay.is_left_click(event)
+	# With choices up, a click only counts on a choice.
+	if click and _choice_list and not _typing and _last_page():
+		var i := _choice_list.item_at(event)
+		if i >= 0:
+			_choice_list.select(i)
+			DialogueManager.choose(_choices[i].index)
+		return true
+	var confirm := click or event.is_action_pressed("dialogue_confirm") or event.is_action_pressed("ui_accept") \
 		or event.is_action_pressed("interact")
 	if _typing:
 		if confirm:

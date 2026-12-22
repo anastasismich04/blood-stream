@@ -91,8 +91,23 @@ func _on_closed(o: Overlay) -> void:
 		document_closed.emit(document_viewer.document_id)
 
 
+## Mouse is routed in _input: full-screen scene backgrounds would
+## otherwise swallow clicks before _unhandled_input sees them.
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouse:
+		_route(event)
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if not (event is InputEventKey) or not event.pressed or event.is_echo():
+	if event is InputEventKey:
+		_route(event)
+
+
+func _route(event: InputEvent) -> void:
+	var key: bool = event is InputEventKey and event.pressed and not event.is_echo()
+	var click: bool = event is InputEventMouseButton and event.pressed
+	var hover: bool = event is InputEventMouseMotion
+	if not (key or click or hover):
 		return
 	var used := false
 	if not _stack.is_empty():

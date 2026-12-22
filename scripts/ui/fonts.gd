@@ -11,10 +11,36 @@ const BODY := preload("res://assets/fonts/Jersey10-Regular.ttf")
 const HEADING := preload("res://assets/fonts/JacquardaBastarda9-Regular.ttf")
 
 const UI_SIZE := 8
-## Jersey 10 at 2x: crisp, and big enough to read comfortably.
-const BODY_SIZE := 20
 const BODY_SMALL := 10
 const HEADING_SIZE := 18
+
+## Reading-text size choices (Settings -> TEXT SIZE). Text is drawn at full
+## screen resolution (stretch mode canvas_items), so any size stays crisp.
+const TEXT_SIZES := { "SMALL": 10, "MEDIUM": 12, "LARGE": 16 }
+const DEFAULT_TEXT_SIZE := "MEDIUM"
+
+## Current reading-text size. Set by DisplayManager from the settings file.
+static var body_size := 12
+
+
+## Gap between lines, tightened in proportion to the size.
+static func body_spacing() -> int:
+	return -int(round(body_size / 4.0))
+
+
+## Height of one glyph line at the current size.
+static func body_font_h() -> int:
+	return int(ceil(BODY.get_height(body_size)))
+
+
+## Distance from one line's top to the next.
+static func body_line_h() -> int:
+	return body_font_h() + body_spacing()
+
+
+## Height that shows exactly n lines.
+static func body_lines_h(n: int) -> int:
+	return body_line_h() * (n - 1) + body_font_h()
 
 
 static func label(text: String, font: Font, size: int, color: Color) -> Label:
@@ -28,9 +54,15 @@ static func label(text: String, font: Font, size: int, color: Color) -> Label:
 
 
 static func body(text: String, color: Color = Palette.FLESH_LIT) -> Label:
-	var l := label(text, BODY, BODY_SIZE, color)
-	l.add_theme_constant_override("line_spacing", -5)
+	var l := label(text, BODY, body_size, color)
+	l.add_theme_constant_override("line_spacing", body_spacing())
 	return l
+
+
+## Re-apply the current reading size to a label made by body().
+static func restyle_body(l: Label) -> void:
+	l.add_theme_font_size_override("font_size", body_size)
+	l.add_theme_constant_override("line_spacing", body_spacing())
 
 
 static func ui(text: String, color: Color = Palette.FLESH) -> Label:

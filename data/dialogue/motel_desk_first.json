@@ -1,0 +1,15 @@
+{
+	"id": "motel_desk_first",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "I put the bag down. Contract on the desk, lamp on the contract.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Well, Harlequin. Let's see what makes you worth all that money."
+		}
+	}
+}

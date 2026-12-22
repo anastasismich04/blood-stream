@@ -12,6 +12,8 @@ const VIEW := Vector2(320, 180)
 
 ## Full size of the place in pixels. Wider/taller than VIEW = camera.
 @export var room_size := Vector2(320, 180)
+## Save after any conversation that changed something (money, notes, flags).
+@export var save_after_talk := false
 
 var player: Player
 var camera: Camera2D
@@ -21,6 +23,7 @@ func _ready() -> void:
 	player = $World/Derrick
 	GameState.current_scene = scene_file_path
 	SaveManager.about_to_save.connect(_store_position)
+	DialogueManager.dialogue_ended.connect(_on_talk_ended)
 	var spawn := GameState.spawn_point
 	var from_save := GameState.player_position != Vector2.ZERO
 	if from_save:
@@ -38,6 +41,13 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if SaveManager.about_to_save.is_connected(_store_position):
 		SaveManager.about_to_save.disconnect(_store_position)
+	if DialogueManager.dialogue_ended.is_connected(_on_talk_ended):
+		DialogueManager.dialogue_ended.disconnect(_on_talk_ended)
+
+
+func _on_talk_ended(_id: String) -> void:
+	if save_after_talk and Investigation.dirty and GameState.mode == GameState.Mode.EXPLORE:
+		SaveManager.save_game()
 
 
 ## Override. from_save: loaded from a save file. spawn: entry point name.

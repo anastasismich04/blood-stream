@@ -1,0 +1,20 @@
+{
+	"heading": "Appointments Office",
+	"subheading": "From the desk of the Secretary",
+	"seal": true,
+	"body": [
+		{
+			"text": "Dear Mrs. Craine,"
+		},
+		{
+			"text": "Your position as Keeper of the Minutes is no longer required. The Assembly has decided that what is said there need not be written down."
+		},
+		{
+			"text": "Thirty years of service have been noted."
+		},
+		{
+			"text": "Please return your pencils."
+		}
+	],
+	"signature": "Pell, Secretary"
+}

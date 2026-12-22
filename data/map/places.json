@@ -1,0 +1,47 @@
+{
+	"places": [
+		{
+			"title": "The motel",
+			"text": "Room six. Mine by the day.",
+			"pos": [
+				40,
+				46
+			]
+		},
+		{
+			"title": "Tallow Street",
+			"text": "Shops, a square, and people.",
+			"pos": [
+				92,
+				42
+			],
+			"flag": "tallow_seen"
+		},
+		{
+			"title": "The Mute Bell",
+			"text": "Bad wine, good ears.",
+			"pos": [
+				124,
+				36
+			],
+			"flag": "bar_seen"
+		},
+		{
+			"title": "Appointments Office",
+			"text": "Columns. Side door. Ansel Rook.",
+			"pos": [
+				62,
+				38
+			],
+			"flag": "lead_rook"
+		},
+		{
+			"title": "No name",
+			"text": "The map just stops labelling here.",
+			"pos": [
+				170,
+				16
+			]
+		}
+	]
+}

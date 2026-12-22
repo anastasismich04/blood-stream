@@ -18,29 +18,37 @@ scripts/autoload/   always-loaded systems
   scene_router.gd     scene changes with fade
   display_manager.gd  window / fullscreen (F11)
   inventory.gd        held items (ids live in GameState so they save)
-  game_ui.gd          dialogue box, toasts, overlay stack (inventory, documents, pause)
+  investigation.gd    money, notes, trust and suspicion; "needs"/"effects" in dialogue
+  game_ui.gd          dialogue box, toasts, overlay stack (inventory, documents, desk, pause)
 scenes/menus/       main menu, settings (key rebinding)
 scenes/cinematics/  apple opening, Derrick's monologue, the drive to the City
-scenes/locations/   playable places: office, street, city_motel, motel_room
+scenes/locations/   playable places: office, street, city_motel,
+                    motel_room, tallow_street, bar
 scenes/player/      Derrick
 scripts/core/       scene_paths.gd: every scene path in one place
 scripts/ui/         palette, fonts, heartbeat, menu list, dialogue box, document
-                    viewer, inventory screen, pause, narration player, skip control
+                    viewer, inventory screen, desk (PrepScreen + PrepSection), pause, narration player, skip control
 scripts/player/     movement + animation, interaction reach
 scripts/world/      Location (base for every place: save position, spawn points,
                     follow camera), Prop, Interactable, NPC, TriggerZone,
-                    RoomBounds, FlickerLight, FogLayer, Walker, NeonSign,
+                    RoomBounds, StreetExit, FlickerLight, FogLayer, Walker, NeonSign,
                     one script per place
 scripts/audio/      ambience.gd: synthesised wind/drone/engine/hum until real audio
 scripts/cinematics/ apple cinematic, blood stream, narration scene
 tools/              generate_placeholders.gd (office/opening art),
-                    generate_world_art.gd (street, car, NPCs, road, City, motel)
+                    generate_world_art.gd (street, car, NPCs, road, City, motel),
+                    generate_city_art.gd (Tallow Street, bar, townspeople, map);
+                    pixel_art.gd holds the helpers they share
 data/dialogue/      conversations (Derrick's lines, examine text)
 data/narration/     cinematic narration (apple lines + cue times, monologues)
-data/documents/     readable documents (the contract)
+data/intel/         notes Derrick can collect, and the blanks in Harlequin's file
+data/map/           places on the desk map, and the flag that reveals each
+data/documents/     readable documents (contract, papers, newspaper, letters)
 data/items/         item definitions (name, icon, description, document)
 assets/             sprites, tilesets, backgrounds, ui, fonts, audio
-tests/              headless test runner
+tests/              headless checks: test_runner.tscn (-- units | story) and
+                    test_city.tscn can run at the same time; capture*.tscn
+                    take screenshots
 ```
 
 ## Pixel spec
@@ -69,6 +77,28 @@ entering the motel room. Every place remembers Derrick's position on save.
 Moving between places: `Location.leave_to(path, spawn)`; spawn names are
 Marker2D nodes under each scene's `Spawns`.
 
+## The first evening
+Desk in room six (first time: bag down, contract, what it leaves out) -> the
+desk screen -> the block's right-hand edge leads to Tallow Street (shut until
+he has been at the desk) -> shops, neighbours, paper, square -> the Mute Bell ->
+a drink from Tomas -> Odile Crane -> a name (Ansel Rook) -> back to room six.
+Ways to the name: pay Odile (25), fetch her notebook (pay her tab, or promise
+Tomas wine under the false name), or use the letter in her coat. Two wrong
+answers and she stops talking; then Tomas has a thinner version of the lead.
+These places save after any conversation that changed something.
+
+### Adding an informant
+1. Notes in `data/intel/intel.json` (subject: harlequin / city / people;
+   Harlequin's also have a slot, one line of his file).
+2. A conversation in `data/dialogue/`. Choices can have `cost`, `needs`
+   (money, item, intel, trust, suspicion, calm) and `effects` (learn, give,
+   take, money, trust, suspicion). Full list at the top of `investigation.gd`.
+   Always leave one choice with no conditions, five at most on screen.
+3. An NPC in the scene with that `dialogue_id`. `test_city.tscn` checks every
+   conversation for dead links, unknown ids and answers that don't fit.
+New desk tab: one line in `PrepSection.all()`. New street: a `Location`
+scene plus a `StreetExit` on each side.
+
 ## Art slots (replace the PNG, keep size/layout)
 - `assets/sprites/characters/derrick_sheet.png` 64x128: 4 walk frames x 4 rows
   (down, left, right, up), 16x32 per frame. Frame 0 = idle.
@@ -86,8 +116,10 @@ Marker2D nodes under each scene's `Spawns`.
   frames (idle breathing / walking).
 - `assets/sprites/props/world/*.png`: street and motel props, `car_side.png`
   60x26 and `car_side_drive.png` 120x26 (two frames, wheels turning).
+- `assets/backgrounds/tallow_street.png` 640x180, `bar.png` 320x180;
+  `assets/sprites/props/city/*.png`; `assets/ui/city_map.png` 198x64.
 The blood stream, rain, fog, neon signs and city lights are drawn in code.
-Both generators in `tools/` OVERWRITE their files: don't run them after real
+The generators in `tools/` OVERWRITE their files: don't run them after real
 art is in.
 
 ## Look: "Flesh"

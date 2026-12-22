@@ -1,0 +1,28 @@
+{
+	"id": "tallow_arrive",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Tallow Street, says the sign.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "One in the morning. Shops open, people out, somebody sweeping.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "If it weren't for the clock I'd call it a nice afternoon.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "Right. I'm Lucien, I've had a long drive, and I want something to eat that never had a name.",
+			"set_flags": {
+				"tallow_seen": true
+			}
+		}
+	}
+}

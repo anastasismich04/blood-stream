@@ -1,0 +1,15 @@
+{
+	"id": "tallow_bar_window",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Green glass. Voices. Somebody laughing, quickly, like it might be charged for.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "That'll be the place."
+		}
+	}
+}

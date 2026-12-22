@@ -1,0 +1,15 @@
+{
+	"id": "bar_bell",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "No clapper. No rope. There's a brass plate. \"CAST HERE. RUNG ONCE.\"",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "I don't ask. Asking's how you find out."
+		}
+	}
+}

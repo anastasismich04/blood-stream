@@ -1,0 +1,61 @@
+{
+	"id": "bar_coat",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"needs": {
+						"item": "odile_letter"
+					},
+					"next": "have"
+				},
+				{
+					"requires": {
+						"coat_searched": true
+					},
+					"next": "have"
+				}
+			],
+			"next": "ask"
+		},
+		"ask": {
+			"speaker": "Derrick",
+			"text": "A mustard coat. Good wool, bad elbows. It belongs to the lady with the pencil, and she's got her back to it.",
+			"choices": [
+				{
+					"text": "Go through the pockets.",
+					"next": "take"
+				},
+				{
+					"text": "Leave it alone.",
+					"next": ""
+				}
+			]
+		},
+		"take": {
+			"speaker": "Derrick",
+			"text": "One letter. Folded small, opened often.",
+			"next": "take_1"
+		},
+		"take_1": {
+			"speaker": "Derrick",
+			"text": "People keep the ones that hurt.",
+			"effects": {
+				"give": [
+					"odile_letter"
+				],
+				"learn": [
+					"p_pell"
+				]
+			},
+			"set_flags": {
+				"coat_searched": true
+			}
+		},
+		"have": {
+			"speaker": "Derrick",
+			"text": "There's a limit to how often you can rob one coat."
+		}
+	}
+}

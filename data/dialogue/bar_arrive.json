@@ -1,0 +1,23 @@
+{
+	"id": "bar_arrive",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "There's a bell over the counter the size of my car, with a crack in it you could post a letter through.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Nobody looks up when I walk in. They all manage it at exactly the same time.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "A drink, Lucien. Then we'll see who likes to talk.",
+			"set_flags": {
+				"bar_seen": true
+			}
+		}
+	}
+}

@@ -1,0 +1,29 @@
+extends Location
+## The first street Derrick can really explore: shops, a square, people
+## with opinions, and the Mute Bell at the far end.
+
+@onready var bar_door: Interactable = $Interactables/BarDoor
+@onready var overhear: TriggerZone = $Triggers/Overhear
+
+
+func _ready() -> void:
+	bar_door.interacted.connect(func(_by): leave_to(ScenePaths.BAR, "door"))
+	overhear.triggered.connect(func(): DialogueManager.start("tallow_overheard"))
+	super()
+
+
+func _arrive(_from_save: bool, _spawn: String) -> void:
+	GameState.mode = GameState.Mode.EXPLORE
+	if not GameState.get_flag("tallow_seen"):
+		_think("tallow_arrive")
+	elif GameState.get_flag("lead_rook") and not GameState.get_flag("lead_walk"):
+		_think("tallow_after_lead")
+
+
+func _think(dialogue_id: String) -> void:
+	GameState.mode = GameState.Mode.CUTSCENE
+	if not await pause(0.8):
+		return
+	await talk(dialogue_id)
+	GameState.mode = GameState.Mode.EXPLORE
+	SaveManager.save_game()

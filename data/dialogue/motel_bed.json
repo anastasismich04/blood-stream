@@ -1,13 +1,33 @@
 {
 	"id": "motel_bed",
-	"start": "l0",
+	"start": "r",
 	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"night_one_done": true
+					},
+					"next": "done"
+				}
+			],
+			"next": "l0"
+		},
+		"done": {
+			"speaker": "Derrick",
+			"text": "Sunrise in an hour. The whole city's going to bed, and so am I.",
+			"next": "done_1"
+		},
+		"done_1": {
+			"speaker": "Derrick",
+			"text": "First time in years I've kept the same hours as my neighbours."
+		},
 		"l0": {
 			"speaker": "Derrick",
 			"text": "Later.",
-			"next": "l1"
+			"next": "l0_1"
 		},
-		"l1": {
+		"l0_1": {
 			"speaker": "Derrick",
 			"text": "Sleep is for people with a plan. I'm working on it."
 		}

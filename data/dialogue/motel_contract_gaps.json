@@ -1,0 +1,48 @@
+{
+	"id": "motel_contract_gaps",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "A name. A title. A price.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Nothing about who guards him. Nothing about where he sleeps, what he likes, or when he's alone.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "Three people took this job knowing exactly this much. I notice they aren't around to ask.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "So nobody's getting shot this week.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "New town, same rules. Find out who pours the drinks and who holds the keys. Be somebody boring while you do it.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Derrick",
+			"text": "Lucien Marrow. Imports wine. Just got in, long drive, dry throat.",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Derrick",
+			"text": "I won't even have to act.",
+			"effects": {
+				"learn": [
+					"c_cover"
+				]
+			},
+			"set_flags": {
+				"prep_started": true
+			}
+		}
+	}
+}

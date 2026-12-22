@@ -113,7 +113,11 @@ func _build_choices() -> void:
 		return
 	var line_h := Fonts.body_line_h() + 2
 	var h := _choices.size() * line_h + 8
-	var w := 200.0
+	# as wide as the longest answer needs
+	var w := 120.0
+	for c in _choices:
+		w = maxf(w, Fonts.BODY.get_string_size(c.text, HORIZONTAL_ALIGNMENT_LEFT, -1, Fonts.body_size).x + 32)
+	w = minf(ceilf(w), box.size.x)
 	_choice_panel.add_child(_panel(Rect2(0, 0, w, h)))
 	_choice_panel.position = Vector2(box.end.x - w, box.position.y - h - 14)
 	_choice_list = MenuList.new()
@@ -123,6 +127,7 @@ func _build_choices() -> void:
 	_choice_list.font_size = Fonts.body_size
 	_choice_list.color_normal = Color("6a4a40")
 	_choice_list.color_selected = INK
+	_choice_list.color_disabled = Color("ab9a82")
 	_choice_list.color_marker = FRAME
 	_choice_list.color_marker_lit = Palette.BLOOD_LIT
 	_choice_list.position = Vector2(6, 4)
@@ -131,7 +136,7 @@ func _build_choices() -> void:
 	_choice_panel.add_child(_choice_list)
 	var items: Array = []
 	for c in _choices:
-		items.append({ "text": c.text, "enabled": true })
+		items.append({ "text": c.text, "enabled": c.get("enabled", true) })
 	_choice_list.set_items(items)
 
 
@@ -206,7 +211,7 @@ func handle_input(event: InputEvent) -> bool:
 	# With choices up, a click only counts on a choice.
 	if click and _choice_list and not _typing and _last_page():
 		var i := _choice_list.item_at(event)
-		if i >= 0:
+		if i >= 0 and _choice_list.is_item_enabled(i):
 			_choice_list.select(i)
 			DialogueManager.choose(_choices[i].index)
 		return true

@@ -1,0 +1,28 @@
+{
+	"id": "motel_look_around",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "One door. One lock, one chain. Both decorative.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Window's painted shut. Vent's too small for me and just right for anything I don't want found.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "No wires. No holes in the walls. No one's been through my bag.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "It'll do. I've slept in worse rooms that cost more.",
+			"set_flags": {
+				"room_checked": true
+			}
+		}
+	}
+}

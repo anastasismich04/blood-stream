@@ -1,0 +1,60 @@
+{
+	"id": "tallow_news",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"needs": {
+						"item": "newspaper"
+					},
+					"next": "have"
+				}
+			],
+			"next": "ask"
+		},
+		"ask": {
+			"speaker": "Derrick",
+			"text": "The Nightly Account. The lid doesn't lock. It just trusts you.",
+			"choices": [
+				{
+					"text": "Buy one.",
+					"next": "read",
+					"cost": 2
+				},
+				{
+					"text": "Take one.",
+					"next": "read",
+					"set_flags": {
+						"stole_paper": true
+					}
+				},
+				{
+					"text": "Leave it.",
+					"next": ""
+				}
+			]
+		},
+		"read": {
+			"speaker": "Derrick",
+			"text": "\"The President attended the Assembly.\" Doesn't say when, or where he sat, or what he wore.",
+			"next": "read_1"
+		},
+		"read_1": {
+			"speaker": "Derrick",
+			"text": "Four pages about nothing, and one line about the thing I need. Every paper's the same.",
+			"effects": {
+				"give": [
+					"newspaper"
+				],
+				"learn": [
+					"h_paper"
+				]
+			}
+		},
+		"have": {
+			"speaker": "Derrick",
+			"text": "I've got my copy. It doesn't get better the second time."
+		}
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"id": "tallow_ribbons",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "White ribbon on the door. Fresh. The one next to it has gone yellow.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "There's a card under it. \"Registered.\" That's the whole card.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "Whatever it is, it's going round. And it isn't what I'm paid for.",
+			"effects": {
+				"learn": [
+					"c_ribbons"
+				]
+			}
+		}
+	}
+}

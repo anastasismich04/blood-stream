@@ -1,0 +1,30 @@
+{
+	"id": "tallow_provisions",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Halloran and Daughters. Provisions. Every bottle sealed, stamped and dated.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "\"Donor-certified. Nobody was hurt.\"",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "It's in smaller print than the price.",
+			"effects": {
+				"learn": [
+					"c_provisions"
+				]
+			}
+		}
+	}
+}

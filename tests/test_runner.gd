@@ -1,6 +1,9 @@
 ﻿extends Node
 ## Headless checks for the foundation. Run with run_tests.bat.
 ## Exits with code 0 if all pass, 1 if any fail.
+## Parts can run at the same time, each with its own scratch files:
+##   test_runner.tscn -- units | story      (no argument = both)
+##   test_city.tscn                         (the first evening in the City)
 
 var _fails := 0
 var _passes := 0
@@ -17,8 +20,9 @@ class _ScriptErrorCounter extends Logger:
 			count += 1
 
 
-const TIME_LIMIT := 150.0
+const TIME_LIMIT := 300.0
 var _elapsed := 0.0
+var _done := false
 
 
 ## A crash inside a test stops that test's coroutine, so _ready never
@@ -33,32 +37,50 @@ func _process(delta: float) -> void:
 		get_tree().quit(1)
 
 
+## Freed by a scene change = nobody left to finish the run. Fail, don't hang.
+func _exit_tree() -> void:
+	(Engine.get_main_loop() as SceneTree).quit(1 if _fails > 0 or not _done else 0)
+
+
 func _ready() -> void:
 	OS.add_logger(_script_errors)
-	SaveManager.save_path = "user://test_save.json"
-	InputManager.settings_path = "user://test_settings.cfg"
+	var part := _part()
+	SaveManager.save_path = "user://test_save_%s.json" % part
+	InputManager.settings_path = "user://test_settings_%s.cfg" % part
 	_cleanup()
-
-	_test_game_state()
-	_test_save_load()
-	_test_keybindings()
-	_test_key_conflicts()
-	_test_dialogue()
-	_test_dialogue_branches()
-	_test_inventory()
-	await _test_menu_list()
-	await _test_main_menu()
-	await _test_settings_menu()
-	_test_text_size()
-	await _test_mouse()
-	await _test_scene_router()
-	await _test_full_flow()
-	await _test_opening()
-
+	await get_tree().process_frame  # the tree must be ready before scenes change
+	await _run(part)
 	_cleanup()
 	check(_script_errors.count == 0, "no script errors during run (got %d)" % _script_errors.count)
 	print("\n%d passed, %d failed" % [_passes, _fails])
+	_done = true
 	get_tree().quit(1 if _fails > 0 else 0)
+
+
+func _part() -> String:
+	var args := OS.get_cmdline_user_args()
+	return args[0] if args.size() > 0 else "all"
+
+
+func _run(part: String) -> void:
+	if part in ["all", "units"]:
+		_test_game_state()
+		_test_save_load()
+		_test_keybindings()
+		_test_key_conflicts()
+		_test_dialogue()
+		_test_dialogue_branches()
+		_test_inventory()
+		await _test_menu_list()
+		await _test_main_menu()
+		await _test_settings_menu()
+		_test_text_size()
+		await _test_mouse()
+		await _test_scene_router()
+	if part in ["all", "story"]:
+		_take_over_current_scene()  # or the first scene change frees this runner
+		await _test_full_flow()
+		await _test_opening()
 
 
 func check(cond: bool, what: String) -> void:

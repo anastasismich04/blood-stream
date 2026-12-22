@@ -1,0 +1,62 @@
+extends "res://tests/capture_world.gd"
+## Dev tool: screenshots of the first evening (desk, Tallow Street, bar).
+##   godot --path . res://tests/capture_city.tscn -- <output_dir>
+
+
+func _shots() -> void:
+	GameState.set_flag("motel_entered")
+	await _load(ScenePaths.MOTEL_ROOM)
+	for id in ["c_cover", "h_face", "h_loved", "p_odile"]:
+		Investigation.learn(id)
+	GameState.set_flag("tallow_seen")
+	GameState.set_flag("bar_seen")
+	GameUI.toast.modulate.a = 0.0
+	GameUI.toast._tween.kill()
+	GameUI.open_prep()
+	for id in ["contract", "harlequin", "people", "map"]:
+		GameUI.prep_screen.open_section(id)
+		await _wait(0.2)
+		await _shot("40_desk_" + id)
+	GameUI.close_all()
+	GameState.spawn_point = "east"
+	await _load(ScenePaths.CITY_MOTEL)
+	await _wait(0.3)
+	await _shot("41_city_sign")
+	GameState.spawn_point = "west"
+	await _load(ScenePaths.TALLOW_STREET)
+	var street: Location = get_tree().current_scene
+	street.overhear._fired = true
+	for x in [80, 200, 340, 440, 583]:
+		street.player.global_position = Vector2(x, 106)
+		await _wait(0.4)
+		await _shot("42_tallow_%d" % x)
+	DialogueManager.start("tallow_osk")
+	GameUI.dialogue_box._finish_typing()
+	await _wait(0.2)
+	await _shot("43_tallow_choice")
+	DialogueManager.stop()
+	await _load(ScenePaths.BAR)
+	var bar: Location = get_tree().current_scene
+	bar.player.global_position = Vector2(168, 104)
+	bar.player.face(Vector2.UP)
+	await _wait(0.4)
+	await _shot("44_bar")
+	bar.player.global_position = Vector2(232, 120)
+	bar.player.face(Vector2.RIGHT)
+	GameState.set_flag("had_drink")
+	GameState.set_flag("odile_met")
+	Investigation.learn("c_government")
+	Inventory.add("odile_letter")
+	GameState.money = 12
+	DialogueManager.start("bar_odile")
+	DialogueManager.choose(2)
+	for i in 2:
+		DialogueManager.advance()
+	GameUI.dialogue_box._finish_typing()
+	await _wait(0.3)
+	await _shot("45_bar_odile_offer")
+	DialogueManager.stop()
+	GameUI.open_document("odile_letter")
+	await _wait(0.5)
+	await _shot("46_letter")
+	GameUI.close_all()

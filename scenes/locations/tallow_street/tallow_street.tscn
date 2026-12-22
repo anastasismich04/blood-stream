@@ -1,0 +1,354 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/tallow_street.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/tallow_street.png" id="2"]
+[ext_resource type="Script" path="res://scripts/world/fog_layer.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/world/city_lamp.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/city/cart.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/city/bench.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/city/news_box.png" id="8"]
+[ext_resource type="Script" path="res://scripts/world/npc.gd" id="9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_pim.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_osk.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_maret.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_bastian.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_ilse.png" id="14"]
+[ext_resource type="Script" path="res://scripts/world/walker.gd" id="15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/city_resident.png" id="16"]
+[ext_resource type="FontFile" path="res://assets/fonts/Silkscreen-Regular.ttf" id="17"]
+[ext_resource type="Script" path="res://scripts/world/neon_sign.gd" id="18"]
+[ext_resource type="Script" path="res://scripts/world/street_exit.gd" id="19"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="20"]
+[ext_resource type="Script" path="res://scripts/world/trigger_zone.gd" id="21"]
+[ext_resource type="Script" path="res://scripts/world/flicker_light.gd" id="22"]
+[ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="23"]
+[ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="24"]
+[ext_resource type="Script" path="res://scripts/audio/ambience.gd" id="25"]
+
+[sub_resource type="Gradient" id="light_grad"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="light_tex"]
+gradient = SubResource("light_grad")
+width = 96
+height = 96
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="TallowStreet" type="Node2D"]
+script = ExtResource("1")
+room_size = Vector2(640, 180)
+save_after_talk = true
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+centered = false
+
+[node name="HighFog" type="Sprite2D" parent="."]
+script = ExtResource("3")
+band = Rect2(0, 0, 640, 60)
+speed = -4.0
+color = Color(0.5, 0.5, 0.58, 0.4)
+noise_seed = 5
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Lamp1" type="StaticBody2D" parent="World"]
+position = Vector2(146, 114)
+script = ExtResource("4")
+texture = ExtResource("5")
+footprint = Vector2(4, 3)
+
+[node name="Lamp2" type="StaticBody2D" parent="World"]
+position = Vector2(330, 114)
+script = ExtResource("4")
+texture = ExtResource("5")
+footprint = Vector2(4, 3)
+
+[node name="Lamp3" type="StaticBody2D" parent="World"]
+position = Vector2(508, 114)
+script = ExtResource("4")
+texture = ExtResource("5")
+footprint = Vector2(4, 3)
+
+[node name="Cart" type="StaticBody2D" parent="World"]
+position = Vector2(206, 108)
+script = ExtResource("4")
+texture = ExtResource("6")
+footprint = Vector2(40, 6)
+
+[node name="Bench" type="StaticBody2D" parent="World"]
+position = Vector2(424, 88)
+script = ExtResource("4")
+texture = ExtResource("7")
+footprint = Vector2(34, 4)
+
+[node name="NewsBox" type="StaticBody2D" parent="World"]
+position = Vector2(476, 82)
+script = ExtResource("4")
+texture = ExtResource("8")
+footprint = Vector2(14, 4)
+
+[node name="Pim" type="StaticBody2D" parent="World"]
+position = Vector2(88, 92)
+script = ExtResource("9")
+sheet = ExtResource("10")
+dialogue_id = "tallow_pim"
+prompt = "Talk"
+
+[node name="Osk" type="StaticBody2D" parent="World"]
+position = Vector2(236, 100)
+script = ExtResource("9")
+sheet = ExtResource("11")
+dialogue_id = "tallow_osk"
+prompt = "Talk"
+
+[node name="Maret" type="StaticBody2D" parent="World"]
+position = Vector2(342, 86)
+script = ExtResource("9")
+sheet = ExtResource("12")
+dialogue_id = "tallow_maret"
+prompt = "Talk"
+
+[node name="Bastian" type="StaticBody2D" parent="World"]
+position = Vector2(358, 90)
+script = ExtResource("9")
+sheet = ExtResource("13")
+dialogue_id = "tallow_bastian"
+flip_h = true
+prompt = "Talk"
+
+[node name="Ilse" type="StaticBody2D" parent="World"]
+position = Vector2(436, 98)
+script = ExtResource("9")
+sheet = ExtResource("14")
+dialogue_id = "tallow_ilse"
+prompt = "Talk"
+
+[node name="Walker1" type="Node2D" parent="World"]
+position = Vector2(30, 84)
+script = ExtResource("15")
+sheet = ExtResource("16")
+from_x = 20
+to_x = 200
+speed = 9.0
+notice_distance = 26
+
+[node name="Walker2" type="Node2D" parent="World"]
+position = Vector2(490, 80)
+script = ExtResource("15")
+sheet = ExtResource("16")
+from_x = 480
+to_x = 625
+speed = 7.0
+notice_distance = 26
+
+[node name="Walker3" type="Node2D" parent="World"]
+position = Vector2(260, 170)
+script = ExtResource("15")
+sheet = ExtResource("16")
+from_x = 250
+to_x = 560
+speed = 11.0
+notice_distance = 26
+
+[node name="GroundFog" type="Sprite2D" parent="."]
+script = ExtResource("3")
+band = Rect2(0, 138, 640, 42)
+speed = 9.0
+color = Color(0.45, 0.45, 0.52, 0.28)
+noise_seed = 9
+
+[node name="Signs" type="CanvasLayer" parent="."]
+layer = 1
+follow_viewport_enabled = true
+
+[node name="Provisions" type="Label" parent="Signs"]
+offset_left = 28
+offset_top = 15
+offset_right = 228
+offset_bottom = 27
+theme_override_colors/font_color = Color(0.62, 0.72, 0.64, 1)
+theme_override_fonts/font = ExtResource("17")
+theme_override_font_sizes/font_size = 8
+text = "HALLORAN & DAUGHTERS"
+
+[node name="Tailor" type="Label" parent="Signs"]
+offset_left = 170
+offset_top = 15
+offset_right = 370
+offset_bottom = 27
+theme_override_colors/font_color = Color(0.62, 0.52, 0.68, 1)
+theme_override_fonts/font = ExtResource("17")
+theme_override_font_sizes/font_size = 8
+text = "GREY & LATER"
+
+[node name="BellSign" type="Node2D" parent="Signs"]
+position = Vector2(543, 9)
+script = ExtResource("18")
+text = "THE MUTE BELL"
+color = Color(0.45, 0.85, 0.6, 1)
+font_size = 8
+bad_letter = 4
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="west" type="Marker2D" parent="Spawns"]
+position = Vector2(32, 100)
+
+[node name="bar_door" type="Marker2D" parent="Spawns"]
+position = Vector2(583, 82)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="West" type="Area2D" parent="Exits"]
+position = Vector2(10, 124)
+script = ExtResource("19")
+target = "res://scenes/locations/city_motel/city_motel.tscn"
+spawn = "east"
+size = Vector2(10, 110)
+needs_flag = ""
+blocked_dialogue = ""
+push_back = Vector2(20, 0)
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Provisions" type="Area2D" parent="Interactables"]
+position = Vector2(64, 74)
+script = ExtResource("20")
+prompt = "Look"
+dialogue_id = "tallow_provisions"
+size = Vector2(60, 8)
+
+[node name="Tailor" type="Area2D" parent="Interactables"]
+position = Vector2(188, 74)
+script = ExtResource("20")
+prompt = "Look"
+dialogue_id = "tallow_tailor"
+size = Vector2(50, 8)
+
+[node name="Ribbons" type="Area2D" parent="Interactables"]
+position = Vector2(318, 74)
+script = ExtResource("20")
+prompt = "Examine"
+dialogue_id = "tallow_ribbons"
+size = Vector2(20, 8)
+
+[node name="Board" type="Area2D" parent="Interactables"]
+position = Vector2(406, 74)
+script = ExtResource("20")
+prompt = "Read"
+dialogue_id = "tallow_board"
+size = Vector2(22, 8)
+
+[node name="Statue" type="Area2D" parent="Interactables"]
+position = Vector2(459, 74)
+script = ExtResource("20")
+prompt = "Examine"
+dialogue_id = "tallow_statue"
+size = Vector2(16, 8)
+
+[node name="NewsBox" type="Area2D" parent="Interactables"]
+position = Vector2(480, 78)
+script = ExtResource("20")
+prompt = "Look"
+dialogue_id = "tallow_news"
+size = Vector2(12, 10)
+
+[node name="BarWindow" type="Area2D" parent="Interactables"]
+position = Vector2(548, 74)
+script = ExtResource("20")
+prompt = "Look in"
+dialogue_id = "tallow_bar_window"
+size = Vector2(22, 8)
+
+[node name="BarDoor" type="Area2D" parent="Interactables"]
+position = Vector2(583, 74)
+script = ExtResource("20")
+prompt = "Go in"
+dialogue_id = ""
+size = Vector2(22, 8)
+
+[node name="Triggers" type="Node2D" parent="."]
+
+[node name="Overhear" type="Area2D" parent="Triggers"]
+position = Vector2(300, 124)
+script = ExtResource("21")
+size = Vector2(16, 110)
+done_flag = "overheard_stair"
+
+[node name="LampLight1" type="PointLight2D" parent="."]
+position = Vector2(146, 54)
+color = Color(0.7, 0.55, 0.95, 1)
+energy = 0.9
+texture = SubResource("light_tex")
+texture_scale = 2.0
+script = ExtResource("22")
+steady = 0.9
+
+[node name="LampLight2" type="PointLight2D" parent="."]
+position = Vector2(330, 54)
+color = Color(0.7, 0.55, 0.95, 1)
+energy = 0.9
+texture = SubResource("light_tex")
+texture_scale = 2.0
+script = ExtResource("22")
+steady = 0.5
+
+[node name="LampLight3" type="PointLight2D" parent="."]
+position = Vector2(508, 54)
+color = Color(0.7, 0.55, 0.95, 1)
+energy = 0.9
+texture = SubResource("light_tex")
+texture_scale = 2.0
+script = ExtResource("22")
+steady = 0.85
+
+[node name="ShopLight" type="PointLight2D" parent="."]
+position = Vector2(64, 46)
+color = Color(0.6, 0.95, 0.8, 1)
+energy = 0.6
+texture = SubResource("light_tex")
+texture_scale = 1.2
+
+[node name="TailorLight" type="PointLight2D" parent="."]
+position = Vector2(188, 46)
+color = Color(0.8, 0.55, 0.9, 1)
+energy = 0.4
+texture = SubResource("light_tex")
+texture_scale = 0.9
+
+[node name="CartLight" type="PointLight2D" parent="."]
+position = Vector2(206, 84)
+color = Color(1, 0.75, 0.45, 1)
+energy = 0.8
+texture = SubResource("light_tex")
+texture_scale = 0.9
+
+[node name="BellLight" type="PointLight2D" parent="."]
+position = Vector2(583, 46)
+color = Color(0.45, 0.95, 0.6, 1)
+energy = 0.9
+texture = SubResource("light_tex")
+texture_scale = 1.6
+
+[node name="Derrick" parent="World" instance=ExtResource("23")]
+position = Vector2(32, 100)
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+script = ExtResource("24")
+walk_rect = Rect2(6, 76, 628, 96)
+
+[node name="Gloom" type="CanvasModulate" parent="."]
+color = Color(0.4, 0.39, 0.5, 1)
+
+[node name="Ambience" type="AudioStreamPlayer" parent="."]
+script = ExtResource("25")
+wind = 0.18
+drone = 0.35
+drone_hz = 52.0
+hum = 0.15

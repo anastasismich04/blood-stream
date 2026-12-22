@@ -30,6 +30,7 @@ fill_to = Vector2(1, 0.5)
 
 [node name="MotelRoom" type="Node2D"]
 script = ExtResource("1")
+save_after_talk = true
 
 [node name="Background" type="Sprite2D" parent="."]
 texture = ExtResource("2")
@@ -111,8 +112,8 @@ size = Vector2(24, 8)
 [node name="Desk" type="Area2D" parent="Interactables"]
 position = Vector2(172, 82)
 script = ExtResource("11")
-prompt = "Examine"
-dialogue_id = "motel_desk"
+prompt = "Sit down"
+dialogue_id = ""
 size = Vector2(40, 8)
 
 [node name="TV" type="Area2D" parent="Interactables"]

@@ -1,0 +1,220 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/bar.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bar.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/city/bar_door_open.png" id="3"]
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/city/bar_counter.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/city/bar_stool.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/city/bar_table.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/city/odile_table.png" id="8"]
+[ext_resource type="Script" path="res://scripts/world/npc.gd" id="9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_tomas.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_odile.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_patron_a.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_patron_b.png" id="13"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="14"]
+[ext_resource type="Script" path="res://scripts/world/flicker_light.gd" id="15"]
+[ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="16"]
+[ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="17"]
+[ext_resource type="Script" path="res://scripts/audio/ambience.gd" id="18"]
+
+[sub_resource type="Gradient" id="light_grad"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="light_tex"]
+gradient = SubResource("light_grad")
+width = 96
+height = 96
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Bar" type="Node2D"]
+script = ExtResource("1")
+save_after_talk = true
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+centered = false
+
+[node name="DoorOpen" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(26, 14)
+texture = ExtResource("3")
+centered = false
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Counter" type="StaticBody2D" parent="World"]
+position = Vector2(160, 90)
+script = ExtResource("4")
+texture = ExtResource("5")
+footprint = Vector2(118, 30)
+
+[node name="Stool1" type="StaticBody2D" parent="World"]
+position = Vector2(118, 102)
+script = ExtResource("4")
+texture = ExtResource("6")
+footprint = Vector2(8, 3)
+
+[node name="Stool2" type="StaticBody2D" parent="World"]
+position = Vector2(140, 102)
+script = ExtResource("4")
+texture = ExtResource("6")
+footprint = Vector2(8, 3)
+
+[node name="Stool3" type="StaticBody2D" parent="World"]
+position = Vector2(200, 102)
+script = ExtResource("4")
+texture = ExtResource("6")
+footprint = Vector2(8, 3)
+
+[node name="Table" type="StaticBody2D" parent="World"]
+position = Vector2(64, 142)
+script = ExtResource("4")
+texture = ExtResource("7")
+footprint = Vector2(26, 6)
+
+[node name="OdileTable" type="StaticBody2D" parent="World"]
+position = Vector2(252, 128)
+script = ExtResource("4")
+texture = ExtResource("8")
+footprint = Vector2(26, 6)
+
+[node name="Tomas" type="StaticBody2D" parent="World"]
+position = Vector2(164, 76)
+script = ExtResource("9")
+sheet = ExtResource("10")
+dialogue_id = "bar_tomas"
+prompt = "Talk"
+
+[node name="Odile" type="StaticBody2D" parent="World"]
+position = Vector2(252, 117)
+script = ExtResource("9")
+sheet = ExtResource("11")
+dialogue_id = "bar_odile"
+prompt = "Talk"
+
+[node name="PatronA" type="StaticBody2D" parent="World"]
+position = Vector2(46, 136)
+script = ExtResource("9")
+sheet = ExtResource("12")
+dialogue_id = "bar_patrons"
+prompt = "Listen"
+
+[node name="PatronB" type="StaticBody2D" parent="World"]
+position = Vector2(82, 137)
+script = ExtResource("9")
+sheet = ExtResource("13")
+dialogue_id = "bar_patrons"
+flip_h = true
+prompt = "Listen"
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="door" type="Marker2D" parent="Spawns"]
+position = Vector2(38, 61)
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Door" type="Area2D" parent="Interactables"]
+position = Vector2(38, 54)
+script = ExtResource("14")
+prompt = "Leave"
+dialogue_id = ""
+size = Vector2(24, 12)
+
+[node name="Counter" type="Area2D" parent="Interactables"]
+position = Vector2(168, 88)
+script = ExtResource("14")
+prompt = "Talk"
+dialogue_id = "bar_tomas"
+size = Vector2(36, 8)
+
+[node name="Bell" type="Area2D" parent="Interactables"]
+position = Vector2(128, 88)
+script = ExtResource("14")
+prompt = "Look up"
+dialogue_id = "bar_bell"
+size = Vector2(24, 8)
+
+[node name="Coat" type="Area2D" parent="Interactables"]
+position = Vector2(250, 58)
+script = ExtResource("14")
+prompt = "Examine"
+dialogue_id = "bar_coat"
+size = Vector2(20, 10)
+
+[node name="Stove" type="Area2D" parent="Interactables"]
+position = Vector2(292, 60)
+script = ExtResource("14")
+prompt = "Examine"
+dialogue_id = "bar_stove"
+size = Vector2(18, 10)
+
+[node name="GreenLeft" type="PointLight2D" parent="."]
+position = Vector2(112, 40)
+color = Color(0.45, 0.9, 0.6, 1)
+energy = 0.7
+texture = SubResource("light_tex")
+texture_scale = 1.5
+
+[node name="GreenRight" type="PointLight2D" parent="."]
+position = Vector2(208, 40)
+color = Color(0.45, 0.9, 0.6, 1)
+energy = 0.7
+texture = SubResource("light_tex")
+texture_scale = 1.5
+
+[node name="BellLight" type="PointLight2D" parent="."]
+position = Vector2(160, 34)
+color = Color(1, 0.8, 0.45, 1)
+energy = 0.6
+texture = SubResource("light_tex")
+texture_scale = 1.0
+
+[node name="Stove" type="PointLight2D" parent="."]
+position = Vector2(292, 48)
+color = Color(1, 0.5, 0.2, 1)
+energy = 0.9
+texture = SubResource("light_tex")
+texture_scale = 1.1
+script = ExtResource("15")
+steady = 0.8
+
+[node name="OdileLamp" type="PointLight2D" parent="."]
+position = Vector2(264, 106)
+color = Color(0.6, 1, 0.7, 1)
+energy = 0.8
+texture = SubResource("light_tex")
+texture_scale = 1.0
+
+[node name="TableCandle" type="PointLight2D" parent="."]
+position = Vector2(64, 122)
+color = Color(1, 0.7, 0.4, 1)
+energy = 0.7
+texture = SubResource("light_tex")
+texture_scale = 1.0
+script = ExtResource("15")
+steady = 0.85
+
+[node name="Derrick" parent="World" instance=ExtResource("16")]
+position = Vector2(38, 88)
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+script = ExtResource("17")
+walk_rect = Rect2(8, 60, 304, 112)
+
+[node name="Gloom" type="CanvasModulate" parent="."]
+color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="Ambience" type="AudioStreamPlayer" parent="."]
+script = ExtResource("18")
+wind = 0.04
+drone = 0.22
+drone_hz = 65.0
+hum = 0.2
+level_db = -14.0

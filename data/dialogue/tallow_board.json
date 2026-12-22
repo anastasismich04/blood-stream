@@ -1,0 +1,31 @@
+{
+	"id": "tallow_board",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "\"DAY-STAFF must show their tag at all hours. Living persons without a sponsor will be escorted out.\"",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "\"LOSSES must be registered within one night. Please do not speculate.\"",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "\"Choral society seeks a bass. Our last bass is no longer attending.\"",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "A rule for everything. Good. Rules tell you what people keep doing.",
+			"effects": {
+				"learn": [
+					"c_daystaff",
+					"c_ribbons"
+				]
+			}
+		}
+	}
+}

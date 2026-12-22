@@ -1,0 +1,15 @@
+{
+	"id": "city_not_yet",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Lights that way. People, even. So to speak.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "But I've read that contract once, and badly. Desk first. Then a drink."
+		}
+	}
+}

@@ -1,0 +1,23 @@
+{
+	"id": "motel_go_out",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Everything I know about this city, and it fits on one desk.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "There were lights past the motel, off to the right. Lights mean people. People mean a drink, and maybe a sandwich.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "Let's not get greedy about the sandwich.",
+			"set_flags": {
+				"prep_done": true
+			}
+		}
+	}
+}

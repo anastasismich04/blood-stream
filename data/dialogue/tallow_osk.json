@@ -1,0 +1,156 @@
+{
+	"id": "tallow_osk",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"osk_met": true
+					},
+					"next": "again"
+				}
+			],
+			"next": "l0"
+		},
+		"l0": {
+			"speaker": "Osk",
+			"text": "Hot cup, sir? Fresh tonight. Well. Fresh this week.",
+			"choices": [
+				{
+					"text": "What's in it?",
+					"next": "what",
+					"requires": {
+						"osk_asked": false
+					},
+					"set_flags": {
+						"osk_asked": true
+					}
+				},
+				{
+					"text": "Go on, then.",
+					"next": "cup",
+					"cost": 4,
+					"requires": {
+						"osk_cup": false
+					}
+				},
+				{
+					"text": "Where do people go to sit down?",
+					"next": "bell"
+				},
+				{
+					"text": "I've eaten.",
+					"next": "eaten"
+				}
+			],
+			"set_flags": {
+				"osk_met": true
+			}
+		},
+		"again": {
+			"speaker": "Osk",
+			"text": "Back again. Cup?",
+			"choices": [
+				{
+					"text": "What's in it?",
+					"next": "what",
+					"requires": {
+						"osk_asked": false
+					},
+					"set_flags": {
+						"osk_asked": true
+					}
+				},
+				{
+					"text": "Go on, then.",
+					"next": "cup",
+					"cost": 4,
+					"requires": {
+						"osk_cup": false
+					}
+				},
+				{
+					"text": "Where do people go to sit down?",
+					"next": "bell"
+				},
+				{
+					"text": "I've eaten.",
+					"next": "eaten"
+				}
+			]
+		},
+		"what": {
+			"speaker": "Osk",
+			"text": "What's in it? It's cup. It's what goes in cups.",
+			"next": "what_1"
+		},
+		"what_1": {
+			"speaker": "Derrick",
+			"text": "Right. Of course. One of those questions you only get to ask once.",
+			"next": "what_2"
+		},
+		"what_2": {
+			"speaker": "Osk",
+			"text": "You feeling all right, sir?",
+			"choices": [
+				{
+					"text": "What's in it?",
+					"next": "what",
+					"requires": {
+						"osk_asked": false
+					},
+					"set_flags": {
+						"osk_asked": true
+					}
+				},
+				{
+					"text": "Go on, then.",
+					"next": "cup",
+					"cost": 4,
+					"requires": {
+						"osk_cup": false
+					}
+				},
+				{
+					"text": "Where do people go to sit down?",
+					"next": "bell"
+				},
+				{
+					"text": "I've eaten.",
+					"next": "eaten"
+				}
+			]
+		},
+		"cup": {
+			"speaker": "Osk",
+			"text": "There you are. Get it down you while it's warm.",
+			"next": "cup_1"
+		},
+		"cup_1": {
+			"speaker": "Derrick",
+			"text": "It's warm. I'll give it that.",
+			"next": "cup_2"
+		},
+		"cup_2": {
+			"speaker": "Derrick",
+			"text": "I tell him it tastes like home, walk round the cart, and find a drain.",
+			"set_flags": {
+				"osk_cup": true
+			}
+		},
+		"bell": {
+			"speaker": "Osk",
+			"text": "The Mute Bell. End of the street, green windows. Everybody ends up at the Bell.",
+			"next": "bell_1"
+		},
+		"bell_1": {
+			"speaker": "Osk",
+			"text": "Used to be you couldn't get a stool. You can get a stool now."
+		},
+		"eaten": {
+			"speaker": "Osk",
+			"text": "Course you have. Mind how you go."
+		}
+	}
+}

@@ -1,0 +1,15 @@
+{
+	"id": "bar_stove",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "First warm thing I've stood next to all night.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Everyone else is sitting as far from it as they can. I step back, too."
+		}
+	}
+}

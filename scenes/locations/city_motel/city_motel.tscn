@@ -11,11 +11,12 @@
 [ext_resource type="Script" path="res://scripts/world/neon_sign.gd" id="9"]
 [ext_resource type="FontFile" path="res://assets/fonts/Silkscreen-Bold.ttf" id="10"]
 [ext_resource type="FontFile" path="res://assets/fonts/Silkscreen-Regular.ttf" id="11"]
-[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="12"]
-[ext_resource type="Script" path="res://scripts/world/flicker_light.gd" id="13"]
-[ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="14"]
-[ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="15"]
-[ext_resource type="Script" path="res://scripts/audio/ambience.gd" id="16"]
+[ext_resource type="Script" path="res://scripts/world/street_exit.gd" id="12"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="13"]
+[ext_resource type="Script" path="res://scripts/world/flicker_light.gd" id="14"]
+[ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="15"]
+[ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="16"]
+[ext_resource type="Script" path="res://scripts/audio/ambience.gd" id="17"]
 
 [sub_resource type="Gradient" id="light_grad"]
 offsets = PackedFloat32Array(0, 1)
@@ -32,6 +33,7 @@ fill_to = Vector2(1, 0.5)
 [node name="CityMotel" type="Node2D"]
 script = ExtResource("1")
 room_size = Vector2(480, 180)
+save_after_talk = true
 
 [node name="Background" type="Sprite2D" parent="."]
 texture = ExtResource("2")
@@ -132,60 +134,92 @@ position = Vector2(200, 120)
 [node name="motel_door" type="Marker2D" parent="Spawns"]
 position = Vector2(243, 82)
 
+[node name="east" type="Marker2D" parent="Spawns"]
+position = Vector2(446, 100)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="East" type="Area2D" parent="Exits"]
+position = Vector2(470, 124)
+script = ExtResource("12")
+target = "res://scenes/locations/tallow_street/tallow_street.tscn"
+spawn = "west"
+size = Vector2(10, 110)
+needs_flag = "prep_done"
+blocked_dialogue = "city_not_yet"
+push_back = Vector2(-20, 0)
+
+[node name="StreetSign" type="ColorRect" parent="Signs"]
+offset_left = 400
+offset_top = 58
+offset_right = 476
+offset_bottom = 69
+color = Color(0.1, 0.09, 0.13, 0.95)
+
+[node name="StreetSignText" type="Label" parent="Signs"]
+offset_left = 404
+offset_top = 58
+offset_right = 604
+offset_bottom = 70
+theme_override_colors/font_color = Color(0.62, 0.58, 0.68, 1)
+theme_override_fonts/font = ExtResource("11")
+theme_override_font_sizes/font_size = 8
+text = "TALLOW ST. >"
+
 [node name="Interactables" type="Node2D" parent="."]
 
 [node name="MotelEntrance" type="Area2D" parent="Interactables"]
 position = Vector2(243, 74)
-script = ExtResource("12")
+script = ExtResource("13")
 prompt = "Enter"
 dialogue_id = ""
 size = Vector2(22, 8)
 
 [node name="RoomSix" type="Area2D" parent="Interactables"]
 position = Vector2(209, 74)
-script = ExtResource("12")
+script = ExtResource("13")
 prompt = "Examine"
 dialogue_id = "city_motel_door"
 size = Vector2(14, 8)
 
 [node name="Poster" type="Area2D" parent="Interactables"]
 position = Vector2(84, 74)
-script = ExtResource("12")
+script = ExtResource("13")
 prompt = "Examine"
 dialogue_id = "city_poster"
 size = Vector2(20, 8)
 
 [node name="Curfew" type="Area2D" parent="Interactables"]
 position = Vector2(113, 74)
-script = ExtResource("12")
+script = ExtResource("13")
 prompt = "Read"
 dialogue_id = "city_curfew"
 size = Vector2(24, 8)
 
 [node name="Billboard" type="Area2D" parent="Interactables"]
 position = Vector2(40, 74)
-script = ExtResource("12")
+script = ExtResource("13")
 prompt = "Look up"
 dialogue_id = "city_billboard"
 size = Vector2(24, 8)
 
 [node name="Clock" type="Area2D" parent="Interactables"]
 position = Vector2(415, 74)
-script = ExtResource("12")
+script = ExtResource("13")
 prompt = "Look up"
 dialogue_id = "city_clock"
 size = Vector2(20, 8)
 
 [node name="Columns" type="Area2D" parent="Interactables"]
 position = Vector2(362, 74)
-script = ExtResource("12")
+script = ExtResource("13")
 prompt = "Examine"
 dialogue_id = "city_columns"
 size = Vector2(30, 8)
 
 [node name="Car" type="Area2D" parent="Interactables"]
 position = Vector2(214, 128)
-script = ExtResource("12")
+script = ExtResource("13")
 prompt = "Examine"
 dialogue_id = "city_car"
 size = Vector2(44, 6)
@@ -196,7 +230,7 @@ color = Color(0.7, 0.55, 0.95, 1)
 energy = 0.9
 texture = SubResource("light_tex")
 texture_scale = 2.0
-script = ExtResource("13")
+script = ExtResource("14")
 steady = 0.8
 
 [node name="LampLight2" type="PointLight2D" parent="."]
@@ -205,7 +239,7 @@ color = Color(0.7, 0.55, 0.95, 1)
 energy = 0.8
 texture = SubResource("light_tex")
 texture_scale = 2.0
-script = ExtResource("13")
+script = ExtResource("14")
 steady = 0.4
 
 [node name="OfficeLight" type="PointLight2D" parent="."]
@@ -221,7 +255,7 @@ color = Color(1, 0.3, 0.35, 1)
 energy = 0.8
 texture = SubResource("light_tex")
 texture_scale = 1.8
-script = ExtResource("13")
+script = ExtResource("14")
 steady = 0.7
 
 [node name="BillboardGlow" type="PointLight2D" parent="."]
@@ -231,18 +265,18 @@ energy = 0.4
 texture = SubResource("light_tex")
 texture_scale = 1.4
 
-[node name="Derrick" parent="World" instance=ExtResource("14")]
+[node name="Derrick" parent="World" instance=ExtResource("15")]
 position = Vector2(243, 90)
 
 [node name="Bounds" type="StaticBody2D" parent="."]
-script = ExtResource("15")
+script = ExtResource("16")
 walk_rect = Rect2(6, 76, 468, 96)
 
 [node name="Gloom" type="CanvasModulate" parent="."]
 color = Color(0.34, 0.33, 0.44, 1)
 
 [node name="Ambience" type="AudioStreamPlayer" parent="."]
-script = ExtResource("16")
+script = ExtResource("17")
 wind = 0.2
 drone = 0.45
 drone_hz = 49.0

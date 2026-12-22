@@ -1,0 +1,60 @@
+{
+	"id": "bar_patrons",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"needs": {
+						"intel": "h_descriptions"
+					},
+					"next": "again"
+				}
+			],
+			"next": "l0"
+		},
+		"l0": {
+			"speaker": "Regular",
+			"text": "Tall. I was as near to him as I am to you.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Other Regular",
+			"text": "You were drunk. He's my height, and he had a cough.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Regular",
+			"text": "Harlequin. With a cough.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Other Regular",
+			"text": "I know what I heard.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "Two witnesses, two presidents. Usually that means one of them's lying.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Derrick",
+			"text": "I'm good at spotting it. Neither of them is.",
+			"effects": {
+				"learn": [
+					"h_descriptions"
+				]
+			}
+		},
+		"again": {
+			"speaker": "Regular",
+			"text": "He had gloves on. I'll give you the gloves.",
+			"next": "again_1"
+		},
+		"again_1": {
+			"speaker": "Other Regular",
+			"text": "There were no gloves."
+		}
+	}
+}

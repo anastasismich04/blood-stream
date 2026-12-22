@@ -1,0 +1,83 @@
+{
+	"id": "tallow_pim",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"pim_met": true
+					},
+					"next": "again"
+				}
+			],
+			"next": "l0"
+		},
+		"l0": {
+			"speaker": "Pim",
+			"text": "Mind the wet bit, sir.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "You're...",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Pim",
+			"text": "Breathing? Yes, sir. Licensed. It's on the tag.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Pim",
+			"text": "Halloran's vouch for me. Six nights a week, and home before they lock up for the day.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "And you don't mind.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Pim",
+			"text": "They've never been late with my pay, sir. Where I'm from that's a miracle.",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Derrick",
+			"text": "The contract said the City doesn't admit the living. Somebody ought to tell the living.",
+			"next": "l0_7"
+		},
+		"l0_7": {
+			"speaker": "Pim",
+			"text": "Cold tonight, sir.",
+			"next": "l0_8"
+		},
+		"l0_8": {
+			"speaker": "Pim",
+			"text": "You want to watch that. Your breath. It shows.",
+			"next": "l0_9"
+		},
+		"l0_9": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_10"
+		},
+		"l0_10": {
+			"speaker": "Derrick",
+			"text": "She's already gone back to sweeping.",
+			"effects": {
+				"learn": [
+					"c_daystaff"
+				]
+			},
+			"set_flags": {
+				"pim_met": true
+			}
+		},
+		"again": {
+			"speaker": "Pim",
+			"text": "Through the nose, sir. Slowly. You get used to it."
+		}
+	}
+}

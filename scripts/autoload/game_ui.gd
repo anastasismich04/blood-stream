@@ -1,6 +1,6 @@
 extends CanvasLayer
 ## Screen-space UI that lives across scenes: dialogue box, toasts and the
-## overlay stack (inventory, documents, pause). Routes keyboard input to
+## overlay stack (inventory, documents, desk, pause). Routes keyboard input to
 ## whichever of these is on top, and opens Inventory / Pause during play.
 
 signal document_closed(id: String)
@@ -10,6 +10,7 @@ var toast: Toast
 var inventory_screen: InventoryScreen
 var document_viewer: DocumentViewer
 var pause_menu: PauseMenu
+var prep_screen: PrepScreen
 
 var _stack: Array[Overlay] = []
 var _mode_before: int = GameState.Mode.EXPLORE
@@ -24,13 +25,18 @@ func _ready() -> void:
 	add_child(toast)
 	inventory_screen = InventoryScreen.new()
 	add_child(inventory_screen)
+	prep_screen = PrepScreen.new()
+	add_child(prep_screen)
 	document_viewer = DocumentViewer.new()
 	add_child(document_viewer)
 	pause_menu = PauseMenu.new()
 	add_child(pause_menu)
 
 	inventory_screen.read_requested.connect(func(id): open_document(id))
+	prep_screen.read_requested.connect(func(id): open_document(id))
+	prep_screen.look_requested.connect(func(id): DialogueManager.start(id))
 	pause_menu.quit_requested.connect(_save_and_quit)
+	Investigation.learned.connect(func(id): show_toast("Noted: %s" % Investigation.note(id).get("title", id)))
 
 
 func is_overlay_open() -> bool:
@@ -47,6 +53,11 @@ func open_document(id: String) -> void:
 
 func open_inventory() -> void:
 	_push(inventory_screen)
+
+
+## The desk: contract, notes, map, documents.
+func open_prep() -> void:
+	_push(prep_screen)
 
 
 func open_pause() -> void:

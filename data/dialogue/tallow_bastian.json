@@ -1,0 +1,10 @@
+{
+	"id": "tallow_bastian",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Bastian",
+			"text": "It's a pleasant evening. I've nothing to add to that."
+		}
+	}
+}

@@ -1,0 +1,74 @@
+{
+	"id": "tallow_ilse",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"stole_paper": true,
+						"ilse_met": false
+					},
+					"next": "thief"
+				},
+				{
+					"requires": {
+						"ilse_met": true
+					},
+					"next": "again"
+				}
+			],
+			"next": "l0"
+		},
+		"l0": {
+			"speaker": "Ilse",
+			"text": "Sit, if you like. The bench is public. He saw to that.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Who did?",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Ilse",
+			"text": "The President, dear. There used to be a fence.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Ilse",
+			"text": "There used to be a great many things. I was here for them. You keep your fence down, I say, and your voice too.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "You've met him, then.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Ilse",
+			"text": "One doesn't meet the weather. But it's been a very good thirty years of it.",
+			"effects": {
+				"learn": [
+					"h_loved"
+				]
+			},
+			"set_flags": {
+				"ilse_met": true
+			}
+		},
+		"thief": {
+			"speaker": "Ilse",
+			"text": "I saw that, dear. Two marks. It isn't the money, is it?",
+			"next": "thief_1"
+		},
+		"thief_1": {
+			"speaker": "Ilse",
+			"text": "No. I don't think I'll chat tonight."
+		},
+		"again": {
+			"speaker": "Ilse",
+			"text": "Still here, dear? So am I. It's the main thing about me."
+		}
+	}
+}

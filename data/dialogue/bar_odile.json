@@ -1,0 +1,522 @@
+{
+	"id": "bar_odile",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"odile_closed": true
+					},
+					"next": "shut"
+				},
+				{
+					"requires": {
+						"lead_rook": true
+					},
+					"next": "after"
+				},
+				{
+					"requires": {
+						"had_drink": false
+					},
+					"next": "dry"
+				},
+				{
+					"requires": {
+						"odile_met": true
+					},
+					"next": "hub"
+				}
+			],
+			"next": "first"
+		},
+		"dry": {
+			"speaker": "Odile",
+			"text": "You haven't ordered. It's rude to sit dry. Go and see Tomas."
+		},
+		"first": {
+			"speaker": "Odile",
+			"text": "Sit down, you're in my light.",
+			"next": "first_1"
+		},
+		"first_1": {
+			"speaker": "Derrick",
+			"text": "She's writing. Everything I say, the moment I say it.",
+			"next": "first_2"
+		},
+		"first_2": {
+			"speaker": "Derrick",
+			"text": "So. Nothing I'd mind having read back to me.",
+			"next": "first_3"
+		},
+		"first_3": {
+			"speaker": "Odile",
+			"text": "Name?",
+			"choices": [
+				{
+					"text": "Lucien Marrow. I import wine.",
+					"next": "n_wine",
+					"effects": {
+						"trust": {
+							"odile": 1
+						}
+					},
+					"set_flags": {
+						"cover_wine": true
+					}
+				},
+				{
+					"text": "Names are for invoices.",
+					"next": "n_joke"
+				},
+				{
+					"text": "Nobody. Just passing through.",
+					"next": "n_pass",
+					"effects": {
+						"suspicion": {
+							"odile": 1
+						}
+					}
+				}
+			],
+			"set_flags": {
+				"odile_met": true
+			}
+		},
+		"n_wine": {
+			"speaker": "Odile",
+			"text": "Marrow. Wine. You're either brave or badly advised. Go on.",
+			"next": "why"
+		},
+		"n_joke": {
+			"speaker": "Odile",
+			"text": "\"Names are for invoices.\" That's rather good. I'll keep that one.",
+			"next": "why"
+		},
+		"n_pass": {
+			"speaker": "Odile",
+			"text": "There is one road, and it stops here. Nobody passes through.",
+			"next": "why"
+		},
+		"why": {
+			"speaker": "Odile",
+			"text": "And what brings you to the Bell?",
+			"choices": [
+				{
+					"text": "Thirst. I hear the wine is a crime.",
+					"next": "w_joke",
+					"effects": {
+						"trust": {
+							"odile": 1
+						}
+					}
+				},
+				{
+					"text": "I like meeting people.",
+					"next": "w_people"
+				},
+				{
+					"text": "I want to hear about your President.",
+					"next": "w_pres",
+					"effects": {
+						"suspicion": {
+							"odile": 1
+						}
+					}
+				}
+			]
+		},
+		"w_joke": {
+			"speaker": "Odile",
+			"text": "It is. There have been calls for an inquiry.",
+			"next": "hub"
+		},
+		"w_people": {
+			"speaker": "Odile",
+			"text": "No, you don't. But you do it well.",
+			"next": "hub"
+		},
+		"w_pres": {
+			"speaker": "Odile",
+			"text": "Do you.",
+			"next": "w_pres_1"
+		},
+		"w_pres_1": {
+			"speaker": "Odile",
+			"text": "That's the first thing you've said tonight that you meant.",
+			"next": "check"
+		},
+		"check": {
+			"branches": [
+				{
+					"needs": {
+						"suspicion": {
+							"odile": 2
+						}
+					},
+					"next": "close"
+				}
+			],
+			"next": "hub"
+		},
+		"hub": {
+			"speaker": "Odile",
+			"text": "Well? I've plenty of page left.",
+			"choices": [
+				{
+					"text": "What are you writing?",
+					"next": "writing",
+					"requires": {
+						"asked_writing": false
+					},
+					"set_flags": {
+						"asked_writing": true
+					},
+					"effects": {
+						"trust": {
+							"odile": 1
+						}
+					}
+				},
+				{
+					"text": "So who actually runs things here?",
+					"next": "runs",
+					"requires": {
+						"asked_writing": true
+					},
+					"needs": {
+						"no_intel": "c_government"
+					}
+				},
+				{
+					"text": "Say a merchant needed a signature.",
+					"next": "service",
+					"needs": {
+						"intel": "c_government"
+					}
+				},
+				{
+					"text": "And the President? What's he like?",
+					"next": "pres",
+					"requires": {
+						"asked_writing": true,
+						"asked_pres": false
+					},
+					"set_flags": {
+						"asked_pres": true
+					},
+					"effects": {
+						"suspicion": {
+							"odile": 1
+						}
+					}
+				},
+				{
+					"text": "I'll leave you to it.",
+					"next": ""
+				}
+			]
+		},
+		"writing": {
+			"speaker": "Odile",
+			"text": "Minutes. What was said, by whom, in what order. I did it for the Assembly for thirty years.",
+			"next": "writing_1"
+		},
+		"writing_1": {
+			"speaker": "Odile",
+			"text": "They've stopped. I haven't.",
+			"next": "hub",
+			"effects": {
+				"learn": [
+					"p_odile"
+				]
+			}
+		},
+		"runs": {
+			"speaker": "Odile",
+			"text": "The Assembly argues. The Registry files whatever they argued about.",
+			"next": "runs_1"
+		},
+		"runs_1": {
+			"speaker": "Odile",
+			"text": "And the Appointments Office decides who gets through the one door that matters. Secretary Pell sits in front of it.",
+			"next": "runs_2"
+		},
+		"runs_2": {
+			"speaker": "Derrick",
+			"text": "And behind it?",
+			"next": "runs_3"
+		},
+		"runs_3": {
+			"speaker": "Odile",
+			"text": "A chair.",
+			"next": "hub",
+			"effects": {
+				"learn": [
+					"c_government",
+					"p_pell"
+				]
+			}
+		},
+		"pres": {
+			"branches": [
+				{
+					"needs": {
+						"suspicion": {
+							"odile": 2
+						}
+					},
+					"next": "close"
+				}
+			],
+			"next": "pres_ok"
+		},
+		"pres_ok": {
+			"speaker": "Odile",
+			"text": "The people who like him say he's fair. The people who don't, say it more quietly.",
+			"next": "pres_ok_1"
+		},
+		"pres_ok_1": {
+			"speaker": "Odile",
+			"text": "That's twice as much as I'd say to a man I knew.",
+			"next": "hub"
+		},
+		"service": {
+			"speaker": "Odile",
+			"text": "Ah. Now, that isn't conversation. That's a service.",
+			"next": "service_1"
+		},
+		"service_1": {
+			"speaker": "Odile",
+			"text": "I know a man inside. He's small, he's thirsty, and he's behind on everything.",
+			"next": "service_2"
+		},
+		"service_2": {
+			"speaker": "Odile",
+			"text": "What's he worth to you?",
+			"choices": [
+				{
+					"text": "Name a price. There it is.",
+					"next": "pay",
+					"cost": 25
+				},
+				{
+					"text": "I've brought your notebook.",
+					"next": "book",
+					"needs": {
+						"item": "odile_notebook"
+					}
+				},
+				{
+					"text": "Would you take a favour instead?",
+					"next": "favour",
+					"requires": {
+						"odile_favour": false
+					}
+				},
+				{
+					"text": "Pell can't even spell your name.",
+					"next": "pell",
+					"needs": {
+						"item": "odile_letter"
+					}
+				},
+				{
+					"text": "Let me think about it.",
+					"next": ""
+				}
+			]
+		},
+		"pay": {
+			"speaker": "Odile",
+			"text": "Twenty-five. Thank you. I do like a man who doesn't haggle over the truth.",
+			"next": "lead",
+			"set_flags": {
+				"odile_paid": true
+			}
+		},
+		"favour": {
+			"speaker": "Odile",
+			"text": "Tomas is keeping a notebook of mine behind the bar, against my tab.",
+			"next": "favour_1"
+		},
+		"favour_1": {
+			"speaker": "Odile",
+			"text": "Bring it to me and we'll call ourselves friends. For the evening.",
+			"set_flags": {
+				"odile_favour": true
+			}
+		},
+		"book": {
+			"speaker": "Odile",
+			"text": "Oh, well done. Did you read it?",
+			"choices": [
+				{
+					"text": "No.",
+					"next": "b_no"
+				},
+				{
+					"text": "Yes. It's all squiggles.",
+					"next": "b_yes",
+					"effects": {
+						"trust": {
+							"odile": 1
+						}
+					}
+				}
+			],
+			"effects": {
+				"take": [
+					"odile_notebook"
+				],
+				"trust": {
+					"odile": 2
+				}
+			}
+		},
+		"b_no": {
+			"speaker": "Odile",
+			"text": "You did. Everybody does. You lied very nicely, though.",
+			"next": "gift"
+		},
+		"b_yes": {
+			"speaker": "Odile",
+			"text": "It's shorthand. And thank you. Nobody ever says yes.",
+			"next": "gift"
+		},
+		"gift": {
+			"speaker": "Odile",
+			"text": "You may have one for nothing, then.",
+			"next": "gift_1"
+		},
+		"gift_1": {
+			"speaker": "Odile",
+			"text": "Thirty years, and I never once wrote down that he came in. The doors were opened, and he was in the chair.",
+			"next": "gift_2"
+		},
+		"gift_2": {
+			"speaker": "Odile",
+			"text": "I used to leave a blank line for it.",
+			"next": "lead_or_not",
+			"effects": {
+				"learn": [
+					"h_chair"
+				]
+			}
+		},
+		"lead_or_not": {
+			"branches": [
+				{
+					"requires": {
+						"lead_rook": true
+					},
+					"next": "friends"
+				}
+			],
+			"next": "lead"
+		},
+		"friends": {
+			"speaker": "Odile",
+			"text": "There. Now I've overpaid. Good night."
+		},
+		"pell": {
+			"speaker": "Odile",
+			"text": "......",
+			"next": "pell_1"
+		},
+		"pell_1": {
+			"speaker": "Odile",
+			"text": "You've been in my coat.",
+			"next": "pell_2"
+		},
+		"pell_2": {
+			"speaker": "Odile",
+			"text": "Craine. With an I. After thirty years.",
+			"next": "pell_3"
+		},
+		"pell_3": {
+			"speaker": "Odile",
+			"text": "I ought to have you thrown out. I'd rather have him embarrassed.",
+			"next": "lead",
+			"effects": {
+				"suspicion": {
+					"odile": 1
+				}
+			},
+			"set_flags": {
+				"odile_letter_used": true
+			}
+		},
+		"lead": {
+			"speaker": "Odile",
+			"text": "Ansel Rook. Under-clerk, Appointments Office. He carries the diary from one desk to the next.",
+			"next": "lead_1"
+		},
+		"lead_1": {
+			"speaker": "Odile",
+			"text": "He buys wine he can't afford and drinks it where his wife won't see. Last hour of the night, side door, the building with the columns.",
+			"next": "lead_2"
+		},
+		"lead_2": {
+			"speaker": "Odile",
+			"text": "He doesn't know anything. He knows who does.",
+			"next": "lead_3"
+		},
+		"lead_3": {
+			"speaker": "Derrick",
+			"text": "The building with the columns. I parked opposite it.",
+			"next": "lead_4"
+		},
+		"lead_4": {
+			"speaker": "Derrick",
+			"text": "I finish my drink and thank her for the conversation. She writes that down, too.",
+			"effects": {
+				"learn": [
+					"p_rook"
+				]
+			},
+			"set_flags": {
+				"lead_rook": true
+			}
+		},
+		"after": {
+			"speaker": "Odile",
+			"text": "We're in recess.",
+			"choices": [
+				{
+					"text": "I've brought your notebook.",
+					"next": "book",
+					"needs": {
+						"item": "odile_notebook"
+					}
+				},
+				{
+					"text": "Good night.",
+					"next": ""
+				}
+			]
+		},
+		"close": {
+			"speaker": "Odile",
+			"text": "I think that's all for tonight.",
+			"next": "close_1"
+		},
+		"close_1": {
+			"speaker": "Derrick",
+			"text": "She puts the pencil down. I've lost fistfights that felt better.",
+			"next": "close_2"
+		},
+		"close_2": {
+			"speaker": "Derrick",
+			"text": "Pushed too hard. All right. When one door shuts, there's usually a barman.",
+			"set_flags": {
+				"odile_closed": true
+			}
+		},
+		"shut": {
+			"speaker": "Odile",
+			"text": "The pencil's down. That means we're finished."
+		}
+	}
+}

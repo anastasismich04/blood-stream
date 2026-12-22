@@ -1,0 +1,302 @@
+{
+	"id": "bar_tomas",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"had_drink": true
+					},
+					"next": "hub"
+				}
+			],
+			"next": "order"
+		},
+		"order": {
+			"speaker": "Tomas",
+			"text": "Evening. Haven't seen you before. What'll it be?",
+			"choices": [
+				{
+					"text": "Red wine. The real kind.",
+					"next": "wine",
+					"cost": 5,
+					"set_flags": {
+						"had_drink": true
+					}
+				},
+				{
+					"text": "Whatever they're having.",
+					"next": "same",
+					"cost": 3,
+					"set_flags": {
+						"had_drink": true
+					}
+				},
+				{
+					"text": "Just water.",
+					"next": "water",
+					"set_flags": {
+						"had_drink": true
+					},
+					"effects": {
+						"suspicion": {
+							"tomas": 1
+						}
+					}
+				},
+				{
+					"text": "Give me a minute.",
+					"next": ""
+				}
+			]
+		},
+		"wine": {
+			"speaker": "Tomas",
+			"text": "The real kind. Listen to him.",
+			"next": "wine_1"
+		},
+		"wine_1": {
+			"speaker": "Tomas",
+			"text": "Last crate but one. After that it's cup or go thirsty.",
+			"next": "wine_2"
+		},
+		"wine_2": {
+			"speaker": "Derrick",
+			"text": "It's dreadful. It's the best thing that's happened to me all week.",
+			"next": "hub"
+		},
+		"same": {
+			"speaker": "Derrick",
+			"text": "He slides over something dark. The glass is warm.",
+			"next": "same_1"
+		},
+		"same_1": {
+			"speaker": "Derrick",
+			"text": "I hold it. In my experience, holding it is most of drinking.",
+			"next": "hub"
+		},
+		"water": {
+			"speaker": "Tomas",
+			"text": "Water.",
+			"next": "water_1"
+		},
+		"water_1": {
+			"speaker": "Tomas",
+			"text": "For you, or for a plant?",
+			"next": "water_2"
+		},
+		"water_2": {
+			"speaker": "Derrick",
+			"text": "He brings it with a spoon, like medicine. He'll remember that.",
+			"next": "hub"
+		},
+		"hub": {
+			"speaker": "Tomas",
+			"text": "What else?",
+			"choices": [
+				{
+					"text": "Who's the lady writing it all down?",
+					"next": "who",
+					"requires": {
+						"asked_who": false
+					},
+					"set_flags": {
+						"asked_who": true
+					}
+				},
+				{
+					"text": "Quiet night?",
+					"next": "quiet",
+					"requires": {
+						"asked_quiet": false
+					},
+					"set_flags": {
+						"asked_quiet": true
+					}
+				},
+				{
+					"text": "I've come for Odile's notebook.",
+					"next": "book",
+					"requires": {
+						"odile_favour": true,
+						"notebook_got": false
+					}
+				},
+				{
+					"text": "Anyone else here worth knowing?",
+					"next": "rook",
+					"requires": {
+						"odile_closed": true,
+						"lead_rook": false
+					}
+				},
+				{
+					"text": "That's all.",
+					"next": ""
+				}
+			]
+		},
+		"who": {
+			"speaker": "Tomas",
+			"text": "Odile Crane. Kept the minutes at the Assembly. Thirty years, every word anybody said in there.",
+			"next": "who_1"
+		},
+		"who_1": {
+			"speaker": "Tomas",
+			"text": "Now she keeps them here. Don't say anything you'd mind hearing again.",
+			"next": "hub",
+			"effects": {
+				"learn": [
+					"p_odile"
+				]
+			}
+		},
+		"quiet": {
+			"speaker": "Tomas",
+			"text": "It's the Bell. No toasts, no speeches, no politics before midnight.",
+			"next": "quiet_1"
+		},
+		"quiet_1": {
+			"speaker": "Tomas",
+			"text": "And after midnight nobody's brave enough.",
+			"next": "quiet_2"
+		},
+		"quiet_2": {
+			"speaker": "Tomas",
+			"text": "There's three stools I've stopped wiping down. You didn't hear that as a complaint.",
+			"next": "hub"
+		},
+		"book": {
+			"speaker": "Tomas",
+			"text": "She sent you, did she. It's security, that book. She owes me twenty marks.",
+			"choices": [
+				{
+					"text": "Pay her tab.",
+					"next": "paid",
+					"cost": 20
+				},
+				{
+					"text": "What if I could get you wine?",
+					"next": "deal",
+					"requires": {
+						"cover_wine": true
+					}
+				},
+				{
+					"text": "Put it on my tab.",
+					"next": "tab"
+				},
+				{
+					"text": "Another time.",
+					"next": "hub"
+				}
+			]
+		},
+		"tab": {
+			"speaker": "Tomas",
+			"text": "You haven't got a tab. You've got a face I've known ten minutes.",
+			"next": "book"
+		},
+		"paid": {
+			"speaker": "Tomas",
+			"text": "Twenty. There's the book. Tell her she's a menace.",
+			"next": "paid_1"
+		},
+		"paid_1": {
+			"speaker": "Derrick",
+			"text": "I've bought worse books for more.",
+			"next": "hub",
+			"effects": {
+				"give": [
+					"odile_notebook"
+				]
+			},
+			"set_flags": {
+				"notebook_got": true
+			}
+		},
+		"deal": {
+			"branches": [
+				{
+					"needs": {
+						"calm": {
+							"tomas": 1
+						}
+					},
+					"next": "deal_yes"
+				}
+			],
+			"next": "deal_no"
+		},
+		"deal_no": {
+			"speaker": "Tomas",
+			"text": "You. A wine man.",
+			"next": "deal_no_1"
+		},
+		"deal_no_1": {
+			"speaker": "Tomas",
+			"text": "Who came into my bar and ordered water.",
+			"next": "deal_no_2"
+		},
+		"deal_no_2": {
+			"speaker": "Derrick",
+			"text": "Fair.",
+			"next": "book"
+		},
+		"deal_yes": {
+			"speaker": "Tomas",
+			"text": "Could you, now.",
+			"next": "deal_yes_1"
+		},
+		"deal_yes_1": {
+			"speaker": "Derrick",
+			"text": "Two crates of red. End of the month. On my good name.",
+			"next": "deal_yes_2"
+		},
+		"deal_yes_2": {
+			"speaker": "Tomas",
+			"text": "I'll hold you to that. Here. Take the book.",
+			"next": "deal_yes_3"
+		},
+		"deal_yes_3": {
+			"speaker": "Derrick",
+			"text": "It isn't my good name, so that's all right.",
+			"next": "hub",
+			"effects": {
+				"give": [
+					"odile_notebook"
+				],
+				"trust": {
+					"tomas": 1
+				}
+			},
+			"set_flags": {
+				"notebook_got": true,
+				"owes_tomas_wine": true
+			}
+		},
+		"rook": {
+			"speaker": "Tomas",
+			"text": "Worth knowing? No. Worth finding, yes. Ansel Rook. Clerk, across from the motel somewhere.",
+			"next": "rook_1"
+		},
+		"rook_1": {
+			"speaker": "Tomas",
+			"text": "Eleven bottles he owes me for. If you see him, tell him I can count.",
+			"next": "rook_2"
+		},
+		"rook_2": {
+			"speaker": "Derrick",
+			"text": "A clerk with a thirst and a debt. Thin. But I've started with thinner.",
+			"effects": {
+				"learn": [
+					"p_rook_name"
+				]
+			},
+			"set_flags": {
+				"lead_rook": true
+			}
+		}
+	}
+}

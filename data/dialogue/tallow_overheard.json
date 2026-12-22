@@ -1,0 +1,64 @@
+{
+	"id": "tallow_overheard",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Maret",
+			"text": "They took old Dorsey's name off the door this evening.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Bastian",
+			"text": "People move.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Maret",
+			"text": "He was four hundred years old, Bastian. He didn't move. He didn't even like the stairs.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Bastian",
+			"text": "It's been registered. If it's registered, it's in hand.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Maret",
+			"text": "That's three on our stair. What does your office say?",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Bastian",
+			"text": "My office says not to speculate.",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Maret",
+			"text": "And what does he say?",
+			"next": "l0_7"
+		},
+		"l0_7": {
+			"speaker": "Bastian",
+			"text": "Don't. Not under a lamp.",
+			"next": "l0_8"
+		},
+		"l0_8": {
+			"speaker": "Derrick",
+			"text": "Immortals, worried about dying. There's a joke in there somewhere.",
+			"next": "l0_9"
+		},
+		"l0_9": {
+			"speaker": "Derrick",
+			"text": "I'll look for it when I've been paid.",
+			"effects": {
+				"learn": [
+					"h_feared",
+					"c_ribbons"
+				]
+			},
+			"set_flags": {
+				"overheard_stair": true
+			}
+		}
+	}
+}

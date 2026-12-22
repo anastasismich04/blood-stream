@@ -1,0 +1,33 @@
+{
+	"id": "motel_after_lead",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "One name. This morning I had none.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "A clerk who drinks. There's always a clerk who drinks. I could kiss every one of them.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "Everybody out there has an opinion about Harlequin. Nobody's offered me a description.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "Tomorrow night, then. Rook, the building with the columns, and a very generous wine merchant.",
+			"set_flags": {
+				"night_one_done": true
+			}
+		}
+	}
+}

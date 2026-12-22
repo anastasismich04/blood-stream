@@ -12,4 +12,6 @@ const STREET := "res://scenes/locations/street/street.tscn"
 ## Cinematic: the drive to the City.
 const JOURNEY := "res://scenes/cinematics/journey.tscn"
 const CITY_MOTEL := "res://scenes/locations/city_motel/city_motel.tscn"
+const TALLOW_STREET := "res://scenes/locations/tallow_street/tallow_street.tscn"
+const BAR := "res://scenes/locations/bar/bar.tscn"
 const MOTEL_ROOM := "res://scenes/locations/motel_room/motel_room.tscn"

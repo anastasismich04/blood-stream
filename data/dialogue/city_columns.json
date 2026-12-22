@@ -1,13 +1,33 @@
 {
 	"id": "city_columns",
-	"start": "l0",
+	"start": "r",
 	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"lead_rook": true
+					},
+					"next": "lead"
+				}
+			],
+			"next": "l0"
+		},
+		"lead": {
+			"speaker": "Derrick",
+			"text": "There's a side door. No light under it.",
+			"next": "lead_1"
+		},
+		"lead_1": {
+			"speaker": "Derrick",
+			"text": "Rook's gone home, or he never stays long. Tomorrow night."
+		},
 		"l0": {
 			"speaker": "Derrick",
 			"text": "Columns, steps, no lights, no sign.",
-			"next": "l1"
+			"next": "l0_1"
 		},
-		"l1": {
+		"l0_1": {
 			"speaker": "Derrick",
 			"text": "Something official. The kind of building that has a lot of filing."
 		}

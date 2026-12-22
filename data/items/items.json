@@ -20,5 +20,26 @@
 		"equip": true,
 		"icon": "res://assets/ui/icons/golden_revolver.png",
 		"description": "Gold-plated, six rounds, older than Derrick. The one thing in the office he never tried to sell."
+	},
+	"newspaper": {
+		"name": "The Nightly Account",
+		"kind": "document",
+		"document": "newspaper",
+		"icon": "res://assets/ui/icons/newspaper.png",
+		"description": "Four pages of nothing happening, very carefully worded."
+	},
+	"odile_letter": {
+		"name": "Odile's Letter",
+		"kind": "document",
+		"document": "odile_letter",
+		"icon": "res://assets/ui/icons/letter.png",
+		"description": "A dismissal, folded small. Taken from a coat that isn't mine."
+	},
+	"odile_notebook": {
+		"name": "Odile's Notebook",
+		"kind": "document",
+		"document": "odile_notebook",
+		"icon": "res://assets/ui/icons/notebook.png",
+		"description": "Thirty years of shorthand habit. She wants it back."
 	}
 }

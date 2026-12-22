@@ -18,9 +18,12 @@ extends Node
 ##              # no text: jumps to the first branch whose flags match, else "next"
 ##   }
 ## }
+## Lines and choices may also carry "effects", choices and branches "needs"
+## (money, notes, trust...): see Investigation. A choice with "cost": 20 is
+## shown with its price, greyed out when he can't afford it, and paid on pick.
 
 signal dialogue_started(id: String)
-## choices: Array of { "text": String, "index": int } — only the visible ones.
+## choices: Array of { "text", "index", "enabled" }, only the visible ones.
 signal line_shown(speaker: String, text: String, choices: Array)
 signal dialogue_ended(id: String)
 
@@ -73,8 +76,11 @@ func choose(index: int) -> void:
 	if not is_active():
 		return
 	for c in get_visible_choices():
-		if c.index == index:
+		if c.index == index and c.enabled:
 			var choice: Dictionary = _current()["choices"][index]
+			if choice.has("cost"):
+				Investigation.pay(int(choice.cost))
+			Investigation.apply(choice.get("effects", {}))
 			_apply_flags(choice.get("set_flags", {}))
 			_enter(str(choice.get("next", "")))
 			return
@@ -85,8 +91,15 @@ func get_visible_choices() -> Array:
 	var out: Array = []
 	var choices: Array = _current().get("choices", [])
 	for i in choices.size():
-		if _requirements_met(choices[i].get("requires", {})):
-			out.append({ "text": str(choices[i].get("text", "")), "index": i })
+		var c: Dictionary = choices[i]
+		if not _allowed(c):
+			continue
+		var text := str(c.get("text", ""))
+		var enabled := true
+		if c.has("cost"):
+			text += " (%d %s)" % [int(c.cost), Investigation.CURRENCY]
+			enabled = Investigation.can_afford(int(c.cost))
+		out.append({ "text": text, "index": i, "enabled": enabled })
 	return out
 
 
@@ -109,12 +122,13 @@ func _enter(node_id: String) -> void:
 	var node: Dictionary = nodes[node_id]
 	if node.has("branches") and not node.has("text"):
 		for b in node.branches:
-			if _requirements_met(b.get("requires", {})):
+			if _allowed(b):
 				_enter(str(b.get("next", "")))
 				return
 		_enter(str(node.get("next", "")))
 		return
 	_apply_flags(node.get("set_flags", {}))
+	Investigation.apply(node.get("effects", {}))
 	line_shown.emit(str(node.get("speaker", "")), str(node.get("text", "")), get_visible_choices())
 
 
@@ -124,6 +138,10 @@ func _end() -> void:
 	_node_id = ""
 	GameState.mode = _mode_before
 	dialogue_ended.emit(id)
+
+
+func _allowed(entry: Dictionary) -> bool:
+	return _requirements_met(entry.get("requires", {})) and Investigation.meets(entry.get("needs", {}))
 
 
 func _requirements_met(req: Dictionary) -> bool:

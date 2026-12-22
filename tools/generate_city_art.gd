@@ -1,0 +1,415 @@
+extends "res://tools/pixel_art.gd"
+## Placeholder art for the first evening in the City: Tallow Street, the
+## Mute Bell (bar), the people in both, item icons and the desk's map.
+##
+## Run:  godot --headless --path . -s res://tools/generate_city_art.gd
+## Overwrites the PNGs it makes; keep the sizes when replacing them.
+
+const BG := "res://assets/backgrounds/"
+const PROPS := "res://assets/sprites/props/city/"
+const PEOPLE := "res://assets/sprites/characters/"
+const ICONS := "res://assets/ui/icons/"
+
+# residents are paler than Derrick, and a little grey
+const PALE := Color("b9aeb0")
+const PALE_D := Color("8d8288")
+
+
+func _init() -> void:
+	rng.seed = 23
+	_tallow_street()
+	_street_props()
+	_people()
+	_bar()
+	_bar_props()
+	_icons()
+	_map()
+	print("city art written")
+	quit()
+
+
+func _window(im: Image, x: int, y: int, w: int, h: int, glass: Color) -> void:
+	_r(im, x - 1, y - 1, w + 2, h + 2, Color("121016"))
+	_r(im, x, y, w, h, glass)
+	_r(im, x + w / 2, y, 1, h, Color("121016"))
+	_r(im, x - 2, y + h + 1, w + 4, 1, Color("38343c"))
+
+
+# --- Tallow Street (640x180) ----------------------------------------------
+
+func _tallow_street() -> void:
+	var w := 640
+	var im := _img(w, 180)
+	_grad(im, 0, 0, w, 70, Color("2a2830"), Color("121116"))
+	# towers behind the square, going up into the fog
+	var x := 380
+	while x < 540:
+		var bw := rng.randi_range(12, 26)
+		var col := Color("17161c").lerp(Color("201e26"), rng.randf())
+		_r(im, x, 0, bw, 70, col)
+		for wy in range(4, 50, 7):
+			for wx in range(x + 3, x + bw - 2, 5):
+				_r(im, wx, wy, 1, 4, Color("6a5a34") if rng.randf() < 0.14 else Color("0c0b10"))
+		x += bw
+	for y in 40:
+		var a := pow(1.0 - y / 40.0, 1.4) * 0.8
+		for xx in range(380, 540):
+			im.set_pixel(xx, y, im.get_pixel(xx, y).lerp(Color("3a3842"), a))
+
+	# provisions: bottles in a cold case, very clean
+	_bricks(im, 0, 0, 150, 70, Color("2a2527"), Color("1e1a1c"))
+	_r(im, 24, 14, 122, 12, Color("1a2420"))
+	_r(im, 24, 25, 122, 1, Color("5a5040"))
+	_window(im, 28, 30, 74, 28, Color("2c3834"))
+	for shelf in 2:
+		_r(im, 29, 42 + shelf * 14, 72, 1, Color("6a746c"))
+		for b in range(32, 98, 6):
+			_r(im, b, 35 + shelf * 14, 3, 7, Color("5a1418") if rng.randf() < 0.8 else Color("2a3a34"))
+			_p(im, b + 1, 34 + shelf * 14, Color("b0a890"))
+	_r(im, 108, 32, 18, 38, Color("14100f"))
+	_r(im, 109, 33, 16, 37, Color("243430"))
+	_r(im, 111, 36, 12, 16, Color("4a5a50"))
+
+	# the tailor: three headless forms, one very small
+	_r(im, 150, 0, 100, 70, Color("211f26"))
+	_r(im, 150, 0, 2, 70, Color("18161b"))
+	_r(im, 160, 14, 80, 12, Color("2c2430"))
+	_window(im, 162, 30, 52, 32, Color("30283a"))
+	for form in [[170, 34, 26], [184, 34, 26], [202, 46, 14]]:
+		_blob(im, form[0], form[1] + 6, 4, 5, Color("8a7c74"))
+		_r(im, form[0] - 3, form[1] + 9, 7, form[2] - 12, Color("18141c"))
+		_r(im, form[0], form[1] + 10, 1, form[2] - 8, Color("6a5e58"))
+	_r(im, 222, 32, 18, 38, Color("131118"))
+	_r(im, 223, 33, 16, 37, Color("3a2c40"))
+
+	# apartments: three stoops, white ribbons on the doors
+	_bricks(im, 250, 0, 140, 70, Color("302628"), Color("221a1c"))
+	for wx in range(260, 384, 18):
+		_window(im, wx, 6, 8, 14, Color("5a4a2c") if rng.randf() < 0.3 else Color("121118"))
+	for i in 3:
+		var dx := 264 + i * 44
+		_r(im, dx - 2, 32, 22, 38, Color("161214"))
+		_r(im, dx, 34, 18, 34, Color("33262c"))
+		_r(im, dx + 2, 36, 14, 10, Color("221a20"))
+		_r(im, dx - 4, 67, 26, 3, Color("48444a"))
+		_p(im, dx + 15, 52, Color("8a7a4e"))
+		if i > 0:
+			_r(im, dx + 6, 48, 6, 2, Color("d8d4cc"))   # ribbon
+			_line(im, Vector2(dx + 8, 50), Vector2(dx + 6, 57), Color("c0bcb4"))
+			_line(im, Vector2(dx + 9, 50), Vector2(dx + 11, 57), Color("c0bcb4"))
+
+	# the square: railings, a statue with no face, a board of notices
+	_r(im, 390, 62, 134, 8, Color("1a191e"))
+	for rx in range(392, 524, 5):
+		_r(im, rx, 50, 1, 14, Color("0f0e13"))
+	_r(im, 390, 52, 134, 1, Color("0f0e13"))
+	_r(im, 446, 48, 26, 22, Color("3c3a42"))
+	_r(im, 444, 46, 30, 3, Color("4a4852"))
+	_r(im, 453, 20, 12, 27, Color("55535e"))
+	_r(im, 451, 26, 3, 14, Color("4a4852"))
+	_line(im, Vector2(465, 26), Vector2(471, 14), Color("55535e"), 3)
+	_blob(im, 459, 14, 4, 5, Color("6a6874"))   # smooth where a face would be
+	_r(im, 400, 36, 32, 22, Color("2a1e18"))
+	_r(im, 402, 38, 28, 18, Color("4a3828"))
+	for n in [[404, 40, 9, 12], [415, 39, 7, 8], [423, 41, 6, 11], [415, 49, 7, 6]]:
+		_r(im, n[0], n[1], n[2], n[3], Color("b8b4a8"))
+		for l in range(n[1] + 2, n[1] + n[3] - 1, 2):
+			_r(im, n[0] + 1, l, n[2] - 3, 1, Color("6a665c"))
+	_r(im, 402, 58, 2, 12, Color("2a1e18"))
+	_r(im, 428, 58, 2, 12, Color("2a1e18"))
+
+	# the old bell foundry, now a bar
+	_bricks(im, 524, 0, 116, 70, Color("26302c"), Color("1a221f"))
+	for i in 12:
+		_r(im, 524 + i, i, 1, 1, Color("3a4a44"))
+	_r(im, 536, 8, 92, 14, Color("16201c"))
+	_window(im, 536, 32, 24, 22, Color("3e5a44"))
+	_window(im, 606, 32, 24, 22, Color("3e5a44"))
+	_blob(im, 548, 48, 4, 5, Color("22342a"))
+	_blob(im, 618, 49, 5, 5, Color("22342a"))
+	for i in 20:   # arched door
+		var half := int(12.0 * sqrt(1.0 - pow(maxf(0.0, 12.0 - i) / 12.0, 2)))
+		_r(im, 583 - half, 28 + i, half * 2, 1, Color("0e1412"))
+	_r(im, 571, 46, 24, 24, Color("0e1412"))
+	_r(im, 574, 38, 18, 32, Color("4a3420"))
+	_r(im, 582, 38, 1, 32, Color("2a1c10"))
+	_p(im, 580, 54, Color("c8a860"))
+	_p(im, 585, 54, Color("c8a860"))
+
+	_r(im, 0, 69, w, 3, Color("141216"))
+	_pavement_and_road(im, w, 72, 112)
+	for dr in [[130, 100], [350, 88], [500, 104]]:
+		_r(im, dr[0], dr[1], 10, 5, Color("1a1816"))
+		for g in range(1, 9, 2):
+			_r(im, dr[0] + g, dr[1] + 1, 1, 3, Color("3a3834"))
+	_save(im, BG + "tallow_street.png")
+
+
+func _street_props() -> void:
+	# Osk's cart: urn, striped awning, cups on hooks
+	var c := _img(44, 48)
+	for i in range(0, 44, 6):
+		_r(c, i, 2, 3, 8, Color("5a2024"))
+		_r(c, i + 3, 2, 3, 8, Color("8a8478"))
+	_r(c, 0, 10, 44, 1, Color("2a1214"))
+	_r(c, 3, 10, 1, 20, Color("3a2e24"))
+	_r(c, 40, 10, 1, 20, Color("3a2e24"))
+	_r(c, 1, 28, 42, 12, Color("4a3424"))
+	_r(c, 1, 28, 42, 2, Color("6a4c34"))
+	_r(c, 5, 33, 18, 5, Color("b8b4a8"))
+	_r(c, 7, 35, 13, 1, Color("6a1414"))
+	_r(c, 27, 16, 9, 12, Color("7a6a48"))
+	_r(c, 28, 17, 2, 10, Color("b09a68"))
+	_r(c, 30, 14, 3, 2, Color("7a6a48"))
+	for i in 3:
+		_r(c, 8 + i * 5, 24, 3, 4, Color("a8a294"))
+	for wx in [9, 34]:
+		_blob(c, wx, 42, 5, 5, Color("1e1814"))
+		_blob(c, wx, 42, 3, 3, Color("4a3a2a"))
+	_save(c, PROPS + "cart.png")
+
+	var bench := _img(36, 16)
+	_r(bench, 0, 0, 36, 3, Color("3e342c"))
+	_r(bench, 0, 4, 36, 2, Color("3e342c"))
+	_r(bench, 0, 8, 36, 4, Color("54463a"))
+	for x in [2, 32]:
+		_r(bench, x, 0, 2, 16, Color("1c1a1e"))
+	_save(bench, PROPS + "bench.png")
+
+	var box := _img(16, 26)   # newspaper box
+	_r(box, 1, 0, 14, 18, Color("3a2024"))
+	_r(box, 1, 0, 14, 2, Color("5a3034"))
+	_r(box, 3, 4, 10, 8, Color("b8b4a8"))
+	_r(box, 4, 5, 8, 1, Color("2a2622"))
+	_r(box, 4, 7, 4, 4, Color("6a665c"))
+	_r(box, 9, 7, 3, 1, Color("6a665c"))
+	_r(box, 9, 9, 3, 1, Color("6a665c"))
+	_r(box, 3, 18, 2, 8, Color("1c1a1e"))
+	_r(box, 11, 18, 2, 8, Color("1c1a1e"))
+	_save(box, PROPS + "news_box.png")
+
+
+# --- people (32x32: two 16x32 frames) --------------------------------------
+
+func _sheet(id: String, coat: Color, hair: Color, pants: Color, alive: bool, extra: Callable) -> void:
+	var sheet := _img(32, 32)
+	for f in 2:
+		var im := _person(coat, coat.darkened(0.3), hair, pants, "", f)
+		extra.call(im, 1 if f == 1 else 0)
+		if not alive:
+			for y in 32:
+				for x in 16:
+					var c := im.get_pixel(x, y)
+					if c.is_equal_approx(SKIN):
+						im.set_pixel(x, y, PALE)
+					elif c.is_equal_approx(SKIN_D):
+						im.set_pixel(x, y, PALE_D)
+		sheet.blit_rect(im, Rect2i(0, 0, 16, 32), Vector2i(f * 16, 0))
+	_save(sheet, PEOPLE + id + ".png")
+
+
+func _people() -> void:
+	_sheet("npc_osk", Color("6a5a4a"), Color("5a4a3a"), Color("2a2622"), false, func(im, b):
+		_r(im, 5, 15 + b, 6, 10, Color("a8a294"))        # apron
+		_r(im, 5, 9 + b, 6, 2, Color("5a4a3a")))         # beard
+	_sheet("npc_ilse", Color("3a3444"), Color("c8c4c0"), Color("221e28"), false, func(im, b):
+		_r(im, 3, 17, 10, 13, Color("3a3444"))           # long dress
+		_r(im, 4, 0 + b, 8, 3, Color("28222e"))          # hat
+		_r(im, 3, 3 + b, 10, 1, Color("28222e"))
+		_p(im, 8, 14 + b, Color("d8c890")))              # brooch
+	_sheet("npc_maret", Color("5a2c34"), Color("2a1814"), Color("241a1e"), false, func(im, b):
+		_r(im, 4, 4 + b, 1, 7, Color("2a1814"))
+		_r(im, 11, 4 + b, 1, 7, Color("2a1814"))
+		_r(im, 3, 19, 10, 10, Color("5a2c34")))
+	_sheet("npc_bastian", Color("34383e"), Color("6a5a48"), Color("1e2024"), false, func(im, b):
+		_r(im, 7, 13 + b, 2, 6, Color("b8b4a8"))         # shirt and tie
+		_r(im, 7, 14 + b, 1, 5, Color("4a1a1e"))
+		_r(im, 13, 21 + b, 3, 5, Color("4a3424")))       # briefcase
+	_sheet("npc_pim", Color("5a6258"), Color("8a5a34"), Color("3a3a34"), true, func(im, b):
+		_r(im, 9, 14 + b, 3, 3, Color("d8b030"))         # day-staff tag
+		_r(im, 13, 8 + b, 1, 22, Color("7a6444"))        # broom
+		_r(im, 12, 28, 4, 4, Color("a08850")))
+	_sheet("npc_tomas", Color("2e3a34"), Color("1a1614"), Color("1e1c1a"), false, func(im, b):
+		_r(im, 4, 15 + b, 2, 8, Color("c0bcb0"))         # rolled sleeves
+		_r(im, 10, 15 + b, 2, 8, Color("c0bcb0"))
+		_r(im, 6, 9 + b, 4, 1, Color("3a302a"))          # moustache
+		_r(im, 13, 18 + b, 2, 4, Color("b8b4a8")))       # the cloth
+	_sheet("npc_odile", Color("6e6448"), Color("8e8a8c"), Color("2a2622"), false, func(im, b):
+		_r(im, 5, 1 + b, 6, 2, Color("8e8a8c"))          # hair pinned up
+		_r(im, 7, 0 + b, 3, 2, Color("8e8a8c"))
+		_r(im, 5, 7 + b, 3, 1, Color("d8d0a0"))          # glasses
+		_r(im, 9, 7 + b, 2, 1, Color("d8d0a0"))
+		_r(im, 6, 12 + b, 4, 2, Color("c8c4b8"))         # high collar
+		_r(im, 3, 19, 10, 10, Color("5e563e"))
+		_p(im, 12, 21 + b, Color("e8e0c0")))             # pencil
+	_sheet("npc_patron_a", Color("28303a"), Color("3a2a1e"), Color("1a1c20"), false, func(_im, _b): pass)
+	_sheet("npc_patron_b", Color("4a3a26"), Color("a8a094"), Color("241e18"), false, func(im, b):
+		_r(im, 4, 2 + b, 8, 2, Color("302618")))
+
+
+# --- the Mute Bell (320x180) -----------------------------------------------
+
+func _bar() -> void:
+	var im := _img(320, 180)
+	# plank floor, worn pale in front of the counter
+	_r(im, 0, 58, 320, 122, Color("2e251c"))
+	for y in range(58, 180, 8):
+		_r(im, 0, y, 320, 1, Color("211a13"))
+		for x in range((y / 8 % 3) * 22, 320, 66):
+			_r(im, x, y, 1, 8, Color("211a13"))
+	_speckle(im, 0, 58, 320, 122, Color("362c21"), 0.08)
+	_blob(im, 160, 96, 54, 6, Color("382e23"), 0.25)
+	# foundry brick, verdigris paint below
+	_bricks(im, 0, 0, 320, 56, Color("2c2826"), Color("201c1b"))
+	_r(im, 0, 36, 320, 20, Color("25352f"))
+	for x in range(0, 320, 12):
+		_r(im, x, 37, 1, 18, Color("1b2823"))
+	_r(im, 0, 35, 320, 1, Color("4a5c50"))
+	_r(im, 0, 55, 320, 3, Color("15110e"))
+	# shelves of bottles either side of the bell
+	for sx in [96, 190]:
+		for sy in [16, 30]:
+			_r(im, sx, sy, 36, 2, Color("4a3420"))
+			for b in range(sx + 1, sx + 34, 4):
+				var h := rng.randi_range(5, 8)
+				_r(im, b, sy - h, 2, h, [Color("4a1418"), Color("2a4a3a"), Color("5a4a24"), Color("3a3a4a")][rng.randi() % 4])
+	# the bell: cast here, cracked here, never hung anywhere else
+	_r(im, 100, 0, 126, 5, Color("3a2a1c"))
+	_r(im, 100, 4, 126, 1, Color("241a10"))
+	_r(im, 156, 4, 9, 5, Color("4a4a40"))
+	for i in 40:
+		var t := i / 39.0
+		var half := int(10.0 + 9.0 * t + 8.0 * pow(t, 5))
+		var y := 8 + i
+		for xx in range(-half, half + 1):
+			var shade := (xx + half) / float(half * 2)
+			im.set_pixel(160 + xx, y, Color("8a7a4c").lerp(Color("2c3a30"), clampf(absf(shade - 0.3) * 1.7, 0.0, 1.0)))
+	_r(im, 134, 46, 53, 2, Color("6a6444"))
+	_r(im, 148, 15, 25, 1, Color("4a4a34"))
+	_r(im, 143, 37, 35, 1, Color("4a4a34"))
+	for seg in [[168, 47, 166, 38], [166, 38, 170, 31], [170, 31, 167, 23]]:
+		_line(im, Vector2(seg[0], seg[1]), Vector2(seg[2], seg[3]), Color("0c0e0c"))
+	_speckle(im, 142, 16, 36, 30, Color("4a7a64"), 0.05)
+	# door out
+	_r(im, 24, 12, 28, 46, Color("120e0a"))
+	_r(im, 26, 14, 24, 43, Color("4a3420"))
+	_r(im, 37, 14, 1, 43, Color("2a1c10"))
+	_p(im, 35, 38, Color("c8a860"))
+	# coat hooks, a stove that's lit
+	_r(im, 240, 24, 30, 2, Color("4a3420"))
+	_r(im, 244, 26, 8, 22, Color("6e6448"))
+	_r(im, 245, 26, 1, 22, Color("544c36"))
+	_r(im, 258, 26, 7, 18, Color("28303a"))
+	_r(im, 290, 0, 4, 34, Color("18181a"))
+	_r(im, 282, 32, 20, 26, Color("1c1c20"))
+	_r(im, 282, 32, 20, 2, Color("303036"))
+	_r(im, 286, 40, 12, 8, Color("a84a1c"))
+	_r(im, 288, 43, 8, 5, Color("e8a040"))
+	for gx in range(288, 298, 3):
+		_r(im, gx, 40, 1, 8, Color("1c1c20"))
+	# walls framing the room
+	for wx in [0, 313]:
+		_r(im, wx, 0, 7, 180, Color("171412"))
+	_r(im, 6, 0, 1, 180, Color("302a24"))
+	_r(im, 313, 0, 1, 180, Color("302a24"))
+	_r(im, 0, 174, 320, 6, Color("12100e"))
+	_r(im, 0, 174, 320, 1, Color("302a24"))
+	_save(im, BG + "bar.png")
+
+	var door := _img(24, 43)
+	_r(door, 0, 0, 24, 43, Color("0a0c0e"))
+	_r(door, 0, 0, 3, 43, Color("4a3420"))
+	_r(door, 21, 0, 3, 43, Color("4a3420"))
+	_save(door, PROPS + "bar_door_open.png")
+
+
+func _bar_props() -> void:
+	var counter := _img(120, 22)
+	_r(counter, 0, 0, 120, 6, Color("6a4a2c"))
+	_r(counter, 0, 0, 120, 1, Color("8a6440"))
+	_r(counter, 1, 6, 118, 16, Color("3a281a"))
+	for x in range(4, 118, 14):
+		_r(counter, x, 8, 11, 11, Color("2c1e13"))
+	_r(counter, 1, 20, 118, 1, Color("8a7440"))    # brass rail
+	for g in [18, 47, 96]:
+		_r(counter, g, 0, 2, 3, Color("a8b4a8"))
+	_save(counter, PROPS + "bar_counter.png")
+
+	var table := _img(30, 22)
+	_blob(table, 15, 6, 14, 5, Color("5a3e26"))
+	_blob(table, 15, 5, 13, 4, Color("6e4e30"))
+	_r(table, 13, 11, 4, 9, Color("2e2016"))
+	_r(table, 9, 19, 12, 2, Color("2e2016"))
+	_save(table.duplicate(), PROPS + "bar_table.png")
+	# Odile's: papers in neat piles, a glass, a green lamp
+	_r(table, 5, 3, 7, 4, Color("d0c8b0"))
+	_r(table, 6, 4, 5, 1, Color("5a5448"))
+	_r(table, 13, 4, 5, 3, Color("d0c8b0"))
+	_r(table, 21, 2, 2, 4, Color("7a2024"))
+	_r(table, 24, 0, 4, 2, Color("4a8a64"))
+	_r(table, 25, 2, 1, 4, Color("8a7440"))
+	_save(table, PROPS + "odile_table.png")
+
+	var stool := _img(12, 14)
+	_r(stool, 1, 0, 10, 3, Color("4a5c50"))
+	_r(stool, 1, 0, 10, 1, Color("6a7c6c"))
+	_r(stool, 3, 3, 1, 11, Color("1e1814"))
+	_r(stool, 8, 3, 1, 11, Color("1e1814"))
+	_save(stool, PROPS + "bar_stool.png")
+
+
+# --- icons and map ----------------------------------------------------------
+
+func _icons() -> void:
+	var news := _img(16, 16)
+	_r(news, 1, 2, 14, 12, Color("c0bcae"))
+	_r(news, 2, 3, 12, 2, Color("2a2622"))
+	_r(news, 2, 6, 5, 5, Color("6a665c"))
+	for y in range(6, 13, 2):
+		_r(news, 8, y, 6, 1, Color("6a665c"))
+	_r(news, 1, 13, 14, 1, Color("8a867a"))
+	_save(news, ICONS + "newspaper.png")
+
+	var letter := _img(16, 16)
+	_r(letter, 2, 1, 12, 14, Color("d0c8b0"))
+	_r(letter, 2, 8, 12, 1, Color("a89e84"))
+	_r(letter, 4, 3, 4, 2, Color("4a1a1a"))
+	for y in [6, 10, 12]:
+		_r(letter, 4, y, 8, 1, Color("6a604e"))
+	_save(letter, ICONS + "letter.png")
+
+	var book := _img(16, 16)
+	_r(book, 3, 1, 10, 14, Color("4a5a3a"))
+	_r(book, 3, 1, 2, 14, Color("323e28"))
+	_r(book, 12, 2, 1, 12, Color("d0c8b0"))
+	_r(book, 7, 4, 4, 3, Color("d0c8b0"))
+	_r(book, 10, 1, 1, 14, Color("8a2a2a"))
+	_save(book, ICONS + "notebook.png")
+
+
+func _map() -> void:
+	var m := _img(198, 64)
+	_r(m, 0, 0, 198, 64, Color("a8987c"))
+	_speckle(m, 0, 0, 198, 64, Color("9c8c70"), 0.25)
+	# blocks, with streets as the gaps between them
+	var y := 3
+	while y < 60:
+		var bh := rng.randi_range(8, 13)
+		var x := 3
+		while x < 192:
+			var bw := rng.randi_range(10, 24)
+			if rng.randf() < 0.9:
+				_r(m, x, y, mini(bw, 195 - x), mini(bh, 61 - y), Color("8a7a60"))
+				_r(m, x, y, mini(bw, 195 - x), 1, Color("7a6a52"))
+			x += bw + 2
+		y += bh + 2
+	_r(m, 0, 40, 198, 4, Color("b8a88a"))        # Tallow Street
+	_r(m, 150, 0, 4, 64, Color("b8a88a"))
+	_blob(m, 170, 16, 14, 9, Color("6e5e4a"))    # the part nobody labelled
+	_blob(m, 170, 16, 12, 7, Color("a8987c"))
+	for i in 3:
+		_r(m, 64 + i * 66, 0, 1, 64, Color("988868"))  # folds
+	for e in 2:
+		_r(m, 0, e * 63, 198, 1, Color("6e5e4a"))
+		_r(m, e * 197, 0, 1, 64, Color("6e5e4a"))
+	_save(m, "res://assets/ui/city_map.png")

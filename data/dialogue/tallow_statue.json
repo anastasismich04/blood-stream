@@ -1,0 +1,15 @@
+{
+	"id": "tallow_statue",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "No face. It isn't broken off. Somebody carved it smooth.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "\"IN GRATITUDE.\" Doesn't say who to. Doesn't say what for."
+		}
+	}
+}

@@ -10,6 +10,7 @@ var _name: Label
 var _desc: Label
 var _tag: Label
 var _hint: Label
+var _money: Label
 var _ids: Array = []
 
 
@@ -20,6 +21,12 @@ func _ready() -> void:
 	var title := Fonts.label("INVENTORY", Fonts.UI_BOLD, 16, Palette.BLOOD)
 	title.position = Vector2(16, 12)
 	add_child(title)
+
+	_money = Fonts.ui("", Palette.BONE)
+	_money.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_money.position = Vector2(200, 18)
+	_money.size = Vector2(104, 10)
+	add_child(_money)
 
 	var divider := ColorRect.new()
 	divider.color = Color("3a1c1c")
@@ -69,6 +76,7 @@ func _on_open(_args: Dictionary) -> void:
 	Fonts.restyle_body(_name)
 	Fonts.restyle_body(_desc)
 	_ids = Inventory.items()
+	_money.text = Investigation.money_text().to_upper()
 	var entries: Array = []
 	for id in _ids:
 		entries.append({ "text": str(Inventory.get_item(id).get("name", id)), "enabled": true })

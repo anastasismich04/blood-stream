@@ -1,0 +1,111 @@
+{
+	"slots": [
+		{
+			"id": "security",
+			"title": "Security"
+		},
+		{
+			"id": "routine",
+			"title": "Routine"
+		},
+		{
+			"id": "habits",
+			"title": "Habits"
+		},
+		{
+			"id": "weaknesses",
+			"title": "Weaknesses"
+		},
+		{
+			"id": "whereabouts",
+			"title": "Whereabouts"
+		},
+		{
+			"id": "reputation",
+			"title": "What people say"
+		}
+	],
+	"notes": {
+		"h_face": {
+			"subject": "harlequin",
+			"title": "A mask, no face",
+			"text": "No portrait, no photograph. The posters use a mask. Nobody seems to find that odd.",
+			"slot": "reputation"
+		},
+		"h_loved": {
+			"subject": "harlequin",
+			"title": "The good weather",
+			"text": "An old woman on Tallow Street talks about him like good weather. Thirty years of it. She remembers what came before.",
+			"slot": "reputation"
+		},
+		"h_feared": {
+			"subject": "harlequin",
+			"title": "Not under a lamp",
+			"text": "A clerk with a briefcase won't talk about him in the street. Not under a lamp, he said. He meant it.",
+			"slot": "reputation"
+		},
+		"h_descriptions": {
+			"subject": "harlequin",
+			"title": "Two presidents",
+			"text": "Tall, with gloves. Average, with a cough. Two people who saw him up close, and both of them are sure.",
+			"slot": "reputation"
+		},
+		"h_paper": {
+			"subject": "harlequin",
+			"title": "He attended",
+			"text": "The paper says he attended the Assembly. It leaves out when, and that is the only part I need.",
+			"slot": "routine"
+		},
+		"h_chair": {
+			"subject": "harlequin",
+			"title": "A blank line",
+			"text": "Odile Crane never once recorded him arriving. The doors were opened and he was already in the chair.",
+			"slot": "habits"
+		},
+		"c_cover": {
+			"subject": "city",
+			"title": "My way in",
+			"text": "Real wine comes from outside, and it runs short. An importer gets to ask who is buying, and why."
+		},
+		"c_provisions": {
+			"subject": "city",
+			"title": "What they eat",
+			"text": "Sealed, stamped, sold in shops. Donors are paid and certified. Nobody here hunts. I think it would be bad manners."
+		},
+		"c_daystaff": {
+			"subject": "city",
+			"title": "The living",
+			"text": "Living people do work here. Tagged, licensed, vouched for. The contract says otherwise, so the contract is old. Or lying."
+		},
+		"c_ribbons": {
+			"subject": "city",
+			"title": "White ribbons",
+			"text": "A ribbon on the door means someone inside is gone. Register it in one night, and do not speculate. Not my problem."
+		},
+		"c_government": {
+			"subject": "city",
+			"title": "Who decides",
+			"text": "The Assembly argues. The Registry files. The Appointments Office decides who gets in to see him. So, that one."
+		},
+		"p_odile": {
+			"subject": "people",
+			"title": "Odile Crane",
+			"text": "Kept the minutes at the Assembly for thirty years. Still keeps them, at the Mute Bell. Forgets nothing. Careful."
+		},
+		"p_pell": {
+			"subject": "people",
+			"title": "Secretary Pell",
+			"text": "Runs the Appointments Office. Sits in front of the door that matters. Dismissed Odile Crane by letter."
+		},
+		"p_rook": {
+			"subject": "people",
+			"title": "Ansel Rook",
+			"text": "Under-clerk, Appointments Office. Carries the diary. Buys wine he can't afford. Side door, last hour of the night."
+		},
+		"p_rook_name": {
+			"subject": "people",
+			"title": "Ansel Rook",
+			"text": "Some kind of clerk, near the motel. Owes the Mute Bell for eleven bottles. A name and a thirst. Thin."
+		}
+	}
+}

@@ -1,0 +1,28 @@
+{
+	"id": "tallow_after_lead",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "A clerk who buys wine he can't afford.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "And here I am, a wine merchant. Funny how that works out.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "Not tonight. The sky's turning the wrong colour, and there's a sign about that.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "Back to the motel. Put it all on the desk and see if it looks like anything.",
+			"set_flags": {
+				"lead_walk": true
+			}
+		}
+	}
+}

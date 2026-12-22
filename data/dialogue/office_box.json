@@ -1,0 +1,20 @@
+{
+	"id": "office_box",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "My old kit. Stakes, silver, the crossbow.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "The silver's worth something.",
+			"next": "l2"
+		},
+		"l2": {
+			"speaker": "Derrick",
+			"text": "Turns out pride isn't."
+		}
+	}
+}

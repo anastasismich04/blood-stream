@@ -1,0 +1,15 @@
+{
+	"id": "office_painting_spot",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "There used to be a painting there.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "Bought me a week of food. Ugly painting. Good week."
+		}
+	}
+}

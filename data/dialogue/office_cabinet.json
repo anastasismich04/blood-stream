@@ -1,0 +1,25 @@
+{
+	"id": "office_cabinet",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Case files. Years of them.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "Every job I ever took. Most of them paid.",
+			"next": "l2"
+		},
+		"l2": {
+			"speaker": "Derrick",
+			"text": "Some of them...",
+			"next": "l3"
+		},
+		"l3": {
+			"speaker": "Derrick",
+			"text": "...Most of them paid."
+		}
+	}
+}

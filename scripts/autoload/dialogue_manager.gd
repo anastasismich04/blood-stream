@@ -14,6 +14,8 @@ extends Node
 ##                     "set_flags": { "flag_name": true } } # optional
 ##                 ] },
 ##     "x": { "speaker": "Derrick", "text": "...", "set_flags": {...} }   # no next = end
+##     "route": { "branches": [ { "requires": {...}, "next": "a" } ], "next": "b" }
+##              # no text: jumps to the first branch whose flags match, else "next"
 ##   }
 ## }
 
@@ -48,6 +50,12 @@ func start(name_or_path: String) -> bool:
 	dialogue_started.emit(_data.get("id", path))
 	_enter(str(_data.get("start", "")))
 	return true
+
+
+## End the conversation now (e.g. a skipped cutscene).
+func stop() -> void:
+	if is_active():
+		_end()
 
 
 ## Advance a line that has no choices.
@@ -99,6 +107,13 @@ func _enter(node_id: String) -> void:
 		return
 	_node_id = node_id
 	var node: Dictionary = nodes[node_id]
+	if node.has("branches") and not node.has("text"):
+		for b in node.branches:
+			if _requirements_met(b.get("requires", {})):
+				_enter(str(b.get("next", "")))
+				return
+		_enter(str(node.get("next", "")))
+		return
 	_apply_flags(node.get("set_flags", {}))
 	line_shown.emit(str(node.get("speaker", "")), str(node.get("text", "")), get_visible_choices())
 

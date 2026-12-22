@@ -1,0 +1,10 @@
+{
+	"id": "office_desk_after",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "The desk. These days it's mostly a place for bills to die."
+		}
+	}
+}

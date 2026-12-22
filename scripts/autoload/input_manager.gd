@@ -15,6 +15,7 @@ const DEFAULT_BINDINGS := {
 	"move_left": [KEY_A],
 	"move_right": [KEY_D],
 	"interact": [KEY_E],
+	"inventory": [KEY_I],
 	"dialogue_up": [KEY_UP, KEY_W],
 	"dialogue_down": [KEY_DOWN, KEY_S],
 	"dialogue_confirm": [KEY_SPACE],
@@ -27,6 +28,7 @@ const ACTION_LABELS := {
 	"move_left": "Move left",
 	"move_right": "Move right",
 	"interact": "Interact",
+	"inventory": "Inventory",
 	"dialogue_up": "Choice up",
 	"dialogue_down": "Choice down",
 	"dialogue_confirm": "Confirm",
@@ -36,7 +38,7 @@ const ACTION_LABELS := {
 ## Actions that are live at the same time may not share a key.
 ## Movement and dialogue never run together, so they may overlap (W/S).
 const GROUPS := {
-	"explore": ["move_up", "move_down", "move_left", "move_right", "interact", "pause"],
+	"explore": ["move_up", "move_down", "move_left", "move_right", "interact", "inventory", "pause"],
 	"dialogue": ["dialogue_up", "dialogue_down", "dialogue_confirm", "pause"],
 }
 
@@ -148,7 +150,9 @@ func load_bindings() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(settings_path) == OK:
 		for action in DEFAULT_BINDINGS:
-			var saved: Variant = cfg.get_value(SECTION, action, null)
+			if not cfg.has_section_key(SECTION, action):
+				continue
+			var saved: Variant = cfg.get_value(SECTION, action)
 			if saved is Array and not saved.is_empty() and saved.all(func(k): return k is int):
 				_bindings[action] = saved
 	_apply()

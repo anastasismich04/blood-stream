@@ -9,6 +9,15 @@ signal activated(index: int)
 signal selection_changed(index: int)
 
 @export var line_height := 12
+## Left-aligned lists (inventory) put the marker on the left only.
+@export var align_left := false
+@export var font: Font = null        # null = theme font (Silkscreen 8)
+@export var font_size := 0           # 0 = theme size
+@export var color_normal := Palette.FLESH
+@export var color_selected := Palette.FLESH_LIT
+@export var color_disabled := Palette.SCAR
+@export var color_marker := Palette.BLOOD
+@export var color_marker_lit := Palette.BLOOD_LIT
 
 var selected := -1
 var active := true
@@ -29,9 +38,14 @@ func set_items(items: Array) -> void:
 	for i in _items.size():
 		var l := Label.new()
 		l.text = _items[i].text
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.position = Vector2(0, i * line_height)
-		l.size = Vector2(size.x, line_height)
+		if font:
+			l.add_theme_font_override("font", font)
+		if font_size > 0:
+			l.add_theme_font_size_override("font_size", font_size)
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if align_left else HORIZONTAL_ALIGNMENT_CENTER
+		l.position = Vector2(8 if align_left else 0, i * line_height)
+		l.size = Vector2(size.x - (8 if align_left else 0), line_height)
 		add_child(l)
 		_labels.append(l)
 	selected = -1
@@ -93,11 +107,11 @@ func _process(_delta: float) -> void:
 	for i in _labels.size():
 		var col: Color
 		if not _items[i].enabled:
-			col = Palette.SCAR
+			col = color_disabled
 		elif i == selected:
-			col = Palette.FLESH_LIT.lerp(Palette.BLOOD_LIT, beat * 0.35)
+			col = color_selected.lerp(color_marker_lit, beat * 0.35)
 		else:
-			col = Palette.FLESH
+			col = color_normal
 		_labels[i].add_theme_color_override("font_color", col)
 	queue_redraw()
 
@@ -112,8 +126,9 @@ func _draw() -> void:
 	var w := font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x
 	var cx := size.x / 2.0
 	var y := label.position.y + floorf(line_height / 2.0) - 2
-	var col := Palette.BLOOD.lerp(Palette.BLOOD_LIT, Heartbeat.intensity())
-	for x in [floorf(cx - w / 2.0) - 8, floorf(cx + w / 2.0) + 5]:
+	var col := color_marker.lerp(color_marker_lit, Heartbeat.intensity())
+	var xs := [0.0] if align_left else [floorf(cx - w / 2.0) - 8, floorf(cx + w / 2.0) + 5]
+	for x in xs:
 		draw_rect(Rect2(x + 1, y, 1, 1), col)
 		draw_rect(Rect2(x, y + 1, 3, 2), col)
 		draw_rect(Rect2(x + 1, y + 3, 1, 1), col)

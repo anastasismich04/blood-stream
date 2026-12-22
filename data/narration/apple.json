@@ -1,0 +1,24 @@
+{
+	"_note": "Times are seconds after the apple lets go. The last line shows as it lands.",
+	"lines": [
+		{
+			"text": "It doesn't matter where an apple comes from.",
+			"at": 0.8,
+			"until": 4.4
+		},
+		{
+			"text": "No matter how high it grows, how beautiful it looks, or how far it is from the ground...",
+			"at": 5.0,
+			"until": 10.0
+		},
+		{
+			"text": "Eventually, it always ends up where everything else does.",
+			"at": 10.6,
+			"until": 14.4
+		},
+		{
+			"text": "On the ground.",
+			"on_land": true
+		}
+	]
+}

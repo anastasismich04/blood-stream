@@ -1,0 +1,15 @@
+{
+	"id": "office_cot",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "The office doubles as an apartment. The apartment doubles as an office.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "Very efficient. Very modern. Very bad for the back."
+		}
+	}
+}

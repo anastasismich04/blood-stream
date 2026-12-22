@@ -1,0 +1,35 @@
+{
+	"id": "office_door",
+	"start": "route",
+	"nodes": {
+		"route": {
+			"branches": [
+				{
+					"requires": {
+						"contract_read": true
+					},
+					"next": "after0"
+				}
+			],
+			"next": "before0"
+		},
+		"before0": {
+			"speaker": "Derrick",
+			"text": "And go where, exactly?",
+			"next": "before1"
+		},
+		"before1": {
+			"speaker": "Derrick",
+			"text": "Nobody out there is handing out money. I checked."
+		},
+		"after0": {
+			"speaker": "Derrick",
+			"text": "Not yet.",
+			"next": "after1"
+		},
+		"after1": {
+			"speaker": "Derrick",
+			"text": "If I'm doing this, I'm doing it properly. I need a plan first."
+		}
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"id": "office_folders",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Old paperwork. Tied up with string so it can't escape."
+		}
+	}
+}

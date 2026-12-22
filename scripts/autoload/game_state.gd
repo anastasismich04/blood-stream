@@ -7,7 +7,8 @@ signal flag_changed(flag: String, value: Variant)
 
 ## Who owns the keyboard right now. Player movement only runs in EXPLORE,
 ## so dialogue navigation can never move Derrick.
-enum Mode { MENU, EXPLORE, DIALOGUE, CUTSCENE, PAUSED }
+## OVERLAY = inventory, document or pause screen open over the game.
+enum Mode { MENU, EXPLORE, DIALOGUE, CUTSCENE, PAUSED, OVERLAY }
 
 var mode: Mode = Mode.MENU:
 	set = set_mode
@@ -15,10 +16,12 @@ var flags: Dictionary = {}
 var current_scene: String = ""
 var player_position: Vector2 = Vector2.ZERO
 var playtime_seconds: float = 0.0
+## Item ids. Managed through the Inventory autoload; stored here so it saves.
+var inventory: Array = []
 
 
 func _process(delta: float) -> void:
-	if mode == Mode.EXPLORE or mode == Mode.DIALOGUE or mode == Mode.CUTSCENE:
+	if mode in [Mode.EXPLORE, Mode.DIALOGUE, Mode.CUTSCENE, Mode.OVERLAY]:
 		playtime_seconds += delta
 
 
@@ -49,6 +52,7 @@ func reset() -> void:
 	current_scene = ""
 	player_position = Vector2.ZERO
 	playtime_seconds = 0.0
+	inventory.clear()
 	mode = Mode.MENU
 
 
@@ -58,6 +62,7 @@ func to_dict() -> Dictionary:
 		"current_scene": current_scene,
 		"player_position": [player_position.x, player_position.y],
 		"playtime_seconds": playtime_seconds,
+		"inventory": inventory.duplicate(),
 	}
 
 
@@ -67,3 +72,4 @@ func from_dict(data: Dictionary) -> void:
 	var pos: Array = data.get("player_position", [0, 0])
 	player_position = Vector2(float(pos[0]), float(pos[1])) if pos.size() == 2 else Vector2.ZERO
 	playtime_seconds = float(data.get("playtime_seconds", 0.0))
+	inventory = (data.get("inventory", []) as Array).duplicate()

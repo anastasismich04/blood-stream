@@ -1,0 +1,20 @@
+{
+	"id": "office_calendar",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Rent was due on the first.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "I've crossed off eighteen days since.",
+			"next": "l2"
+		},
+		"l2": {
+			"speaker": "Derrick",
+			"text": "Somewhere, a landlord is sharpening something."
+		}
+	}
+}

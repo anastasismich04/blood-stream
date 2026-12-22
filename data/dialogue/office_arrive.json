@@ -1,0 +1,30 @@
+{
+	"id": "office_arrive",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Home sweet home.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "...Office sweet office.",
+			"next": "l2"
+		},
+		"l2": {
+			"speaker": "Derrick",
+			"text": "Same thing, these days.",
+			"next": "l3"
+		},
+		"l3": {
+			"speaker": "Derrick",
+			"text": "And there's that envelope. Still on the desk. Still exactly where I left it.",
+			"next": "l4"
+		},
+		"l4": {
+			"speaker": "Derrick",
+			"text": "Ignoring it hasn't worked yet. Very disappointing."
+		}
+	}
+}

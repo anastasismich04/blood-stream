@@ -1,0 +1,25 @@
+{
+	"id": "office_bills",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Final notice.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "Final final notice.",
+			"next": "l2"
+		},
+		"l2": {
+			"speaker": "Derrick",
+			"text": "Third final notice.",
+			"next": "l3"
+		},
+		"l3": {
+			"speaker": "Derrick",
+			"text": "They're getting creative. I respect that."
+		}
+	}
+}

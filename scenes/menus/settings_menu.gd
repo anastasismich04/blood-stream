@@ -2,19 +2,21 @@ extends Control
 ## Settings: key rebinding. Each action has a primary and a secondary key.
 ## Arrow keys, Enter and Escape always work here, whatever the bindings.
 
-const ROW_Y := 32
-const ROW_H := 11
+const ROW_Y := 25
+const ROW_H := 10
 const COL_LABEL := 28
 const COL_KEY := [176, 240]
 const KEY_W := 60
 
 var _actions: Array = []
-var _row := 0          # 0.._actions.size()-1 = actions, then RESET, then BACK
+var _row := 0          # actions, then DISPLAY, then RESET, then BACK
 var _slot := 0
 var _waiting := false
 var _leaving := false
 
 var _rows: Array = []  # [{ "label": Label, "keys": [Label, Label] }]
+var _display_label: Label
+var _display_value: Label
 var _reset_label: Label
 var _back_label: Label
 var _status: Label
@@ -25,7 +27,7 @@ func _ready() -> void:
 	add_child(FleshBackground.new())
 	_actions = InputManager.get_actions()
 
-	var title := _label("CONTROLS", Vector2(0, 8), 320, HORIZONTAL_ALIGNMENT_CENTER)
+	var title := _label("SETTINGS", Vector2(0, 2), 320, HORIZONTAL_ALIGNMENT_CENTER)
 	title.add_theme_font_override("font", preload("res://assets/fonts/Silkscreen-Bold.ttf"))
 	title.add_theme_font_size_override("font_size", 16)
 	title.add_theme_color_override("font_color", Palette.BLOOD)
@@ -39,11 +41,14 @@ func _ready() -> void:
 				_label("", Vector2(COL_KEY[1], y), KEY_W, HORIZONTAL_ALIGNMENT_CENTER),
 			],
 		})
-	var y_end := ROW_Y + _actions.size() * ROW_H + 4
+	var y_disp := ROW_Y + _actions.size() * ROW_H + 3
+	_display_label = _label("DISPLAY", Vector2(COL_LABEL, y_disp), 140)
+	_display_value = _label("", Vector2(COL_KEY[0], y_disp), KEY_W * 2 + 4, HORIZONTAL_ALIGNMENT_CENTER)
+	var y_end := y_disp + ROW_H + 3
 	_reset_label = _label("RESET TO DEFAULTS", Vector2(0, y_end), 320, HORIZONTAL_ALIGNMENT_CENTER)
 	_back_label = _label("BACK", Vector2(0, y_end + ROW_H), 320, HORIZONTAL_ALIGNMENT_CENTER)
-	_status = _label("", Vector2(0, 156), 320, HORIZONTAL_ALIGNMENT_CENTER)
-	var hint := _label("ENTER  CHANGE     DEL  CLEAR 2ND KEY     ESC  BACK", Vector2(0, 168), 320, HORIZONTAL_ALIGNMENT_CENTER)
+	_status = _label("", Vector2(0, 160), 320, HORIZONTAL_ALIGNMENT_CENTER)
+	var hint := _label("ENTER  CHANGE     DEL  CLEAR 2ND KEY     ESC  BACK", Vector2(0, 170), 320, HORIZONTAL_ALIGNMENT_CENTER)
 	hint.add_theme_color_override("font_color", Palette.SCAR)
 
 
@@ -74,8 +79,16 @@ func _process(_delta: float) -> void:
 			l.text = InputManager.key_name(keys[s]).to_upper() if s < keys.size() else "-"
 			var col := lit if on_cell else (Palette.FLESH if s < keys.size() else Palette.SCAR)
 			l.add_theme_color_override("font_color", col)
-	_reset_label.add_theme_color_override("font_color", lit if _row == _actions.size() else Palette.FLESH)
-	_back_label.add_theme_color_override("font_color", lit if _row == _actions.size() + 1 else Palette.FLESH)
+	var on_disp := _row == _display_row()
+	_display_label.add_theme_color_override("font_color", Palette.FLESH_LIT if on_disp else Palette.FLESH)
+	_display_value.text = "< %s >" % DisplayManager.label() if on_disp else DisplayManager.label()
+	_display_value.add_theme_color_override("font_color", lit if on_disp else Palette.FLESH)
+	_reset_label.add_theme_color_override("font_color", lit if _row == _display_row() + 1 else Palette.FLESH)
+	_back_label.add_theme_color_override("font_color", lit if _row == _display_row() + 2 else Palette.FLESH)
+
+
+func _display_row() -> int:
+	return _actions.size()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -86,7 +99,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_capture(event)
 		return
 
-	var row_count := _actions.size() + 2
+	var row_count := _actions.size() + 3
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
 		_go_back()
 	elif event.is_action_pressed("ui_up") or event.is_action_pressed("dialogue_up"):
@@ -97,8 +110,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		_status.text = ""
 	elif event.is_action_pressed("ui_left") or event.is_action_pressed("move_left"):
 		_slot = 0
+		if _row == _display_row():
+			DisplayManager.toggle()
 	elif event.is_action_pressed("ui_right") or event.is_action_pressed("move_right"):
 		_slot = 1
+		if _row == _display_row():
+			DisplayManager.toggle()
 	elif event.is_action_pressed("ui_accept") or event.is_action_pressed("dialogue_confirm"):
 		_activate()
 	elif event.physical_keycode == KEY_DELETE or event.physical_keycode == KEY_BACKSPACE:
@@ -116,7 +133,9 @@ func _activate() -> void:
 			_slot = keys.size()
 		_waiting = true
 		_say("PRESS A KEY FOR %s" % InputManager.get_label(_actions[_row]).to_upper())
-	elif _row == _actions.size():
+	elif _row == _display_row():
+		DisplayManager.toggle()
+	elif _row == _display_row() + 1:
 		InputManager.reset_to_defaults()
 		_say("DEFAULTS RESTORED")
 	else:

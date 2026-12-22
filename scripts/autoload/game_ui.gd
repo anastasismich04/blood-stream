@@ -1,0 +1,117 @@
+extends CanvasLayer
+## Screen-space UI that lives across scenes: dialogue box, toasts and the
+## overlay stack (inventory, documents, pause). Routes keyboard input to
+## whichever of these is on top, and opens Inventory / Pause during play.
+
+signal document_closed(id: String)
+
+var dialogue_box: DialogueBox
+var toast: Toast
+var inventory_screen: InventoryScreen
+var document_viewer: DocumentViewer
+var pause_menu: PauseMenu
+
+var _stack: Array[Overlay] = []
+var _mode_before: int = GameState.Mode.EXPLORE
+
+
+func _ready() -> void:
+	layer = 50
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	dialogue_box = DialogueBox.new()
+	add_child(dialogue_box)
+	toast = Toast.new()
+	add_child(toast)
+	inventory_screen = InventoryScreen.new()
+	add_child(inventory_screen)
+	document_viewer = DocumentViewer.new()
+	add_child(document_viewer)
+	pause_menu = PauseMenu.new()
+	add_child(pause_menu)
+
+	inventory_screen.read_requested.connect(func(id): open_document(id))
+	pause_menu.quit_requested.connect(_save_and_quit)
+
+
+func is_overlay_open() -> bool:
+	return not _stack.is_empty()
+
+
+func top_overlay() -> Overlay:
+	return _stack.back() if not _stack.is_empty() else null
+
+
+func open_document(id: String) -> void:
+	_push(document_viewer, { "id": id })
+
+
+func open_inventory() -> void:
+	_push(inventory_screen)
+
+
+func open_pause() -> void:
+	_push(pause_menu)
+
+
+func show_toast(text: String) -> void:
+	toast.show_text(text)
+
+
+## Closes everything (e.g. when leaving to the main menu).
+func close_all() -> void:
+	while not _stack.is_empty():
+		_stack.back().close()
+
+
+func _push(o: Overlay, args: Dictionary = {}) -> void:
+	if o in _stack:
+		return
+	if _stack.is_empty():
+		_mode_before = GameState.mode
+		GameState.mode = GameState.Mode.OVERLAY
+	else:
+		_stack.back().set_top(false)
+	_stack.append(o)
+	o.closed.connect(_on_closed.bind(o), CONNECT_ONE_SHOT)
+	o.open(args)
+	o.set_top(true)
+	move_child(o, -1)
+
+
+func _on_closed(o: Overlay) -> void:
+	_stack.erase(o)
+	o.set_top(false)
+	if _stack.is_empty():
+		GameState.mode = _mode_before
+	else:
+		_stack.back().set_top(true)
+	# Announce only after the stack and mode are settled, so whoever was
+	# waiting (e.g. the office starting a conversation) sees the real mode.
+	if o == document_viewer:
+		document_closed.emit(document_viewer.document_id)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not (event is InputEventKey) or not event.pressed or event.is_echo():
+		return
+	var used := false
+	if not _stack.is_empty():
+		used = _stack.back().handle_input(event)
+	elif DialogueManager.is_active():
+		used = dialogue_box.handle_input(event)
+	elif GameState.mode == GameState.Mode.EXPLORE:
+		if event.is_action_pressed("inventory"):
+			open_inventory()
+			used = true
+		elif event.is_action_pressed("pause"):
+			open_pause()
+			used = true
+	if used:
+		get_viewport().set_input_as_handled()
+
+
+func _save_and_quit() -> void:
+	SaveManager.save_game()
+	close_all()
+	GameState.mode = GameState.Mode.MENU
+	SceneRouter.change_scene(ScenePaths.MAIN_MENU)

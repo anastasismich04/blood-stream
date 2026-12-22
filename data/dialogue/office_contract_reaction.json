@@ -1,0 +1,50 @@
+{
+	"id": "office_contract_reaction",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Harlequin.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "The big man himself.",
+			"next": "l2"
+		},
+		"l2": {
+			"speaker": "Derrick",
+			"text": "Two million for one dead vampire. One very important, very well-protected, very dead vampire.",
+			"next": "l3"
+		},
+		"l3": {
+			"speaker": "Derrick",
+			"text": "Three people took this job before me. None of them came back.",
+			"next": "l4"
+		},
+		"l4": {
+			"speaker": "Derrick",
+			"text": "Which means either the job is impossible...",
+			"next": "l5"
+		},
+		"l5": {
+			"speaker": "Derrick",
+			"text": "...or they were idiots.",
+			"next": "l6"
+		},
+		"l6": {
+			"speaker": "Derrick",
+			"text": "I'm choosing to believe they were idiots.",
+			"next": "l7"
+		},
+		"l7": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l8"
+		},
+		"l8": {
+			"speaker": "Derrick",
+			"text": "Well. At least the pay is good."
+		}
+	}
+}

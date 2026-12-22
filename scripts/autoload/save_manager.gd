@@ -2,6 +2,8 @@ extends Node
 ## Writes and reads the save file. One slot for now (Continue Game).
 ## Saves are JSON so they stay readable while we develop.
 
+## Fired just before writing, so the live scene can store e.g. player position.
+signal about_to_save
 signal game_saved
 signal game_loaded
 
@@ -16,6 +18,7 @@ func has_save() -> bool:
 
 
 func save_game() -> bool:
+	about_to_save.emit()
 	var data := {
 		"version": SAVE_VERSION,
 		"saved_at": Time.get_unix_time_from_system(),

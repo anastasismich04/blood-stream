@@ -1,0 +1,50 @@
+{
+	"id": "monologue_broke",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Money.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "Funny how something so stupid gets to decide practically every part of your existence.",
+			"next": "l2"
+		},
+		"l2": {
+			"speaker": "Derrick",
+			"text": "I've been broke before. Hell, I've been broke most of my life.",
+			"next": "l3"
+		},
+		"l3": {
+			"speaker": "Derrick",
+			"text": "But this...",
+			"next": "l4"
+		},
+		"l4": {
+			"speaker": "Derrick",
+			"text": "This is getting ridiculous.",
+			"next": "l5"
+		},
+		"l5": {
+			"speaker": "Derrick",
+			"text": "I'm officially running out of things to sell.",
+			"next": "l6"
+		},
+		"l6": {
+			"speaker": "Derrick",
+			"text": "And I'm running out of people willing to lend me money.",
+			"next": "l7"
+		},
+		"l7": {
+			"speaker": "Derrick",
+			"text": "Not that I blame them.",
+			"next": "l8"
+		},
+		"l8": {
+			"speaker": "Derrick",
+			"text": "I've met me. I wouldn't lend me a coin either."
+		}
+	}
+}

@@ -1,0 +1,282 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/office.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/office_room.png" id="2"]
+[ext_resource type="Script" path="res://scripts/world/window_rain.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/office/papers_0.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/office/papers_1.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/office/papers_2.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/office/bills.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/office/door_open.png" id="8"]
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/office/chair.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/office/desk.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/office/cabinet.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/office/cot.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/office/bottles.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/office/box_sell.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/office/coat_rack.png" id="16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/office/bin.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/office/folders.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/office/contract_envelope.png" id="19"]
+[ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="20"]
+[ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="21"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="22"]
+
+[sub_resource type="Gradient" id="light_grad"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="light_tex"]
+gradient = SubResource("light_grad")
+width = 96
+height = 96
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Office" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+centered = false
+
+[node name="Rain" type="Node2D" parent="."]
+script = ExtResource("3")
+
+[node name="Decals" type="Node2D" parent="."]
+
+[node name="papers_0_0" type="Sprite2D" parent="Decals"]
+position = Vector2(70, 100)
+texture = ExtResource("4")
+centered = false
+
+[node name="papers_1_1" type="Sprite2D" parent="Decals"]
+position = Vector2(140, 150)
+texture = ExtResource("5")
+centered = false
+
+[node name="papers_2_2" type="Sprite2D" parent="Decals"]
+position = Vector2(250, 92)
+texture = ExtResource("6")
+centered = false
+
+[node name="papers_0_3" type="Sprite2D" parent="Decals"]
+position = Vector2(204, 160)
+texture = ExtResource("4")
+centered = false
+
+[node name="papers_1_4" type="Sprite2D" parent="Decals"]
+position = Vector2(96, 128)
+texture = ExtResource("5")
+centered = false
+
+[node name="papers_2_5" type="Sprite2D" parent="Decals"]
+position = Vector2(48, 96)
+texture = ExtResource("6")
+centered = false
+
+[node name="bills_6" type="Sprite2D" parent="Decals"]
+position = Vector2(266, 58)
+texture = ExtResource("7")
+centered = false
+
+[node name="DoorOpen" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(262, 16)
+texture = ExtResource("8")
+centered = false
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Chair" type="StaticBody2D" parent="World"]
+position = Vector2(160, 66)
+script = ExtResource("9")
+texture = ExtResource("10")
+footprint = Vector2(14, 4)
+
+[node name="Desk" type="StaticBody2D" parent="World"]
+position = Vector2(160, 96)
+script = ExtResource("9")
+texture = ExtResource("11")
+footprint = Vector2(64, 14)
+
+[node name="Cabinet" type="StaticBody2D" parent="World"]
+position = Vector2(100, 72)
+script = ExtResource("9")
+texture = ExtResource("12")
+footprint = Vector2(18, 8)
+
+[node name="Cot" type="StaticBody2D" parent="World"]
+position = Vector2(26, 160)
+script = ExtResource("9")
+texture = ExtResource("13")
+footprint = Vector2(24, 40)
+
+[node name="Bottles" type="StaticBody2D" parent="World"]
+position = Vector2(50, 162)
+script = ExtResource("9")
+texture = ExtResource("14")
+footprint = Vector2(16, 4)
+
+[node name="Box" type="StaticBody2D" parent="World"]
+position = Vector2(284, 150)
+script = ExtResource("9")
+texture = ExtResource("15")
+footprint = Vector2(24, 8)
+
+[node name="CoatRack" type="StaticBody2D" parent="World"]
+position = Vector2(300, 70)
+script = ExtResource("9")
+texture = ExtResource("16")
+footprint = Vector2(8, 4)
+
+[node name="Bin" type="StaticBody2D" parent="World"]
+position = Vector2(212, 98)
+script = ExtResource("9")
+texture = ExtResource("17")
+footprint = Vector2(10, 4)
+
+[node name="Folders" type="StaticBody2D" parent="World"]
+position = Vector2(236, 128)
+script = ExtResource("9")
+texture = ExtResource("18")
+footprint = Vector2(16, 6)
+
+[node name="Contract" type="Sprite2D" parent="World/Desk"]
+position = Vector2(-6, -24)
+texture = ExtResource("19")
+centered = false
+
+[node name="Derrick" parent="World" instance=ExtResource("20")]
+position = Vector2(274, 88)
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+script = ExtResource("21")
+walk_rect = Rect2(8, 60, 304, 112)
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Desk" type="Area2D" parent="Interactables"]
+position = Vector2(150, 92)
+script = ExtResource("22")
+prompt = "Read"
+dialogue_id = ""
+size = Vector2(20, 14)
+
+[node name="Photo" type="Area2D" parent="Interactables"]
+position = Vector2(170, 92)
+script = ExtResource("22")
+prompt = "Examine"
+dialogue_id = "office_photo"
+size = Vector2(10, 14)
+
+[node name="Phone" type="Area2D" parent="Interactables"]
+position = Vector2(186, 92)
+script = ExtResource("22")
+prompt = "Examine"
+dialogue_id = "office_phone"
+size = Vector2(12, 14)
+
+[node name="Window" type="Area2D" parent="Interactables"]
+position = Vector2(56, 52)
+script = ExtResource("22")
+prompt = "Look"
+dialogue_id = "office_window"
+size = Vector2(44, 16)
+
+[node name="Calendar" type="Area2D" parent="Interactables"]
+position = Vector2(123, 50)
+script = ExtResource("22")
+prompt = "Examine"
+dialogue_id = "office_calendar"
+size = Vector2(16, 16)
+
+[node name="PaintingSpot" type="Area2D" parent="Interactables"]
+position = Vector2(161, 50)
+script = ExtResource("22")
+prompt = "Examine"
+dialogue_id = "office_painting_spot"
+size = Vector2(22, 16)
+
+[node name="Door" type="Area2D" parent="Interactables"]
+position = Vector2(274, 52)
+script = ExtResource("22")
+prompt = "Leave"
+dialogue_id = "office_door"
+size = Vector2(24, 14)
+
+[node name="Bills" type="Area2D" parent="Interactables"]
+position = Vector2(272, 66)
+script = ExtResource("22")
+prompt = "Examine"
+dialogue_id = "office_bills"
+size = Vector2(16, 8)
+
+[node name="Cabinet" type="Area2D" parent="Interactables"]
+position = Vector2(100, 70)
+script = ExtResource("22")
+prompt = "Examine"
+dialogue_id = "office_cabinet"
+size = Vector2(20, 12)
+
+[node name="Cot" type="Area2D" parent="Interactables"]
+position = Vector2(26, 140)
+script = ExtResource("22")
+prompt = "Examine"
+dialogue_id = "office_cot"
+size = Vector2(26, 40)
+
+[node name="Bottles" type="Area2D" parent="Interactables"]
+position = Vector2(50, 158)
+script = ExtResource("22")
+prompt = "Examine"
+dialogue_id = "office_bottles"
+size = Vector2(16, 8)
+
+[node name="Box" type="Area2D" parent="Interactables"]
+position = Vector2(284, 144)
+script = ExtResource("22")
+prompt = "Examine"
+dialogue_id = "office_box"
+size = Vector2(26, 14)
+
+[node name="CoatRack" type="Area2D" parent="Interactables"]
+position = Vector2(300, 64)
+script = ExtResource("22")
+prompt = "Examine"
+dialogue_id = "office_coat_rack"
+size = Vector2(12, 14)
+
+[node name="Bin" type="Area2D" parent="Interactables"]
+position = Vector2(212, 94)
+script = ExtResource("22")
+prompt = "Examine"
+dialogue_id = "office_bin"
+size = Vector2(12, 8)
+
+[node name="Folders" type="Area2D" parent="Interactables"]
+position = Vector2(236, 124)
+script = ExtResource("22")
+prompt = "Examine"
+dialogue_id = "office_folders"
+size = Vector2(18, 10)
+
+[node name="Gloom" type="CanvasModulate" parent="."]
+color = Color(0.6, 0.56, 0.6, 1)
+
+[node name="LampLight" type="PointLight2D" parent="."]
+position = Vector2(136, 66)
+color = Color(1, 0.78, 0.5, 1)
+energy = 1.1
+texture = SubResource("light_tex")
+texture_scale = 1.6
+
+[node name="WindowLight" type="PointLight2D" parent="."]
+position = Vector2(56, 64)
+color = Color(0.5, 0.6, 0.9, 1)
+energy = 0.45
+texture = SubResource("light_tex")
+texture_scale = 1.2

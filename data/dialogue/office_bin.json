@@ -1,0 +1,10 @@
+{
+	"id": "office_bin",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Overflowing. Mostly letters I didn't want to read."
+		}
+	}
+}

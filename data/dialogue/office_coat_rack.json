@@ -1,0 +1,15 @@
+{
+	"id": "office_coat_rack",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "My spare coat and my bag.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "The bag's empty. The coat's held together mostly by habit."
+		}
+	}
+}

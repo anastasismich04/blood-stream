@@ -1,0 +1,15 @@
+{
+	"id": "office_bottles",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Empty. All of them.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "I checked. Twice."
+		}
+	}
+}

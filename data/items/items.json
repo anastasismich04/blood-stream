@@ -1,0 +1,9 @@
+{
+	"contract_harlequin": {
+		"name": "The Contract",
+		"kind": "document",
+		"document": "contract_harlequin",
+		"icon": "res://assets/ui/icons/contract.png",
+		"description": "A notice of contract for Harlequin's death. Two million on proof."
+	}
+}

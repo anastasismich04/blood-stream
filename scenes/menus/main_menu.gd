@@ -1,12 +1,13 @@
 extends Control
 ## Title screen: Continue / Start New Game / Settings.
 
-enum Item { CONTINUE, NEW_GAME, SETTINGS }
+enum Item { CONTINUE, NEW_GAME, SETTINGS, QUIT }
 
 const TITLE := "BLOOD STREAM"
-const TITLE_Y := 44
+const TITLE_Y := 30
+const TITLE_BOX_H := 32
 const TITLE_FONT := preload("res://assets/fonts/Silkscreen-Bold.ttf")
-const TITLE_SIZE := 16
+const TITLE_SIZE := 24  # Silkscreen is crisp at multiples of 8
 
 var _title: Label
 var _menu: MenuList
@@ -33,7 +34,7 @@ func _build_title() -> void:
 	_title.add_theme_font_size_override("font_size", TITLE_SIZE)
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_title.position = Vector2(0, TITLE_Y)
-	_title.size = Vector2(320, 20)
+	_title.size = Vector2(320, TITLE_BOX_H)
 	add_child(_title)
 
 	# Drops fall from the bottom of real letters.
@@ -56,27 +57,31 @@ func _build_title() -> void:
 ## Pixel offset from the label top to the bottom of the letters.
 func _title_baseline() -> float:
 	var line_h := TITLE_FONT.get_height(TITLE_SIZE)
-	var top_pad := floorf((20.0 - line_h) / 2.0)  # Label centres the line vertically
+	var top_pad := floorf((TITLE_BOX_H - line_h) / 2.0)  # Label centres the line vertically
 	return top_pad + TITLE_FONT.get_ascent(TITLE_SIZE)
 
 
 func _build_menu() -> void:
 	_menu = MenuList.new()
-	_menu.position = Vector2(0, 98)
-	_menu.size = Vector2(320, 40)
+	_menu.line_height = 20
+	_menu.font_size = 16
+	_menu.position = Vector2(0, 80)
+	_menu.size = Vector2(320, 80)
 	add_child(_menu)
 	_menu.set_items([
 		{ "text": "CONTINUE GAME", "enabled": SaveManager.has_save() and not SaveManager.get_save_info().is_empty() },
 		{ "text": "START NEW GAME", "enabled": true },
 		{ "text": "SETTINGS", "enabled": true },
+		{ "text": "QUIT", "enabled": true },
 	])
 	_menu.activated.connect(_on_activated)
 	_menu.selection_changed.connect(func(_i): _refresh_info())
 
 
 func _build_footer() -> void:
-	_info = _small_label(Vector2(0, 140), Palette.FLESH)
-	_hint = _small_label(Vector2(0, 166), Palette.SCAR)
+	# Save info replaces the key hint while Continue is selected.
+	_info = _small_label(Vector2(0, 166), Palette.FLESH)
+	_hint = _small_label(Vector2(0, 166), Color("4a2a28"))
 	var up := InputManager.key_name(InputManager.get_keys("dialogue_up")[0])
 	var down := InputManager.key_name(InputManager.get_keys("dialogue_down")[0])
 	var ok := InputManager.key_name(InputManager.get_keys("dialogue_confirm")[0])
@@ -104,6 +109,7 @@ func _refresh_info() -> void:
 		_info.text = "LAST SAVE  -  %s PLAYED" % _format_time(float(info.get("playtime_seconds", 0)))
 	else:
 		_info.text = ""
+	_hint.visible = _info.text == ""
 
 
 func _format_time(seconds: float) -> String:
@@ -125,6 +131,8 @@ func _on_activated(index: int) -> void:
 		Item.SETTINGS:
 			_menu.active = false
 			SceneRouter.change_scene(ScenePaths.SETTINGS)
+		Item.QUIT:
+			get_tree().quit()
 
 
 func _continue_game() -> void:
@@ -134,7 +142,7 @@ func _continue_game() -> void:
 		return
 	var path := GameState.current_scene
 	if not ResourceLoader.exists(path):
-		path = ScenePaths.INTRO
+		path = ScenePaths.OPENING
 	_menu.active = false
 	SceneRouter.change_scene(path)
 
@@ -142,7 +150,7 @@ func _continue_game() -> void:
 func _start_new_game() -> void:
 	_menu.active = false
 	GameState.reset()
-	SceneRouter.change_scene(ScenePaths.INTRO)
+	SceneRouter.change_scene(ScenePaths.OPENING)
 
 
 # --- "Start over?" prompt -------------------------------------------------
@@ -167,8 +175,10 @@ func _build_confirm() -> void:
 	_confirm_box.add_child(q)
 
 	_confirm_menu = MenuList.new()
-	_confirm_menu.position = Vector2(0, 108)
-	_confirm_menu.size = Vector2(320, 24)
+	_confirm_menu.line_height = 20
+	_confirm_menu.font_size = 16
+	_confirm_menu.position = Vector2(0, 106)
+	_confirm_menu.size = Vector2(320, 44)
 	_confirm_box.add_child(_confirm_menu)
 	_confirm_menu.set_items([
 		{ "text": "BEGIN AGAIN", "enabled": true },

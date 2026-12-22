@@ -1,0 +1,15 @@
+{
+	"id": "office_window",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Rain again. It never really stops in this part of town.",
+			"next": "l1"
+		},
+		"l1": {
+			"speaker": "Derrick",
+			"text": "Neither does the rent."
+		}
+	}
+}

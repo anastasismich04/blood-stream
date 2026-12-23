@@ -29,6 +29,7 @@ func _ready() -> void:
 	s.buffer_length = 0.25
 	stream = s
 	volume_db = -60.0
+	bus = "Ambience"
 	play()
 	_gen = get_stream_playback() as AudioStreamGeneratorPlayback
 	create_tween().tween_property(self, "volume_db", level_db, fade_in)

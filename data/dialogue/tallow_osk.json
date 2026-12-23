@@ -111,7 +111,8 @@
 				"earn": "cups"
 			},
 			"set_flags": {
-				"nightly_cups_paid": true
+				"nightly_cups_paid": true,
+				"cups_before": true
 			}
 		},
 		"again": {

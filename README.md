@@ -34,7 +34,7 @@ scripts/world/      Location (base for every place: save position, spawn points,
                     follow camera), Prop, Interactable, NPC, TriggerZone,
                     RoomBounds, StreetExit, FlickerLight, FogLayer, Walker, NeonSign,
                     one script per place
-scripts/audio/      ambience.gd: synthesised wind/drone/engine/hum until real audio
+scripts/audio/      ambience.gd: synthesised wind/drone/engine/hum per place
 scripts/cinematics/ apple cinematic, blood stream, narration scene
 tools/              generate_placeholders.gd (office/opening art),
                     generate_world_art.gd (street, car, NPCs, road, City, motel),
@@ -102,6 +102,14 @@ These places save after any conversation that changed something.
 New desk tab: one line in `PrepSection.all()`. New street: a `Location`
 scene plus a `StreetExit` on each side.
 
+### People on the desk
+`data/people/profiles.json` holds Derrick's file on each main character: role,
+where to find them, his read of them, what he knows, and loose ends (things
+still worth asking or doing). Notes and loose ends take the same `requires` /
+`needs` as dialogue, so they appear when learned and go when done or too late.
+New person: an entry there plus `assets/ui/photos/<id>.png`. Tests fail if a
+photo, note or flag is missing.
+
 ## Ansel Rook (from night two)
 Look at the columns building and wait -> he comes out and sits on the step.
 Ways in: ask about his wife (free), bring wine from Tomas, or use the ribbon on
@@ -136,6 +144,23 @@ rent goes on a slate with a late fee. `test_city.tscn` fails if a change to
 the file breaks this.
 Flags starting `nightly_` are cleared when he sleeps, so jobs come back.
 
+## Sound
+`AudioManager` (autoload) plays everything. Which track plays in which scene:
+`data/audio/music.json`. Moving between scenes with the same track keeps it
+playing; otherwise they cross-fade. Effects: `AudioManager.sfx("door")`.
+Volumes (master, music, ambience, effects) are in Settings > Sound and in the
+pause menu, and are saved with the other settings.
+The music and effects are placeholders rendered by `tools/generate_audio.gd`
+(which OVERWRITES them). To use real recordings, put an .ogg, .mp3 or .wav in
+`assets/audio/music/` and point `music.json` at it; it will loop by itself.
+Effects keep their file names. The title track has a heartbeat every 1.2 s
+(`Heartbeat.PERIOD`), and the screen's pulse is lined up with it.
+A new scene needs a line in `music.json`: a test checks for it.
+
+## Title screen opening
+`MenuIntro` runs once per launch and any key skips it. Its timings are the
+constants at the top of `menu_intro.gd`, counted in heartbeats.
+
 ## Art slots (replace the PNG, keep size/layout)
 - `assets/sprites/characters/derrick_sheet.png` 64x128: 4 walk frames x 4 rows
   (down, left, right, up), 16x32 per frame. Frame 0 = idle.
@@ -159,6 +184,9 @@ Flags starting `nightly_` are cleared when he sleeps, so jobs come back.
 The blood stream, rain, fog, neon signs and city lights are drawn in code.
 The generators in `tools/` OVERWRITE their files: don't run them after real
 art is in.
+
+Desk photographs: `assets/ui/photos/*.png`, 44x54 with the white border
+(placeholders from `tools/generate_portraits.gd`; `unknown.png` = not met yet).
 
 ## Look: "Flesh"
 Colours live only in `scripts/ui/palette.gd`. Everything that throbs reads

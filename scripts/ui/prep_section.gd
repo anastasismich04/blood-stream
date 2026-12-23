@@ -5,6 +5,8 @@ extends RefCounted
 ##   "document": id    confirm opens it
 ##   "talk": id        confirm leaves the desk and plays this dialogue
 ##   "pos": Vector2    a place on the map (sections with a map only)
+##   "photo": path     a photograph, with "facts" (short lines) beside it
+##   "back": String    longer notes; confirm turns the card over
 ## To add a section, write a function that returns its cards and add a line
 ## to all().
 
@@ -32,7 +34,7 @@ static func all() -> Array[PrepSection]:
 		PrepSection.new("contract", "CONTRACT", _contract),
 		PrepSection.new("harlequin", "HARLEQUIN", _harlequin),
 		PrepSection.new("city", "THE CITY", _notes.bind("city", "Nothing yet. I know how to park here. That's about it.")),
-		PrepSection.new("people", "PEOPLE", _notes.bind("people", "Nobody yet. A stranger with no friends gets noticed.")),
+		PrepSection.new("people", "PEOPLE", Profiles.cards),
 		PrepSection.new("money", "MONEY", _money),
 		PrepSection.new("map", "MAP", _map, true),
 		PrepSection.new("documents", "DOCUMENTS", _documents),

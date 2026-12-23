@@ -1,137 +1,210 @@
 extends Control
-## Settings: key rebinding. Each action has a primary and a secondary key.
+## Settings, in three tabs: Controls (key rebinding), Display and Sound.
+## Up from the first row reaches the tabs; TAB switches from anywhere.
 ## Arrow keys, Enter and Escape always work here, whatever the bindings.
 ## Mouse: hover a row or key cell to select it, left click to change it,
 ## right click to go back (or cancel listening for a key).
+## To add a setting: one _choice() or _volume() line in _build_rows().
 
-const ROW_Y := 24
-const ROW_H := 10
+enum Tab { CONTROLS, DISPLAY, SOUND }
+
+const TABS := ["CONTROLS", "DISPLAY", "SOUND"]
+const TAB_Y := 21
+const TAB_W := 76
+const TAB_X := 46
+const ON_TABS := -1    # value of _row while the tab bar is selected
+const ROW_Y := 37
+const ROW_H := 10      # height of a line of text
 const COL_LABEL := 28
 const COL_KEY := [176, 240]
 const KEY_W := 60
 
-var _actions: Array = []
-var _row := 0          # actions, DISPLAY, TEXT SIZE, RESET, BACK
-var _slot := 0
-var _waiting := false
+var _tab := Tab.CONTROLS
+var _row := 0
+var _slot := 0         # first or second key of an action
+var _waiting := false  # listening for a new key
 var _leaving := false
 
-var _rows: Array = []  # [{ "label": Label, "keys": [Label, Label] }]
-var _row_y: Array[float] = []  # top of each selectable row, in order
-var _display_label: Label
-var _display_value: Label
-var _text_label: Label
-var _text_value: Label
+## One Dictionary per row of the open tab:
+##   { "y", "h", "label": Label, and one of
+##     "action" + "keys": [Label, Label]
+##     "value": Label + "text": Callable + "step": Callable(dir)
+##     "pips": VolumePips
+##     "press": Callable }
+var _rows: Array = []
+var _page: Control
+var _tab_labels: Array[Label] = []
 var _sample: Label
 var _hint: Label
-var _reset_label: Label
-var _back_label: Label
 var _status: Label
 
 
 func _ready() -> void:
 	GameState.mode = GameState.Mode.MENU
 	add_child(FleshBackground.new())
-	_actions = InputManager.get_actions()
-
-	var title := _label("SETTINGS", Vector2(0, 2), 320, HORIZONTAL_ALIGNMENT_CENTER)
+	var title := _label(self, "SETTINGS", Vector2(0, 0), 320, HORIZONTAL_ALIGNMENT_CENTER)
 	title.add_theme_font_override("font", preload("res://assets/fonts/Silkscreen-Bold.ttf"))
 	title.add_theme_font_size_override("font_size", 16)
 	title.add_theme_color_override("font_color", Palette.BLOOD)
-
-	for i in _actions.size():
-		var y := ROW_Y + i * ROW_H
-		_rows.append({
-			"label": _label(InputManager.get_label(_actions[i]).to_upper(), Vector2(COL_LABEL, y), 140),
-			"keys": [
-				_label("", Vector2(COL_KEY[0], y), KEY_W, HORIZONTAL_ALIGNMENT_CENTER),
-				_label("", Vector2(COL_KEY[1], y), KEY_W, HORIZONTAL_ALIGNMENT_CENTER),
-			],
-		})
-	var y_disp := ROW_Y + _actions.size() * ROW_H + 3
-	_display_label = _label("DISPLAY", Vector2(COL_LABEL, y_disp), 140)
-	_display_value = _label("", Vector2(COL_KEY[0], y_disp), KEY_W * 2 + 4, HORIZONTAL_ALIGNMENT_CENTER)
-	var y_text := y_disp + ROW_H
-	_text_label = _label("TEXT SIZE", Vector2(COL_LABEL, y_text), 140)
-	_text_value = _label("", Vector2(COL_KEY[0], y_text), KEY_W * 2 + 4, HORIZONTAL_ALIGNMENT_CENTER)
-	var y_end := y_text + ROW_H + 3
-	_reset_label = _label("RESET TO DEFAULTS", Vector2(0, y_end), 320, HORIZONTAL_ALIGNMENT_CENTER)
-	_back_label = _label("BACK", Vector2(0, y_end + ROW_H), 320, HORIZONTAL_ALIGNMENT_CENTER)
+	for i in TABS.size():
+		_tab_labels.append(_label(self, TABS[i], Vector2(TAB_X + i * TAB_W, TAB_Y), TAB_W, HORIZONTAL_ALIGNMENT_CENTER))
 	# Bottom line: key hints, or a status message, or a text-size sample.
-	_hint = _label("ENTER  CHANGE     DEL  CLEAR 2ND KEY     ESC  BACK", Vector2(0, 170), 320, HORIZONTAL_ALIGNMENT_CENTER)
-	_hint.add_theme_color_override("font_color", Palette.SCAR)
-	for i in _actions.size():
-		_row_y.append(ROW_Y + i * ROW_H)
-	_row_y.append_array([y_disp, y_text, y_end, y_end + ROW_H])
-	_status = _label("", Vector2(0, 170), 320, HORIZONTAL_ALIGNMENT_CENTER)
+	_hint = _label(self, "", Vector2(0, 170), 320, HORIZONTAL_ALIGNMENT_CENTER)
+	_hint.add_theme_color_override("font_color", Palette.SCAR.lightened(0.15))
+	_status = _label(self, "", Vector2(0, 170), 320, HORIZONTAL_ALIGNMENT_CENTER)
 	_sample = Fonts.body("At least the pay is good.", Palette.FLESH_LIT)
 	_sample.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_sample.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	_sample.position = Vector2(0, 150)
 	_sample.size = Vector2(320, 29)
 	add_child(_sample)
+	open_tab(Tab.CONTROLS)
 
 
-func _label(text: String, pos: Vector2, width: float, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+func _label(parent: Node, text: String, pos: Vector2, width: float, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.position = pos
 	l.size = Vector2(width, ROW_H)
 	l.horizontal_alignment = align
-	add_child(l)
+	parent.add_child(l)
 	return l
 
+
+# --- building a tab -------------------------------------------------------
+
+func open_tab(tab: int) -> void:
+	_tab = posmod(tab, TABS.size()) as Tab
+	_waiting = false
+	_say("")
+	if _page:
+		_page.queue_free()
+	_page = Control.new()
+	_page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_page)
+	_rows = []
+	_build_rows()
+	_slot = 0
+	if _row != ON_TABS:
+		_row = 0
+	_hint.text = "ENTER  CHANGE     DEL  CLEAR 2ND KEY     ESC  BACK" if _tab == Tab.CONTROLS else "LEFT/RIGHT  CHANGE     TAB  NEXT PAGE     ESC  BACK"
+
+
+func _build_rows() -> void:
+	match _tab:
+		Tab.CONTROLS:
+			for action in InputManager.get_actions():
+				_keys(action)
+			_button("RESET TO DEFAULTS", func():
+				InputManager.reset_to_defaults()
+				_say("DEFAULTS RESTORED"))
+		Tab.DISPLAY:
+			_choice("SCREEN", DisplayManager.label, func(_dir): DisplayManager.toggle())
+			_choice("TEXT SIZE", func(): return DisplayManager.text_size, DisplayManager.cycle_text_size)
+		Tab.SOUND:
+			for id in AudioManager.VOLUMES:
+				_volume(id)
+	_button("BACK", _go_back)
+
+
+## Adds a row under the last one; `h` is its height.
+func _add(text: String, h: int, extra: Dictionary, centred := false) -> Dictionary:
+	var y: float = ROW_Y if _rows.is_empty() else _rows.back().y + _rows.back().h
+	if centred and not _rows.is_empty() and not _rows.back().has("press"):
+		y += 3 if _tab == Tab.CONTROLS else 8
+	var row := { "y": y, "h": h }
+	row.label = _label(_page, text, Vector2(0 if centred else COL_LABEL, y), 320 if centred else 140,
+		HORIZONTAL_ALIGNMENT_CENTER if centred else HORIZONTAL_ALIGNMENT_LEFT)
+	row.merge(extra)
+	_rows.append(row)
+	return row
+
+
+func _keys(action: String) -> void:
+	var row := _add(InputManager.get_label(action).to_upper(), ROW_H, { "action": action })
+	row.keys = [
+		_label(_page, "", Vector2(COL_KEY[0], row.y), KEY_W, HORIZONTAL_ALIGNMENT_CENTER),
+		_label(_page, "", Vector2(COL_KEY[1], row.y), KEY_W, HORIZONTAL_ALIGNMENT_CENTER),
+	]
+
+
+## text() gives the current value, step(dir) moves to the next one.
+func _choice(text: String, value: Callable, step: Callable) -> void:
+	var row := _add(text, 18, { "text": value, "step": step })
+	row.value = _label(_page, "", Vector2(COL_KEY[0], row.y), KEY_W * 2 + 4, HORIZONTAL_ALIGNMENT_CENTER)
+
+
+func _volume(id: String) -> void:
+	var row := _add(id.to_upper(), 18, { "step": func(dir): VolumePips.step(id, dir) })
+	row.pips = VolumePips.make(id, Vector2(COL_KEY[0] + 22, row.y))
+	_page.add_child(row.pips)
+
+
+func _button(text: String, press: Callable) -> void:
+	_add(text, ROW_H, { "press": press }, true)
+
+
+# --- drawing --------------------------------------------------------------
 
 func _process(_delta: float) -> void:
 	var beat := Heartbeat.intensity()
 	var lit := Palette.FLESH_LIT.lerp(Palette.BLOOD_LIT, beat * 0.35)
+	for i in TABS.size():
+		var open := i == _tab
+		var c := Palette.BLOOD_LIT if open else Palette.FLESH
+		_tab_labels[i].text = "< %s >" % TABS[i] if open and _row == ON_TABS else TABS[i]
+		_tab_labels[i].add_theme_color_override("font_color", lit if open and _row == ON_TABS else c)
+	var sizing := false
 	for i in _rows.size():
-		var keys := InputManager.get_keys(_actions[i])
-		var on_row := i == _row
-		_rows[i].label.add_theme_color_override("font_color", Palette.FLESH_LIT if on_row else Palette.FLESH)
-		for s in 2:
-			var l: Label = _rows[i].keys[s]
-			var on_cell := on_row and s == _slot
-			if on_cell and _waiting:
-				l.text = "< ? >"
-				l.add_theme_color_override("font_color", Palette.BLOOD.lerp(Palette.BLOOD_LIT, beat))
-				continue
-			l.text = InputManager.key_name(keys[s]).to_upper() if s < keys.size() else "-"
-			var col := lit if on_cell else (Palette.FLESH if s < keys.size() else Palette.SCAR)
-			l.add_theme_color_override("font_color", col)
-	var on_disp := _row == _display_row()
-	_display_label.add_theme_color_override("font_color", Palette.FLESH_LIT if on_disp else Palette.FLESH)
-	_display_value.text = "< %s >" % DisplayManager.label() if on_disp else DisplayManager.label()
-	_display_value.add_theme_color_override("font_color", lit if on_disp else Palette.FLESH)
-	var on_text := _row == _text_row()
-	_text_label.add_theme_color_override("font_color", Palette.FLESH_LIT if on_text else Palette.FLESH)
-	_text_value.text = "< %s >" % DisplayManager.text_size if on_text else DisplayManager.text_size
-	_text_value.add_theme_color_override("font_color", lit if on_text else Palette.FLESH)
-	_reset_label.add_theme_color_override("font_color", lit if _row == _text_row() + 1 else Palette.FLESH)
-	_back_label.add_theme_color_override("font_color", lit if _row == _text_row() + 2 else Palette.FLESH)
+		var row: Dictionary = _rows[i]
+		var on := i == _row
+		var col := Palette.FLESH_LIT if on else Palette.FLESH
+		if row.has("press"):
+			col = lit if on else Palette.FLESH
+		row.label.add_theme_color_override("font_color", col)
+		if row.has("keys"):
+			_show_keys(row, on, beat, lit)
+		elif row.has("value"):
+			row.value.text = "< %s >" % row.text.call() if on else row.text.call()
+			row.value.add_theme_color_override("font_color", lit if on else Palette.FLESH)
+			sizing = sizing or (on and row.label.text == "TEXT SIZE")
+		elif row.has("pips"):
+			row.pips.lit = on
 	# Only one thing on the bottom line at a time.
-	_sample.visible = on_text and _status.text == ""
+	_sample.visible = sizing and _status.text == ""
 	if _sample.visible:
 		Fonts.restyle_body(_sample)
 	_hint.visible = not _sample.visible and _status.text == ""
 
 
-func _display_row() -> int:
-	return _actions.size()
+func _show_keys(row: Dictionary, on_row: bool, beat: float, lit: Color) -> void:
+	var keys := InputManager.get_keys(row.action)
+	for s in 2:
+		var l: Label = row.keys[s]
+		var on_cell := on_row and s == _slot
+		if on_cell and _waiting:
+			l.text = "< ? >"
+			l.add_theme_color_override("font_color", Palette.BLOOD.lerp(Palette.BLOOD_LIT, beat))
+			continue
+		l.text = InputManager.key_name(keys[s]).to_upper() if s < keys.size() else "-"
+		l.add_theme_color_override("font_color", lit if on_cell else (Palette.FLESH if s < keys.size() else Palette.SCAR))
 
 
-func _text_row() -> int:
-	return _actions.size() + 1
+# --- mouse ----------------------------------------------------------------
+
+## Row and key slot under the mouse, or row -2 for nothing.
+func _cell_at(p: Vector2) -> Vector2i:
+	for i in _rows.size():
+		var row: Dictionary = _rows[i]
+		if p.y >= row.y - 1 and p.y < row.y + row.h - 1 and p.x >= COL_LABEL - 8 and p.x <= 312:
+			return Vector2i(i, 1 if row.has("keys") and p.x >= COL_KEY[1] - 4 else 0)
+	return Vector2i(-2, 0)
 
 
-## Row and key slot under the mouse, or row -1.
-func _cell_at(event: InputEventMouse) -> Vector2i:
-	var p: Vector2 = make_input_local(event).position
-	for i in _row_y.size():
-		if p.y >= _row_y[i] - 1 and p.y < _row_y[i] + ROW_H - 1 and p.x >= COL_LABEL - 8 and p.x <= 312:
-			var slot := 1 if (i < _actions.size() and p.x >= COL_KEY[1] - 4) else 0
-			return Vector2i(i, slot)
-	return Vector2i(-1, 0)
+func _tab_at(p: Vector2) -> int:
+	if p.y < TAB_Y - 1 or p.y >= TAB_Y + ROW_H + 1 or p.x < TAB_X or p.x >= TAB_X + TAB_W * TABS.size():
+		return -1
+	return int((p.x - TAB_X) / TAB_W)
 
 
 func _mouse(event: InputEventMouse) -> void:
@@ -147,19 +220,27 @@ func _mouse(event: InputEventMouse) -> void:
 		return
 	if _waiting:
 		return  # finish listening for a key first
-	var cell := _cell_at(event)
+	var p: Vector2 = make_input_local(event).position
+	var tab := _tab_at(p)
+	if tab >= 0 and Overlay.is_left_click(event):
+		get_viewport().set_input_as_handled()
+		AudioManager.sfx("ui_select")
+		open_tab(tab)
+		return
+	var cell := _cell_at(p)
 	if cell.x < 0:
 		return
 	if event is InputEventMouseMotion:
-		if cell.x != _row:
-			_status.text = ""
-		_row = cell.x
+		_select(cell.x)
 		_slot = cell.y
 	elif Overlay.is_left_click(event):
 		get_viewport().set_input_as_handled()
-		_row = cell.x
+		_select(cell.x)
 		_slot = cell.y
-		_activate()
+		if _rows[_row].has("pips"):
+			_rows[_row].pips.click(event)
+		else:
+			_activate()
 
 
 func _input(event: InputEvent) -> void:
@@ -167,69 +248,80 @@ func _input(event: InputEvent) -> void:
 		_mouse(event)
 
 
+# --- keys -----------------------------------------------------------------
+
+func _select(row: int) -> void:
+	if row != _row:
+		_status.text = ""
+		_row = row
+		AudioManager.sfx("ui_move")
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if _leaving or event is InputEventMouse:
 		return
 	if not (event is InputEventKey) or not event.pressed or event.is_echo():
 		return
+	if event.physical_keycode == KEY_F11:
+		return  # fullscreen, see DisplayManager
 	get_viewport().set_input_as_handled()
 	if _waiting:
 		_capture(event)
 		return
-
-	var row_count := _actions.size() + 4
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
 		_go_back()
+	elif event.physical_keycode == KEY_TAB:
+		AudioManager.sfx("ui_move")
+		open_tab(_tab + 1)
 	elif event.is_action_pressed("ui_up") or event.is_action_pressed("dialogue_up"):
-		_row = posmod(_row - 1, row_count)
-		_status.text = ""
+		_select(_row - 1 if _row > ON_TABS else _rows.size() - 1)
 	elif event.is_action_pressed("ui_down") or event.is_action_pressed("dialogue_down"):
-		_row = posmod(_row + 1, row_count)
-		_status.text = ""
+		_select(_row + 1 if _row < _rows.size() - 1 else ON_TABS)
 	elif event.is_action_pressed("ui_left") or event.is_action_pressed("move_left"):
-		_slot = 0
-		if _row == _display_row():
-			DisplayManager.toggle()
-		elif _row == _text_row():
-			DisplayManager.cycle_text_size(-1)
+		_sideways(-1)
 	elif event.is_action_pressed("ui_right") or event.is_action_pressed("move_right"):
-		_slot = 1
-		if _row == _display_row():
-			DisplayManager.toggle()
-		elif _row == _text_row():
-			DisplayManager.cycle_text_size(1)
+		_sideways(1)
 	elif event.is_action_pressed("ui_accept") or event.is_action_pressed("dialogue_confirm"):
 		_activate()
 	elif event.physical_keycode == KEY_DELETE or event.physical_keycode == KEY_BACKSPACE:
-		if _row < _actions.size():
-			if InputManager.clear_key(_actions[_row], _slot):
+		if _row >= 0 and _rows[_row].has("keys"):
+			if InputManager.clear_key(_rows[_row].action, _slot):
 				_say("KEY CLEARED")
 			else:
 				_say("THE FIRST KEY CAN'T BE EMPTY")
 
 
-func _activate() -> void:
-	if _row < _actions.size():
-		var keys := InputManager.get_keys(_actions[_row])
-		if _slot > keys.size():
-			_slot = keys.size()
-		_waiting = true
-		_say("PRESS A KEY FOR %s" % InputManager.get_label(_actions[_row]).to_upper())
-	elif _row == _display_row():
-		DisplayManager.toggle()
-	elif _row == _text_row():
-		DisplayManager.cycle_text_size(1)
-	elif _row == _text_row() + 1:
-		InputManager.reset_to_defaults()
-		_say("DEFAULTS RESTORED")
+func _sideways(dir: int) -> void:
+	if _row == ON_TABS:
+		AudioManager.sfx("ui_move")
+		open_tab(_tab + dir)
+	elif _rows[_row].has("step"):
+		_rows[_row].step.call(dir)
 	else:
-		_go_back()
+		_slot = 0 if dir < 0 else 1
+
+
+func _activate() -> void:
+	if _row == ON_TABS:
+		_select(0)
+		return
+	var row: Dictionary = _rows[_row]
+	if row.has("keys"):
+		_slot = mini(_slot, InputManager.get_keys(row.action).size())
+		_waiting = true
+		_say("PRESS A KEY FOR %s" % InputManager.get_label(row.action).to_upper())
+	elif row.has("press"):
+		AudioManager.sfx("ui_select")
+		row.press.call()
+	elif row.has("value"):
+		AudioManager.sfx("ui_move")
+		row.step.call(1)
 
 
 func _capture(event: InputEventKey) -> void:
 	_waiting = false
 	var key := event.physical_keycode if event.physical_keycode != 0 else event.keycode
-	var action: String = _actions[_row]
+	var action: String = _rows[_row].action
 	# Escape cancels, unless we're rebinding Pause itself.
 	if key == KEY_ESCAPE and action != "pause":
 		_say("")

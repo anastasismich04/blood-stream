@@ -86,7 +86,10 @@
 					"text": "Another time.",
 					"next": ""
 				}
-			]
+			],
+			"set_flags": {
+				"halloran_met": true
+			}
 		},
 		"again": {
 			"speaker": "Miss Halloran",

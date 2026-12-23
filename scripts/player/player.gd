@@ -27,6 +27,7 @@ func _ready() -> void:
 	_sprite.centered = false
 	_sprite.offset = Vector2(-frame_size.x / 2.0, -frame_size.y)
 	add_child(_sprite)
+	_sprite.frame_changed.connect(_on_frame)
 	_sprite.play("idle_down")
 	if not has_node("Feet"):
 		var shape := CollisionShape2D.new()
@@ -86,6 +87,12 @@ func _animate(dir: Vector2) -> void:
 	var name: String = ("walk_" if dir != Vector2.ZERO else "idle_") + _facing_name()
 	if _sprite.animation != name:
 		_sprite.play(name)
+
+
+## Feet meet the floor on every other walk frame.
+func _on_frame() -> void:
+	if visible and _sprite.animation.begins_with("walk") and _sprite.frame % 2 == 1:
+		AudioManager.sfx("step_1" if _sprite.frame == 1 else "step_2", 1.0, 0.08)
 
 
 func _dominant(v: Vector2) -> Vector2:

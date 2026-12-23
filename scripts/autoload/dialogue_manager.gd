@@ -93,7 +93,7 @@ func get_visible_choices() -> Array:
 	var choices: Array = _current().get("choices", [])
 	for i in choices.size():
 		var c: Dictionary = choices[i]
-		if not _allowed(c):
+		if not allowed(c):
 			continue
 		var text := str(c.get("text", ""))
 		var enabled := true
@@ -124,7 +124,7 @@ func _enter(node_id: String) -> void:
 	var node: Dictionary = nodes[node_id]
 	if node.has("branches") and not node.has("text"):
 		for b in node.branches:
-			if _allowed(b):
+			if allowed(b):
 				_enter(str(b.get("next", "")))
 				return
 		_enter(str(node.get("next", "")))
@@ -142,7 +142,8 @@ func _end() -> void:
 	dialogue_ended.emit(id)
 
 
-func _allowed(entry: Dictionary) -> bool:
+## Do an entry's "requires" and "needs" hold right now? (also used by Profiles)
+func allowed(entry: Dictionary) -> bool:
 	return _requirements_met(entry.get("requires", {})) and Investigation.meets(entry.get("needs", {}))
 
 

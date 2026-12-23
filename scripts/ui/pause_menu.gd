@@ -3,6 +3,7 @@ extends Overlay
 ## ESC during play. The world stops listening while this is open.
 
 signal quit_requested
+signal sound_requested
 
 var _list: MenuList
 
@@ -18,15 +19,18 @@ func _ready() -> void:
 	_list.line_height = 20
 	_list.font_size = 16
 	_list.position = Vector2(0, 88)
-	_list.size = Vector2(320, 44)
+	_list.size = Vector2(320, 64)
 	add_child(_list)
 	_list.set_items([
 		{ "text": "RESUME", "enabled": true },
+		{ "text": "SOUND", "enabled": true },
 		{ "text": "SAVE AND QUIT", "enabled": true },
 	])
 	_list.activated.connect(func(i):
 		if i == 0:
 			close()
+		elif i == 1:
+			sound_requested.emit()
 		else:
 			quit_requested.emit())
 

@@ -13,8 +13,8 @@ func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(_out)
 	get_tree().create_timer(90.0).timeout.connect(func(): get_tree().quit(1))  # never hang
 	await get_tree().process_frame
-	SaveManager.save_path = "user://capture_save_%s.json" % name
-	InputManager.settings_path = "user://capture_settings_%s.cfg" % name  # never touch the real settings
+	SaveManager.save_path = "user://capture_save_%s_%d.json" % [name, OS.get_process_id()]
+	InputManager.settings_path = "user://capture_settings_%s_%d.cfg" % [name, OS.get_process_id()]  # never touch the real settings
 	InputManager.reset_to_defaults()
 	GameState.reset()
 	for id in ["contract_harlequin", "golden_revolver", "fake_id"]:

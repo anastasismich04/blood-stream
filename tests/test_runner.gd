@@ -47,6 +47,7 @@ func _ready() -> void:
 	var part := _part()
 	SaveManager.save_path = "user://test_save_%s.json" % part
 	InputManager.settings_path = "user://test_settings_%s.cfg" % part
+	MenuIntro.seen = true  # straight to the menu; tested on its own
 	_cleanup()
 	await get_tree().process_frame  # the tree must be ready before scenes change
 	await _run(part)
@@ -74,6 +75,9 @@ func _run(part: String) -> void:
 		await _test_menu_list()
 		await _test_main_menu()
 		await _test_settings_menu()
+		await _test_menu_intro()
+		await _test_audio()
+		await _test_sound_settings()
 		_test_text_size()
 		await _test_mouse()
 		await _test_scene_router()
@@ -289,6 +293,126 @@ func _test_settings_menu() -> void:
 	await get_tree().process_frame
 
 
+func _test_menu_intro() -> void:
+	print("Menu opening")
+	SaveManager.delete_save()
+	MenuIntro.seen = false
+	AudioManager.play_music("", 0.0)
+	var menu: Control = load(ScenePaths.MAIN_MENU).instantiate()
+	add_child(menu)
+	check(menu._intro != null and not menu._menu.active, "first launch: the drop plays, menu waits")
+	check(menu._menu.modulate.a == 0.0 and menu._title.position.y > menu.TITLE_Y and menu._background.reach < 0.0 and AudioManager.track == "", "dark and silent to begin with")
+	menu._intro._t = MenuIntro.LAND_AT
+	await _until(func(): return AudioManager.track == "menu", 1.0)
+	check(AudioManager.track == "menu", "music starts when it lands")
+	menu._intro._t = MenuIntro.MENU_AT
+	await _seconds(0.05)
+	check(menu._title.position.y < menu.TITLE_Y + 2 and menu._background.reach > 100.0, "title up, veins grown")
+	menu._intro._t = MenuIntro.END_AT
+	await _seconds(0.05)
+	check(menu._intro == null and menu._menu.active and menu._menu.modulate.a == 1.0 and menu._title.position.y == menu.TITLE_Y, "then it's the normal menu")
+	menu.queue_free()
+	MenuIntro.seen = false
+	menu = load(ScenePaths.MAIN_MENU).instantiate()
+	add_child(menu)
+	_press(KEY_SPACE)
+	check(menu._intro == null and menu._menu.active and menu._menu.selected == 1 and not SceneRouter.is_busy(), "any key skips it, without picking anything")
+	menu.queue_free()
+	menu = load(ScenePaths.MAIN_MENU).instantiate()
+	add_child(menu)
+	check(menu._intro == null, "only once per launch")
+	menu.queue_free()
+	await get_tree().process_frame
+
+
+func _test_audio() -> void:
+	print("Audio")
+	var bad: Array = []
+	for scene in AudioManager._db.scenes:
+		if not ResourceLoader.exists(scene) or not AudioManager._db.tracks.has(AudioManager._db.scenes[scene]):
+			bad.append(scene)
+	for path in (load("res://scripts/core/scene_paths.gd") as Script).get_script_constant_map().values():
+		if AudioManager.track_for(path) == "":
+			bad.append("no music: " + path)
+	for id in AudioManager._db.tracks:
+		var stream: AudioStream = load(AudioManager._db.tracks[id].file)
+		if stream == null or stream.get_length() < 40.0:
+			bad.append("track " + id)
+	check(bad.is_empty(), "every scene has music that exists %s" % str(bad))
+	var missing: Array = []
+	for id in ["ui_move", "ui_select", "voice", "coin", "paper", "note", "pickup", "door", "step_1", "step_2", "impact"]:
+		if AudioManager._load(AudioManager.SFX_DIR + id + ".wav") == null:
+			missing.append(id)
+	check(missing.is_empty(), "every effect exists %s" % str(missing))
+	AudioManager.play_music("city", 0.0)
+	var player: AudioStreamPlayer = AudioManager._music
+	check(player.playing and player.bus == "Music" and player.stream.loop_mode == AudioStreamWAV.LOOP_FORWARD, "music plays, on its own bus, looping")
+	AudioManager.play_music("city")
+	check(AudioManager._music == player, "same track carries on")
+	AudioManager.play_music("bar", 0.1)
+	check(AudioManager._music != player and is_instance_valid(player), "another track cross-fades")
+	await _seconds(0.6)
+	check(not is_instance_valid(player), "and the old one is gone")
+	AudioManager.play_music("no_such_track", 0.0)
+	check(AudioManager._music == null, "unknown track = silence, no crash")
+
+
+func _test_sound_settings() -> void:
+	print("Sound settings")
+	AudioManager.load_settings()
+	check(AudioManager.volume("music") == 7, "default volume")
+	var bus := AudioServer.get_bus_index("Music")
+	var before := AudioServer.get_bus_volume_db(bus)
+	var s: Control = load(ScenePaths.SETTINGS).instantiate()
+	add_child(s)
+	_press(KEY_TAB)
+	_press(KEY_TAB)
+	check(s._tab == 2 and s._rows.size() == 5, "TAB reaches Sound: four volumes and Back")
+	_press(KEY_DOWN)
+	_press(KEY_LEFT)
+	check(AudioManager.volume("music") == 6 and AudioServer.get_bus_volume_db(bus) < before, "Left turns the music down")
+	for i in 8:
+		_press(KEY_LEFT)
+	check(AudioManager.volume("music") == 0 and AudioServer.is_bus_mute(bus), "all the way down is off")
+	AudioManager.load_settings()
+	check(AudioManager.volume("music") == 0, "saved")
+	_click(s._rows[1].pips.global_position + Vector2(VolumePips.STEP * 4 + 2, 5))
+	check(AudioManager.volume("music") == 5 and not AudioServer.is_bus_mute(bus), "clicking a bar sets it")
+	_press(KEY_UP)
+	_press(KEY_UP)
+	check(s._row == -1, "Up from the top reaches the tabs")
+	_press(KEY_RIGHT)
+	check(s._tab == 0, "and Right turns the page")
+	DisplayManager.set_text_size("LARGE")
+	AudioManager.load_settings()
+	check(AudioManager.volume("music") == 5, "other settings leave the volumes alone")
+	DisplayManager.set_text_size("MEDIUM")
+	for tab in 3:
+		s.open_tab(tab)
+		check(s._rows.back().y + 10 <= 168, "tab %d fits above the hints" % tab)
+	s.queue_free()
+	await get_tree().process_frame
+
+	GameState.mode = GameState.Mode.EXPLORE
+	GameUI.open_pause()
+	_press(KEY_S)
+	_press(KEY_SPACE)
+	check(GameUI.top_overlay() == GameUI.sound_screen, "Sound opens from the pause menu")
+	_press(KEY_D)
+	check(AudioManager.volume("master") == 10, "can't go past full")
+	_press(KEY_A)
+	check(AudioManager.volume("master") == 9, "A turns it down")
+	_click(GameUI.sound_screen._pips[3].global_position + Vector2(VolumePips.STEP * 1 + 2, 5))
+	check(AudioManager.volume("effects") == 2 and GameUI.sound_screen._list.selected == 3, "mouse works there too")
+	_press(KEY_ESCAPE)
+	check(GameUI.top_overlay() == GameUI.pause_menu, "Escape goes back to pause")
+	GameUI.close_all()
+	check(GameState.can_move(), "and back to the game")
+	for id in AudioManager.VOLUMES:
+		AudioManager.set_volume(id, AudioManager.DEFAULTS[id])
+	GameState.reset()
+
+
 func _test_text_size() -> void:
 	print("Text size")
 	DisplayManager.load_settings()
@@ -360,14 +484,16 @@ func _test_mouse() -> void:
 	var s: Control = load(ScenePaths.SETTINGS).instantiate()
 	add_child(s)
 	await get_tree().process_frame
-	_mouse_move(Vector2(60, s._row_y[2] + 4))
+	_mouse_move(Vector2(60, s._rows[2].y + 4))
 	check(s._row == 2, "Settings: hovering a row selects it")
-	_click(Vector2(250, s._row_y[0] + 4))
+	_click(Vector2(250, s._rows[0].y + 4))
 	check(s._waiting and s._row == 0 and s._slot == 1, "Settings: clicking a key cell starts listening for it")
 	_click(Vector2(160, 100), MOUSE_BUTTON_RIGHT)
 	check(not s._waiting and not s._leaving, "Settings: right click cancels listening")
 	var before := DisplayManager.text_size
-	_click(Vector2(60, s._row_y[s._text_row()] + 4))
+	_click(Vector2(160, 26))
+	check(s._tab == 1, "Settings: clicking a tab opens it")
+	_click(Vector2(60, s._rows[1].y + 4))
 	check(DisplayManager.text_size != before, "Settings: clicking TEXT SIZE changes it")
 	DisplayManager.set_text_size("MEDIUM")
 	s.queue_free()
@@ -601,6 +727,7 @@ func _test_opening() -> void:
 	await _seconds(0.1)
 	check(GameUI.top_overlay() == GameUI.pause_menu, "Esc opens pause")
 	_press(KEY_S)
+	_press(KEY_S)
 	_press(KEY_SPACE)  # Save and quit
 	await _wait_router()
 	check(_scene_name() == "MainMenu", "save and quit returns to the menu")
@@ -776,6 +903,7 @@ func _test_after_office() -> void:
 	await _seconds(0.1)
 	_press(KEY_ESCAPE)
 	await _seconds(0.1)
+	_press(KEY_S)
 	_press(KEY_S)
 	_press(KEY_SPACE)
 	await _wait_router()

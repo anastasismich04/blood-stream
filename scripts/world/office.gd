@@ -42,6 +42,7 @@ func _back_from_street() -> void:
 	player.global_position = ENTRY_FROM
 	player.face(Vector2.DOWN)
 	door_open.visible = true
+	AudioManager.sfx("door")
 	await walk(ENTRY_TO + Vector2(0, -12), 1.5)
 	door_open.visible = false
 	GameState.mode = GameState.Mode.EXPLORE
@@ -52,6 +53,7 @@ func _enter() -> void:
 	player.global_position = ENTRY_FROM
 	player.face(Vector2.DOWN)
 	door_open.visible = true
+	AudioManager.sfx("door")
 	if not await pause(1.2):  # let the fade-in finish
 		return
 	await walk(ENTRY_TO)
@@ -119,6 +121,7 @@ func _on_door(_by: Node) -> void:
 func _leave() -> void:
 	GameState.mode = GameState.Mode.CUTSCENE
 	door_open.visible = true
+	AudioManager.sfx("door")
 	player.face(Vector2.UP)
 	await walk(ENTRY_TO + Vector2(0, -12), 1.5)
 	await walk(ENTRY_FROM, 1.5)

@@ -12,6 +12,7 @@ var inventory_screen: InventoryScreen
 var document_viewer: DocumentViewer
 var pause_menu: PauseMenu
 var prep_screen: PrepScreen
+var sound_screen: SoundScreen
 
 var _stack: Array[Overlay] = []
 var _mode_before: int = GameState.Mode.EXPLORE
@@ -34,12 +35,21 @@ func _ready() -> void:
 	add_child(document_viewer)
 	pause_menu = PauseMenu.new()
 	add_child(pause_menu)
+	sound_screen = SoundScreen.new()
+	add_child(sound_screen)
 
 	inventory_screen.read_requested.connect(func(id): open_document(id))
 	prep_screen.read_requested.connect(func(id): open_document(id))
 	prep_screen.look_requested.connect(func(id): DialogueManager.start(id))
 	pause_menu.quit_requested.connect(_save_and_quit)
-	Investigation.learned.connect(func(id): show_toast("Noted: %s" % Investigation.note(id).get("title", id)))
+	pause_menu.sound_requested.connect(func(): _push(sound_screen))
+	Investigation.learned.connect(func(id):
+		show_toast("Noted: %s" % Investigation.note(id).get("title", id))
+		AudioManager.sfx("note"))
+	Inventory.item_added.connect(func(_id): AudioManager.sfx("pickup"))
+	Wallet.changed.connect(func(_amount, by):
+		if by != 0:
+			AudioManager.sfx("coin"))
 
 
 func is_overlay_open() -> bool:
@@ -51,6 +61,7 @@ func top_overlay() -> Overlay:
 
 
 func open_document(id: String) -> void:
+	AudioManager.sfx("paper")
 	_push(document_viewer, { "id": id })
 
 

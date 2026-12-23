@@ -1,0 +1,26 @@
+{
+	"tracks": {
+		"menu": { "file": "res://assets/audio/music/menu.wav", "db": 0, "heartbeat": true },
+		"fall": { "file": "res://assets/audio/music/fall.wav", "db": -2 },
+		"broke": { "file": "res://assets/audio/music/broke.wav", "db": -4 },
+		"road": { "file": "res://assets/audio/music/road.wav", "db": -3 },
+		"city": { "file": "res://assets/audio/music/city.wav", "db": -5 },
+		"room": { "file": "res://assets/audio/music/room.wav", "db": -5 },
+		"bar": { "file": "res://assets/audio/music/bar.wav", "db": -4 },
+		"pell": { "file": "res://assets/audio/music/pell.wav", "db": -6 }
+	},
+	"scenes": {
+		"res://scenes/menus/main_menu.tscn": "menu",
+		"res://scenes/menus/settings_menu.tscn": "menu",
+		"res://scenes/cinematics/apple_cinematic.tscn": "fall",
+		"res://scenes/cinematics/monologue_broke.tscn": "fall",
+		"res://scenes/locations/office/office.tscn": "broke",
+		"res://scenes/locations/street/street.tscn": "broke",
+		"res://scenes/cinematics/journey.tscn": "road",
+		"res://scenes/locations/city_motel/city_motel.tscn": "city",
+		"res://scenes/locations/tallow_street/tallow_street.tscn": "city",
+		"res://scenes/locations/bar/bar.tscn": "bar",
+		"res://scenes/locations/appointments/appointments.tscn": "pell",
+		"res://scenes/locations/motel_room/motel_room.tscn": "room"
+	}
+}

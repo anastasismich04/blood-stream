@@ -27,6 +27,7 @@ func _test_rules() -> void:
 	_test_ways_with_rook()
 	_test_pell()
 	_test_reminders()
+	_test_profiles()
 
 
 # --- data -----------------------------------------------------------------
@@ -94,6 +95,11 @@ func _test_story_data() -> void:
 		Wallet.earn("crate_first")
 	for f in ["tallow_seen", "bar_seen", "lead_rook", "owes_tomas_wine"]:
 		GameState.set_flag(f)
+	for p in Profiles.people():
+		GameState.set_flag(p.met[0])
+		for entry in p.notes + p.loose:
+			for f in entry.get("requires", {}):
+				GameState.set_flag(f, entry.requires[f] or GameState.get_flag(f))
 	GameState.mode = GameState.Mode.EXPLORE
 	var desk: PrepScreen = GameUI.prep_screen
 	for size_name in ["LARGE", "MEDIUM"]:
@@ -105,8 +111,11 @@ func _test_story_data() -> void:
 			desk.open_section(s.id)
 			for i in desk._cards.size():
 				cards += 1
-				if not desk.card_fits():
-					over.append(desk.section().id + ": " + desk.current_card().title)
+				for page in desk._back.size() + 1:
+					if not desk.card_fits():
+						over.append("%s: %s, page %d" % [desk.section().id, desk.current_card().title, page])
+					if not desk._back.is_empty():
+						desk.flip()
 				desk._turn(1)
 		check(over.is_empty() and cards > 20, "%d desk cards fit at %s %s" % [cards, size_name, over])
 		desk.close()
@@ -471,6 +480,79 @@ func _test_reminders() -> void:
 		GameState.set_flag(f)
 	Inventory.add("odile_notebook")
 	check(_opens_at("bar_odile") == "have_book" and _say("bar_odile", ["I've brought", "No."]) and GameState.get_flag("lead_rook") == true, "Odile takes the notebook straight away")
+	GameState.reset()
+
+
+# --- profiles ---------------------------------------------------------------
+
+func _profile(person: String) -> Dictionary:
+	for c in Profiles.cards():
+		if c.title.contains(person):
+			return c
+	return {}
+
+
+func _test_profiles() -> void:
+	print("Profiles")
+	GameState.reset()
+	check(Profiles.cards().size() == 1 and Profiles.cards()[0].title == "Blank page", "nobody at first")
+	var bad: Array = []
+	var filed: Array = []
+	# Every flag a profile asks about must be one the game really sets.
+	var source := ""
+	for file in DirAccess.get_files_at("res://data/dialogue"):
+		source += FileAccess.get_file_as_string("res://data/dialogue/" + file)
+	source += FileAccess.get_file_as_string("res://scripts/world/motel_room.gd")
+	for p in Profiles.people():
+		if not ResourceLoader.exists(Profiles.PHOTOS + p.id + ".png"):
+			bad.append("no photo: " + p.id)
+		var flags: Array = p.met.duplicate()
+		for e in p.notes + p.loose:
+			flags += e.get("requires", {}).keys()
+			var ids := [e.get("intel"), e.get("needs", {}).get("intel"), e.get("needs", {}).get("no_intel")]
+			for id in ids:
+				if id != null and Investigation.note(id).is_empty():
+					bad.append("no note: " + id)
+			if e.has("intel"):
+				filed.append(e.intel)
+		for f in flags:
+			if not source.contains('"%s": true' % f):
+				bad.append("%s: flag %s is never set" % [p.id, f])
+	for id in Investigation.note_ids():
+		if Investigation.note(id).subject == "people" and id not in filed:
+			bad.append("note in nobody's file: " + id)
+	check(bad.is_empty(), "profiles match the game %s" % str(bad))
+
+	Investigation.learn("p_pell")
+	var c := _profile("Pell")
+	check(c.photo.ends_with("unknown.png") and c.back.contains("in front of the door"), "heard of: a name, no photograph")
+	GameState.set_flag("odile_met")
+	c = _profile("Odile")
+	check(c.photo.ends_with("odile.png") and c.back.contains("Ask what she's writing"), "met: photograph, and what he hasn't asked yet")
+	Investigation.learn("c_government")
+	Investigation.apply({ "suspicion": { "odile": 1 } })
+	c = _profile("Odile")
+	check(not c.back.contains("Ask what she's writing") and c.back.contains("Money, or a favour"), "asked: the next loose end instead")
+	check(c.facts[1] == "Wary of me" and c.back.contains("One more wrong question"), "warns him when she's close to stopping")
+	GameState.set_flag("odile_closed")
+	c = _profile("Odile")
+	check(not c.back.contains("Loose ends") and c.back.contains("staying down"), "too late: loose ends go, the reason stays")
+	GameState.set_flag("nightly_crate_taken")
+	Inventory.add("halloran_crate")
+	check(_profile("Halloran").back.contains("first stoop"), "an errand in hand is a loose end")
+
+	GameState.mode = GameState.Mode.EXPLORE
+	GameUI.open_prep()
+	var desk: PrepScreen = GameUI.prep_screen
+	desk.open_section("people")
+	check(desk._photo.visible and desk._cards.size() >= 3, "photographs on the desk")
+	_press(KEY_SPACE)
+	check(not desk._photo.visible and desk._text.text.begins_with("Where:"), "confirm turns the photograph over")
+	_press(KEY_D)
+	check(desk._photo.visible and desk._page == 0, "the next person starts face up")
+	_click(PrepScreen.CARD.position + Vector2(20, 20))
+	check(desk._page == 1, "a click turns it over too")
+	desk.close()
 	GameState.reset()
 
 

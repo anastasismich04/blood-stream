@@ -31,6 +31,7 @@ func _step_out() -> void:
 	GameState.mode = GameState.Mode.CUTSCENE
 	player.face(Vector2.DOWN)
 	door_open.visible = true
+	AudioManager.sfx("door")
 	if not await pause(0.6):
 		return
 	await walk(STEP_OUT, 1.5)

@@ -166,10 +166,21 @@ func _process(delta: float) -> void:
 		return
 	if _typing:
 		_chars += CPS * delta
+		var before := _text.visible_characters
 		_text.visible_characters = int(_chars)
+		_murmur(before, _text.visible_characters)
 		if _text.visible_characters >= _text.text.length():
 			_finish_typing()
 	queue_redraw()
+
+
+## A quiet syllable every few letters, pitched differently for each speaker.
+func _murmur(from: int, to: int) -> void:
+	for i in range(maxi(from, 0), mini(to, _text.text.length())):
+		if i % 4 == 0 and _text.text[i] not in " .,":
+			var pitch := 0.75 + (_tab.text.hash() % 60) / 100.0
+			AudioManager.sfx("voice", pitch if _tab.text != "DERRICK" else 0.8, 0.07)
+			return
 
 
 func _finish_typing() -> void:

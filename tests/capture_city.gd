@@ -1,9 +1,20 @@
 extends "res://tests/capture_world.gd"
 ## Dev tool: screenshots of the first evening (desk, Tallow Street, bar).
-##   godot --path . res://tests/capture_city.tscn -- <output_dir>
+##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city]  (no part = both; run the two side by side)
+
+
+const SEEN := ["odile_met", "had_drink", "rook_met", "rook_gave", "rook_kind", "pell_met", "pell_card", "halloran_met", "osk_met", "pim_met", "ilse_met", "overheard_stair"]
 
 
 func _shots() -> void:
+	var part := OS.get_cmdline_user_args()[1] if OS.get_cmdline_user_args().size() > 1 else ""
+	if part != "city":
+		await _desk_shots()
+	if part != "desk":
+		await _city_shots()
+
+
+func _desk_shots() -> void:
 	GameState.set_flag("motel_entered")
 	await _load(ScenePaths.MOTEL_ROOM)
 	for id in ["c_cover", "h_face", "h_loved", "p_odile"]:
@@ -17,6 +28,17 @@ func _shots() -> void:
 		GameUI.prep_screen.open_section(id)
 		await _wait(0.2)
 		await _shot("40_desk_" + id)
+	for f in SEEN:
+		GameState.set_flag(f)
+	GameUI.prep_screen.open_section("harlequin")
+	GameUI.prep_screen.open_section("people")
+	for i in Profiles.people().size():
+		await _wait(0.1)
+		await _shot("40_profile_%d" % i)
+		if i in [0, 3]:
+			GameUI.prep_screen.flip()
+			await _shot("40_profile_%d_back" % i)
+		GameUI.prep_screen._turn(1)
 	Wallet.pay("wine")
 	Wallet.earn("crate_first")
 	GameUI.prep_screen.open_section("money")
@@ -25,6 +47,14 @@ func _shots() -> void:
 	GameUI.prep_screen._turn(1)
 	await _shot("40_desk_money_log")
 	GameUI.close_all()
+
+
+func _city_shots() -> void:
+	GameState.set_flag("motel_entered")
+	GameState.set_flag("tallow_seen")
+	GameState.set_flag("bar_seen")
+	for id in ["c_cover", "h_face", "h_loved", "p_odile"]:
+		Investigation.learn(id)
 	GameState.spawn_point = "east"
 	await _load(ScenePaths.CITY_MOTEL)
 	await _wait(0.3)

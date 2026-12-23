@@ -6,6 +6,8 @@ const PERIOD := 1.2       # seconds per beat
 const DUB_OFFSET := 0.27  # second thump after the first
 const DECAY := 8.0
 
+static var _start := 0.0
+
 
 ## 0..1 pulse strength. Pass a delay to make a pulse arrive later
 ## (e.g. travelling along a vein).
@@ -18,4 +20,9 @@ static func intensity(delay: float = 0.0) -> float:
 
 
 static func now() -> float:
-	return Time.get_ticks_msec() / 1000.0
+	return Time.get_ticks_msec() / 1000.0 - _start
+
+
+## Start a beat now (or `delay` seconds from now), to line up with music.
+static func restart(delay := 0.0) -> void:
+	_start = Time.get_ticks_msec() / 1000.0 + delay

@@ -1,5 +1,6 @@
 extends Control
-## Title screen: Continue / Start New Game / Settings.
+## Title screen: Continue / Start New Game / Settings / Quit.
+## On launch MenuIntro plays first; any key or click skips it.
 
 enum Item { CONTINUE, NEW_GAME, SETTINGS, QUIT }
 
@@ -15,16 +16,24 @@ var _info: Label
 var _hint: Label
 var _confirm_box: Control
 var _confirm_menu: MenuList
+var _background: FleshBackground
+var _drip: BloodDrip
+var _intro: MenuIntro
 
 
 func _ready() -> void:
 	GameState.mode = GameState.Mode.MENU
-	add_child(FleshBackground.new())
+	_background = FleshBackground.new()
+	add_child(_background)
 	_build_title()
 	_build_menu()
 	_build_footer()
 	_build_confirm()
 	_refresh_info()
+	if MenuIntro.seen:
+		AudioManager.play_music("menu")
+	else:
+		_play_intro()
 
 
 func _build_title() -> void:
@@ -35,7 +44,13 @@ func _build_title() -> void:
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_title.position = Vector2(0, TITLE_Y)
 	_title.size = Vector2(320, TITLE_BOX_H)
-	add_child(_title)
+	# Cut off at the foot of the letters, so they can rise out of the stream.
+	var clip := Control.new()
+	clip.clip_contents = true
+	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	clip.size = Vector2(320, TITLE_Y + _title_baseline() + 1)
+	add_child(clip)
+	clip.add_child(_title)
 
 	# Drops fall from the bottom of real letters.
 	var text_w := TITLE_FONT.get_string_size(TITLE, HORIZONTAL_ALIGNMENT_LEFT, -1, TITLE_SIZE).x
@@ -47,11 +62,11 @@ func _build_title() -> void:
 		var before := TITLE_FONT.get_string_size(TITLE.substr(0, i), HORIZONTAL_ALIGNMENT_LEFT, -1, TITLE_SIZE).x
 		var cw := TITLE_FONT.get_char_size(TITLE.unicode_at(i), TITLE_SIZE).x
 		cols.append(int(left + before + floorf(cw / 2.0)))
-	var drip := BloodDrip.new()
-	drip.drip_columns = cols
-	drip.position = Vector2(0, TITLE_Y + _title_baseline())
-	drip.size = Vector2(320, 180)
-	add_child(drip)
+	_drip = BloodDrip.new()
+	_drip.drip_columns = cols
+	_drip.position = Vector2(0, TITLE_Y + _title_baseline())
+	_drip.size = Vector2(320, 180)
+	add_child(_drip)
 
 
 ## Pixel offset from the label top to the bottom of the letters.
@@ -101,6 +116,42 @@ func _small_label(pos: Vector2, col: Color) -> Label:
 func _process(_delta: float) -> void:
 	# Title throbs with the heartbeat.
 	_title.add_theme_color_override("font_color", Palette.BLOOD.lerp(Palette.BLOOD_LIT, Heartbeat.intensity()))
+	if _intro:
+		_show_intro()
+
+
+# --- the opening ----------------------------------------------------------
+
+func _play_intro() -> void:
+	_intro = MenuIntro.new()
+	_intro.line_y = TITLE_Y + _title_baseline() + 1
+	_intro.landed.connect(func():
+		AudioManager.sfx("impact", 1.0, 0.0)
+		AudioManager.play_music("menu", 0.0))
+	_intro.finished.connect(_end_intro)
+	add_child(_intro)
+	_menu.active = false
+	_drip.visible = false
+	_drip.set_process(false)
+	_show_intro()
+
+
+func _show_intro() -> void:
+	_title.position.y = TITLE_Y + roundf((1.0 - _intro.title_rise()) * 34.0)
+	_background.reach = _intro.vein_reach()
+	for part: Control in [_menu, _info, _hint]:
+		part.modulate.a = _intro.menu_alpha()
+
+
+func _end_intro() -> void:
+	_intro = null
+	_title.position.y = TITLE_Y
+	_background.reach = INF
+	for part: Control in [_menu, _info, _hint]:
+		part.modulate.a = 1.0
+	_menu.active = true
+	_drip.visible = true
+	_drip.set_process(true)
 
 
 func _refresh_info() -> void:
@@ -200,6 +251,12 @@ func _show_confirm(show: bool) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if _intro:
+		var key: bool = event is InputEventKey and event.pressed and event.physical_keycode != KEY_F11
+		if key or (event is InputEventMouseButton and event.pressed):
+			_intro.skip()
+			get_viewport().set_input_as_handled()
+		return
 	if _confirm_box.visible and Overlay.is_right_click(event):
 		_show_confirm(false)
 		get_viewport().set_input_as_handled()

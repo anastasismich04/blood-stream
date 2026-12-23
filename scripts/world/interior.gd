@@ -33,6 +33,7 @@ func _walk_in() -> void:
 	player.global_position = entry_from
 	player.face(Vector2.DOWN)
 	door_open.visible = true
+	AudioManager.sfx("door")
 	if not await pause(0.4):
 		return
 	await walk(entry_to, 1.5)
@@ -48,6 +49,7 @@ func _walk_in() -> void:
 func _leave() -> void:
 	GameState.mode = GameState.Mode.CUTSCENE
 	door_open.visible = true
+	AudioManager.sfx("door")
 	player.face(Vector2.UP)
 	await walk(entry_from, 1.5)
 	if is_inside_tree():

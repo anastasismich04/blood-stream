@@ -28,6 +28,7 @@ Wallet="*res://scripts/autoload/wallet.gd"
 Investigation="*res://scripts/autoload/investigation.gd"
 DialogueManager="*res://scripts/autoload/dialogue_manager.gd"
 SceneRouter="*res://scripts/autoload/scene_router.gd"
+AudioManager="*res://scripts/autoload/audio_manager.gd"
 GameUI="*res://scripts/autoload/game_ui.gd"
 
 [display]

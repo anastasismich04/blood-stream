@@ -1,0 +1,565 @@
+{
+	"people": [
+		{
+			"id": "odile",
+			"name": "Odile Crane",
+			"role": "Kept the Assembly's minutes",
+			"where": "Corner table, the Mute Bell",
+			"met": [
+				"odile_met"
+			],
+			"read": "Proud, dry, lonely. Likes wit and good manners. Hates being hurried, and goes cold if I ask about the President.",
+			"notes": [
+				{
+					"intel": "p_odile"
+				},
+				{
+					"text": "Pell dismissed her by letter and spelled her name wrong. That still stings.",
+					"needs": {
+						"item": "odile_letter"
+					}
+				},
+				{
+					"text": "She never once wrote down that he came in. He was always already in the chair.",
+					"needs": {
+						"intel": "h_chair"
+					}
+				},
+				{
+					"text": "I pushed too hard. The pencil's down, and it's staying down.",
+					"requires": {
+						"odile_closed": true
+					}
+				},
+				{
+					"text": "They want her pencils back again.",
+					"requires": {
+						"seen_odile": true
+					}
+				},
+				{
+					"text": "I gave Pell her name. She knows it was me.",
+					"requires": {
+						"seen_odile": true,
+						"named_odile": true
+					}
+				}
+			],
+			"loose": [
+				{
+					"text": "Ask what she's writing. Then ask who really runs things.",
+					"requires": {
+						"odile_met": true,
+						"odile_closed": false,
+						"lead_rook": false
+					},
+					"needs": {
+						"no_intel": "c_government"
+					}
+				},
+				{
+					"text": "She knows a man inside, and she wants something for his name. Money, or a favour.",
+					"requires": {
+						"odile_closed": false,
+						"lead_rook": false,
+						"odile_favour": false
+					},
+					"needs": {
+						"intel": "c_government"
+					}
+				},
+				{
+					"text": "One more wrong question and she stops talking to me.",
+					"requires": {
+						"odile_closed": false,
+						"lead_rook": false
+					},
+					"needs": {
+						"suspicion": {
+							"odile": 1
+						}
+					}
+				},
+				{
+					"text": "Tomas has her notebook behind the bar. She'd think better of me with it back.",
+					"requires": {
+						"odile_favour": true,
+						"notebook_got": false,
+						"odile_closed": false
+					}
+				},
+				{
+					"text": "I still have her notebook. Give it back. She pays her debts.",
+					"requires": {
+						"odile_closed": false
+					},
+					"needs": {
+						"item": "odile_notebook"
+					}
+				},
+				{
+					"text": "She's had a letter from Pell. Go and see what it says.",
+					"requires": {
+						"pell_reach": true,
+						"seen_odile": false
+					}
+				}
+			],
+			"known_by": [
+				"p_odile"
+			]
+		},
+		{
+			"id": "tomas",
+			"name": "Tomas",
+			"role": "Barman",
+			"where": "The counter, the Mute Bell",
+			"met": [
+				"had_drink",
+				"asked_who",
+				"asked_quiet",
+				"seen_tomas"
+			],
+			"read": "Says little, counts everything. Fair with anyone who's fair with him. Order something first, and don't make it water.",
+			"notes": [
+				{
+					"text": "I ordered water in his bar. He hasn't forgotten it.",
+					"requires": {
+						"named_tomas": false
+					},
+					"needs": {
+						"suspicion": {
+							"tomas": 1
+						}
+					}
+				},
+				{
+					"text": "Three stools nobody sits on any more. He's stopped wiping them.",
+					"requires": {
+						"asked_quiet": true
+					}
+				},
+				{
+					"text": "Ansel Rook owes him for eleven bottles.",
+					"needs": {
+						"intel": "p_rook_name"
+					}
+				},
+				{
+					"text": "I promised him two crates of red. There are no crates.",
+					"requires": {
+						"owes_tomas_wine": true
+					}
+				},
+				{
+					"text": "Eight years with a wine licence, and one letter took it.",
+					"requires": {
+						"seen_tomas": true
+					}
+				},
+				{
+					"text": "Pell got my name from me, and his from me too. He worked that out.",
+					"requires": {
+						"seen_tomas": true,
+						"named_tomas": true
+					}
+				}
+			],
+			"loose": [
+				{
+					"text": "Ask him about the lady who writes everything down.",
+					"requires": {
+						"asked_who": false
+					}
+				},
+				{
+					"text": "Ask if it's a quiet night. He'll say more than he means to.",
+					"requires": {
+						"asked_quiet": false
+					}
+				},
+				{
+					"text": "He has Odile's notebook, against her tab. Pay it, or tell him a story a wine man would tell.",
+					"requires": {
+						"odile_favour": true,
+						"notebook_got": false
+					}
+				},
+				{
+					"text": "Odile's finished with me. Ask him who else is worth knowing.",
+					"requires": {
+						"odile_closed": true,
+						"lead_rook": false
+					}
+				},
+				{
+					"text": "He sells real wine to take away. Rook would know the difference.",
+					"requires": {
+						"asked_who": true,
+						"rook_met": true,
+						"rook_gave": false
+					},
+					"needs": {
+						"no_item": "red_bottle"
+					}
+				},
+				{
+					"text": "The bar's had a letter from Pell. Go and see him.",
+					"requires": {
+						"pell_reach": true,
+						"seen_tomas": false
+					}
+				}
+			]
+		},
+		{
+			"id": "rook",
+			"name": "Ansel Rook",
+			"role": "Under-clerk, Appointments Office",
+			"where": "Side door by the columns, late",
+			"met": [
+				"rook_met"
+			],
+			"read": "Tired, gentle, and honest when nobody's pushing. Be kind, or be patient. Never talk to him about money.",
+			"notes": [
+				{
+					"intel": "p_rook"
+				},
+				{
+					"intel": "p_rook_name"
+				},
+				{
+					"intel": "p_rook_met"
+				},
+				{
+					"intel": "p_rook_wife"
+				},
+				{
+					"intel": "p_rook_odd"
+				},
+				{
+					"text": "Nobody asks him about himself. I did, and he'd carry a wall for me.",
+					"requires": {
+						"rook_kind": true
+					}
+				},
+				{
+					"text": "I used his wife against him. It worked. He hasn't forgotten.",
+					"requires": {
+						"rook_used": true
+					}
+				},
+				{
+					"text": "Asked if I ever write things down and forget I did it. He wasn't joking.",
+					"requires": {
+						"rook_v2": true
+					}
+				}
+			],
+			"loose": [
+				{
+					"text": "Look at the building with the columns, and wait. He comes out late.",
+					"requires": {
+						"lead_rook": true,
+						"rook_met": false
+					},
+					"needs": {
+						"night": 2
+					}
+				},
+				{
+					"text": "He wants somebody to ask about his wife. A better bottle would do, too.",
+					"requires": {
+						"rook_met": true,
+						"rook_gave": false
+					}
+				},
+				{
+					"text": "He goes home along Tallow Street. I haven't found which door is his.",
+					"requires": {
+						"rook_met": true,
+						"rook_ribbon": false
+					}
+				},
+				{
+					"text": "I've seen the ribbon with his name on it. Look again, now I've met him.",
+					"requires": {
+						"rook_met": true,
+						"rook_ribbon": true,
+						"rook_ribbon_met": false
+					}
+				},
+				{
+					"text": "He talks more when I just sit with him. Wait by the columns again, some night.",
+					"requires": {
+						"rook_gave": true,
+						"rook_v2": false
+					}
+				}
+			],
+			"known_by": [
+				"p_rook",
+				"p_rook_name"
+			]
+		},
+		{
+			"id": "pell",
+			"name": "Secretary Pell",
+			"role": "Runs the Appointments Office",
+			"where": "His desk, through the main doors",
+			"met": [
+				"pell_met"
+			],
+			"read": "Perfect manners. Loves being useful, and being thanked. Never want anything out loud. He punishes people by post.",
+			"notes": [
+				{
+					"intel": "p_pell"
+				},
+				{
+					"intel": "p_pell_booked"
+				},
+				{
+					"intel": "p_pell_met"
+				},
+				{
+					"text": "He looked at the gun side of my coat, and said nothing about it. That's worse.",
+					"requires": {
+						"pell_met": true
+					}
+				},
+				{
+					"intel": "p_pell_door"
+				},
+				{
+					"text": "I asked if he waits to be called. He straightened his tie. Twice.",
+					"requires": {
+						"pell_tie": true
+					}
+				},
+				{
+					"intel": "p_pell_favour"
+				}
+			],
+			"loose": [
+				{
+					"text": "The card says tonight. The main doors, between the columns.",
+					"requires": {
+						"pell_card": true,
+						"pell_met": false
+					}
+				},
+				{
+					"text": "See what he did to Tomas and Odile before I go shouting at him.",
+					"requires": {
+						"pell_reach": true,
+						"seen_tomas": false
+					}
+				},
+				{
+					"text": "See what he did to Tomas and Odile before I go shouting at him.",
+					"requires": {
+						"pell_reach": true,
+						"seen_tomas": true,
+						"seen_odile": false
+					}
+				},
+				{
+					"text": "Go back to the main doors. He's expecting me.",
+					"requires": {
+						"seen_tomas": true,
+						"seen_odile": true,
+						"pell_second": false
+					}
+				},
+				{
+					"text": "Take a proper look at that oak door while I'm in there.",
+					"requires": {
+						"pell_met": true,
+						"pell_second": false
+					},
+					"needs": {
+						"no_intel": "h_carpet"
+					}
+				},
+				{
+					"text": "He'll send a card when he wants his favour. Nothing to do until then.",
+					"requires": {
+						"pell_second": true
+					}
+				}
+			],
+			"known_by": [
+				"p_pell",
+				"p_pell_booked"
+			]
+		},
+		{
+			"id": "halloran",
+			"name": "Miss Halloran",
+			"role": "Halloran & Daughters, provisions",
+			"where": "The shop door, Tallow Street",
+			"met": [
+				"halloran_met",
+				"crate_before",
+				"nightly_crate_taken"
+			],
+			"read": "Blunt, fair, funny with a straight face. Turn up, carry the crate, take the money. She respects arms.",
+			"notes": [
+				{
+					"text": "Her usual boy stopped coming. She said it like the weather."
+				},
+				{
+					"text": "She has cousins outside. The living side. They write every Wednesday, and this week they didn't.",
+					"requires": {
+						"halloran_cousins": true
+					}
+				},
+				{
+					"text": "Halloran. I've heard that name somewhere else. It'll come to me.",
+					"requires": {
+						"halloran_cousins": true
+					}
+				},
+				{
+					"text": "Ten marks a crate now. She's running short of arms.",
+					"requires": {
+						"crate_before": true,
+						"pell_reach": true
+					}
+				}
+			],
+			"loose": [
+				{
+					"text": "Her crate goes to the first stoop on the street. Then back to her for the money.",
+					"needs": {
+						"item": "halloran_crate"
+					}
+				},
+				{
+					"text": "The crate's delivered. Go and get paid.",
+					"requires": {
+						"nightly_crate_done": true,
+						"nightly_crate_paid": false
+					}
+				},
+				{
+					"text": "She'd stopped to say something, and I'd left. Talk to her again.",
+					"requires": {
+						"nightly_crate_paid": true,
+						"halloran_cousins": false
+					}
+				},
+				{
+					"text": "There's a crate to carry most nights. Honest marks.",
+					"requires": {
+						"nightly_crate_taken": false
+					}
+				}
+			]
+		},
+		{
+			"id": "osk",
+			"name": "Osk",
+			"role": "Runs the cup cart",
+			"where": "Tallow Street",
+			"met": [
+				"osk_met"
+			],
+			"read": "Cheerful, harmless, and sees everyone who walks past. Likes a chat. Don't ask what's in the cup.",
+			"notes": [
+				{
+					"text": "I asked what was in it. He looked at me as if I'd asked what water was.",
+					"requires": {
+						"osk_asked": true
+					}
+				},
+				{
+					"text": "There used to be more cups to lose, he says. Fewer people, fewer cups.",
+					"requires": {
+						"cups_before": true
+					}
+				}
+			],
+			"loose": [
+				{
+					"text": "Ask if he's got any work going.",
+					"requires": {
+						"cups_job": false
+					}
+				},
+				{
+					"text": "Three of his cups are out on the street. Two marks each.",
+					"requires": {
+						"cups_job": true,
+						"nightly_cups_paid": false
+					}
+				}
+			]
+		},
+		{
+			"id": "pim",
+			"name": "Pim",
+			"role": "Day-staff. Living.",
+			"where": "Sweeping, Tallow Street",
+			"met": [
+				"pim_met"
+			],
+			"read": "Polite, sharp, careful. Sees far more than she says. Be decent to her. It costs nothing.",
+			"notes": [
+				{
+					"text": "Licensed, with a tag. The Hallorans vouch for her."
+				},
+				{
+					"text": "She saw my breath in the cold, and told me to watch it. So she knows. She hasn't told anyone."
+				}
+			],
+			"loose": []
+		},
+		{
+			"id": "ilse",
+			"name": "Ilse",
+			"role": "Oldest resident on the street",
+			"where": "The bench, Tallow Street",
+			"met": [
+				"ilse_met",
+				"stole_paper"
+			],
+			"read": "Loves the President and dislikes noise. Let her talk. Don't argue with her about the weather.",
+			"notes": [
+				{
+					"text": "Remembers the City before him. There used to be a fence.",
+					"requires": {
+						"ilse_met": true
+					}
+				},
+				{
+					"text": "She watched me take a newspaper. She won't chat with a thief.",
+					"requires": {
+						"stole_paper": true,
+						"ilse_met": false
+					}
+				}
+			],
+			"loose": []
+		},
+		{
+			"id": "stair",
+			"name": "Maret and Bastian",
+			"role": "Neighbours on one stair",
+			"where": "Under the lamp, Tallow Street",
+			"met": [
+				"overheard_stair"
+			],
+			"read": "She says what everyone's thinking. He works in an office and is too frightened to answer her.",
+			"notes": [
+				{
+					"text": "Old Dorsey's name came off their door. Four hundred years old. That's three gone on one stair."
+				},
+				{
+					"text": "He won't talk about Harlequin under a lamp. So somebody's listening, or he thinks so."
+				}
+			],
+			"loose": []
+		}
+	]
+}

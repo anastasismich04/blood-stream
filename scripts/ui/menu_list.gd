@@ -77,6 +77,8 @@ func move(dir: int) -> void:
 	for _step in n:
 		i = posmod(i + dir, n)
 		if _items[i].enabled:
+			if i != selected:
+				AudioManager.sfx("ui_move")
 			select(i)
 			return
 
@@ -114,10 +116,13 @@ func handle_mouse(event: InputEvent) -> bool:
 	if i < 0 or not _items[i].enabled:
 		return false
 	if event is InputEventMouseMotion:
+		if i != selected:
+			AudioManager.sfx("ui_move")
 		select(i)
 		return false
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		select(i)
+		AudioManager.sfx("ui_select")
 		activated.emit(i)
 		return true
 	return false
@@ -141,6 +146,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		move(1)
 	elif event.is_action_pressed("dialogue_confirm") or event.is_action_pressed("ui_accept"):
 		if selected >= 0:
+			AudioManager.sfx("ui_select")
 			activated.emit(selected)
 	else:
 		return

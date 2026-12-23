@@ -8,6 +8,9 @@ extends Control
 @export var vein_count := 14
 @export var pulse_speed := 0.006  # seconds of delay per pixel of vein
 
+## Only veins up to this far from the edge are drawn (the title grows them).
+var reach := INF
+
 var _pixels := PackedVector2Array()
 var _dist := PackedFloat32Array()   # distance from vein root
 var _fade := PackedFloat32Array()   # 1 at root, 0 at tip
@@ -27,7 +30,11 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Palette.VOID)
 	for i in _pixels.size():
+		if _dist[i] > reach:
+			continue
 		var f := _fade[i]
+		if reach - _dist[i] < 5.0:
+			f = 1.0  # the growing tip
 		var beat := Heartbeat.intensity(_dist[i] * pulse_speed)
 		var rest := Palette.VOID.lerp(Palette.VEIN_DIM, f)
 		var col := rest.lerp(Palette.VEIN_LIT, beat * f)

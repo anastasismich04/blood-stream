@@ -516,6 +516,21 @@
 				},
 				{
 					"intel": "p_rook_door"
+				},
+				{
+					"intel": "p_rook_elspeth"
+				},
+				{
+					"intel": "p_rook_shot"
+				},
+				{
+					"intel": "p_rook_forgot"
+				},
+				{
+					"intel": "p_rook_wrist"
+				},
+				{
+					"intel": "p_rook_vera"
 				}
 			],
 			"loose": [
@@ -614,6 +629,13 @@
 						"bottle_empty": true,
 						"rook_lamp": false
 					}
+				},
+				{
+					"text": "He's out on his step with the diary, across from the motel. He's waiting for me.",
+					"requires": {
+						"rook_lamp": true,
+						"rook_scene": false
+					}
 				}
 			],
 			"known_by": [
@@ -652,6 +674,56 @@
 						"rook_lamp": true
 					},
 					"where": "At home, with the lamp out"
+				},
+				{
+					"requires": {
+						"step_seen": true
+					},
+					"where": "On his step, by the columns"
+				},
+				{
+					"requires": {
+						"rook_scene": true,
+						"rook_spared": true
+					},
+					"where": "Home, I expect"
+				},
+				{
+					"requires": {
+						"rook_shot": true
+					},
+					"where": "On his step, still",
+					"role": "Under-clerk",
+					"mood": "Trusted me",
+					"read": "Tired, gentle, and honest. He'd have walked over there with me."
+				},
+				{
+					"requires": {
+						"rook_shot": true,
+						"rook_woke": true
+					},
+					"where": "In the diary"
+				},
+				{
+					"requires": {
+						"rook_back": true
+					},
+					"where": "On his step, with a new bottle",
+					"read": "He's forgotten all of it. Be kind, or be patient. He won't know why."
+				},
+				{
+					"requires": {
+						"rook_reading": true
+					},
+					"where": "On his step, reading",
+					"read": "He knows my name. He's stopped being easy to talk to."
+				},
+				{
+					"requires": {
+						"rook_with_vera": true
+					},
+					"where": "With the Inspector, on Tallow Street",
+					"read": "He knows my name. He's stopped being easy to talk to."
 				}
 			]
 		},
@@ -980,6 +1052,20 @@
 				},
 				{
 					"intel": "p_vera_knows"
+				},
+				{
+					"text": "She heard the second shot. She let me know.",
+					"requires": {
+						"rook_shot": true,
+						"vera_knows": true,
+						"rook_woke": true
+					}
+				},
+				{
+					"text": "Rook's told her everything. They're going to read it out.",
+					"requires": {
+						"vera_read": true
+					}
 				}
 			],
 			"loose": [
@@ -1084,6 +1170,14 @@
 						"vera_knows": true
 					},
 					"read": "She knows. She isn't going to do anything about it, and she's going to stand where I can see her not doing it."
+				},
+				{
+					"requires": {
+						"rook_shot": true,
+						"vera_knows": true,
+						"rook_woke": true
+					},
+					"where": "I don't know. I liked it better under the lamp"
 				}
 			]
 		},
@@ -1379,10 +1473,21 @@
 					"requires": {
 						"brother_told": true
 					}
+				},
+				{
+					"intel": "p_tobias"
 				}
 			],
 			"loose": [],
-			"changes": []
+			"changes": [
+				{
+					"requires": {
+						"tobias_told": true
+					},
+					"photo": "tobias_up",
+					"read": "Four years younger, and twice as quick. He put his hand out."
+				}
+			]
 		},
 		{
 			"id": "gloves",

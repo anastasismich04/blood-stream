@@ -34,6 +34,7 @@ func _init() -> void:
 	_diary_pages()
 	_friday()
 	_inspector_hour()
+	_on_the_step()
 	print("city art written")
 	quit()
 
@@ -1278,3 +1279,228 @@ func _bullet() -> void:
 	_r(im, 205, 78, 5, 2, Color("8a6a4c"))                    # a splinter of panelling
 	_r(im, 209, 76, 4, 2, Color("a88460"))
 	_save(im, "res://assets/ui/closeups/bullet.png")
+
+
+## The clerk on his step: four more poses, a lamp, a page and two hands.
+func _on_the_step() -> void:
+	var lamp := _img(7, 11)
+	_r(lamp, 2, 0, 3, 1, Color("6a5a3a"))
+	_r(lamp, 1, 1, 5, 6, Color("f0b860"))
+	_r(lamp, 2, 2, 3, 4, Color("fff0c0"))
+	_r(lamp, 1, 1, 1, 6, Color("c8883c"))
+	_r(lamp, 0, 7, 7, 1, Color("8a7444"))
+	_r(lamp, 1, 8, 5, 2, Color("6a5a3a"))
+	_r(lamp, 0, 10, 7, 1, Color("4a3e28"))
+	_save(lamp, PROPS + "step_lamp.png")
+
+	var coat := Color("3c4046")
+	var hair := Color("5e564c")
+	var dark := Color("22242a")
+	var paper := Color("d8ccb0")
+	var sit := func(im: Image, d: int, low: int):
+		var top: Image = im.get_region(Rect2i(0, 0, 16, 23))
+		im.fill(Color(0, 0, 0, 0))
+		im.blit_rect(top, Rect2i(0, 0, 16, 23), Vector2i(0, 5))
+		if low:                                               # chin on his chest
+			var head: Image = im.get_region(Rect2i(4, 7, 8, 9))
+			_r(im, 4, 7, 8, 9, Color(0, 0, 0, 0))
+			im.blit_rect(head, Rect2i(0, 0, 8, 9), Vector2i(4, 9))
+			_r(im, 6, 14, 1, 1, Color("5a4a50"))
+			_r(im, 9, 14, 1, 1, Color("5a4a50"))
+		else:
+			_p(im, 6, 11 + d, Color("7a6a70"))
+			_p(im, 9, 11 + d, Color("7a6a70"))
+		_r(im, 7, 18 + d, 2, 5, Color("b8b4a8"))
+		_r(im, 4, 26, 8, 3, dark)
+		_r(im, 4, 29, 3, 2, Color("0d0b0b"))
+		_r(im, 9, 29, 3, 2, Color("0d0b0b"))
+	_sheet("npc_rook_step", coat, hair, dark, false, func(im, d):
+		sit.call(im, d, 0)
+		_r(im, 2, 25, 12, 1, Color("3a1418"))                 # the diary, open
+		_r(im, 2, 22, 12, 3, paper)
+		_r(im, 8, 22, 1, 3, Color("a8987a"))
+		_r(im, 3, 23, 4, 1, Color("8a7c60"))
+		_r(im, 10, 23, 3, 1, Color("8a7c60")))
+	_sheet("npc_rook_still", coat, hair, dark, false, func(im, _d):
+		sit.call(im, 0, 1)
+		_r(im, 0, 30, 6, 1, paper)                            # it came open
+		_r(im, 0, 31, 6, 1, Color("3a1418")))
+	var up := func(im: Image, d: int):
+		_p(im, 6, 6 + d, Color("7a6a70"))
+		_p(im, 9, 6 + d, Color("7a6a70"))
+		_r(im, 7, 13 + d, 2, 6, Color("b8b4a8"))
+		_r(im, 11, 17 + d, 4, 6, Color("5a2228"))             # the book, under his arm
+		_r(im, 14, 18 + d, 1, 5, paper)
+	_sheet("npc_rook_up", coat, hair, dark, false, up)
+	_sheet("npc_rook_hand", coat, hair, dark, false, func(im, d):
+		up.call(im, d)
+		_r(im, 2, 15 + d, 4, 4, Color("4c5058"))
+		_r(im, 1, 18 + d, 4, 5, Color("4c5058"))
+		_r(im, 1, 23 + d, 4, 3, SKIN)
+		_p(im, 0, 24 + d, SKIN))
+	_winter_page()
+	_hand_to_help(false)
+	_hand_to_help(true)
+
+
+## The diary, a long way back. One name is better written than the rest.
+func _winter_page() -> void:
+	var im := _img(320, 180)
+	for y in 180:
+		for x in 320:                                         # lamp, from the left
+			var near := clampf(1.0 - Vector2(x + 10, y - 60).length() / 300.0, 0.0, 1.0)
+			_p(im, x, y, Color("0c0a10").lerp(Color("4a3420"), near))
+	for y in range(4, 180):
+		for x in range(28, 294):
+			var near := clampf(1.0 - Vector2(x - 28, y - 60).length() / 330.0, 0.0, 1.0)
+			_p(im, x, y, Color("8a7a5c").lerp(Color("e6d6ae"), near))
+	_r(im, 28, 4, 5, 176, Color("7a6a4e"))
+	_r(im, 294, 6, 3, 174, Color("3a1418"))
+	_r(im, 58, 4, 1, 176, Color("a04a40"))
+	_r(im, 256, 4, 1, 176, Color("8a4438"))
+	var ink := Color("4a3626")                                # it's gone brown
+	for row in 7:
+		var y := 18 + row * 11 + (36 if row > 4 else 0)
+		_r(im, 40, y, 246, 1, Color("a89670"))
+		var x := 66
+		for word in 2:
+			for i in 6 + (row * 5 + word * 3) % 6:
+				var h := 2 + (i * 5 + row * 3 + word) % 3
+				_r(im, x, y - 1 - (6 if i == 0 else h), 1, 6 if i == 0 else h, ink)
+				_p(im, x + 1, y - 2 - (i + row) % 2, ink)
+				x += 3
+			x += 6
+		_tick(im, 264, y - 3, Color("8a2a20"))
+	var glyphs := {
+		"R": ["11110", "10001", "10001", "11110", "10100", "10010", "10001"], "o": ["00000", "00000", "01110", "10001", "10001", "10001", "01110"],
+		"k": ["10000", "10000", "10010", "10100", "11000", "10100", "10010"], "E": ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+		",": ["00000", "00000", "00000", "00000", "00000", "00100", "01000"], ".": ["00000", "00000", "00000", "00000", "00000", "00000", "00100"] }
+	var at := 70
+	for letter in "Rook, E.":
+		if letter != " ":
+			var rows: Array = glyphs[letter]
+			for gy in 7:
+				for gx in 5:
+					if rows[gy][gx] == "1":
+						_r(im, at + gx * 2, 74 + gy * 2, 2, 2, Color("241820"))
+		at += 12 if letter not in [",", " "] else 8
+	_r(im, 66, 91, 152, 1, Color("241820"))                   # ruled, twice
+	_r(im, 66, 93, 152, 1, Color("5a4a40"))
+	_tick(im, 262, 86, Color("a01c18"))
+	_tick(im, 262, 85, Color("a01c18"))
+	_save(im, "res://assets/ui/closeups/diary_winter.png")
+
+
+func _tick(im: Image, x: int, y: int, c: Color) -> void:
+	for t in 9:
+		_r(im, x + t, y + (t if t < 3 else 5 - t), 1, 2, c)
+
+
+## Somebody on his feet, reaching down to help. The same picture twice: a
+## clerk at night, and somebody else in the sun.
+func _hand_to_help(sun: bool) -> void:
+	var im := _img(320, 180)
+	if sun:
+		_grad(im, 0, 0, 320, 130, Color("8cbcd8"), Color("f0e6c0"))
+		for y in 130:
+			for x in 200:
+				var near := clampf(1.0 - Vector2(x - 34, y - 20).length() / 120.0, 0.0, 1.0)
+				_p(im, x, y, im.get_pixel(x, y).lerp(Color("fffbe4"), near))
+		var hub := Vector2(66, 92)                            # the wheel
+		for a in range(0, 1440, 1):
+			var way := Vector2.from_angle(deg_to_rad(a / 4.0))
+			for r in [58.0, 59.0, 60.0, 61.0, 46.0, 47.0]:
+				var q: Vector2 = hub + way * r
+				_p(im, int(q.x), int(q.y), Color("5a4230"))
+		for i in 12:
+			var way := Vector2.from_angle(TAU * i / 12.0 + 0.1)
+			_limb(im, hub, hub + way * 58.0, 1.4, 1.0, Color("5a4230"), Color("7a5c40"))
+			_limb(im, hub + way * 54.0, hub + way * 68.0, 2.4, 2.0, Color("4a3626"), Color("8a6a48"))
+		_limb(im, hub, hub, 6.0, 6.0, Color("3c2c20"), Color("6a5038"))
+		for y in range(116, 180):                             # the bank, and it's wet
+			for x in 320:
+				var lip := 122 + int(4.0 * sin(x * 0.05) + 2.0 * sin(x * 0.17))
+				if y > lip:
+					_p(im, x, y, Color("5a7a34").lerp(Color("2e4420"), clampf((y - lip) / 40.0, 0.0, 1.0)))
+		for i in 60:
+			var gx := (i * 53 + (i * i) % 17) % 320
+			var lip := 122 + int(4.0 * sin(gx * 0.05) + 2.0 * sin(gx * 0.17))
+			_r(im, gx, lip - 2 - i % 3, 1, 5 + i % 3, Color("6e9440") if i % 3 else Color("9cbc5c"))
+	else:
+		_grad(im, 0, 0, 320, 180, Color("16151d"), Color("0c0b10"))
+		for x in [18, 92, 286]:                               # columns
+			_r(im, x, 0, 26, 180, Color("24232d"))
+			_r(im, x + 3, 0, 4, 180, Color("34323e"))
+			_r(im, x + 20, 0, 6, 180, Color("17161d"))
+		for y in 180:
+			for x in 200:                                     # the lamp on the step
+				var near := clampf(1.0 - Vector2(x - 26, y - 150).length() / 170.0, 0.0, 1.0)
+				_p(im, x, y, im.get_pixel(x, y).lerp(Color("c87c34"), near * near * 0.75))
+	var cloth := Color("d8d2c0") if sun else Color("30343a")
+	var cloth_lit := Color("fbf6e4") if sun else Color("5c5650")
+	# him, from the chest up to where the picture stops
+	_limb(im, Vector2(232, -30), Vector2(238, 220), 44.0, 40.0, cloth.darkened(0.12), cloth)
+	for y in range(0, 128):
+		if sun:                                               # braces, open collar
+			_r(im, 214 + y / 14, y, 5, 1, Color("5a3c28"))
+			_r(im, 252 - y / 18, y, 5, 1, Color("5a3c28"))
+		else:                                                 # shirt, tie, one button
+			var w := maxi(0, 16 - y / 6)
+			_r(im, 232 - w / 2, y, w, 1, Color("a8a294"))
+			if y < 78:
+				_r(im, 230, y, 4, 1, Color("26282e"))
+	if not sun:
+		for y in range(0, 92):                                # lapels
+			_r(im, 214 + y / 6, y, 7, 1, Color("282b31"))
+			_r(im, 246 - y / 8, y, 6, 1, Color("282b31"))
+		_r(im, 230, 98, 4, 4, Color("16171b"))
+		_r(im, 230, 118, 4, 4, Color("16171b"))
+		for y in range(76, 146):                              # the book, held against him
+			_r(im, 226, y, 34, 1, Color("5a2228"))
+			_r(im, 226, y, 3, 1, Color("c8bc9c"))
+		_r(im, 226, 76, 34, 2, Color("7a343a"))
+	var skin := SKIN if sun else PALE
+	var skin_d := SKIN_D if sun else PALE_D
+	var line := Color("7a4a36") if sun else Color("5a4a54")
+	# the arm: down and towards you
+	_limb(im, Vector2(206, 14), Vector2(186, 52), 21.0, 17.0, cloth, cloth_lit)
+	if sun:                                                   # rolled, above the elbow
+		_limb(im, Vector2(187, 47), Vector2(183, 55), 19.0, 18.0, Color("c2bca8"), Color("fffdf0"))
+		_limb(im, Vector2(181, 60), Vector2(158, 88), 13.0, 9.0, skin_d, skin)
+	else:
+		_limb(im, Vector2(186, 52), Vector2(164, 80), 17.0, 14.0, cloth, cloth_lit)
+		_limb(im, Vector2(162, 82), Vector2(157, 89), 11.0, 10.0, Color("8a8478"), Color("c8c0ae"))
+	_limb(im, Vector2(152, 94), Vector2(142, 102), 13.0, 13.0, line, line)     # palm, open
+	_limb(im, Vector2(152, 94), Vector2(142, 102), 12.0, 12.0, skin_d, skin)
+	for f in 4:
+		var root := Vector2(140 - f * 1.5, 94 + f * 6)
+		var tip := root + Vector2(-25 + f * 3 + absi(f - 1) * 2, 2 + f * 4)
+		_limb(im, root, tip, 4.2, 3.6, line, line)
+		_limb(im, root, tip, 3.4, 2.8, skin_d, skin)
+	_limb(im, Vector2(150, 86), Vector2(128, 80), 4.8, 3.8, line, line)       # thumb
+	_limb(im, Vector2(150, 86), Vector2(129, 80), 3.9, 3.0, skin_d, skin)
+	_limb(im, Vector2(148, 104), Vector2(140, 96), 0.9, 0.5, line, line)
+	# and yours, on the right, with the same thing in it (clear of the choices)
+	var up := Vector2(-2, -42)
+	var metal := [Color("3a3e46"), Color("6e747e"), Color("a8b0ba"), Color("e8eef2")] if sun \
+		else [Color("5e3e14"), Color("a87828"), Color("d8a83c"), Color("f4d880")]
+	if not sun:                                               # the coat, held open
+		for y in range(48, 180):
+			var x := int(268.0 - pow(y - 48, 0.72) * 2.0)
+			_r(im, x, y, 320 - x, 1, Color("2a1016"))
+			for fold in [26, 44, 61]:
+				_r(im, x + fold + (y - 48) / 9, y, 3, 1, Color("3e1820"))
+			_r(im, x, y, 12, 1, Color("1c2238"))
+			_r(im, x, y, 3, 1, Color("3a4468"))
+			_r(im, x + 12, y, 1, 1, Color("10131f"))
+	_limb(im, up + Vector2(262, 111), up + Vector2(286, 111), 4.6, 4.6, metal[0], metal[2])    # barrel
+	_r(im, 260 + int(up.x), 108 + int(up.y), 24, 1, metal[3])
+	_limb(im, up + Vector2(287, 113), up + Vector2(296, 113), 8.5, 8.5, metal[0], metal[1])
+	for y in [109, 113, 117]:
+		_r(im, 284 + int(up.x), y + int(up.y), 14, 1, metal[2])
+	_limb(im, up + Vector2(298, 118), up + Vector2(304, 126), 7.0, 7.0, Color("3a1e14"), Color("6a3a24"))
+	for f in 3:
+		_limb(im, up + Vector2(312, 118 + f * 7), up + Vector2(295, 119 + f * 7), 4.0, 3.4, Color("6a4234"), Color("6a4234"))
+		_limb(im, up + Vector2(312, 118 + f * 7), up + Vector2(296, 119 + f * 7), 3.1, 2.6, SKIN_D, SKIN)
+	_limb(im, Vector2(344, 126), up + Vector2(316, 128), 18.0, 12.0, Color("4a3a2a") if sun else Color("1c2238"), Color("7a6248") if sun else Color("2c3452"))
+	_save(im, "res://assets/ui/closeups/%s.png" % ("mill_hand" if sun else "rook_hand"))

@@ -1,0 +1,10 @@
+{
+	"id": "tallow_rook",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Rook",
+			"text": "Good evening, Mr. Llaura. I hope you don't mind. I've told her how it's spelled."
+		}
+	}
+}

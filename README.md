@@ -220,6 +220,14 @@ The evening after. `letter_given` decides which of two scenes it is: `_stand()` 
 start from the steps (`vera_set`, one-shot `vera_go`) and nothing is saved until the scene
 is over. Both lead to the same waking, `bottle_empty`.
 
+### The step
+The same evening, once he has knocked on Tallow Street (`rook_lamp`). `_on_the_step()` in
+`city_motel.gd` plays it through (`step_*`), with close-ups from `Location.closeup()`; the
+choice is in `step_hand`, and nothing is saved until `rook_scene`. Who is on the step or on
+Tallow Street the evening after is set in `motel_wake_step`, and every way ends with
+`rook_woke`, where the story stops for now. A profile's `changes` may also swap the mood
+or the photograph.
+
 ## Questions and "Where was I?"
 The desk's QUESTIONS tab (`Questions`, `data/story/questions.json`) gathers what
 the player should know under plain questions: his conclusion on the front, clues on

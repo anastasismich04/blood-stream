@@ -1,0 +1,81 @@
+{
+	"id": "motel_after_step",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"rook_shot": true
+					},
+					"next": "refs"
+				},
+				{
+					"requires": {
+						"rook_forgets": true
+					},
+					"next": "forgets"
+				},
+				{
+					"requires": {
+						"rook_told_vera": true
+					},
+					"next": "vera"
+				}
+			],
+			"next": "knows"
+		},
+		"forgets": {
+			"speaker": "Derrick",
+			"text": "I've told somebody, then. All of it. I picked the one man in the City who can't keep it.",
+			"next": "forgets_1"
+		},
+		"forgets_1": {
+			"speaker": "Derrick",
+			"text": "I don't think that's what people mean by confessing.",
+			"next": "refs"
+		},
+		"vera": {
+			"speaker": "Derrick",
+			"text": "She wanted to hear it from me. She'll be hearing it from him, about now.",
+			"next": "vera_1"
+		},
+		"vera_1": {
+			"speaker": "Derrick",
+			"text": "I had a gun in my hand, and I let him walk. I must be getting old.",
+			"next": "refs"
+		},
+		"knows": {
+			"speaker": "Derrick",
+			"text": "He's got my name on his wrist. My real one. I spelled it for him.",
+			"next": "knows_1"
+		},
+		"knows_1": {
+			"speaker": "Derrick",
+			"text": "I must be getting old.",
+			"next": "refs"
+		},
+		"refs": {
+			"speaker": "Derrick",
+			"text": "Somebody was asking about that mill, this spring. That's why I'd bought a new name before I ever opened the contract.",
+			"next": "refs_1"
+		},
+		"refs_1": {
+			"speaker": "Derrick",
+			"text": "\"I read about your brother.\" It was him. The one with the cough.",
+			"next": "refs_2"
+		},
+		"refs_2": {
+			"speaker": "Derrick",
+			"text": "I ran away from my own references, and straight into the job.",
+			"effects": {
+				"learn": [
+					"h_refs"
+				]
+			},
+			"set_flags": {
+				"step_thoughts": true
+			}
+		}
+	}
+}

@@ -1,0 +1,48 @@
+{
+	"id": "rook_names",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"names_heard": true
+					},
+					"next": "again"
+				}
+			],
+			"next": "l0"
+		},
+		"l0": {
+			"speaker": "Rook",
+			"text": "Good evening, Mr. Llaura.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "It's very strange, hearing it.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Rook",
+			"text": "I've done the autumn. I'd no idea there was so much of it.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "And me?",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Rook",
+			"text": "You're not until the end. I'll come and find you.",
+			"set_flags": {
+				"names_heard": true
+			}
+		},
+		"again": {
+			"speaker": "Derrick",
+			"text": "He doesn't look up. His lips are moving. He isn't mumbling."
+		}
+	}
+}

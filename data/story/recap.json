@@ -352,9 +352,55 @@
 		},
 		{
 			"last": "Rook's taken the ribbon off his door, and he won't answer it.",
-			"next": "let him come to me.",
+			"next": "back towards the motel. He always comes to me.",
 			"requires": {
 				"rook_lamp": true
+			}
+		},
+		{
+			"last": "Rook's out on his step with a lamp, and the diary on his knees.",
+			"next": "the step by the columns, across from the motel.",
+			"requires": {
+				"step_seen": true
+			}
+		},
+		{
+			"last": "Rook remembered. He was going to read it all out. I shot him.",
+			"next": "room six.",
+			"requires": {
+				"rook_scene": true,
+				"rook_shot": true
+			}
+		},
+		{
+			"last": "Rook remembered. I told him everything, and then I told him he was tired.",
+			"next": "room six, and sleep.",
+			"requires": {
+				"rook_scene": true,
+				"rook_forgets": true
+			}
+		},
+		{
+			"last": "Rook remembered. He's got my real name on his wrist.",
+			"next": "room six, and sleep.",
+			"requires": {
+				"rook_scene": true,
+				"rook_knows": true
+			}
+		},
+		{
+			"last": "Rook remembered. He's gone to tell the Inspector.",
+			"next": "room six, and sleep.",
+			"requires": {
+				"rook_scene": true,
+				"rook_told_vera": true
+			}
+		},
+		{
+			"last": "A card, from both of them. They want to settle the account.",
+			"next": "wait for tomorrow, in the last hour.",
+			"requires": {
+				"rook_woke": true
 			}
 		}
 	]

@@ -10,7 +10,8 @@ extends RefCounted
 ##   loose      things still worth asking or doing
 ## Notes and loose ends may have "requires" / "needs", as in dialogue, so
 ## a loose end disappears once it's done or too late.
-##   changes    { "requires", then any of role / where / read } replaces them
+##   changes    { "requires", then any of role / where / read / mood, or
+##              "photo" (another file name) } replaces them
 ##              once true, later entries winning
 ## To add someone: an entry there, and assets/ui/photos/<id>.png (44x54).
 
@@ -55,7 +56,7 @@ static func _card(person: Dictionary, met: bool) -> Dictionary:
 		back += "Loose ends:\n" + "\n".join(loose)
 	return {
 		"title": p.name,
-		"photo": PHOTOS + (p.id if met else "unknown") + ".png",
+		"photo": PHOTOS + (str(p.get("photo", p.id)) if met else "unknown") + ".png",
 		"facts": facts,
 		"text": p.read if met else "Only a name so far. No photograph until I've met them.",
 		"back": back.strip_edges(),

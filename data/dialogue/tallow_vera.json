@@ -6,6 +6,19 @@
 			"branches": [
 				{
 					"requires": {
+						"rook_with_vera": true,
+						"vera_read": false
+					},
+					"next": "both"
+				},
+				{
+					"requires": {
+						"rook_with_vera": true
+					},
+					"next": "both_again"
+				},
+				{
+					"requires": {
 						"friday_woke": true,
 						"vera_set": false,
 						"letter_given": true
@@ -399,6 +412,37 @@
 				"office_empty": true,
 				"vera_asked": true
 			}
+		},
+		"both": {
+			"speaker": "Inspector",
+			"text": "He came up the road with a lamp. He was running. I don't think he's ever run before.",
+			"next": "both_1"
+		},
+		"both_1": {
+			"speaker": "Inspector",
+			"text": "He told me about his wife. Then Mr. Pell. Then he told me about a mill.",
+			"next": "both_2"
+		},
+		"both_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "both_3"
+		},
+		"both_3": {
+			"speaker": "Inspector",
+			"text": "August, you said to me. With his sleeves rolled up. I thought that was an odd thing to know.",
+			"next": "both_4"
+		},
+		"both_4": {
+			"speaker": "Inspector",
+			"text": "We're going to read it out, Mr. Llaura. All of it. We're only putting it in order.",
+			"set_flags": {
+				"vera_read": true
+			}
+		},
+		"both_again": {
+			"speaker": "Inspector",
+			"text": "Not yet, Mr. Llaura. You'll know when. It'll be the only noise in the City."
 		},
 		"waits": {
 			"speaker": "Inspector",

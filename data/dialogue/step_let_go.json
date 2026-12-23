@@ -1,0 +1,15 @@
+{
+	"id": "step_let_go",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "I let go of it. I'd like to say I decided to.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "My hand comes out empty. He takes hold of it, and pulls me up."
+		}
+	}
+}

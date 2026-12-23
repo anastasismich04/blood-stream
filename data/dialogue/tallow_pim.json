@@ -14,6 +14,14 @@
 				},
 				{
 					"requires": {
+						"rook_woke": true,
+						"rook_shot": true,
+						"pim_rook": false
+					},
+					"next": "rook"
+				},
+				{
+					"requires": {
 						"pim_book": true
 					},
 					"next": "late_still"
@@ -178,6 +186,33 @@
 		"late_still": {
 			"speaker": "Pim",
 			"text": "She's still late, sir."
+		},
+		"rook": {
+			"speaker": "Pim",
+			"text": "There's a ribbon on Mr. Rook's, sir.",
+			"next": "rook_1"
+		},
+		"rook_1": {
+			"speaker": "Pim",
+			"text": "He always said good evening to me. By name.",
+			"next": "rook_2"
+		},
+		"rook_2": {
+			"speaker": "Derrick",
+			"text": "Good evening, Pim, I say.",
+			"next": "rook_3"
+		},
+		"rook_3": {
+			"speaker": "Pim",
+			"text": "......",
+			"next": "rook_4"
+		},
+		"rook_4": {
+			"speaker": "Pim",
+			"text": "Yes, sir.",
+			"set_flags": {
+				"pim_rook": true
+			}
 		},
 		"coffee": {
 			"speaker": "Pim",

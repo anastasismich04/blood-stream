@@ -1,0 +1,74 @@
+{
+	"id": "step_gone",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"rook_forgets": true
+					},
+					"next": "forgets"
+				},
+				{
+					"requires": {
+						"rook_told_vera": true
+					},
+					"next": "vera"
+				}
+			],
+			"next": "knows"
+		},
+		"vera": {
+			"speaker": "Derrick",
+			"text": "I watch the lamp go, all the way to the corner.",
+			"next": "vera_1"
+		},
+		"vera_1": {
+			"speaker": "Derrick",
+			"text": "I could still catch him up. I stand there, working out how long it would take.",
+			"effects": {
+				"learn": [
+					"p_rook_vera"
+				]
+			},
+			"set_flags": {
+				"rook_scene": true
+			}
+		},
+		"knows": {
+			"speaker": "Derrick",
+			"text": "He's taken the lamp with him. He needs it to read by.",
+			"effects": {
+				"learn": [
+					"p_rook_wrist"
+				]
+			},
+			"set_flags": {
+				"rook_scene": true
+			}
+		},
+		"forgets": {
+			"speaker": "Derrick",
+			"text": "It's gone already. I watched it go.",
+			"next": "forgets_1"
+		},
+		"forgets_1": {
+			"speaker": "Derrick",
+			"text": "He's left me the book.",
+			"next": "forgets_2"
+		},
+		"forgets_2": {
+			"speaker": "Derrick",
+			"text": "I told him everything, and it didn't cost me a thing.",
+			"effects": {
+				"learn": [
+					"p_rook_forgot"
+				]
+			},
+			"set_flags": {
+				"rook_scene": true
+			}
+		}
+	}
+}

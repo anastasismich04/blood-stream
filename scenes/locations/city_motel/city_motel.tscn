@@ -9,17 +9,20 @@
 [ext_resource type="Script" path="res://scripts/world/npc.gd" id="7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_vera.png" id="8"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_rook.png" id="9"]
-[ext_resource type="Script" path="res://scripts/world/walker.gd" id="10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/city_resident.png" id="11"]
-[ext_resource type="Script" path="res://scripts/world/neon_sign.gd" id="12"]
-[ext_resource type="FontFile" path="res://assets/fonts/Silkscreen-Bold.ttf" id="13"]
-[ext_resource type="FontFile" path="res://assets/fonts/Silkscreen-Regular.ttf" id="14"]
-[ext_resource type="Script" path="res://scripts/world/street_exit.gd" id="15"]
-[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="16"]
-[ext_resource type="Script" path="res://scripts/world/flicker_light.gd" id="17"]
-[ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="18"]
-[ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="19"]
-[ext_resource type="Script" path="res://scripts/audio/ambience.gd" id="20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_rook_step.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_rook_still.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/city/step_lamp.png" id="12"]
+[ext_resource type="Script" path="res://scripts/world/walker.gd" id="13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/city_resident.png" id="14"]
+[ext_resource type="Script" path="res://scripts/world/neon_sign.gd" id="15"]
+[ext_resource type="FontFile" path="res://assets/fonts/Silkscreen-Bold.ttf" id="16"]
+[ext_resource type="FontFile" path="res://assets/fonts/Silkscreen-Regular.ttf" id="17"]
+[ext_resource type="Script" path="res://scripts/world/street_exit.gd" id="18"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="19"]
+[ext_resource type="Script" path="res://scripts/world/flicker_light.gd" id="20"]
+[ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="21"]
+[ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="22"]
+[ext_resource type="Script" path="res://scripts/audio/ambience.gd" id="23"]
 
 [sub_resource type="Gradient" id="light_grad"]
 offsets = PackedFloat32Array(0, 1)
@@ -87,18 +90,60 @@ prompt = "Talk"
 here_flag = "nightly_rook_here"
 gone_flag = "nightly_rook_gone"
 
+[node name="RookWaits" type="StaticBody2D" parent="World"]
+position = Vector2(352, 82)
+script = ExtResource("7")
+sheet = ExtResource("10")
+dialogue_id = ""
+prompt = "Talk"
+here_flag = "rook_lamp"
+gone_flag = "rook_scene"
+
+[node name="RookStill" type="StaticBody2D" parent="World"]
+position = Vector2(352, 82)
+script = ExtResource("7")
+sheet = ExtResource("11")
+dialogue_id = "step_still"
+prompt = "Look"
+here_flag = "rook_shot"
+gone_flag = "rook_woke"
+
+[node name="RookAgain" type="StaticBody2D" parent="World"]
+position = Vector2(352, 82)
+script = ExtResource("7")
+sheet = ExtResource("9")
+dialogue_id = "rook_new_bottle"
+prompt = "Talk"
+here_flag = "rook_back"
+gone_flag = ""
+
+[node name="RookReads" type="StaticBody2D" parent="World"]
+position = Vector2(352, 82)
+script = ExtResource("7")
+sheet = ExtResource("10")
+dialogue_id = "rook_names"
+prompt = "Talk"
+here_flag = "rook_reading"
+gone_flag = ""
+
+[node name="StepLamp" type="Sprite2D" parent="World"]
+position = Vector2(366, 81)
+offset = Vector2(0, -5)
+texture = ExtResource("12")
+visible = false
+
 [node name="Resident" type="Node2D" parent="World"]
 position = Vector2(340, 86)
-script = ExtResource("10")
-sheet = ExtResource("11")
+script = ExtResource("13")
+sheet = ExtResource("14")
 from_x = 330
 to_x = 470
 speed = 8.0
 
 [node name="Resident2" type="Node2D" parent="World"]
 position = Vector2(20, 80)
-script = ExtResource("10")
-sheet = ExtResource("11")
+script = ExtResource("13")
+sheet = ExtResource("14")
 from_x = 10
 to_x = 64
 speed = 6.0
@@ -116,7 +161,7 @@ follow_viewport_enabled = true
 
 [node name="Neon" type="Node2D" parent="Signs"]
 position = Vector2(209, 1)
-script = ExtResource("12")
+script = ExtResource("15")
 sub_text = "ROOMS BY THE DAY"
 
 [node name="Billboard" type="ColorRect" parent="Signs"]
@@ -132,7 +177,7 @@ offset_top = 7
 offset_right = 214
 offset_bottom = 19
 theme_override_colors/font_color = Color(0.85, 0.75, 0.6, 1)
-theme_override_fonts/font = ExtResource("13")
+theme_override_fonts/font = ExtResource("16")
 theme_override_font_sizes/font_size = 8
 text = "VESPERTINE"
 
@@ -142,7 +187,7 @@ offset_top = 17
 offset_right = 214
 offset_bottom = 29
 theme_override_colors/font_color = Color(0.6, 0.45, 0.4, 1)
-theme_override_fonts/font = ExtResource("14")
+theme_override_fonts/font = ExtResource("17")
 theme_override_font_sizes/font_size = 8
 text = "FOR THE HOURS THAT MATTER"
 
@@ -167,7 +212,7 @@ position = Vector2(446, 100)
 
 [node name="East" type="Area2D" parent="Exits"]
 position = Vector2(470, 124)
-script = ExtResource("15")
+script = ExtResource("18")
 target = "res://scenes/locations/tallow_street/tallow_street.tscn"
 spawn = "west"
 size = Vector2(10, 110)
@@ -188,7 +233,7 @@ offset_top = 58
 offset_right = 604
 offset_bottom = 70
 theme_override_colors/font_color = Color(0.62, 0.58, 0.68, 1)
-theme_override_fonts/font = ExtResource("14")
+theme_override_fonts/font = ExtResource("17")
 theme_override_font_sizes/font_size = 8
 text = "TALLOW ST. >"
 
@@ -196,42 +241,42 @@ text = "TALLOW ST. >"
 
 [node name="MotelEntrance" type="Area2D" parent="Interactables"]
 position = Vector2(243, 74)
-script = ExtResource("16")
+script = ExtResource("19")
 prompt = "Enter"
 dialogue_id = ""
 size = Vector2(22, 8)
 
 [node name="RoomSix" type="Area2D" parent="Interactables"]
 position = Vector2(209, 74)
-script = ExtResource("16")
+script = ExtResource("19")
 prompt = "Examine"
 dialogue_id = "city_motel_door"
 size = Vector2(14, 8)
 
 [node name="Poster" type="Area2D" parent="Interactables"]
 position = Vector2(84, 74)
-script = ExtResource("16")
+script = ExtResource("19")
 prompt = "Examine"
 dialogue_id = "city_poster"
 size = Vector2(20, 8)
 
 [node name="Curfew" type="Area2D" parent="Interactables"]
 position = Vector2(113, 74)
-script = ExtResource("16")
+script = ExtResource("19")
 prompt = "Read"
 dialogue_id = "city_curfew"
 size = Vector2(24, 8)
 
 [node name="Billboard" type="Area2D" parent="Interactables"]
 position = Vector2(40, 74)
-script = ExtResource("16")
+script = ExtResource("19")
 prompt = "Look up"
 dialogue_id = "city_billboard"
 size = Vector2(24, 8)
 
 [node name="FrontDoors" type="Area2D" parent="Interactables"]
 position = Vector2(392, 74)
-script = ExtResource("16")
+script = ExtResource("19")
 prompt = "Main doors"
 dialogue_id = "city_front_doors"
 size = Vector2(18, 8)
@@ -239,21 +284,21 @@ prompt_offset = Vector2(0, -28)
 
 [node name="Clock" type="Area2D" parent="Interactables"]
 position = Vector2(415, 74)
-script = ExtResource("16")
+script = ExtResource("19")
 prompt = "Look up"
 dialogue_id = "city_clock"
 size = Vector2(20, 8)
 
 [node name="Columns" type="Area2D" parent="Interactables"]
 position = Vector2(362, 74)
-script = ExtResource("16")
+script = ExtResource("19")
 prompt = "Examine"
 dialogue_id = "city_columns"
 size = Vector2(30, 8)
 
 [node name="Car" type="Area2D" parent="Interactables"]
 position = Vector2(214, 128)
-script = ExtResource("16")
+script = ExtResource("19")
 prompt = "Examine"
 dialogue_id = "city_car"
 size = Vector2(44, 6)
@@ -264,7 +309,7 @@ color = Color(0.7, 0.55, 0.95, 1)
 energy = 0.9
 texture = SubResource("light_tex")
 texture_scale = 2.0
-script = ExtResource("17")
+script = ExtResource("20")
 steady = 0.8
 
 [node name="LampLight2" type="PointLight2D" parent="."]
@@ -273,7 +318,7 @@ color = Color(0.7, 0.55, 0.95, 1)
 energy = 0.8
 texture = SubResource("light_tex")
 texture_scale = 2.0
-script = ExtResource("17")
+script = ExtResource("20")
 steady = 0.4
 
 [node name="OfficeLight" type="PointLight2D" parent="."]
@@ -283,13 +328,23 @@ energy = 0.8
 texture = SubResource("light_tex")
 texture_scale = 1.2
 
+[node name="StepLight" type="PointLight2D" parent="."]
+position = Vector2(366, 72)
+color = Color(1, 0.7, 0.38, 1)
+energy = 1.1
+texture = SubResource("light_tex")
+texture_scale = 1.1
+script = ExtResource("20")
+steady = 0.9
+visible = false
+
 [node name="NeonGlow" type="PointLight2D" parent="."]
 position = Vector2(239, 16)
 color = Color(1, 0.3, 0.35, 1)
 energy = 0.8
 texture = SubResource("light_tex")
 texture_scale = 1.8
-script = ExtResource("17")
+script = ExtResource("20")
 steady = 0.7
 
 [node name="BillboardGlow" type="PointLight2D" parent="."]
@@ -299,18 +354,18 @@ energy = 0.4
 texture = SubResource("light_tex")
 texture_scale = 1.4
 
-[node name="Derrick" parent="World" instance=ExtResource("18")]
+[node name="Derrick" parent="World" instance=ExtResource("21")]
 position = Vector2(243, 90)
 
 [node name="Bounds" type="StaticBody2D" parent="."]
-script = ExtResource("19")
+script = ExtResource("22")
 walk_rect = Rect2(6, 76, 468, 96)
 
 [node name="Gloom" type="CanvasModulate" parent="."]
 color = Color(0.34, 0.33, 0.44, 1)
 
 [node name="Ambience" type="AudioStreamPlayer" parent="."]
-script = ExtResource("20")
+script = ExtResource("23")
 wind = 0.2
 drone = 0.45
 drone_hz = 49.0

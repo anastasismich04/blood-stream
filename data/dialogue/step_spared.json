@@ -1,0 +1,85 @@
+{
+	"id": "step_spared",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Rook",
+			"text": "You're shaking, Mr. Marrow.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "My coat's come open.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Rook",
+			"text": "......",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Rook",
+			"text": "Is that what the noise was? Under the bell?",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "Yes.",
+			"next": "r"
+		},
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"rook_signed": true
+					},
+					"next": "signed"
+				}
+			],
+			"next": "wonder"
+		},
+		"signed": {
+			"speaker": "Rook",
+			"text": "I signed for that. You said it was for the best.",
+			"next": "me"
+		},
+		"wonder": {
+			"speaker": "Rook",
+			"text": "Then it wasn't me. I did wonder.",
+			"next": "me"
+		},
+		"me": {
+			"speaker": "Rook",
+			"text": "And was that going to be me, just now?",
+			"choices": [
+				{
+					"text": "Yes.",
+					"next": "yes"
+				},
+				{
+					"text": "No.",
+					"next": "no"
+				}
+			]
+		},
+		"yes": {
+			"speaker": "Rook",
+			"text": "Oh. Well. Thank you for saying.",
+			"next": "who"
+		},
+		"no": {
+			"speaker": "Rook",
+			"text": "That's all right. I'd have said no, too.",
+			"next": "who"
+		},
+		"who": {
+			"speaker": "Rook",
+			"text": "You weren't looking at me, though. Who was it?",
+			"next": "who_1"
+		},
+		"who_1": {
+			"speaker": "Derrick",
+			"text": "He asks it so nicely. So I tell him."
+		}
+	}
+}

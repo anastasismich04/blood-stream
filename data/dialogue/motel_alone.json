@@ -1,0 +1,20 @@
+{
+	"id": "motel_alone",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "I put the gun on the desk. I hang my coat up. I do it all in the right order.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "He had his hand out. So did Pell. I said Pell was going to shout.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "There's nobody left to tell it to. So I might as well get it right."
+		}
+	}
+}

@@ -1,0 +1,18 @@
+{
+	"id": "city_step",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "There's a light on the step, by the columns. It's the lamp out of his window.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "He's got the diary on his knees. He isn't supposed to take it out of the building.",
+			"set_flags": {
+				"step_seen": true
+			}
+		}
+	}
+}

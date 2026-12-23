@@ -1,0 +1,94 @@
+{
+	"id": "step_reads",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "He shuts the book. He doesn't do it gently, this time.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Rook",
+			"text": "I'm going to read it out. All of it, from the front. On the Assembly steps, where I did the letter.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Rook",
+			"text": "It'll take until it's light. I shan't mumble.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Rook",
+			"text": "I'll have to say who had the pen. Mr. Pell, and me. And you, Mr. Marrow. I can't leave anybody out again.",
+			"choices": [
+				{
+					"text": "They'll send you down for it.",
+					"next": "down"
+				},
+				{
+					"text": "Think what Elspeth would say.",
+					"next": "els"
+				},
+				{
+					"text": "Give me the book, Ansel.",
+					"next": "book"
+				}
+			]
+		},
+		"down": {
+			"speaker": "Rook",
+			"text": "Yes. Well. That's where she is.",
+			"next": "r"
+		},
+		"els": {
+			"speaker": "Rook",
+			"text": "She'd say, speak up.",
+			"next": "r"
+		},
+		"book": {
+			"speaker": "Rook",
+			"text": "No, thank you.",
+			"next": "book_1"
+		},
+		"book_1": {
+			"speaker": "Derrick",
+			"text": "I've never heard him say it before.",
+			"next": "r"
+		},
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"vera_gone": true
+					},
+					"next": "gone"
+				}
+			],
+			"next": "front"
+		},
+		"front": {
+			"speaker": "Rook",
+			"text": "I thought I'd ask the Inspector to stand at the front. So there's one face I know.",
+			"next": "end"
+		},
+		"gone": {
+			"speaker": "Rook",
+			"text": "I'd have asked the Inspector to stand at the front. I can't find her anywhere.",
+			"next": "gone_1"
+		},
+		"gone_1": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "end"
+		},
+		"end": {
+			"speaker": "Rook",
+			"text": "Would you walk over there with me? I don't like to go on my own.",
+			"next": "end_1"
+		},
+		"end_1": {
+			"speaker": "Derrick",
+			"text": "He's up before I am."
+		}
+	}
+}

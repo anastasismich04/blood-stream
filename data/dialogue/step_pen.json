@@ -1,0 +1,195 @@
+{
+	"id": "step_pen",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "He doesn't say anything. He does my coat up for me.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Rook",
+			"text": "It isn't Marrow, then. Your name.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "Derrick Llaura, I say.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Rook",
+			"text": "One L, or two?",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "Two. At the front.",
+			"next": "r"
+		},
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"vera_gone": true
+					},
+					"next": "ask"
+				}
+			],
+			"next": "insp"
+		},
+		"insp": {
+			"speaker": "Rook",
+			"text": "I'd better go and tell the Inspector. It goes, you see. By the evening.",
+			"choices": [
+				{
+					"text": "Go on, then.",
+					"next": "go"
+				},
+				{
+					"text": "You're tired, Ansel. Go home.",
+					"next": "hurry"
+				}
+			]
+		},
+		"hurry": {
+			"speaker": "Rook",
+			"text": "I am. That's why I'm hurrying.",
+			"next": "go"
+		},
+		"go": {
+			"speaker": "Rook",
+			"text": "Good night, Mr. Llaura.",
+			"set_flags": {
+				"rook_told_vera": true,
+				"rook_knows": true
+			}
+		},
+		"ask": {
+			"speaker": "Rook",
+			"text": "I'd better write that down. It goes, you see. By the evening.",
+			"next": "ask_1"
+		},
+		"ask_1": {
+			"speaker": "Rook",
+			"text": "Have you got a pen? I've left mine on your desk.",
+			"next": "ask_2"
+		},
+		"ask_2": {
+			"speaker": "Derrick",
+			"text": "It's in my top pocket. I can feel it.",
+			"choices": [
+				{
+					"text": "Give him the pen.",
+					"next": "pen"
+				},
+				{
+					"text": "You're tired, Ansel. Go home.",
+					"next": "tired"
+				}
+			]
+		},
+		"tired": {
+			"branches": [
+				{
+					"requires": {
+						"line_rook": true,
+						"took_tomas": true
+					},
+					"next": "cuff_t"
+				},
+				{
+					"requires": {
+						"line_rook": true
+					},
+					"next": "cuff_o"
+				}
+			],
+			"next": "forget"
+		},
+		"cuff_t": {
+			"speaker": "Rook",
+			"text": "Yes. You always say that.",
+			"next": "cuff_t_1"
+		},
+		"cuff_t_1": {
+			"speaker": "Derrick",
+			"text": "He pushes his cuff back. \"Tomas.\" It's on his wrist, in his best handwriting. He's been over it a few times.",
+			"next": "cuff"
+		},
+		"cuff_o": {
+			"speaker": "Rook",
+			"text": "Yes. You always say that.",
+			"next": "cuff_o_1"
+		},
+		"cuff_o_1": {
+			"speaker": "Derrick",
+			"text": "He pushes his cuff back. \"Mrs. Crane.\" It's on his wrist, in his best handwriting. He's been over it a few times.",
+			"next": "cuff"
+		},
+		"cuff": {
+			"speaker": "Rook",
+			"text": "It doesn't go, if I put it there.",
+			"next": "cuff_1"
+		},
+		"cuff_1": {
+			"speaker": "Derrick",
+			"text": "He wrote that one in the book himself. I'm not going to talk him out of it.",
+			"next": "pen"
+		},
+		"pen": {
+			"speaker": "Derrick",
+			"text": "I had my hand on a gun, and I give him a pen.",
+			"next": "pen_1"
+		},
+		"pen_1": {
+			"speaker": "Derrick",
+			"text": "He writes it on his wrist. Two Ls, at the front.",
+			"next": "pen_2"
+		},
+		"pen_2": {
+			"speaker": "Rook",
+			"text": "I'll put them all in order first. It ought to be done properly.",
+			"next": "pen_3"
+		},
+		"pen_3": {
+			"speaker": "Rook",
+			"text": "I'll come and find you, Mr. Llaura. When I get to you.",
+			"set_flags": {
+				"rook_knows": true
+			}
+		},
+		"forget": {
+			"speaker": "Rook",
+			"text": "Am I?",
+			"next": "forget_1"
+		},
+		"forget_1": {
+			"speaker": "Derrick",
+			"text": "You've had a whole bottle, I say. It won't look so bad tomorrow.",
+			"next": "forget_2"
+		},
+		"forget_2": {
+			"speaker": "Rook",
+			"text": "I will remember, though? About Elspeth?",
+			"next": "forget_3"
+		},
+		"forget_3": {
+			"speaker": "Derrick",
+			"text": "Of course you will.",
+			"next": "forget_4"
+		},
+		"forget_4": {
+			"speaker": "Rook",
+			"text": "Oh, good.",
+			"next": "forget_5"
+		},
+		"forget_5": {
+			"speaker": "Rook",
+			"text": "I'd better get back. She'll be wondering where I am.",
+			"set_flags": {
+				"rook_forgets": true
+			}
+		}
+	}
+}

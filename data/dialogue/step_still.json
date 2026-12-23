@@ -1,0 +1,15 @@
+{
+	"id": "step_still",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "He looks as if he's waiting for somebody.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "He generally was."
+		}
+	}
+}

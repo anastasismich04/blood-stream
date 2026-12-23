@@ -8,6 +8,7 @@ const ENTRY_TO := Vector2(274, 86)
 const VISITOR_PATH := [Vector2(274, 64), Vector2(262, 104), Vector2(112, 114)]
 
 const GRIP := preload("res://assets/ui/closeups/revolver_grip.png")
+const MILL := preload("res://assets/ui/closeups/mill_hand.png")
 ## Two weeks as Secretary: a page of the diary, and what he says over it.
 const WEEKS := {
 	"weeks_1": preload("res://assets/ui/closeups/diary_1.png"),
@@ -92,6 +93,14 @@ func _walk_in() -> void:
 		if not await pause(0.4):
 			return
 		await talk("motel_after_vera")
+	elif GameState.get_flag("rook_scene") and not GameState.get_flag("step_thoughts"):
+		if not await pause(0.4):
+			return
+		if GameState.get_flag("rook_shot"):
+			await _get_it_right()
+		if not is_inside_tree():
+			return
+		await talk("motel_after_step")
 	elif GameState.get_flag("desk_done") and not GameState.get_flag("desk_thoughts"):
 		if not await pause(0.4):
 			return
@@ -159,6 +168,25 @@ func _sleepless() -> void:
 		await talk("revolver_clean")
 
 
+## With nobody there to tell it to.
+func _get_it_right() -> void:
+	AudioManager.play_music("", 2.0)
+	await talk("motel_alone")
+	if not await pause(0.4):
+		return
+	AudioManager.play_music("fall", 1.5)
+	var picture := closeup(MILL, 1.2)
+	if not await pause(1.6):
+		return
+	await talk("motel_mill")
+	var tw := create_tween()
+	tw.tween_property(picture.get_child(0), "modulate:a", 0.0, 1.4)
+	await tw.finished
+	picture.queue_free()
+	AudioManager.play_music("room", 2.5)
+	await pause(0.8)
+
+
 ## The nights he'd rather not go through one by one.
 func _weeks() -> void:
 	GameState.mode = GameState.Mode.CUTSCENE
@@ -207,6 +235,8 @@ func _wake_dialogue() -> String:
 		return "motel_wake_after"
 	elif (GameState.get_flag("vera_gone") or GameState.get_flag("vera_knows")) and not GameState.get_flag("bottle_empty"):
 		return "motel_wake_bottle"
+	elif GameState.get_flag("rook_scene") and not GameState.get_flag("rook_woke"):
+		return "motel_wake_step"
 	return "motel_wake_owing" if GameState.rent_owed > 0 else "motel_wake"
 
 

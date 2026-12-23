@@ -26,6 +26,7 @@ func _init() -> void:
 	_tobias()
 	_gloves()
 	_cough()
+	_tobias_up()
 	print("portraits written")
 	quit()
 
@@ -336,3 +337,32 @@ func _cough() -> void:
 	_r(im, 31, 23, 3, 3, Color("c8b48a"))
 	_r(im, 30, 30, 5, 4, Color("d8d0bc"))
 	_print(im, "cough")
+
+
+## The same frame, the right way up: two of them, in the sun, by a wheel.
+func _tobias_up() -> void:
+	var im := _bg(Color("c8dce0"), Color("f4ecc8"))
+	for a in range(0, 360, 3):
+		var at := Vector2(20, 16) + Vector2.from_angle(deg_to_rad(a)) * 15.0
+		_p(im, int(at.x), int(at.y), Color("8a745c"))
+	for i in 8:
+		var way := Vector2.from_angle(TAU * i / 8.0)
+		for r in range(0, 18, 1):
+			var at := Vector2(20, 16) + way * r
+			_p(im, int(at.x), int(at.y), Color("a08c70"))
+	_r(im, 0, 34, W, 8, Color("8aa05a"))
+	_bust(im, 11, 12, LIVING.darkened(0.06), Color("4a4238"), 0.7)       # the older one
+	_blob(im, 11, 12, 6, 3, Color("2a1c16"))
+	_r(im, 5, 12, 2, 5, Color("2a1c16"))
+	_face(im, 11, 17, LIVING.darkened(0.06), Color("2a1c16"), 1, 0)
+	_bust(im, 28, 9, LIVING, Color("f2ecdc"), 0.7)                        # and the other
+	_blob(im, 28, 9, 6, 3, Color("4a3222"))
+	_p(im, 24, 6, Color("4a3222"))
+	_face(im, 28, 14, LIVING, Color("4a3222"), 0, 1)
+	_r(im, 26, 21, 5, 1, Color("fff8ec"))                                 # laughing
+	_r(im, 24, 28, 2, 14, Color("6a4a34"))                                # braces
+	_r(im, 31, 28, 2, 14, Color("6a4a34"))
+	_r(im, 34, 33, 4, 3, Color("fffaf0"))                                 # sleeves, rolled up
+	_r(im, 34, 36, 4, 6, LIVING)
+	_r(im, 13, 27, 6, 3, LIVING)                                          # a hand on a shoulder
+	_print(im, "tobias_up")

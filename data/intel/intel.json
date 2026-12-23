@@ -351,6 +351,48 @@
 			"title": "No ribbon",
 			"text": "Rook has taken the ribbon off his own door. The lamp is out. Somebody is in there."
 		},
+		"p_rook_elspeth": {
+			"subject": "people",
+			"title": "The best handwriting on the page",
+			"text": "Rook wrote Elspeth in the diary himself, when he was new. He thought it was a treat, to be asked. The bottle was for when she came back."
+		},
+		"p_rook_shot": {
+			"subject": "people",
+			"title": "Rook, A.",
+			"text": "He was going to read the whole diary out, on the Assembly steps. He put his hand out to help me up. Attended."
+		},
+		"p_rook_forgot": {
+			"subject": "people",
+			"title": "You are tired, Ansel",
+			"text": "I told him all of it, and then I sent him home. He had forgotten by the corner. The diary is in my room."
+		},
+		"p_rook_wrist": {
+			"subject": "people",
+			"title": "Two Ls",
+			"text": "Rook has my real name on his wrist, in ink. He is putting the diary in order. He will come and find me when he gets to me."
+		},
+		"p_rook_vera": {
+			"subject": "people",
+			"title": "All of it",
+			"text": "Rook has gone to the Inspector with the diary, and Elspeth, and Pell, and me. He wanted to get there before he forgot."
+		},
+		"p_tobias": {
+			"subject": "people",
+			"title": "Tobias",
+			"text": "August. There was a price on him, and they had got it wrong. I knew. Four hundred marks, and they gave me a receipt."
+		},
+		"h_refs": {
+			"subject": "harlequin",
+			"title": "References",
+			"text": "The one with the cough was asking about the mill, this spring. I bought a new name to get away from him, and then I took his job.",
+			"slot": "habits"
+		},
+		"h_settle": {
+			"subject": "harlequin",
+			"title": "One card",
+			"text": "\"Tomorrow, in the last hour, we shall settle the account. Both of us.\" Two hands, on the one card.",
+			"slot": "whereabouts"
+		},
 		"h_wrong_sum": {
 			"subject": "harlequin",
 			"title": "Wrong by one",

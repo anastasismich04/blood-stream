@@ -1,0 +1,85 @@
+{
+	"id": "step_hand",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "He puts his hand out. The way you would to help somebody up.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Mine's inside my coat. It went there by itself.",
+			"next": "r"
+		},
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"vera_gone": true
+					},
+					"next": "quiet"
+				}
+			],
+			"next": "heard"
+		},
+		"heard": {
+			"speaker": "Derrick",
+			"text": "There's no bell tonight. The Inspector's two streets off, and she'd know what it was.",
+			"next": "end"
+		},
+		"quiet": {
+			"speaker": "Derrick",
+			"text": "There's no bell tonight. It doesn't matter. There's nobody left who'd know what it was.",
+			"next": "end"
+		},
+		"end": {
+			"speaker": "Rook",
+			"text": "Mr. Marrow? It's cold, sat there.",
+			"choices": [
+				{
+					"text": "......",
+					"next": "wait"
+				},
+				{
+					"text": "Let go of the gun.",
+					"next": "",
+					"set_flags": {
+						"rook_spared": true
+					}
+				},
+				{
+					"text": "Shoot him.",
+					"next": "",
+					"set_flags": {
+						"rook_shot": true
+					}
+				}
+			]
+		},
+		"wait": {
+			"speaker": "Derrick",
+			"text": "He doesn't take it away. He'd stand there all night.",
+			"choices": [
+				{
+					"text": "......",
+					"next": "wait"
+				},
+				{
+					"text": "Let go of the gun.",
+					"next": "",
+					"set_flags": {
+						"rook_spared": true
+					}
+				},
+				{
+					"text": "Shoot him.",
+					"next": "",
+					"set_flags": {
+						"rook_shot": true
+					}
+				}
+			]
+		}
+	}
+}

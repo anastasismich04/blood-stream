@@ -6,6 +6,33 @@
 			"branches": [
 				{
 					"requires": {
+						"rook_woke": true,
+						"rook_shot": true
+					},
+					"next": "swept"
+				},
+				{
+					"requires": {
+						"rook_with_vera": true
+					},
+					"next": "bare"
+				},
+				{
+					"requires": {
+						"rook_scene": true,
+						"rook_spared": true,
+						"rook_woke": false
+					},
+					"next": "bare"
+				},
+				{
+					"requires": {
+						"rook_lamp": true
+					},
+					"next": "here"
+				},
+				{
+					"requires": {
 						"rook_secretary": true
 					},
 					"next": "moved"
@@ -59,6 +86,14 @@
 		"moved": {
 			"speaker": "Derrick",
 			"text": "No light at the side door. He uses the front ones now."
+		},
+		"swept": {
+			"speaker": "Derrick",
+			"text": "His step. Somebody's scrubbed it. They've done the one above it, too, so that it matches."
+		},
+		"bare": {
+			"speaker": "Derrick",
+			"text": "His step. There's nobody on it."
 		},
 		"upstairs": {
 			"speaker": "Derrick",

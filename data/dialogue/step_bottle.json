@@ -1,0 +1,107 @@
+{
+	"id": "step_bottle",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Rook",
+			"text": "There's room, Mr. Marrow. I only need the one step.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "I sit down.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Rook",
+			"text": "I drank it. I stood it outside your door, so you'd know.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Rook",
+			"text": "We were going to have it when she came back, you see. You open it, and you wait.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Rook",
+			"text": "It turns, once it's open. So I'd get another one. Eleven, altogether.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Derrick",
+			"text": "Eleven bottles. I'd put it down to thirst.",
+			"choices": [
+				{
+					"text": "Why drink it now?",
+					"next": "r"
+				},
+				{
+					"text": "Back from where, Ansel?",
+					"next": "where"
+				}
+			]
+		},
+		"where": {
+			"speaker": "Rook",
+			"text": "You know where. You've been.",
+			"next": "r"
+		},
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"line_rook": true,
+						"took_tomas": true
+					},
+					"next": "tomas"
+				},
+				{
+					"requires": {
+						"line_rook": true
+					},
+					"next": "odile"
+				}
+			],
+			"next": "self"
+		},
+		"tomas": {
+			"speaker": "Rook",
+			"text": "Tomas said thank you, on the stairs. He let me have eleven bottles, and I ruled him a line.",
+			"next": "mine"
+		},
+		"odile": {
+			"speaker": "Rook",
+			"text": "Mrs. Crane said thank you, on the stairs. She looked at the line first. She said it was very straight.",
+			"next": "mine"
+		},
+		"mine": {
+			"speaker": "Rook",
+			"text": "I went to tick it, and it was my hand. I thought, I've done this before.",
+			"next": "mine_1"
+		},
+		"mine_1": {
+			"speaker": "Derrick",
+			"text": "He always forgets by the time it's dry. I'd been relying on that.",
+			"next": "turn"
+		},
+		"self": {
+			"speaker": "Rook",
+			"text": "I was seeing to the pens. There's one line in the book that isn't in my hand. It's in yours.",
+			"next": "self_1"
+		},
+		"self_1": {
+			"speaker": "Rook",
+			"text": "I thought, that was kind. He didn't want me to have to.",
+			"next": "self_2"
+		},
+		"self_2": {
+			"speaker": "Rook",
+			"text": "And then I thought, have to what?",
+			"next": "turn"
+		},
+		"turn": {
+			"speaker": "Rook",
+			"text": "So I turned back to the winter."
+		}
+	}
+}

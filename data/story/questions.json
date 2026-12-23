@@ -64,6 +64,12 @@
 					"needs": {
 						"intel": "h_offer"
 					}
+				},
+				{
+					"text": "He was asking about the mill, this spring, before there was a contract. I thought I was running away from it.",
+					"needs": {
+						"intel": "h_refs"
+					}
 				}
 			]
 		},
@@ -410,6 +416,24 @@
 					"requires": {
 						"rook_lamp": true
 					}
+				},
+				{
+					"text": "He wrote Elspeth's name in the diary himself. He thought it was a treat, to be asked.",
+					"needs": {
+						"intel": "p_rook_elspeth"
+					}
+				},
+				{
+					"text": "Nothing, any more. He wrote Elspeth in the diary himself, and he'd remembered it.",
+					"requires": {
+						"rook_shot": true
+					}
+				},
+				{
+					"text": "He wrote Elspeth's name in the diary himself. I told him he was tired, and he's forgotten it again.",
+					"requires": {
+						"rook_forgets": true
+					}
 				}
 			],
 			"clues": [
@@ -456,6 +480,18 @@
 						"requires": {
 							"bottle_empty": true
 						}
+					}
+				},
+				{
+					"text": "He never drank from the bottle, because he was keeping it for when she came back.",
+					"needs": {
+						"intel": "p_rook_elspeth"
+					}
+				},
+				{
+					"text": "\"Rook, E.\" In the diary, in the winter. It's the best handwriting on the page.",
+					"needs": {
+						"intel": "p_rook_elspeth"
 					}
 				}
 			]
@@ -617,6 +653,20 @@
 					"requires": {
 						"vera_knows": true
 					}
+				},
+				{
+					"text": "She heard the second one. She's stopped standing where I can see her.",
+					"requires": {
+						"rook_shot": true,
+						"vera_knows": true,
+						"rook_woke": true
+					}
+				},
+				{
+					"text": "Everything. Rook told her, and he's got it in writing.",
+					"requires": {
+						"rook_told_vera": true
+					}
 				}
 			],
 			"clues": [
@@ -667,6 +717,20 @@
 					"requires": {
 						"vera_knows": true
 					}
+				},
+				{
+					"text": "\"I heard that one.\"",
+					"requires": {
+						"rook_shot": true,
+						"vera_knows": true,
+						"rook_woke": true
+					}
+				},
+				{
+					"text": "Rook went straight to her, with the diary and a lamp.",
+					"requires": {
+						"rook_told_vera": true
+					}
 				}
 			]
 		},
@@ -680,6 +744,12 @@
 			"answers": [
 				{
 					"text": "Vampires got him. Nothing missing here."
+				},
+				{
+					"text": "I shot him, for four hundred marks. They'd got the wrong man, and I knew it.",
+					"requires": {
+						"tobias_told": true
+					}
 				}
 			],
 			"clues": [
@@ -687,6 +757,24 @@
 					"text": "There was a receipt. There isn't, now.",
 					"requires": {
 						"receipt_burned": true
+					}
+				},
+				{
+					"text": "\"Vampires got him.\" I've crossed that out. You can still read it.",
+					"requires": {
+						"tobias_told": true
+					}
+				},
+				{
+					"text": "It was August. He'd had eggs for breakfast. He was standing in the sun.",
+					"requires": {
+						"tobias_told": true
+					}
+				},
+				{
+					"text": "It was his gun. He gave it to me to hold.",
+					"requires": {
+						"tobias_told": true
 					}
 				}
 			]

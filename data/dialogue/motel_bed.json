@@ -6,6 +6,19 @@
 			"branches": [
 				{
 					"requires": {
+						"rook_woke": true
+					},
+					"next": "last"
+				},
+				{
+					"requires": {
+						"rook_lamp": true,
+						"rook_scene": false
+					},
+					"next": "onstep"
+				},
+				{
+					"requires": {
 						"bottle_empty": true,
 						"rook_lamp": false
 					},
@@ -208,6 +221,19 @@
 					"next": ""
 				}
 			]
+		},
+		"last": {
+			"speaker": "Derrick",
+			"text": "Tomorrow, in the last hour. Both of them.",
+			"next": "last_1"
+		},
+		"last_1": {
+			"speaker": "Derrick",
+			"text": "I'm not tired."
+		},
+		"onstep": {
+			"speaker": "Derrick",
+			"text": "Rook's out on his step, with the lamp. If I lie here, he'll still be out there."
 		},
 		"friday": {
 			"speaker": "Derrick",

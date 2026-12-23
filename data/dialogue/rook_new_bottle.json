@@ -1,0 +1,84 @@
+{
+	"id": "rook_new_bottle",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"bottle_new": true
+					},
+					"next": "again"
+				}
+			],
+			"next": "l0"
+		},
+		"l0": {
+			"speaker": "Rook",
+			"text": "Mr. Marrow. There you are. Sit down. It's a dull step on your own.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "He opens the bottle. He doesn't drink.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Rook",
+			"text": "I've mislaid the diary. I can't think where I put it.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "It's in my room. I tell him I'll keep an eye out.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Rook",
+			"text": "Elspeth says you looked tired last night.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Rook",
+			"text": "You told me something, didn't you? I've been trying to think what it was.",
+			"choices": [
+				{
+					"text": "It was nothing, Ansel.",
+					"next": "nothing"
+				},
+				{
+					"text": "I told you about my brother.",
+					"next": "brother"
+				}
+			]
+		},
+		"nothing": {
+			"speaker": "Rook",
+			"text": "No. Well. It'll come back to me.",
+			"set_flags": {
+				"bottle_new": true
+			}
+		},
+		"brother": {
+			"speaker": "Rook",
+			"text": "I didn't know you had a brother. Is he well?",
+			"next": "brother_1"
+		},
+		"brother_1": {
+			"speaker": "Derrick",
+			"text": "He's very well, I say.",
+			"set_flags": {
+				"bottle_new": true
+			}
+		},
+		"again": {
+			"speaker": "Rook",
+			"text": "You needn't stop on my account, Mr. Marrow. Though it's nice when you do."
+		}
+	}
+}

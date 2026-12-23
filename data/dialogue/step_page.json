@@ -1,0 +1,75 @@
+{
+	"id": "step_page",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "He turns the book round, so I can read it. \"Rook, E.\" It's the best handwriting on the page.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Rook",
+			"text": "I was new. Mr. Pell asked if there was anybody I'd like to see invited. I said, my wife. He was very pleased with me.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Rook",
+			"text": "I thought it was a treat, Mr. Marrow. To be asked.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Rook",
+			"text": "She did her hair. She took the crossword, in case there was a wait.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Rook",
+			"text": "I ticked her off myself. And then I went and bought a bottle.",
+			"next": "r"
+		},
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"news_lie": true
+					},
+					"next": "lie"
+				}
+			],
+			"next": "quiet"
+		},
+		"lie": {
+			"speaker": "Rook",
+			"text": "You told me she'd asked after me. You told me she said I mumble.",
+			"next": "lie_1"
+		},
+		"lie_1": {
+			"speaker": "Rook",
+			"text": "I do mumble. How did you know that?",
+			"next": "lie_2"
+		},
+		"lie_2": {
+			"speaker": "Derrick",
+			"text": "He'd told me himself, at the funeral. I only gave it him back.",
+			"effects": {
+				"learn": [
+					"p_rook_elspeth"
+				]
+			}
+		},
+		"quiet": {
+			"speaker": "Rook",
+			"text": "You've been down there. You never said she wasn't.",
+			"next": "quiet_1"
+		},
+		"quiet_1": {
+			"speaker": "Derrick",
+			"text": "......",
+			"effects": {
+				"learn": [
+					"p_rook_elspeth"
+				]
+			}
+		}
+	}
+}

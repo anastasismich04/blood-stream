@@ -1,6 +1,6 @@
 extends "res://tests/capture_world.gd"
 ## Dev tool: screenshots of the first evening (desk, Tallow Street, bar).
-##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral | visit | brother | lair | lair2 | chair | cough | desk2 | friday | hour | stand | questions]  (no part = all; run them side by side)
+##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral | visit | brother | lair | lair2 | chair | cough | desk2 | friday | hour | stand | step | spare | questions]  (no part = all; run them side by side)
 
 
 const SEEN := ["odile_met", "had_drink", "rook_met", "rook_gave", "rook_kind", "pell_met", "pell_card", "halloran_met", "osk_met", "pim_met", "ilse_met", "overheard_stair"]
@@ -28,6 +28,10 @@ func _shots() -> void:
 		await _hour_shots()
 	if part in ["", "stand"]:
 		await _stand_shots()
+	if part in ["", "step"]:
+		await _step_shots()
+	if part in ["", "spare"]:
+		await _spare_shots()
 	if part in ["", "friday"]:
 		await _friday_shots()
 	if part in ["", "desk2"]:
@@ -672,6 +676,107 @@ func _stand_shots() -> void:
 	GameUI.prep_screen.open_section("questions")
 	await _wait(0.2)
 	await _shot("f_8_recap")
+
+
+## Straight on, taking the first answer, until this conversation has begun.
+func _talk_until(id: String) -> void:
+	for i in 4000:
+		if DialogueManager.current_id() == id:
+			return
+		if DialogueManager.is_active():
+			if DialogueManager.get_visible_choices().is_empty():
+				DialogueManager.advance()
+			else:
+				DialogueManager.choose(0)
+		await get_tree().process_frame
+	push_error("never reached " + id)
+
+
+func _shot_line(name: String, seconds := 1.0) -> void:
+	await _wait(seconds)
+	GameUI.dialogue_box._finish_typing()
+	await _wait(0.1)
+	await _shot(name)
+
+
+func _step_scene() -> void:
+	for f in SEEN + ["pell_dead", "rook_secretary", "vera_visited", "gun_cleaned", "brother_told", "lair_done", "woman_gone", "chair_card", "chair_one", "name_lisle", "chair_woke", "car_met", "pay_60", "motel_entered", "app_seen", "city_arrived", "coat_new", "desk_done", "line_done", "line_self", "friday", "vera_friday", "fri_gloves", "fri_cough", "friday_done", "friday_woke", "letter_cough", "took_odile", "vera_gone", "vera_lined", "vera_thoughts", "bottle_empty", "rook_lamp"]:
+		GameState.set_flag(f)
+	await _load(ScenePaths.CITY_MOTEL)
+	for id in ["rook", "pell", "funeral", "brother", "lair", "chair", "car", "desk", "book", "shot", "visit", "friday"]:
+		GameState.set_flag(id + "_thoughts")
+	for f in ["pell_thoughts_2", "pell_thoughts_3", "night_one_done"]:
+		GameState.set_flag(f)
+	get_tree().current_scene.player.global_position = Vector2(300, 104)
+	await _talk_until("city_step")
+	await _shot_line("f_1_light")
+	_skip_talk()
+	await _wait(1.0)
+	get_tree().current_scene._on_the_step()
+	await _talk_until("step_bottle")
+	await _shot_line("f_2_bottle")
+	await _talk_until("step_page")
+	await _shot_line("f_3_page")
+	await _talk_until("step_hand")
+	await _wait(0.5)
+	await _to_choices("f_4_hand")
+
+
+func _step_shots() -> void:
+	await _step_scene()
+	DialogueManager.choose(2)
+	await _talk_until("step_shot")
+	DialogueManager.advance()
+	await _shot_line("f_5_dark")
+	await _talk_until("step_book")
+	await _shot_line("f_6_still")
+	_skip_talk()
+	await _wait(0.5)
+	GameState.player_position = Vector2.ZERO
+	GameState.spawn_point = "door"
+	await _load(ScenePaths.MOTEL_ROOM)
+	await _talk_until("motel_mill")
+	await _shot_line("f_7_mill", 1.6)
+	await _talk_until("motel_after_step")
+	_skip_talk()
+	GameUI.open_prep()
+	GameUI.prep_screen.open_section("people")
+	var desk: PrepScreen = GameUI.prep_screen
+	for i in desk._cards.size():
+		if desk._cards[i].title.contains("Tobias"):
+			desk._card = i
+	desk._show_card()
+	await _wait(0.3)
+	await _shot("f_8_tobias")
+	desk.flip()
+	await _wait(0.2)
+	await _shot("f_9_back")
+
+
+func _spare_shots() -> void:
+	await _step_scene()
+	DialogueManager.choose(1)
+	await _talk_until("step_spared")
+	await _shot_line("f_5_up")
+	await _talk_until("step_mill")
+	await _shot_line("f_6_told", 1.6)
+	await _talk_until("step_pen")
+	await _to_choices("f_7_pen")
+	DialogueManager.choose(1)
+	_skip_talk()
+	await _wait(1.6)
+	await _shot("f_8_lamp")
+	await _talk_until("step_gone")
+	_skip_talk()
+	await _wait(0.5)
+	GameState.set_flag("rook_woke")
+	GameState.set_flag("rook_back")
+	GameState.player_position = Vector2.ZERO
+	await _load(ScenePaths.CITY_MOTEL)
+	get_tree().current_scene.player.global_position = Vector2(334, 98)
+	await _wait(0.4)
+	DialogueManager.start("rook_new_bottle")
+	await _to_choices("f_9_again")
 
 
 func _friday_shots() -> void:

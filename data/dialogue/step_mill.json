@@ -1,0 +1,68 @@
+{
+	"id": "step_mill",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "My brother. Tobias. It was August. There's an old mill, up past a weir. I told him we had a job there.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "He was the job. Somebody had put his name on a list.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Rook",
+			"text": "Was he one of us?",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "No. They'd got it wrong. He'd had eggs for breakfast. He was stood in the sun, with his sleeves rolled up.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Rook",
+			"text": "And you didn't know.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Derrick",
+			"text": "I knew. I'd cooked the eggs.",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Derrick",
+			"text": "The bank was wet. He gave me his gun to hold, so he'd have a hand free. Then he put it out, to help me up.",
+			"next": "l0_7"
+		},
+		"l0_7": {
+			"speaker": "Derrick",
+			"text": "Four hundred marks. They gave me a receipt.",
+			"next": "l0_8"
+		},
+		"l0_8": {
+			"speaker": "Derrick",
+			"text": "I had the gun plated out of it. I thought it might stop looking like his.",
+			"next": "l0_9"
+		},
+		"l0_9": {
+			"speaker": "Derrick",
+			"text": "Then I told everybody that vampires got him. They bought me drinks for a month.",
+			"next": "l0_10"
+		},
+		"l0_10": {
+			"speaker": "Rook",
+			"text": "......",
+			"effects": {
+				"learn": [
+					"p_tobias"
+				]
+			},
+			"set_flags": {
+				"tobias_told": true
+			}
+		}
+	}
+}

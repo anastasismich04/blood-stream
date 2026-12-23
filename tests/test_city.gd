@@ -4,8 +4,9 @@ extends "res://tests/test_runner.gd"
 ## doesn't depend on the earlier story.
 
 
-## Parts can run side by side: city (the rules, or city1 to city3), evening, pell, favour
-## night, funeral, visit, brother, lair, chair, cough, desk and friday (played).
+## Parts can run side by side: city (the rules, or city1 to city4), evening, pell, favour
+## night, funeral, visit, brother, lair, chair, cough, desk, friday, hour, stand,
+## step and spare (played).
 func _part() -> String:
 	var args := OS.get_cmdline_user_args()
 	return args[0] if args.size() > 0 else "city_all"
@@ -14,7 +15,7 @@ func _part() -> String:
 func _run(part: String) -> void:
 	if part in ["city", "city_all"]:
 		_test_rules()
-	if part in ["city1", "city2", "city3"]:
+	if part in ["city1", "city2", "city3", "city4"]:
 		_test_rules(int(part.right(1)))
 	if part in ["evening", "city_all"]:
 		await _test_evening()
@@ -44,10 +45,14 @@ func _run(part: String) -> void:
 		await _test_hour_played()
 	if part in ["stand", "city_all"]:
 		await _test_stand_played()
+	if part in ["step", "city_all"]:
+		await _test_step_played()
+	if part in ["spare", "city_all"]:
+		await _test_spare_played()
 
 
-## All the rules, or one third of them (city1, city2, city3).
-func _test_rules(third := 0) -> void:
+## All the rules, or one quarter of them (city1 to city4).
+func _test_rules(quarter := 0) -> void:
 	var rules: Array[Callable] = [
 		_test_story_data,
 		_test_investigation,
@@ -67,12 +72,13 @@ func _test_rules(third := 0) -> void:
 		_test_friday,
 		_test_hour,
 		_test_stand,
+		_test_step,
 		_test_reminders,
 		_test_profiles,
 		_test_questions,
 	]
 	for i in rules.size():
-		if third == 0 or i % 3 == third - 1:
+		if quarter == 0 or i % 4 == quarter - 1:
 			rules[i].call()
 
 
@@ -2344,7 +2350,7 @@ func _test_hour() -> void:
 	check(_profile("Sallow").back.contains("Under the oak door") and _profile("Pim").back.contains("lost it"), "both on file")
 	check(_opens_at("motel_bed") == "bottle" and _opens_at("office_chair") == "pens" and _opens_at("tallow_third_door") == "gone" and _profile("Rook").back.contains("Not at his desk"), "where next: Rook")
 	check(_question("What's wrong with Rook?").back.contains("? He isn't at his desk"), "a hint")
-	check(_say("tallow_third_door", []) and _opens_at("tallow_third_door") == "dark" and _opens_at("motel_bed") != "bottle" and Questions.recap().next.contains("come to me"), "nobody answers")
+	check(_say("tallow_third_door", []) and _opens_at("tallow_third_door") == "dark" and _opens_at("motel_bed") != "bottle" and Questions.recap().next.contains("comes to me"), "nobody answers")
 	_after_friday("letter_cough")
 	_say("tallow_vera", ["She is."])
 	for d in ["down_arrive", "down_bucket", "down_hatch", "down_held", "down_board", "vera_line", "motel_wake_bottle"]:
@@ -2531,6 +2537,224 @@ func _test_stand_played() -> void:
 	await _sleep("I slept the way")
 	await _talk_through()
 	check(GameState.get_flag("bottle_empty") == true, "a bottle")
+	SaveManager.delete_save()
+
+
+# --- somebody on the step ----------------------------------------------------
+
+## Up to the empty bottle and the dark door, whichever way it went before.
+func _before_the_step(alive: bool, by_rook: bool, took := "took_odile") -> void:
+	_after_friday("letter_given" if alive else "letter_cough")
+	for f in ["line_rook", "line_self", "took_odile", "took_tomas"]:
+		GameState.flags.erase(f)
+	GameState.set_flag("line_rook" if by_rook else "line_self")
+	for f in [took, "prep_started", "gun_cleaned", "brother_told"]:
+		GameState.set_flag(f)
+	if alive:
+		_say("tallow_vera", [])
+		_say("stand_hand", ["It was me"])
+		for d in ["stand_end", "stand_after"]:
+			_say(d, [])
+	else:
+		_say("tallow_vera", ["It won't let"])
+		for d in ["down_arrive", "down_bucket", "down_hatch", "down_held", "down_board", "vera_line"]:
+			_say(d, [])
+	_say("motel_after_vera", [])
+	_say("motel_wake_bottle", [])
+	_say("tallow_third_door", [])
+
+
+func _test_step() -> void:
+	print("Somebody on the step")
+	for alive in [true, false]:
+		for by_rook in [true, false]:
+			for took in ["took_tomas", "took_odile"]:
+				for ending in ["shot", "told" if alive else "pen", "hurry" if alive else "tired"]:
+					_step_through(alive, by_rook, took, ending)
+	for asked in ["Why drink", "Back from"]:
+		_before_the_step(false, false)
+		check(_say("step_bottle", [asked]), "he answers: " + asked)
+	for word in ["They'll send", "Think what", "Give me"]:
+		check(_say("step_reads", [word]), "he won't be talked round: " + word)
+	GameState.set_flag("news_lie")
+	check(_follow("step_page").has("lie"), "what he was told about her")
+	GameState.set_flag("news_lie", false)
+	check(_follow("step_page").has("quiet"), "or wasn't")
+	for word in ["It was nothing", "I told you about"]:
+		GameState.set_flag("bottle_new", false)
+		check(_say("rook_new_bottle", [word]) and _opens_at("rook_new_bottle") == "again", "a new bottle: " + word)
+	GameState.reset()
+
+
+func _step_through(alive: bool, by_rook: bool, took: String, ending: String) -> void:
+	var case := "%s, %s, %s, %s" % ["alive" if alive else "gone", "his hand" if by_rook else "mine", took, ending]
+	_before_the_step(alive, by_rook, took)
+	check(GameState.get_flag("rook_lamp") == true and _opens_at("motel_bed") == "onstep" and Questions.recap().next.contains("comes to me") and _profile("Rook").back.contains("waiting for me"), "where next: the step (%s)" % case)
+	check(_say("city_step", []) and Questions.recap().next.contains("by the columns") and _profile("Rook").back.contains("On his step"), "a light on it")
+	var why := _follow("step_bottle", "Why drink")
+	check(why.has("mine" if by_rook else "self") and why.has("tomas") == (by_rook and took == "took_tomas") and why.has("odile") == (by_rook and took == "took_odile"), "what made him look: " + case)
+	check(_say("step_page", []) and Investigation.knows("p_rook_elspeth") and _question("What's wrong with Rook?").text.contains("Elspeth"), "his own handwriting")
+	check(_question("What happened to Tobias?").text.contains("Vampires") and _question("What happened to Tobias?").back.length() < 60, "nothing missing there, yet")
+	check(_follow("step_reads", "They'll send").has("front" if alive else "gone") and _follow("step_hand").has("heard" if alive else "quiet"), "who's left to hear")
+	var me := _question("What happened to Tobias?")
+	if ending == "shot":
+		check(_say("step_hand", ["......", "Shoot"]) and GameState.get_flag("rook_shot") == true and GameState.get_flag("rook_spared") != true, "he shoots: " + case)
+		check(_say("step_shot", []) and _say("step_book", []) and GameState.get_flag("rook_scene") == true and _opens_at("step_still") == "l0", "and writes it in")
+		check(Questions.recap().last.contains("I shot him") and _profile("Rook").facts.has("Trusted me") and _question("What happened to Tobias?") == me, "on file")
+		check(_say("motel_alone", []) and _say("motel_mill", []), "nobody left to tell it to")
+	else:
+		check(_say("step_hand", ["Let go"]) and GameState.get_flag("rook_spared") == true and GameState.get_flag("rook_shot") != true, "he lets go: " + case)
+		check(_say("step_let_go", []) and _say("step_spared", ["Yes"]) and _say("step_spared", ["No"]) and _say("step_mill", []), "so he tells him")
+		var pick: String = {"told": "Go on", "hurry": "You're tired", "pen": "Give him", "tired": "You're tired"}[ending]
+		check(_say("step_pen", [pick]), "and then: " + pick)
+		var forgets := ending == "tired" and not by_rook
+		check((GameState.get_flag("rook_forgets") == true) == forgets and (GameState.get_flag("rook_knows") == true) == not forgets and (GameState.get_flag("rook_told_vera") == true) == alive, "what he does with it: " + case)
+		if ending == "tired" and by_rook:
+			check(_follow("step_pen", "You're tired").has("cuff_t" if took == "took_tomas" else "cuff_o"), "it doesn't go, if he puts it there")
+		check(_say("step_gone", []) and GameState.get_flag("rook_scene") == true and _opens_at("city_columns") == "bare", "off up the road")
+		check(Questions.recap().last.contains("he was tired" if forgets else ("tell the Inspector" if alive else "on his wrist")), "the recap: " + case)
+	me = _question("What happened to Tobias?")
+	check(GameState.get_flag("tobias_told") == true and me.text.contains("I shot him") and me.back.contains("crossed that out") and _profile("Tobias").photo.ends_with("tobias_up.png") and _profile("Tobias").back.contains("I knew"), "the truth, either way")
+	check(_opens_at("motel_bed") != "onstep" and _opens_at("tallow_third_door") == "empty", "nobody in")
+	check(_say("motel_after_step", []) and _question("Who hired me?").back.contains("this spring"), "why he bought a new name")
+	check(_say("motel_wake_step", []) and GameState.get_flag("rook_woke") == true and Investigation.knows("h_settle"), "a card in two hands")
+	check(Questions.recap().last.contains("both of them") and _opens_at("motel_bed") == "last", "where next: tomorrow")
+	var seen := {"shot": "registered"}
+	check(_opens_at("tallow_third_door") == ("lit" if GameState.get_flag("rook_back") else seen.get(ending, "empty")), "his door: " + case)
+	check(_opens_at("city_columns") == ("swept" if ending == "shot" else ("bare" if alive else "here")), "his step: " + case)
+	if ending == "shot":
+		if not alive:
+			check(_opens_at("tallow_pim") == "late" and _say("tallow_pim", ["She's gone home"]), "she's two people short")
+		check(_opens_at("tallow_pim") == "rook" and _say("tallow_pim", []) and _opens_at("tallow_pim") != "rook" and _profile("Rook").back.contains("In the diary"), "Pim's noticed")
+		check(_opens_at("tallow_pim") == ("late_still" if not alive else _opens_at("tallow_pim")) and _profile("Sallow").back.contains("I don't know" if alive else "Under the oak door"), "and so has the Inspector" if alive else "and nobody else")
+		if alive:
+			check(_question("What does the Inspector know?").text.contains("second one") and _profile("Sallow").back.contains("I don't know"), "she heard that one")
+	elif alive:
+		check(GameState.get_flag("rook_with_vera") == true and _opens_at("tallow_vera") == "both" and _say("tallow_vera", []) and _opens_at("tallow_vera") == "both_again" and _opens_at("tallow_rook") == "l0", "the two of them, under her lamp")
+		check(_question("What does the Inspector know?").text.contains("Everything") and _profile("Rook").back.contains("With the Inspector") and _profile("Sallow").back.contains("read it out"), "both on file")
+	elif GameState.get_flag("rook_forgets"):
+		check(GameState.get_flag("rook_back") == true and GameState.get_flag("rook_reading") != true and _profile("Rook").back.contains("new bottle") and _question("What's wrong with Rook?").text.contains("forgotten it again"), "a new bottle")
+	else:
+		check(GameState.get_flag("rook_reading") == true and _say("rook_names", []) and _opens_at("rook_names") == "again" and _profile("Rook").back.contains("reading"), "turning the pages")
+
+
+## Everything seen on the way, then the block, with a lamp on the step.
+func _step_played() -> void:
+	_take_over_current_scene()
+	await get_tree().process_frame
+	_before_the_step(false, false)
+	for f in ["motel_entered", "prep_started", "prep_done", "app_seen", "city_arrived", "tallow_seen", "lead_walk", "bar_seen", "steps_seen", "funeral_thoughts", "brother_thoughts", "lair_thoughts", "chair_thoughts", "car_thoughts", "desk_thoughts", "rook_secretary", "overheard_stair", "respect_seen", "night_one_done", "lair_seen", "lair_left", "lair_right", "lair_blood", "lair_done", "pim_met", "pim_safe", "pim_asked"]:
+		GameState.set_flag(f)
+	GameState.player_position = Vector2.ZERO
+	GameState.spawn_point = "east"
+	await _go(ScenePaths.CITY_MOTEL)
+	await _through("city_step")
+	await _until(func(): return GameState.can_move(), 3.0)
+	var block: Location = get_tree().current_scene
+	check(block.step_lamp.visible and block.step_light.visible and not block.has_node("World/RookStill") and not block.has_node("World/RookAgain") and not block.has_node("World/RookReads"), "one of him")
+	await _use(Vector2(352, 94), Vector2.UP)
+	check(_used and _used.get_parent().name == "RookWaits", "he's been waiting")
+	await _until(func(): return DialogueManager.current_id() == "step_bottle", 6.0)
+	await _to_choice()
+	_press(KEY_SPACE)
+	await _seconds(0.1)
+	await _talk_through()
+	await _through("step_page")
+	await _until(func(): return DialogueManager.current_id() == "step_reads", 6.0)
+	await _to_choice()
+	_press(KEY_SPACE)
+	await _seconds(0.1)
+	await _talk_through()
+	await _until(func(): return DialogueManager.current_id() == "step_hand", 9.0)
+	check(block.waiting.sheet == block.HAND_OUT, "his hand")
+	await _to_choice()
+	check(DialogueManager.get_visible_choices().size() == 3, "what to do with his own")
+
+
+func _test_step_played() -> void:
+	print("Somebody on the step, played")
+	await _step_played()
+	_press(KEY_S)
+	_press(KEY_S)
+	_press(KEY_SPACE)    # Shoot him
+	await _through("step_shot")
+	await _through("step_book")
+	await _until(func(): return GameState.can_move(), 3.0)
+	var block: Location = get_tree().current_scene
+	check(block.waiting.sheet == block.STILL and block.step_lamp.visible, "back on his step")
+	await _use(Vector2(352, 94), Vector2.UP)
+	check(DialogueManager.current_id() == "step_still", "he doesn't get up")
+	await _talk_through()
+	await _seconds(0.3)
+	check(GameState.can_move() and not DialogueManager.is_active() and block.get_children().filter(func(n): return n is CanvasLayer and n.layer == 5).is_empty(), "it isn't played twice")
+	SaveManager.load_game()
+	check(GameState.get_flag("rook_shot") == true and GameState.get_flag("rook_scene") == true, "saved, once it's over")
+	await _go(GameState.current_scene)
+	block = get_tree().current_scene
+	check(block.name == "CityMotel" and block.has_node("World/RookStill") and not block.has_node("World/RookWaits") and block.step_lamp.visible, "still there")
+	GameState.player_position = Vector2.ZERO
+	GameState.spawn_point = "door"
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _through("motel_alone")
+	await _through("motel_mill")
+	await _through("motel_after_step")
+	await _until(func(): return GameState.can_move(), 3.0)
+	await _sleep("Dark again. I slept straight through.")
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	GameState.player_position = Vector2.ZERO
+	await _go(ScenePaths.CITY_MOTEL)
+	await _seconds(1.2)
+	block = get_tree().current_scene
+	check(GameState.can_move() and not block.has_node("World/RookStill") and not block.has_node("World/RookWaits") and not block.step_lamp.visible, "somebody's swept")
+	SaveManager.delete_save()
+
+
+func _test_spare_played() -> void:
+	print("His hand comes out empty, played")
+	await _step_played()
+	_press(KEY_S)
+	_press(KEY_SPACE)    # Let go of the gun
+	await _through("step_let_go")
+	await _until(func(): return DialogueManager.current_id() == "step_spared", 6.0)
+	await _to_choice()
+	_press(KEY_SPACE)
+	await _seconds(0.1)
+	await _talk_through()
+	await _through("step_mill")
+	await _until(func(): return DialogueManager.current_id() == "step_pen", 9.0)
+	await _to_choice()
+	_press(KEY_S)
+	_press(KEY_SPACE)    # You're tired, Ansel
+	await _seconds(0.1)
+	await _talk_through()
+	await _through("step_gone")
+	await _until(func(): return GameState.can_move(), 3.0)
+	var block: Location = get_tree().current_scene
+	check(not block.step_lamp.visible and not block.step_light.visible, "and the light with him")
+	SaveManager.load_game()
+	check(GameState.get_flag("rook_forgets") == true and GameState.get_flag("rook_scene") == true, "saved, once it's over")
+	GameState.player_position = Vector2.ZERO
+	GameState.spawn_point = "door"
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _through("motel_after_step")
+	await _until(func(): return GameState.can_move(), 3.0)
+	await _sleep("Dark again. I look out")
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	GameState.player_position = Vector2.ZERO
+	await _go(ScenePaths.CITY_MOTEL)
+	await _seconds(0.4)
+	block = get_tree().current_scene
+	check(GameState.can_move() and block.has_node("World/RookAgain") and not block.has_node("World/RookReads"), "a new bottle")
+	await _use(Vector2(352, 94), Vector2.UP)
+	check(DialogueManager.current_id() == "rook_new_bottle", "and sit down, he says")
+	await _to_choice()
+	_press(KEY_S)
+	_press(KEY_SPACE)
+	await _seconds(0.1)
+	await _talk_through()
+	check(GameState.get_flag("bottle_new") == true, "he's very well")
 	SaveManager.delete_save()
 
 

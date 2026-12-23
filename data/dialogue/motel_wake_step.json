@@ -1,0 +1,135 @@
+{
+	"id": "motel_wake_step",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"rook_shot": true,
+						"vera_gone": false
+					},
+					"next": "heard"
+				},
+				{
+					"requires": {
+						"rook_shot": true
+					},
+					"next": "swept"
+				},
+				{
+					"requires": {
+						"rook_forgets": true
+					},
+					"next": "back"
+				},
+				{
+					"requires": {
+						"rook_told_vera": true
+					},
+					"next": "told"
+				}
+			],
+			"next": "reading"
+		},
+		"heard": {
+			"speaker": "Derrick",
+			"text": "Dark again. I slept straight through.",
+			"next": "heard_1"
+		},
+		"heard_1": {
+			"speaker": "Derrick",
+			"text": "There's a page from a notebook, pushed under the door.",
+			"next": "heard_2"
+		},
+		"heard_2": {
+			"speaker": "Derrick",
+			"text": "\"I heard that one. V.S.\"",
+			"next": "nobody",
+			"set_flags": {
+				"vera_waiting": true
+			}
+		},
+		"swept": {
+			"speaker": "Derrick",
+			"text": "Dark again. I slept straight through.",
+			"next": "swept_1"
+		},
+		"swept_1": {
+			"speaker": "Derrick",
+			"text": "I look out at the step. There's nobody on it. Somebody's swept.",
+			"next": "nobody"
+		},
+		"nobody": {
+			"speaker": "Derrick",
+			"text": "There's a cream card on the nightstand. Rook used to bring those up.",
+			"next": "nobody_1"
+		},
+		"nobody_1": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "card"
+		},
+		"back": {
+			"speaker": "Derrick",
+			"text": "Dark again. I look out at the step. He's on it. He's got a new bottle.",
+			"next": "night",
+			"set_flags": {
+				"rook_back": true
+			}
+		},
+		"told": {
+			"speaker": "Derrick",
+			"text": "Dark again. There's a page from a notebook, pushed under the door.",
+			"next": "told_1"
+		},
+		"told_1": {
+			"speaker": "Derrick",
+			"text": "\"He told me about his wife first. You're further down. V.S.\"",
+			"next": "night",
+			"set_flags": {
+				"rook_with_vera": true
+			}
+		},
+		"reading": {
+			"speaker": "Derrick",
+			"text": "Dark again. There's a light on the step, by the columns. He's got the book on his knees, and he's turning the pages one at a time.",
+			"next": "night",
+			"set_flags": {
+				"rook_reading": true
+			}
+		},
+		"night": {
+			"speaker": "Derrick",
+			"text": "And there's a cream card on the nightstand.",
+			"next": "card"
+		},
+		"card": {
+			"speaker": "Derrick",
+			"text": "\"Secretary. Tomorrow, in the last hour, we shall settle the account.\"",
+			"next": "card_1"
+		},
+		"card_1": {
+			"speaker": "Derrick",
+			"text": "There's a line underneath, in brown. \"Both of us.\"",
+			"next": "card_2"
+		},
+		"card_2": {
+			"speaker": "Derrick",
+			"text": "Two hands, on the one card. I didn't know they were speaking.",
+			"next": "card_3"
+		},
+		"card_3": {
+			"speaker": "Derrick",
+			"text": "Two million marks, and they've asked me down to collect it. I ought to be pleased.",
+			"effects": {
+				"learn": [
+					"h_settle"
+				]
+			},
+			"set_flags": {
+				"rook_woke": true
+			}
+		}
+	}
+}

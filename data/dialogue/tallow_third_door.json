@@ -6,6 +6,25 @@
 			"branches": [
 				{
 					"requires": {
+						"rook_woke": true,
+						"rook_shot": true
+					},
+					"next": "registered"
+				},
+				{
+					"requires": {
+						"rook_back": true
+					},
+					"next": "lit"
+				},
+				{
+					"requires": {
+						"rook_scene": true
+					},
+					"next": "empty"
+				},
+				{
+					"requires": {
 						"bottle_empty": true,
 						"rook_lamp": false
 					},
@@ -150,6 +169,28 @@
 		"dark": {
 			"speaker": "Derrick",
 			"text": "No ribbon. No lamp. He'll come out when he's ready. He always comes to me."
+		},
+		"registered": {
+			"speaker": "Derrick",
+			"text": "There's a ribbon on it again. A new one. \"ROOK, A. Registered.\"",
+			"next": "registered_1"
+		},
+		"registered_1": {
+			"speaker": "Derrick",
+			"text": "One night. They don't hang about."
+		},
+		"lit": {
+			"speaker": "Derrick",
+			"text": "The lamp's back in the window. Fresh oil. One chair.",
+			"next": "lit_1"
+		},
+		"lit_1": {
+			"speaker": "Derrick",
+			"text": "There's no ribbon now. There's nothing left on that door to tell him."
+		},
+		"empty": {
+			"speaker": "Derrick",
+			"text": "No ribbon. No lamp. Nobody in."
 		},
 		"again": {
 			"speaker": "Derrick",

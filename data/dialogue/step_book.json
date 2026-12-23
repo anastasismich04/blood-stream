@@ -1,0 +1,43 @@
+{
+	"id": "step_book",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "I've usually got a reason ready, by now.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "The diary's come open. He always said it did that.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "There's room at the bottom. There's always just enough room.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "\"Rook, A.\" My writing isn't as good as his.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Derrick",
+			"text": "Attended.",
+			"effects": {
+				"learn": [
+					"p_rook_shot"
+				]
+			},
+			"set_flags": {
+				"rook_scene": true
+			}
+		}
+	}
+}

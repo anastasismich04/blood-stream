@@ -21,6 +21,7 @@
 		"res://scenes/locations/tallow_street/tallow_street.tscn": "city",
 		"res://scenes/locations/bar/bar.tscn": "bar",
 		"res://scenes/locations/appointments/appointments.tscn": "pell",
+		"res://scenes/locations/assembly/assembly.tscn": "fall",
 		"res://scenes/locations/motel_room/motel_room.tscn": "room"
 	}
 }

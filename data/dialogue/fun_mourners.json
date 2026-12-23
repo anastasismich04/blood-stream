@@ -1,0 +1,15 @@
+{
+	"id": "fun_mourners",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Regular",
+			"text": "I never met him. I had a letter from him once.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Other Regular",
+			"text": "We all had a letter from him once."
+		}
+	}
+}

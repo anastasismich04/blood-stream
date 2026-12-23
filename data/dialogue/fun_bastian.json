@@ -1,0 +1,15 @@
+{
+	"id": "fun_bastian",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Bastian",
+			"text": "It's been very well attended.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Bastian",
+			"text": "I meant... People have come. I meant that people have come."
+		}
+	}
+}

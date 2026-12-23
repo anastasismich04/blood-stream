@@ -1,0 +1,15 @@
+{
+	"id": "funeral_after",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Everyone's gone home. They didn't talk on the way down.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "There's only the box now, and the chair, and me."
+		}
+	}
+}

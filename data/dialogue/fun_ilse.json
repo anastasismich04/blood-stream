@@ -1,0 +1,20 @@
+{
+	"id": "fun_ilse",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Ilse",
+			"text": "The front row, dear? You must have been very fond of him.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Ilse",
+			"text": "He put a chair out, did you see? At the top. In case he can come.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "I nod. It takes me a second to work out which \"he\" we're on."
+		}
+	}
+}

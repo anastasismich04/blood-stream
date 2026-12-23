@@ -6,6 +6,12 @@
 			"branches": [
 				{
 					"requires": {
+						"at_funeral": true
+					},
+					"next": "funeral"
+				},
+				{
+					"requires": {
 						"rook_secretary": true
 					},
 					"next": "rook_in"
@@ -88,6 +94,10 @@
 				}
 			],
 			"next": "l0"
+		},
+		"funeral": {
+			"speaker": "Derrick",
+			"text": "Shut. Everybody who works here is at the Assembly steps, being seen. The far end of Tallow Street."
 		},
 		"l0": {
 			"speaker": "Derrick",

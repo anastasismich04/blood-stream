@@ -1,0 +1,40 @@
+{
+	"id": "fun_chair",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"funeral_done": true
+					},
+					"next": "after"
+				}
+			],
+			"next": "l0"
+		},
+		"l0": {
+			"speaker": "Derrick",
+			"text": "One chair, at the top of the steps. Red cushion. Nobody's in it.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Nobody's looking at it, either. They're all being very careful about that."
+		},
+		"after": {
+			"speaker": "Derrick",
+			"text": "There's a dent in the cushion.",
+			"next": "after_1"
+		},
+		"after_1": {
+			"speaker": "Derrick",
+			"text": "There wasn't, before.",
+			"effects": {
+				"learn": [
+					"h_cushion"
+				]
+			}
+		}
+	}
+}

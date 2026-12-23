@@ -1,0 +1,30 @@
+{
+	"id": "fun_maret",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"gave_dorsey": true
+					},
+					"next": "named"
+				}
+			],
+			"next": "l0"
+		},
+		"l0": {
+			"speaker": "Maret",
+			"text": "Old Dorsey got a ribbon and a card. This one gets lamps."
+		},
+		"named": {
+			"speaker": "Maret",
+			"text": "Two clerks came asking for old Dorsey, last week. I put the kettle on.",
+			"next": "named_1"
+		},
+		"named_1": {
+			"speaker": "Derrick",
+			"text": "......"
+		}
+	}
+}

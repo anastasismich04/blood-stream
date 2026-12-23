@@ -6,6 +6,13 @@
 			"branches": [
 				{
 					"requires": {
+						"funeral_done": true,
+						"pim_asked": false
+					},
+					"next": "asked"
+				},
+				{
+					"requires": {
 						"pim_safe": true
 					},
 					"next": "safe"
@@ -170,6 +177,33 @@
 			"text": "You've got something on your cuff, sir. I'd use cold water.",
 			"set_flags": {
 				"pim_safe": true
+			}
+		},
+		"asked": {
+			"speaker": "Pim",
+			"text": "The Inspector walked me back, sir. She asked me what I'd noticed about you.",
+			"next": "asked_1"
+		},
+		"asked_1": {
+			"speaker": "Derrick",
+			"text": "And?",
+			"next": "asked_2"
+		},
+		"asked_2": {
+			"speaker": "Pim",
+			"text": "I said you were ever so sad.",
+			"next": "asked_3"
+		},
+		"asked_3": {
+			"speaker": "Pim",
+			"text": "She asked if I was sure. I went red.",
+			"next": "asked_4"
+		},
+		"asked_4": {
+			"speaker": "Pim",
+			"text": "I'm sorry, sir. I did say. I'm no good at it.",
+			"set_flags": {
+				"pim_asked": true
 			}
 		},
 		"safe": {

@@ -6,6 +6,14 @@
 			"branches": [
 				{
 					"requires": {
+						"funeral_done": true,
+						"alibi_tomas": true,
+						"alibi_told": false
+					},
+					"next": "al"
+				},
+				{
+					"requires": {
 						"favour_landed": true,
 						"tomas_fav": false
 					},
@@ -101,12 +109,135 @@
 				},
 				{
 					"requires": {
+						"alibi_tomas": true,
+						"alibi_ok": true
+					},
+					"next": "al_again"
+				},
+				{
+					"requires": {
 						"had_drink": true
 					},
 					"next": "hub"
 				}
 			],
 			"next": "order"
+		},
+		"al": {
+			"speaker": "Derrick",
+			"text": "I tell him where I was when the bell rang. I was here.",
+			"next": "al_r"
+		},
+		"al_r": {
+			"branches": [
+				{
+					"requires": {
+						"gave_tomas": true
+					},
+					"next": "al_no"
+				}
+			],
+			"next": "al_yes"
+		},
+		"al_yes": {
+			"speaker": "Tomas",
+			"text": "You were. End stool. You had the red, and you didn't like it.",
+			"next": "al_yes_1"
+		},
+		"al_yes_1": {
+			"speaker": "Derrick",
+			"text": "And if she asks who rang it?",
+			"next": "al_yes_2"
+		},
+		"al_yes_2": {
+			"speaker": "Tomas",
+			"text": "I was looking at you. I didn't see.",
+			"set_flags": {
+				"alibi_told": true,
+				"alibi_ok": true
+			}
+		},
+		"al_no": {
+			"speaker": "Tomas",
+			"text": "You gave Pell my name. Now you want to give her yours, and have me hold it.",
+			"next": "al_no_1"
+		},
+		"al_no_1": {
+			"speaker": "Tomas",
+			"text": "I'll tell her what I saw. I didn't see you.",
+			"next": "al_no_2"
+		},
+		"al_no_2": {
+			"speaker": "Derrick",
+			"text": "Fair. It's a bad night for fair.",
+			"effects": {
+				"suspicion": {
+					"vera": 1
+				}
+			},
+			"set_flags": {
+				"alibi_told": true,
+				"alibi_bad": true
+			}
+		},
+		"al_again": {
+			"speaker": "Tomas",
+			"text": "End stool. The red. You didn't like it. I've got it.",
+			"choices": [
+				{
+					"text": "Who's the lady writing it all down?",
+					"next": "who",
+					"requires": {
+						"asked_who": false
+					},
+					"set_flags": {
+						"asked_who": true
+					}
+				},
+				{
+					"text": "Quiet night?",
+					"next": "quiet",
+					"requires": {
+						"asked_quiet": false
+					},
+					"set_flags": {
+						"asked_quiet": true
+					}
+				},
+				{
+					"text": "I've come for Odile's notebook.",
+					"next": "book",
+					"requires": {
+						"odile_favour": true,
+						"notebook_got": false
+					}
+				},
+				{
+					"text": "Anyone else here worth knowing?",
+					"next": "rook",
+					"requires": {
+						"odile_closed": true,
+						"lead_rook": false
+					}
+				},
+				{
+					"text": "A bottle of red, to take away.",
+					"next": "bottle",
+					"cost": "bottle",
+					"requires": {
+						"rook_met": true,
+						"rook_gave": false,
+						"asked_who": true
+					},
+					"needs": {
+						"no_item": "red_bottle"
+					}
+				},
+				{
+					"text": "That's all.",
+					"next": ""
+				}
+			]
 		},
 		"bell": {
 			"speaker": "Tomas",

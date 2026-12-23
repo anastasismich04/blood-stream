@@ -1,0 +1,40 @@
+{
+	"id": "funeral_letter",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Rook",
+			"text": "\"I am sorry not to stand with you tonight. I am told I am missed, which is kind.\"",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Rook",
+			"text": "\"Mr. Pell kept my door for many years, and never once asked what was behind it.\"",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Rook",
+			"text": "\"I ought to have asked him in sooner.\"",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Rook",
+			"text": "\"He was not alone at the end. I am glad of that.\"",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "Rook turns the page over. There's nothing on the back.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Derrick",
+			"text": "Everybody looks at the box. I look at the paper.",
+			"effects": {
+				"learn": [
+					"h_letter"
+				]
+			}
+		}
+	}
+}

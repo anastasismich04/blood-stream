@@ -1,0 +1,272 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/assembly.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/assembly_steps.png" id="2"]
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/city/president_chair.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/city/coffin.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/world/city_lamp.png" id="6"]
+[ext_resource type="Script" path="res://scripts/world/npc.gd" id="7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_rook_reading.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_pim.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_ilse.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_maret.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_bastian.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_tomas.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_odile.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_patron_a.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_patron_b.png" id="16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_guard.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_vera.png" id="18"]
+[ext_resource type="Script" path="res://scripts/world/street_exit.gd" id="19"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="20"]
+[ext_resource type="Script" path="res://scripts/world/flicker_light.gd" id="21"]
+[ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="22"]
+[ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="23"]
+[ext_resource type="Script" path="res://scripts/audio/ambience.gd" id="24"]
+
+[sub_resource type="Gradient" id="light_grad"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="light_tex"]
+gradient = SubResource("light_grad")
+width = 96
+height = 96
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Assembly" type="Node2D"]
+script = ExtResource("1")
+save_after_talk = true
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+centered = false
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Chair" type="StaticBody2D" parent="World"]
+position = Vector2(160, 76)
+script = ExtResource("3")
+texture = ExtResource("4")
+footprint = Vector2(14, 4)
+
+[node name="Coffin" type="StaticBody2D" parent="World"]
+position = Vector2(160, 118)
+script = ExtResource("3")
+texture = ExtResource("5")
+footprint = Vector2(46, 9)
+
+[node name="LampL" type="StaticBody2D" parent="World"]
+position = Vector2(108, 104)
+script = ExtResource("3")
+texture = ExtResource("6")
+footprint = Vector2(4, 3)
+
+[node name="LampR" type="StaticBody2D" parent="World"]
+position = Vector2(212, 104)
+script = ExtResource("3")
+texture = ExtResource("6")
+footprint = Vector2(4, 3)
+
+[node name="Rook" type="StaticBody2D" parent="World"]
+position = Vector2(200, 118)
+script = ExtResource("7")
+sheet = ExtResource("8")
+dialogue_id = "fun_rook"
+prompt = "Talk"
+here_flag = "at_funeral"
+
+[node name="Pim" type="StaticBody2D" parent="World"]
+position = Vector2(100, 132)
+script = ExtResource("7")
+sheet = ExtResource("9")
+dialogue_id = "fun_pim"
+prompt = "Talk"
+here_flag = "at_funeral"
+
+[node name="Ilse" type="StaticBody2D" parent="World"]
+position = Vector2(82, 118)
+script = ExtResource("7")
+sheet = ExtResource("10")
+dialogue_id = "fun_ilse"
+prompt = "Talk"
+here_flag = "at_funeral"
+
+[node name="Maret" type="StaticBody2D" parent="World"]
+position = Vector2(64, 128)
+script = ExtResource("7")
+sheet = ExtResource("11")
+dialogue_id = "fun_maret"
+prompt = "Talk"
+here_flag = "at_funeral"
+
+[node name="Bastian" type="StaticBody2D" parent="World"]
+position = Vector2(46, 120)
+script = ExtResource("7")
+sheet = ExtResource("12")
+dialogue_id = "fun_bastian"
+prompt = "Talk"
+here_flag = "at_funeral"
+
+[node name="Tomas" type="StaticBody2D" parent="World"]
+position = Vector2(232, 122)
+script = ExtResource("7")
+sheet = ExtResource("13")
+dialogue_id = "fun_tomas"
+flip_h = true
+prompt = "Talk"
+here_flag = "at_funeral"
+
+[node name="Odile" type="StaticBody2D" parent="World"]
+position = Vector2(254, 130)
+script = ExtResource("7")
+sheet = ExtResource("14")
+dialogue_id = "fun_odile"
+flip_h = true
+prompt = "Talk"
+here_flag = "at_funeral"
+
+[node name="MournerA" type="StaticBody2D" parent="World"]
+position = Vector2(274, 118)
+script = ExtResource("7")
+sheet = ExtResource("15")
+dialogue_id = "fun_mourners"
+flip_h = true
+prompt = "Listen"
+here_flag = "at_funeral"
+
+[node name="MournerB" type="StaticBody2D" parent="World"]
+position = Vector2(292, 124)
+script = ExtResource("7")
+sheet = ExtResource("16")
+dialogue_id = "fun_mourners"
+flip_h = true
+prompt = "Listen"
+here_flag = "at_funeral"
+
+[node name="Guard1" type="StaticBody2D" parent="World"]
+position = Vector2(134, 84)
+script = ExtResource("7")
+sheet = ExtResource("17")
+dialogue_id = "fun_guard"
+prompt = "Talk"
+here_flag = "at_funeral"
+
+[node name="Guard2" type="StaticBody2D" parent="World"]
+position = Vector2(186, 84)
+script = ExtResource("7")
+sheet = ExtResource("17")
+dialogue_id = "fun_guard"
+flip_h = true
+prompt = "Talk"
+here_flag = "at_funeral"
+
+[node name="Vera" type="StaticBody2D" parent="World"]
+position = Vector2(268, 164)
+script = ExtResource("7")
+sheet = ExtResource("18")
+dialogue_id = "fun_vera"
+flip_h = true
+prompt = "Talk"
+here_flag = "at_funeral"
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="west" type="Marker2D" parent="Spawns"]
+position = Vector2(32, 146)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="West" type="Area2D" parent="Exits"]
+position = Vector2(10, 124)
+script = ExtResource("19")
+target = "res://scenes/locations/tallow_street/tallow_street.tscn"
+spawn = "east"
+size = Vector2(10, 110)
+needs_flag = ""
+blocked_dialogue = ""
+push_back = Vector2(20, 0)
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Place" type="Area2D" parent="Interactables"]
+position = Vector2(122, 136)
+script = ExtResource("20")
+prompt = "Take your place"
+dialogue_id = ""
+size = Vector2(12, 8)
+
+[node name="Coffin" type="Area2D" parent="Interactables"]
+position = Vector2(160, 122)
+script = ExtResource("20")
+prompt = "Examine"
+dialogue_id = "fun_coffin"
+size = Vector2(30, 6)
+
+[node name="Chair" type="Area2D" parent="Interactables"]
+position = Vector2(160, 82)
+script = ExtResource("20")
+prompt = "Examine"
+dialogue_id = "fun_chair"
+size = Vector2(14, 8)
+
+[node name="View" type="Area2D" parent="Interactables"]
+position = Vector2(294, 74)
+script = ExtResource("20")
+prompt = "Look out"
+dialogue_id = "fun_view"
+size = Vector2(24, 8)
+
+[node name="LampLightL" type="PointLight2D" parent="."]
+position = Vector2(108, 44)
+color = Color(0.8, 0.72, 0.95, 1)
+energy = 0.9
+texture = SubResource("light_tex")
+texture_scale = 2.0
+
+[node name="LampLightR" type="PointLight2D" parent="."]
+position = Vector2(212, 44)
+color = Color(0.8, 0.72, 0.95, 1)
+energy = 0.9
+texture = SubResource("light_tex")
+texture_scale = 2.0
+script = ExtResource("21")
+steady = 0.7
+
+[node name="BoxLight" type="PointLight2D" parent="."]
+position = Vector2(160, 108)
+color = Color(1, 0.95, 0.85, 1)
+energy = 0.6
+texture = SubResource("light_tex")
+texture_scale = 1.4
+
+[node name="Cigarette" type="PointLight2D" parent="."]
+position = Vector2(275, 149)
+color = Color(1, 0.5, 0.25, 1)
+energy = 0.5
+texture = SubResource("light_tex")
+texture_scale = 0.25
+script = ExtResource("21")
+steady = 0.6
+visible = false
+
+[node name="Derrick" parent="World" instance=ExtResource("22")]
+position = Vector2(32, 146)
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+script = ExtResource("23")
+walk_rect = Rect2(6, 74, 308, 98)
+
+[node name="Gloom" type="CanvasModulate" parent="."]
+color = Color(0.46, 0.45, 0.55, 1)
+
+[node name="Ambience" type="AudioStreamPlayer" parent="."]
+script = ExtResource("24")
+wind = 0.32
+drone = 0.3
+drone_hz = 46.0
+hum = 0.04

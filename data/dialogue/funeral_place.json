@@ -1,0 +1,35 @@
+{
+	"id": "funeral_place",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "I take my place, next to the girl.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "She looks at my cuff. It's a clean shirt. She looks anyway.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Pim",
+			"text": "Terrible cold tonight, sir.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "She says it loud enough for the row behind. My breath's showing. So is hers, and now nobody's counting.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Rook",
+			"text": "Good evening. Thank you all for... Good evening.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Rook",
+			"text": "He can't be with us. He's written instead."
+		}
+	}
+}

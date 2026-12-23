@@ -5,7 +5,7 @@ extends "res://tests/test_runner.gd"
 
 
 ## Parts can run side by side: city (the rules), evening, pell, favour
-## and night (played).
+## night and funeral (played).
 func _part() -> String:
 	var args := OS.get_cmdline_user_args()
 	return args[0] if args.size() > 0 else "city_all"
@@ -22,6 +22,8 @@ func _run(part: String) -> void:
 		await _test_favour_played()
 	if part in ["night", "city_all"]:
 		await _test_night_played()
+	if part in ["funeral", "city_all"]:
+		await _test_funeral_played()
 
 
 func _test_rules() -> void:
@@ -33,6 +35,7 @@ func _test_rules() -> void:
 	_test_pell()
 	_test_favour()
 	_test_licence()
+	_test_funeral()
 	_test_reminders()
 	_test_profiles()
 
@@ -601,6 +604,55 @@ func _test_licence() -> void:
 	check(_opens_at("tallow_pim") == "new_tag" and _say("tallow_pim", []) and _opens_at("tallow_pim") == "safe", "Pim has her tag")
 	check(_opens_at("pell") == "rk" and _say("pell", ["Whose name"]) and Investigation.knows("p_pell_dated") and _opens_at("pell") == "rk_again", "the diary")
 	check(_profile("Pell").facts[0] == "Was the Secretary" and _profile("Rook").facts[0] == "The new Secretary", "Derrick updates his files")
+	GameState.reset()
+
+
+# --- the funeral -------------------------------------------------------------
+
+## The morning the black-edged card comes, as if played.
+func _black_card() -> void:
+	_note_under_door()
+	for f in ["pim_met", "pim_told", "plan_idea", "plan_thoughts", "pell_written", "bell_set", "pell_night", "pell_dead", "shot_thoughts",
+			"rook_secretary", "rook_desk", "book_thoughts", "pim_safe", "tomas_rung", "odile_rung"]:
+		GameState.set_flag(f)
+	_say("motel_wake_funeral", [])
+
+
+func _test_funeral() -> void:
+	print("The funeral")
+	_black_card()
+	check(Inventory.has("funeral_card") and DocumentViewer.load_document("funeral_card").has("body"), "the card")
+	check(_opens_at("motel_bed") == "funeral" and _opens_at("city_front_doors") == "funeral", "bed and main doors send him there")
+	check(_profile("Rook").back.contains("kept me a place"), "and so does Rook's file")
+	# answer, what else is true, who he needs to tell, what they say, does it hold
+	for way in [
+		["At the Mute Bell", {}, "bar_tomas", "al_yes", true], ["At the Mute Bell", { "gave_tomas": true }, "bar_tomas", "al_no", false],
+		["With Odile", {}, "bar_odile", "al_yes", true], ["With Odile", { "gave_odile": true }, "bar_odile", "al_no", false],
+		["With Odile", { "gave_odile": true, "odile_offered": true }, "bar_odile", "al_mem", true], ["With Odile", { "odile_closed": true }, "bar_odile", "al_shut", false],
+		["Ask Rook", {}, "pell", "", true], ["Asleep", {}, "", "", true], ["Outside", {}, "", "", true],
+	]:
+		_black_card()
+		for f in way[1]:
+			GameState.set_flag(f)
+		check(_say("vera_first", [way[0]]) and GameState.get_flag("funeral_done") == true and GameState.get_flag("at_funeral") == false and Investigation.knows("p_vera_noise"), "tells her: %s %s" % [way[0], way[1]])
+		if way[2] == "":
+			check(_opens_at("bar_tomas") != "al" and _opens_at("bar_odile") != "al", "nobody to square it with")
+			continue
+		check(_profile("Vera").back.contains("Get my story straight"), "a loose end")
+		var seen := _follow(way[2]) if way[3] != "" else []
+		if way[3] == "":
+			check(_opens_at("pell") == "rk_al" and _say("pell", ["No, Ansel"]), "Rook, and what he'll remember")
+		else:
+			check(way[3] in seen, "%s: %s (%s)" % [way[2], way[3], seen])
+		check((GameState.get_flag("alibi_ok") == true) == way[4] and (GameState.get_flag("alibi_bad") == true) == not way[4], "and whether it holds")
+		check(not _profile("Vera").back.contains("Get my story straight"), "done")
+	_black_card()
+	_say("vera_first", ["At the Mute Bell"])
+	_say("bar_tomas", [])
+	check(_opens_at("bar_tomas") == "al_again", "Tomas repeats the story")
+	check(_opens_at("tallow_pim") == "asked" and _say("tallow_pim", []) and _opens_at("tallow_pim") == "safe", "Pim, once")
+	check(_opens_at("pell") == "rk_fun" and _say("pell", []) and _opens_at("pell") == "rk_again", "Rook, once")
+	check(_opens_at("motel_bed") != "funeral" and _opens_at("city_front_doors") == "rook_in", "the City goes back to normal")
 	GameState.reset()
 
 
@@ -1192,4 +1244,96 @@ func _test_night_played() -> void:
 	await _seconds(0.1)
 	await _talk_through()
 	check(GameState.get_flag("rook_desk") == true and GameState.can_move(), "Rook, across Pell's desk")
+	SaveManager.delete_save()
+
+
+func _test_funeral_played() -> void:
+	print("The funeral, played")
+	_take_over_current_scene()
+	await get_tree().process_frame
+	_black_card()
+	GameState.flags.erase("funeral_card")
+	GameState.flags.erase("at_funeral")
+	Inventory.remove("funeral_card")
+	for f in ["motel_entered", "prep_started", "prep_done", "app_seen", "city_arrived", "tallow_seen", "lead_walk", "bar_seen"]:
+		GameState.set_flag(f)
+	GameState.money = 60
+	await _go(ScenePaths.TALLOW_STREET)
+	var street: Location = get_tree().current_scene
+	street.player.global_position = Vector2(626, 124)
+	await _until(func(): return DialogueManager.is_active(), 3.0)
+	check(DialogueManager.current_id() == "tallow_east", "no reason to go up there yet")
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	check(_scene_name() == "TallowStreet", "turned back")
+
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _sleep("Dark again")
+	await _talk_through()
+	check(Inventory.has("funeral_card") and GameState.can_move(), "the black-edged card")
+	await _go(ScenePaths.TALLOW_STREET)
+	street = get_tree().current_scene
+	check(street.get_node_or_null("World/Pim") == null and street.get_node_or_null("World/Osk") != null, "the mourners have left the street")
+	await _use(Vector2(583, 82), Vector2.UP)
+	check(DialogueManager.current_id() == "bar_closed", "the Bell is shut")
+	await _talk_through()
+	street.player.global_position = Vector2(626, 124)
+	await _enter("Assembly")
+	await _until(func(): return DialogueManager.is_active(), 5.0)
+	check(DialogueManager.current_id() == "funeral_arrive", "the steps")
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	SaveManager.load_game()
+	check(GameState.current_scene == ScenePaths.ASSEMBLY and GameState.get_flag("at_funeral") == true, "saved before the service")
+	await _go(ScenePaths.ASSEMBLY)
+	var steps: AssemblySteps = get_tree().current_scene
+	for who in ["Tomas", "Odile", "Ilse", "Maret", "Bastian", "MournerA", "MournerB", "Rook", "Guard1", "Guard2", "Pim", "Vera"]:
+		var npc: NPC = steps.get_node("World/" + who)
+		var above: bool = who == "Vera"
+		await _use(npc.global_position + Vector2(0, -14 if above else 14), Vector2.DOWN if above else Vector2.UP)
+		check(_used == npc.interactable, "can talk to: " + who)
+		await _talk_through()
+	for spot in { "Coffin": [Vector2(160, 130), Vector2.UP], "Chair": [Vector2(160, 92), Vector2.UP], "View": [Vector2(294, 86), Vector2.UP] }.keys():
+		var at: Vector2 = { "Coffin": Vector2(160, 130), "Chair": Vector2(160, 92), "View": Vector2(294, 86) }[spot]
+		await _use(at, Vector2.UP)
+		check(_used and _used.name == spot, "can look at: " + spot)
+		await _talk_through()
+	check(Investigation.knows("h_shallow") and Investigation.knows("c_funeral") and not Investigation.knows("h_cushion"), "what there is to notice")
+
+	await _use(Vector2(122, 149), Vector2.UP)
+	check(_used and _used.name == "Place", "his place")
+	for part in ["funeral_place", "funeral_letter", "funeral_ribbon", "vera_first"]:
+		await _until(func(): return DialogueManager.is_active(), 12.0)
+		check(DialogueManager.current_id() == part, part)
+		if part in ["funeral_ribbon", "vera_first"]:
+			await _to_choice()
+			_press(KEY_S)
+			_press(KEY_SPACE)
+			await _seconds(0.1)
+		await _talk_through()
+	await _until(func(): return DialogueManager.is_active(), 6.0)
+	check(DialogueManager.current_id() == "funeral_after", "alone on the steps")
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	check(GameState.get_flag("alibi_tomas") == true and GameState.can_move(), "told her about Tomas, with real keys")
+	await _use(Vector2(160, 92), Vector2.UP)
+	await _talk_through()
+	check(Investigation.knows("h_cushion"), "the cushion")
+	SaveManager.load_game()
+	await _go(ScenePaths.ASSEMBLY)
+	steps = get_tree().current_scene
+	check(GameState.can_move() and steps.get_node_or_null("World/Vera") == null and steps.get_node_or_null("World/Coffin") != null, "Continue: it doesn't play twice")
+
+	GameState.spawn_point = "door"
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _until(func(): return DialogueManager.is_active(), 4.0)
+	check(DialogueManager.current_id() == "motel_after_funeral", "what he makes of it")
+	await _talk_through()
+	await _go(ScenePaths.BAR)
+	await _use(Vector2(168, 104), Vector2.UP)
+	await _talk_through()
+	check(GameState.get_flag("alibi_ok") == true, "Tomas covers for him")
+	Wallet.new_night()
+	await _go(ScenePaths.ASSEMBLY)
+	check(get_tree().current_scene.get_node_or_null("World/Coffin") == null and get_tree().current_scene.get_node_or_null("Interactables/Chair") == null, "cleared away the next night")
 	SaveManager.delete_save()

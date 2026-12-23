@@ -1,0 +1,60 @@
+{
+	"id": "funeral_ribbon",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "They go up one at a time. A white ribbon each, laid on the lid. Then it's me.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "People are waiting for the friend of Mr. Pell to say something.",
+			"choices": [
+				{
+					"text": "He had beautiful manners.",
+					"next": "manners"
+				},
+				{
+					"text": "He was good to me when I was new here.",
+					"next": "good"
+				},
+				{
+					"text": "Lay the ribbon down. Say nothing.",
+					"next": "quiet"
+				}
+			]
+		},
+		"manners": {
+			"speaker": "Derrick",
+			"text": "A few of them nod. It's what you say about a man when you've looked for something else.",
+			"set_flags": {
+				"said_manners": true
+			}
+		},
+		"good": {
+			"speaker": "Derrick",
+			"text": "Somebody behind me sniffs. I do this very well.",
+			"next": "good_1"
+		},
+		"good_1": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "good_2"
+		},
+		"good_2": {
+			"speaker": "Derrick",
+			"text": "He did give me the good chair.",
+			"set_flags": {
+				"said_good": true
+			}
+		},
+		"quiet": {
+			"speaker": "Derrick",
+			"text": "The lid gives a little under my hand. It sounds like a drum.",
+			"set_flags": {
+				"said_nothing": true
+			}
+		}
+	}
+}

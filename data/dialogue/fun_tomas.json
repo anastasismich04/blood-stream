@@ -1,0 +1,35 @@
+{
+	"id": "fun_tomas",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"gave_tomas": true
+					},
+					"next": "named"
+				}
+			],
+			"next": "l0"
+		},
+		"l0": {
+			"speaker": "Tomas",
+			"text": "I shut the bar for this. First time in eight years.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Tomas",
+			"text": "He'd have sent me a letter about it."
+		},
+		"named": {
+			"speaker": "Tomas",
+			"text": "I came to make sure.",
+			"next": "named_1"
+		},
+		"named_1": {
+			"speaker": "Derrick",
+			"text": "He looks at the box when he says it. Then he looks at me."
+		}
+	}
+}

@@ -1,0 +1,39 @@
+{
+	"id": "motel_wake_funeral",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Dark again. Good morning.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "A card on the nightstand, with a black edge.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "\"Mr. Marrow is asked to stand with the friends of Mr. Pell. Tonight. The Assembly steps.\"",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "The friends of Mr. Pell. That'll be a short row.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "Down Tallow Street, past the Bell, and keep going. If I don't show my face, somebody will wonder why.",
+			"effects": {
+				"give": [
+					"funeral_card"
+				]
+			},
+			"set_flags": {
+				"funeral_card": true,
+				"at_funeral": true
+			}
+		}
+	}
+}

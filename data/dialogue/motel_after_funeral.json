@@ -1,0 +1,100 @@
+{
+	"id": "motel_after_funeral",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "A living woman with a badge, and she liked him. I can work round one of those.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "\"He was not alone at the end.\" It's a nice line. It's the sort of thing people put in letters.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "There was him, and there was me. I've been round that room in my head. There was nobody else in it.",
+			"next": "alibi"
+		},
+		"alibi": {
+			"branches": [
+				{
+					"requires": {
+						"alibi_tomas": true
+					},
+					"next": "tomas"
+				},
+				{
+					"requires": {
+						"alibi_odile": true
+					},
+					"next": "odile"
+				},
+				{
+					"requires": {
+						"alibi_rook": true
+					},
+					"next": "rook"
+				},
+				{
+					"requires": {
+						"alibi_steps": true
+					},
+					"next": "steps"
+				}
+			],
+			"next": "bed"
+		},
+		"tomas": {
+			"speaker": "Derrick",
+			"text": "I told her I was with Tomas. I ought to tell Tomas. Before she does.",
+			"set_flags": {
+				"funeral_thoughts": true
+			}
+		},
+		"odile": {
+			"speaker": "Derrick",
+			"text": "I told her I was with Odile. I ought to let Odile know, and hope she's feeling generous.",
+			"set_flags": {
+				"funeral_thoughts": true
+			}
+		},
+		"rook": {
+			"speaker": "Derrick",
+			"text": "I sent her to Rook. A man who can't remember what he had for breakfast. I ought to see what he's going to say.",
+			"set_flags": {
+				"funeral_thoughts": true
+			}
+		},
+		"steps": {
+			"speaker": "Derrick",
+			"text": "I told her I was outside his door. It's a good lie. It's got hardly any lie in it.",
+			"next": "steps_1"
+		},
+		"steps_1": {
+			"speaker": "Derrick",
+			"text": "She'll come when she likes. That's how I'd do it.",
+			"set_flags": {
+				"funeral_thoughts": true
+			}
+		},
+		"bed": {
+			"speaker": "Derrick",
+			"text": "I told her I was in here, asleep. Nobody can say I wasn't. Nobody can say I was, either.",
+			"next": "bed_1"
+		},
+		"bed_1": {
+			"speaker": "Derrick",
+			"text": "She'll come when she likes. That's how I'd do it.",
+			"set_flags": {
+				"funeral_thoughts": true
+			}
+		}
+	}
+}

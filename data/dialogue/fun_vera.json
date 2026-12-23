@@ -1,0 +1,15 @@
+{
+	"id": "fun_vera",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "A woman I don't know, at the back. Grey coat, cigarette. She isn't watching the box. She's watching the rows.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Inspector",
+			"text": "Go on. You'll miss the start."
+		}
+	}
+}

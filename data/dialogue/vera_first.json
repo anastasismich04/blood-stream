@@ -1,0 +1,281 @@
+{
+	"id": "vera_first",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Inspector",
+			"text": "Mr. Marrow? Vera Sallow. Inspector. It's on the tag. They like me to wear the tag.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "She's breathing. Right out in the open, like it was nobody's business.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Inspector",
+			"text": "He signed for this. Eleven years ago, when nobody else would touch it. He spelled my name right, first time.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Inspector",
+			"text": "So I came to see who else was sorry.",
+			"next": "row"
+		},
+		"row": {
+			"branches": [
+				{
+					"requires": {
+						"said_manners": true
+					},
+					"next": "r_manners"
+				},
+				{
+					"requires": {
+						"said_good": true
+					},
+					"next": "r_good"
+				}
+			],
+			"next": "r_quiet"
+		},
+		"r_manners": {
+			"speaker": "Inspector",
+			"text": "\"Beautiful manners.\" Yes. He'd have liked that. He'd have wondered what you left out.",
+			"next": "box"
+		},
+		"r_good": {
+			"speaker": "Inspector",
+			"text": "\"Good to me when I was new.\" He was, wasn't he. That was a true thing to say. I noticed it.",
+			"next": "box",
+			"effects": {
+				"trust": {
+					"vera": 1
+				}
+			}
+		},
+		"r_quiet": {
+			"speaker": "Inspector",
+			"text": "You didn't say anything, up there. Most people can't stand to do that.",
+			"next": "box"
+		},
+		"box": {
+			"speaker": "Inspector",
+			"text": "Everyone else was looking at the box. You were looking at the letter.",
+			"next": "box_1"
+		},
+		"box_1": {
+			"speaker": "Inspector",
+			"text": "There's nothing in it, you know. The box. I carried it in.",
+			"next": "box_2"
+		},
+		"box_2": {
+			"speaker": "Derrick",
+			"text": "She puts the cigarette out on her heel, and puts the end in her pocket. Tidy. Careful. I know the type. I am the type.",
+			"next": "box_3"
+		},
+		"box_3": {
+			"speaker": "Inspector",
+			"text": "Nobody's asked me to look into it. That's mostly why I am.",
+			"next": "box_4"
+		},
+		"box_4": {
+			"speaker": "Inspector",
+			"text": "I've only the one question. Where were you when the bell rang?",
+			"choices": [
+				{
+					"text": "Asleep. Room six, at the motel.",
+					"next": "a_bed",
+					"set_flags": {
+						"alibi_bed": true
+					},
+					"effects": {
+						"suspicion": {
+							"vera": 1
+						}
+					}
+				},
+				{
+					"text": "At the Mute Bell, with Tomas.",
+					"next": "a_tomas",
+					"set_flags": {
+						"alibi_tomas": true
+					}
+				},
+				{
+					"text": "With Odile Crane, at her table.",
+					"next": "a_odile",
+					"set_flags": {
+						"alibi_odile": true
+					}
+				},
+				{
+					"text": "Ask Rook. He was in the building.",
+					"next": "a_rook",
+					"set_flags": {
+						"alibi_rook": true
+					}
+				},
+				{
+					"text": "Outside his office. I wanted to see him.",
+					"next": "a_steps",
+					"set_flags": {
+						"alibi_steps": true
+					},
+					"effects": {
+						"trust": {
+							"vera": 1
+						}
+					}
+				}
+			]
+		},
+		"a_bed": {
+			"speaker": "Inspector",
+			"text": "Did it wake you?",
+			"next": "a_bed_1"
+		},
+		"a_bed_1": {
+			"speaker": "Derrick",
+			"text": "I say it did.",
+			"next": "a_bed_2"
+		},
+		"a_bed_2": {
+			"speaker": "Inspector",
+			"text": "It would. It woke some people who don't sleep.",
+			"next": "end"
+		},
+		"a_tomas": {
+			"speaker": "Inspector",
+			"text": "Good. Then you'll have seen who rang it.",
+			"next": "a_tomas_1"
+		},
+		"a_tomas_1": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "a_tomas_2"
+		},
+		"a_tomas_2": {
+			"speaker": "Derrick",
+			"text": "I tell her it was crowded.",
+			"next": "end",
+			"effects": {
+				"suspicion": {
+					"vera": 1
+				}
+			}
+		},
+		"a_odile": {
+			"branches": [
+				{
+					"requires": {
+						"gave_odile": true
+					},
+					"next": "o_bare"
+				}
+			],
+			"next": "o_paper"
+		},
+		"o_paper": {
+			"speaker": "Inspector",
+			"text": "Then it's written down. I do like a witness who's written it down.",
+			"next": "end"
+		},
+		"o_bare": {
+			"speaker": "Inspector",
+			"text": "The one witness in the City who writes everything down. And somebody's taken away her paper.",
+			"next": "o_bare_1"
+		},
+		"o_bare_1": {
+			"speaker": "Inspector",
+			"text": "That's bad luck for you, Mr. Marrow.",
+			"next": "end",
+			"effects": {
+				"suspicion": {
+					"vera": 1
+				}
+			}
+		},
+		"a_rook": {
+			"speaker": "Inspector",
+			"text": "I did ask him. He says he was upstairs with the book. Then he asked me if he was.",
+			"next": "a_rook_1"
+		},
+		"a_rook_1": {
+			"speaker": "Derrick",
+			"text": "She looks over at Rook. She doesn't look pleased with herself. That worries me.",
+			"next": "end"
+		},
+		"a_steps": {
+			"speaker": "Inspector",
+			"text": "......",
+			"next": "a_steps_1"
+		},
+		"a_steps_1": {
+			"speaker": "Inspector",
+			"text": "That's the first answer tonight that anybody's had to think about.",
+			"next": "a_steps_2"
+		},
+		"a_steps_2": {
+			"speaker": "Derrick",
+			"text": "It's an old trick. Tell the truth, and stop early.",
+			"next": "end"
+		},
+		"end": {
+			"speaker": "Inspector",
+			"text": "It's a good bell. I was two streets off, and I felt it in my teeth.",
+			"next": "end_1"
+		},
+		"end_1": {
+			"speaker": "Inspector",
+			"text": "It very nearly covered the other noise.",
+			"next": "end_2"
+		},
+		"end_2": {
+			"speaker": "Inspector",
+			"text": "I asked them all what it was. They said thunder. They said a door. Nobody here would know.",
+			"next": "end_3"
+		},
+		"end_3": {
+			"speaker": "Inspector",
+			"text": "I'm from outside, Mr. Marrow. So are you.",
+			"next": "end_4"
+		},
+		"end_4": {
+			"speaker": "Derrick",
+			"text": "She waits. I know what the waiting's for. I've done it to people.",
+			"next": "end_5"
+		},
+		"end_5": {
+			"speaker": "Derrick",
+			"text": "So I tell her I'm sorry about her friend.",
+			"next": "end_6"
+		},
+		"end_6": {
+			"speaker": "Inspector",
+			"text": "......",
+			"next": "end_7"
+		},
+		"end_7": {
+			"speaker": "Inspector",
+			"text": "Thank you. You're the only one who's said it.",
+			"next": "end_8"
+		},
+		"end_8": {
+			"speaker": "Inspector",
+			"text": "I'll come by, one of these nights. Room six. Leave the chain on, if it helps you sleep.",
+			"effects": {
+				"learn": [
+					"p_vera",
+					"p_vera_noise"
+				]
+			},
+			"set_flags": {
+				"vera_met": true,
+				"funeral_done": true,
+				"at_funeral": false,
+				"nightly_steps_left": true
+			}
+		}
+	}
+}

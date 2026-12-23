@@ -1,0 +1,15 @@
+{
+	"id": "bar_closed",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Locked. There's a card in the window. \"Gone to be seen.\"",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Tomas's handwriting. The steps are at the end of the street."
+		}
+	}
+}

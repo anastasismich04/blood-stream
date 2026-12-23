@@ -7,8 +7,11 @@ extends Location
 
 
 func _ready() -> void:
-	bar_door.interacted.connect(func(_by): leave_to(ScenePaths.BAR, "door"))
-	overhear.triggered.connect(func(): DialogueManager.start("tallow_overheard"))
+	bar_door.interacted.connect(func(_by): _use_bar_door())
+	if GameState.get_flag("at_funeral"):
+		overhear.queue_free()  # the two he'd overhear are on the steps
+	else:
+		overhear.triggered.connect(func(): DialogueManager.start("tallow_overheard"))
 	super()
 
 
@@ -18,6 +21,13 @@ func _arrive(_from_save: bool, _spawn: String) -> void:
 		_think("tallow_arrive")
 	elif GameState.get_flag("lead_rook") and not GameState.get_flag("lead_walk"):
 		_think("tallow_after_lead")
+
+
+func _use_bar_door() -> void:
+	if GameState.get_flag("at_funeral"):
+		DialogueManager.start("bar_closed")
+	else:
+		leave_to(ScenePaths.BAR, "door")
 
 
 func _think(dialogue_id: String) -> void:

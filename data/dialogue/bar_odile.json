@@ -6,6 +6,14 @@
 			"branches": [
 				{
 					"requires": {
+						"funeral_done": true,
+						"alibi_odile": true,
+						"alibi_told": false
+					},
+					"next": "al"
+				},
+				{
+					"requires": {
 						"favour_landed": true,
 						"odile_fav": false
 					},
@@ -91,6 +99,13 @@
 				},
 				{
 					"requires": {
+						"alibi_odile": true,
+						"alibi_ok": true
+					},
+					"next": "al_again"
+				},
+				{
+					"requires": {
 						"lead_rook": true,
 						"rook_gave": false
 					},
@@ -129,6 +144,122 @@
 				}
 			],
 			"next": "first"
+		},
+		"al": {
+			"speaker": "Derrick",
+			"text": "I tell her where I was when the bell rang. I was sitting right here.",
+			"next": "al_r"
+		},
+		"al_r": {
+			"branches": [
+				{
+					"requires": {
+						"gave_odile": true,
+						"odile_offered": true
+					},
+					"next": "al_mem"
+				},
+				{
+					"requires": {
+						"gave_odile": true
+					},
+					"next": "al_no"
+				},
+				{
+					"requires": {
+						"odile_closed": true
+					},
+					"next": "al_shut"
+				}
+			],
+			"next": "al_yes"
+		},
+		"al_yes": {
+			"speaker": "Odile",
+			"text": "\"Mr. Marrow was present.\"",
+			"next": "al_yes_1"
+		},
+		"al_yes_1": {
+			"speaker": "Odile",
+			"text": "There. It fits on the blank line rather well.",
+			"next": "al_yes_2"
+		},
+		"al_yes_2": {
+			"speaker": "Derrick",
+			"text": "Thirty years of minutes, and that's the first thing in them that didn't happen.",
+			"set_flags": {
+				"alibi_told": true,
+				"alibi_ok": true
+			}
+		},
+		"al_mem": {
+			"speaker": "Odile",
+			"text": "I've no paper to write it on. I shall have to simply say it.",
+			"next": "al_mem_1"
+		},
+		"al_mem_1": {
+			"speaker": "Odile",
+			"text": "I've never told a lie out loud before, Mr. Marrow. I find I'm looking forward to it.",
+			"set_flags": {
+				"alibi_told": true,
+				"alibi_ok": true
+			}
+		},
+		"al_no": {
+			"speaker": "Odile",
+			"text": "I can't swear to what isn't written down. And I've nothing to write on.",
+			"next": "al_no_1"
+		},
+		"al_no_1": {
+			"speaker": "Odile",
+			"text": "You'll remember why.",
+			"next": "al_no_2"
+		},
+		"al_no_2": {
+			"speaker": "Derrick",
+			"text": "I remember why.",
+			"effects": {
+				"suspicion": {
+					"vera": 1
+				}
+			},
+			"set_flags": {
+				"alibi_told": true,
+				"alibi_bad": true
+			}
+		},
+		"al_shut": {
+			"speaker": "Odile",
+			"text": "The pencil's down, Mr. Marrow. It was down that night as well.",
+			"effects": {
+				"suspicion": {
+					"vera": 1
+				}
+			},
+			"set_flags": {
+				"alibi_told": true,
+				"alibi_bad": true
+			}
+		},
+		"al_again": {
+			"speaker": "Odile",
+			"text": "\"Mr. Marrow was present.\" I haven't forgotten. I don't.",
+			"choices": [
+				{
+					"text": "I've brought your notebook.",
+					"next": "book",
+					"requires": {
+						"odile_closed": false
+					},
+					"needs": {
+						"item": "odile_notebook"
+					}
+				},
+				{
+					"text": "Good night.",
+					"next": ""
+				}
+			]
 		},
 		"reach": {
 			"speaker": "Odile",

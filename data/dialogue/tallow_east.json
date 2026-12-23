@@ -1,0 +1,15 @@
+{
+	"id": "tallow_east",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "The street goes on, up to the Assembly. Steps, columns, and nobody on them.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "I've no reason to be seen up there. Not yet."
+		}
+	}
+}

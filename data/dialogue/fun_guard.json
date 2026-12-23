@@ -1,0 +1,10 @@
+{
+	"id": "fun_guard",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Guard",
+			"text": "Keep to the row, sir."
+		}
+	}
+}

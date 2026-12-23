@@ -1,0 +1,15 @@
+{
+	"id": "fun_rook",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Rook",
+			"text": "You came. Oh, good. There's a place for you at the front, next to the girl.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Rook",
+			"text": "I'm to read something out. I've been practising. Elspeth says I mumble."
+		}
+	}
+}

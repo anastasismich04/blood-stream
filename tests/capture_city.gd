@@ -1,6 +1,6 @@
 extends "res://tests/capture_world.gd"
 ## Dev tool: screenshots of the first evening (desk, Tallow Street, bar).
-##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night]  (no part = all; run them side by side)
+##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral]  (no part = all; run them side by side)
 
 
 const SEEN := ["odile_met", "had_drink", "rook_met", "rook_gave", "rook_kind", "pell_met", "pell_card", "halloran_met", "osk_met", "pim_met", "ilse_met", "overheard_stair"]
@@ -16,6 +16,8 @@ func _shots() -> void:
 		await _favour_shots()
 	if part in ["", "night"]:
 		await _night_shots()
+	if part in ["", "funeral"]:
+		await _funeral_shots()
 
 
 func _desk_shots() -> void:
@@ -214,6 +216,62 @@ func _night_shots() -> void:
 	get_tree().current_scene.player.global_position = Vector2(160, 122)
 	await _wait(0.3)
 	await _shot("74_new_secretary")
+
+
+func _funeral_shots() -> void:
+	for f in SEEN + ["app_seen", "pell_dead", "rook_secretary", "rook_desk", "bell_set", "pim_safe", "pim_told", "funeral_card", "at_funeral"]:
+		GameState.set_flag(f)
+	await _load(ScenePaths.TALLOW_STREET)
+	get_tree().current_scene.player.global_position = Vector2(604, 104)
+	await _wait(0.4)
+	await _shot("80_street_end")
+	await _load(ScenePaths.ASSEMBLY)
+	await _until_talk()
+	await _shot("81_steps")
+	_skip_talk()
+	await _wait(0.4)
+	await _shot("82_mourners")
+	get_tree().current_scene._service()
+	await _until_talk()
+	await _shot("83_place")
+	_skip_talk()
+	await _wait(0.2)
+	await _until_talk()
+	for i in 3:
+		DialogueManager.advance()
+	GameUI.dialogue_box._finish_typing()
+	await _wait(0.2)
+	await _shot("84_letter")
+	_skip_talk()
+	await _wait(0.2)
+	await _until_talk()
+	await _to_choices("85_ribbon")
+	DialogueManager.choose(1)
+	_skip_talk()
+	await _wait(0.5)
+	await _until_talk()
+	await _shot("86_vera")
+	await _to_choices("87_question")
+	DialogueManager.choose(1)
+	_skip_talk()
+	await _wait(0.5)
+	await _until_talk()
+	await _shot("88_after")
+	_skip_talk()
+	await _wait(0.4)
+	GameUI.open_document("funeral_card")
+	await _wait(0.4)
+	await _shot("89_card")
+	GameUI.close_all()
+	GameUI.open_prep()
+	GameUI.prep_screen.open_section("people")
+	for i in 4:
+		GameUI.prep_screen._turn(1)
+	await _wait(0.2)
+	await _shot("89_vera")
+	GameUI.prep_screen.flip()
+	await _shot("89_vera_back")
+	GameUI.close_all()
 
 
 func _until_talk() -> void:

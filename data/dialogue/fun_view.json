@@ -1,0 +1,30 @@
+{
+	"id": "fun_view",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "You can see right over the roofs from up here. The motel. The Bell. The building with the columns.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "It's narrow, from the side. One room deep. Then a wall, and an alley with bins in it.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "So where does that oak door go?",
+			"effects": {
+				"learn": [
+					"h_shallow"
+				]
+			}
+		}
+	}
+}

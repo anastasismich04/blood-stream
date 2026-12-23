@@ -36,6 +36,15 @@
 			"flag": "lead_rook"
 		},
 		{
+			"title": "The Assembly steps",
+			"text": "Speeches, a view, and one white box.",
+			"pos": [
+				150,
+				42
+			],
+			"flag": "steps_seen"
+		},
+		{
 			"title": "No name",
 			"text": "The map just stops labelling here.",
 			"pos": [

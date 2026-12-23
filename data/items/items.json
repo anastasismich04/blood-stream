@@ -67,5 +67,12 @@
 		"document": "pell_card_2",
 		"icon": "res://assets/ui/icons/card.png",
 		"description": "The same cream card. It was on the pillow this time."
+	},
+	"funeral_card": {
+		"name": "Black-Edged Card",
+		"kind": "document",
+		"document": "funeral_card",
+		"icon": "res://assets/ui/icons/card_black.png",
+		"description": "An invitation to a funeral. I'm down as a friend."
 	}
 }

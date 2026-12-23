@@ -101,6 +101,7 @@ script = ExtResource("9")
 sheet = ExtResource("10")
 dialogue_id = "tallow_pim"
 prompt = "Talk"
+gone_flag = "at_funeral"
 
 [node name="Osk" type="StaticBody2D" parent="World"]
 position = Vector2(236, 100)
@@ -115,6 +116,7 @@ script = ExtResource("9")
 sheet = ExtResource("12")
 dialogue_id = "tallow_maret"
 prompt = "Talk"
+gone_flag = "at_funeral"
 
 [node name="Bastian" type="StaticBody2D" parent="World"]
 position = Vector2(358, 90)
@@ -123,6 +125,7 @@ sheet = ExtResource("13")
 dialogue_id = "tallow_bastian"
 flip_h = true
 prompt = "Talk"
+gone_flag = "at_funeral"
 
 [node name="Ilse" type="StaticBody2D" parent="World"]
 position = Vector2(436, 98)
@@ -130,6 +133,7 @@ script = ExtResource("9")
 sheet = ExtResource("14")
 dialogue_id = "tallow_ilse"
 prompt = "Talk"
+gone_flag = "at_funeral"
 
 [node name="Walker1" type="Node2D" parent="World"]
 position = Vector2(30, 84)
@@ -216,6 +220,36 @@ size = Vector2(10, 110)
 needs_flag = ""
 blocked_dialogue = ""
 push_back = Vector2(20, 0)
+
+[node name="East" type="Area2D" parent="Exits"]
+position = Vector2(630, 124)
+script = ExtResource("19")
+target = "res://scenes/locations/assembly/assembly.tscn"
+spawn = "west"
+size = Vector2(10, 110)
+needs_flag = "funeral_card"
+blocked_dialogue = "tallow_east"
+push_back = Vector2(-20, 0)
+
+[node name="east" type="Marker2D" parent="Spawns"]
+position = Vector2(606, 104)
+
+[node name="StepsSign" type="ColorRect" parent="Signs"]
+offset_left = 598
+offset_top = 58
+offset_right = 639
+offset_bottom = 69
+color = Color(0.1, 0.09, 0.13, 0.95)
+
+[node name="StepsSignText" type="Label" parent="Signs"]
+offset_left = 601
+offset_top = 58
+offset_right = 801
+offset_bottom = 70
+theme_override_colors/font_color = Color(0.62, 0.58, 0.68, 1)
+theme_override_fonts/font = ExtResource("17")
+theme_override_font_sizes/font_size = 8
+text = "STEPS >"
 
 [node name="Interactables" type="Node2D" parent="."]
 

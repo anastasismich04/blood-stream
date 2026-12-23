@@ -1,0 +1,60 @@
+{
+	"id": "fun_odile",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"gave_odile": true
+					},
+					"next": "named"
+				}
+			],
+			"next": "l0"
+		},
+		"l0": {
+			"speaker": "Odile",
+			"text": "We don't have funerals here, Mr. Marrow. One is given a ribbon.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Odile",
+			"text": "I've been trying to recall the last one. I don't believe there was a last one.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "So who asked for this one?",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Odile",
+			"text": "Well. Who could?",
+			"effects": {
+				"learn": [
+					"c_funeral"
+				]
+			}
+		},
+		"named": {
+			"speaker": "Odile",
+			"text": "We don't have funerals here. One is given a ribbon. I'd write down that this is the first, if I had any paper.",
+			"next": "named_1"
+		},
+		"named_1": {
+			"speaker": "Derrick",
+			"text": "So who asked for it?",
+			"next": "named_2"
+		},
+		"named_2": {
+			"speaker": "Odile",
+			"text": "Well. Who could?",
+			"effects": {
+				"learn": [
+					"c_funeral"
+				]
+			}
+		}
+	}
+}

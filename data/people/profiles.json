@@ -62,6 +62,13 @@
 					"requires": {
 						"odile_rung": true
 					}
+				},
+				{
+					"text": "She'll say I was there. She has never lied in the minutes before.",
+					"requires": {
+						"alibi_odile": true,
+						"alibi_ok": true
+					}
 				}
 			],
 			"loose": [
@@ -136,6 +143,14 @@
 					"requires": {
 						"plan_idea": true,
 						"bell_set": false
+					}
+				},
+				{
+					"text": "I told the Inspector I was at her table. Ask her nicely.",
+					"requires": {
+						"funeral_done": true,
+						"alibi_odile": true,
+						"alibi_told": false
 					}
 				}
 			],
@@ -216,6 +231,13 @@
 					"requires": {
 						"tomas_rung": true
 					}
+				},
+				{
+					"text": "He'll say I was on the end stool, with the red.",
+					"requires": {
+						"alibi_tomas": true,
+						"alibi_ok": true
+					}
 				}
 			],
 			"loose": [
@@ -276,6 +298,14 @@
 					"requires": {
 						"plan_idea": true,
 						"bell_set": false
+					}
+				},
+				{
+					"text": "I told the Inspector I was with him. Tell him, before she does.",
+					"requires": {
+						"funeral_done": true,
+						"alibi_tomas": true,
+						"alibi_told": false
 					}
 				}
 			]
@@ -340,6 +370,12 @@
 					"requires": {
 						"rook_fooled": true
 					}
+				},
+				{
+					"text": "The letter he read out was on his desk one evening. For once it wasn't in his handwriting. He was delighted.",
+					"requires": {
+						"rook_fun": true
+					}
 				}
 			],
 			"loose": [
@@ -387,6 +423,20 @@
 					"requires": {
 						"rook_secretary": true,
 						"rook_desk": false
+					}
+				},
+				{
+					"text": "Pell's funeral. The Assembly steps, past the Bell. He's kept me a place at the front.",
+					"requires": {
+						"at_funeral": true
+					}
+				},
+				{
+					"text": "I sent the Inspector to him. Go and see what he's going to tell her.",
+					"requires": {
+						"funeral_done": true,
+						"alibi_rook": true,
+						"alibi_told": false
 					}
 				}
 			],
@@ -595,6 +645,77 @@
 			]
 		},
 		{
+			"id": "vera",
+			"name": "Vera Sallow",
+			"role": "Inspector. Living.",
+			"where": "She said she would come to me",
+			"met": [
+				"vera_met"
+			],
+			"read": "Tired, patient, sharp. Lets you talk until you've said too much. She liked Pell, so go gently. Never explain twice.",
+			"notes": [
+				{
+					"intel": "p_vera"
+				},
+				{
+					"intel": "p_vera_noise"
+				},
+				{
+					"text": "I told her I was asleep in room six.",
+					"requires": {
+						"alibi_bed": true
+					}
+				},
+				{
+					"text": "I told her I was at the Bell, with Tomas.",
+					"requires": {
+						"alibi_tomas": true
+					}
+				},
+				{
+					"text": "I told her I was at Odile's table.",
+					"requires": {
+						"alibi_odile": true
+					}
+				},
+				{
+					"text": "I sent her to ask Rook who was in the building.",
+					"requires": {
+						"alibi_rook": true
+					}
+				},
+				{
+					"text": "I told her I was outside Pell's door. It's nearly true.",
+					"requires": {
+						"alibi_steps": true
+					}
+				},
+				{
+					"text": "Nobody is backing up my story.",
+					"requires": {
+						"alibi_bad": true
+					}
+				}
+			],
+			"loose": [
+				{
+					"text": "Get my story straight before she visits. Whoever I named needs to hear it from me.",
+					"requires": {
+						"vera_met": true,
+						"alibi_told": false,
+						"alibi_bed": false,
+						"alibi_steps": false
+					}
+				},
+				{
+					"text": "She'll come to room six when she's ready. Nothing to do but be boring.",
+					"requires": {
+						"alibi_told": true
+					}
+				}
+			]
+		},
+		{
 			"id": "halloran",
 			"name": "Miss Halloran",
 			"role": "Halloran & Daughters, provisions",
@@ -721,6 +842,12 @@
 					"text": "She has her tag back. Told me to use cold water on my cuff.",
 					"requires": {
 						"pim_safe": true
+					}
+				},
+				{
+					"text": "The Inspector asked her about me. She lied, and she went red.",
+					"requires": {
+						"pim_asked": true
 					}
 				}
 			],

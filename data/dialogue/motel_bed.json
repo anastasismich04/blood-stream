@@ -6,6 +6,12 @@
 			"branches": [
 				{
 					"requires": {
+						"at_funeral": true
+					},
+					"next": "funeral"
+				},
+				{
+					"requires": {
 						"pell_night": true,
 						"pell_dead": false
 					},
@@ -74,6 +80,10 @@
 				}
 			],
 			"next": "l0"
+		},
+		"funeral": {
+			"speaker": "Derrick",
+			"text": "Not yet. The Assembly steps, past the Bell. They'll notice a gap in a row that short."
 		},
 		"tonight": {
 			"speaker": "Derrick",

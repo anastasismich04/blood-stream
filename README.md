@@ -2,11 +2,20 @@
 
 Godot 4.8 project. Standalone desktop game.
 
-## Run
-From the `GAME` folder:
-- `run_game.bat`: play
-- `open_editor.bat`: open in the Godot editor
-- `run_tests.bat`: headless checks (should end `N passed, 0 failed`)
+## Play (Windows)
+Download `BloodStream-Windows.zip` from the
+[Releases page](https://github.com/anastasismich04/blood-stream/releases/latest),
+extract it and open `BloodStream.exe`. Nothing to install.
+Windows may warn about an unknown publisher, because the game isn't signed:
+click More info, then Run anyway.
+
+## Run from source
+Import `project.godot` in Godot 4.8 and press F5. Tests:
+`godot --headless --path . res://tests/test_runner.tscn` and `test_city.tscn`.
+
+## Make a Windows build
+Install Godot's export templates once (Editor > Manage Export Templates), then:
+`godot --headless --path . --export-release Windows builds/BloodStream.exe`
 
 ## Layout
 ```
@@ -142,6 +151,15 @@ Afterwards: `pell_dead`, and `rook_secretary` from the next sleep.
 `office_empty` hides the guards and petitioners for the night.
 A profile can change with the story: `changes` in `profiles.json`.
 
+### The funeral
+The sleep after Rook shows him the diary: a black-edged card (`funeral_card`,
+`at_funeral`) -> the far end of Tallow Street -> the Assembly steps. He can talk
+to everyone first; taking his place starts the service, a scene played by
+`scripts/world/assembly.gd`. It ends with the Inspector's question. The answer
+is one of `alibi_bed` / `_tomas` / `_odile` / `_rook` / `_steps`; whoever he named
+can be asked to back it up (`alibi_told`, then `alibi_ok` or `alibi_bad`).
+While `at_funeral` is set, the mourners are away from the street and the bar is shut.
+
 What he wakes up to is chosen in `motel_room.gd`, `_wake_dialogue()`.
 A one-door room like the office or the bar needs no script of its own: use
 `interior.gd` and fill in its exports.
@@ -196,8 +214,8 @@ constants at the top of `menu_intro.gd`, counted in heartbeats.
   frames (idle breathing / walking).
 - `assets/sprites/props/world/*.png`: street and motel props, `car_side.png`
   60x26 and `car_side_drive.png` 120x26 (two frames, wheels turning).
-- `assets/backgrounds/tallow_street.png` 640x180, `bar.png` and
-  `appointments.png` 320x180;
+- `assets/backgrounds/tallow_street.png` 640x180, `bar.png`,
+  `appointments.png` and `assembly_steps.png` 320x180;
   `assets/sprites/props/city/*.png`; `assets/ui/city_map.png` 198x64.
 The blood stream, rain, fog, neon signs and city lights are drawn in code.
 The generators in `tools/` OVERWRITE their files: don't run them after real

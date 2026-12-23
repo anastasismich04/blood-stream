@@ -1,0 +1,23 @@
+{
+	"id": "funeral_arrive",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Chairs, lamps, a white box. And everybody I've met in this city, stood in rows.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "I've been to a few of these. I don't usually get invited.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "Say hello. Look sorry. Then find my place, down at the front.",
+			"set_flags": {
+				"steps_seen": true
+			}
+		}
+	}
+}

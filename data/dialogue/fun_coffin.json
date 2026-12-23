@@ -1,0 +1,30 @@
+{
+	"id": "fun_coffin",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"funeral_done": true
+					},
+					"next": "after"
+				}
+			],
+			"next": "l0"
+		},
+		"l0": {
+			"speaker": "Derrick",
+			"text": "White, with brass handles. Somebody's polished the handles.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Two men are carrying in the flowers. Only one person carried in the box."
+		},
+		"after": {
+			"speaker": "Derrick",
+			"text": "They've left the box behind. I don't think anybody knows what comes next. They've never had to."
+		}
+	}
+}

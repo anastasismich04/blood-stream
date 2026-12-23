@@ -22,6 +22,7 @@ func _init() -> void:
 	_ilse()
 	_stair()
 	_unknown()
+	_vera()
 	print("portraits written")
 	quit()
 
@@ -264,3 +265,28 @@ func _unknown() -> void:
 	for r in [[16, 11, 6, 2], [21, 12, 2, 5], [18, 16, 3, 2], [18, 18, 2, 3], [18, 23, 2, 2]]:
 		_r(im, r[0], r[1], r[2], r[3], Color("8a7a66"))
 	_print(im, "unknown")
+
+
+func _vera() -> void:
+	var im := _bg(Color("3c3a46"), Color("1e1c24"))
+	for x in [2, 32]:                                        # the Assembly's columns
+		_r(im, x, 0, 5, H, Color("545260"))
+	_blob(im, 19, 13, 9, 9, Color("30241e"))
+	_bust(im, 19, 8, LIVING.darkened(0.08), Color("66625e"), 0.98)
+	_r(im, 12, 7, 15, 4, Color("30241e"))
+	_r(im, 11, 10, 2, 10, Color("30241e"))
+	_r(im, 26, 10, 2, 10, Color("30241e"))
+	_r(im, 15, 7, 1, 4, Color("8e8680"))                      # going grey, not hiding it
+	_r(im, 24, 8, 1, 4, Color("8e8680"))
+	_face(im, 19, 17, LIVING.darkened(0.08), Color("30241e"), 1, 0)
+	_r(im, 15, 20, 3, 1, Color("8a6460"))
+	_r(im, 21, 20, 3, 1, Color("8a6460"))
+	_r(im, 12, 28, 5, 14, Color("56524e"))                    # lapels
+	_r(im, 22, 28, 5, 14, Color("56524e"))
+	_r(im, 17, 28, 5, 14, Color("a8a298"))
+	_r(im, 24, 34, 6, 5, Color("e8c040"))                     # tag
+	_r(im, 25, 36, 4, 1, Color("6a5418"))
+	_r(im, 22, 24, 6, 1, Color("ece6da"))                     # cigarette
+	_p(im, 28, 24, Color("ff8a40"))
+	_blob(im, 31, 16, 3, 5, Color("8a8896"), 0.5)
+	_print(im, "vera")

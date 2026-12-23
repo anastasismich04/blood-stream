@@ -145,6 +145,39 @@
 			"text": "Odile Crane never once recorded him arriving. The doors were opened and he was already in the chair.",
 			"slot": "habits"
 		},
+		"h_letter": {
+			"subject": "harlequin",
+			"title": "His letter",
+			"text": "He wrote for the funeral. \"He was not alone at the end. I am glad of that.\" A kind thing to say. He could not know that.",
+			"slot": "habits"
+		},
+		"h_cushion": {
+			"subject": "harlequin",
+			"title": "The chair",
+			"text": "They put out a chair for him at the funeral. Nobody sat in it. Afterwards there was a dent in the cushion.",
+			"slot": "whereabouts"
+		},
+		"h_shallow": {
+			"subject": "harlequin",
+			"title": "One room deep",
+			"text": "From the Assembly steps, the Appointments building is one room deep. Behind the oak door there should only be an alley.",
+			"slot": "whereabouts"
+		},
+		"c_funeral": {
+			"subject": "city",
+			"title": "The first funeral",
+			"text": "They do not have funerals here. A ribbon, a card, and that is all. Pell got the first one, and only one person could ask for it."
+		},
+		"p_vera": {
+			"subject": "people",
+			"title": "Vera Sallow",
+			"text": "Inspector. Living. Pell signed for her tag eleven years ago. Nobody asked her to look into his death, so she is."
+		},
+		"p_vera_noise": {
+			"subject": "people",
+			"title": "The other noise",
+			"text": "She was two streets off when the bell rang, and heard something under it. She knows what a shot sounds like."
+		},
 		"c_cover": {
 			"subject": "city",
 			"title": "My way in",

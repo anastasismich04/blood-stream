@@ -25,6 +25,7 @@ func _init() -> void:
 	_icons()
 	_map()
 	_appointments()
+	_assembly()
 	print("city art written")
 	quit()
 
@@ -585,3 +586,106 @@ func _map() -> void:
 		_r(m, 0, e * 63, 198, 1, Color("6e5e4a"))
 		_r(m, e * 197, 0, 1, 64, Color("6e5e4a"))
 	_save(m, "res://assets/ui/city_map.png")
+
+
+# --- the Assembly steps (last, so the art above comes out unchanged) --------
+
+func _assembly() -> void:
+	var im := _img(320, 180)
+	_grad(im, 0, 0, 320, 74, Color("2c2a34"), Color("16151b"))
+	# rooftops far below, past the railing on the right
+	for i in 9:
+		var h := rng.randi_range(8, 22)
+		_r(im, 250 + i * 8, 62 - h, 8, h + 8, Color("1b1a21") if i % 2 else Color("201e27"))
+		if rng.randf() < 0.5:
+			_p(im, 253 + i * 8, 58 - h / 2, Color("8a7440"))
+	_r(im, 284, 34, 5, 34, Color("34323c"))          # the Appointments building, edge on
+	_r(im, 283, 33, 7, 2, Color("44424e"))
+	# the Assembly: pale, columned, bigger than it needs to be
+	_r(im, 0, 0, 246, 62, Color("4e4b52"))
+	_r(im, 0, 0, 246, 6, Color("3c3a42"))
+	_r(im, 0, 6, 246, 1, Color("6a6670"))
+	_r(im, 246, 0, 3, 74, Color("26242b"))
+	for x in range(8, 240, 29):
+		_r(im, x, 7, 12, 55, Color("605d66"))
+		_r(im, x, 7, 3, 55, Color("747078"))
+		_r(im, x + 10, 7, 2, 55, Color("403e46"))
+		_r(im, x - 2, 58, 16, 4, Color("6a6670"))
+		_r(im, x + 14, 14, 13, 48, Color("2a2830"))
+	_r(im, 136, 10, 48, 52, Color("1a181e"))         # its doors, shut
+	_r(im, 139, 13, 20, 49, Color("3a2a26"))
+	_r(im, 161, 13, 20, 49, Color("3a2a26"))
+	_r(im, 157, 36, 1, 5, Color("c8a860"))
+	_r(im, 162, 36, 1, 5, Color("c8a860"))
+	for side in [124, 188]:                          # white hangings
+		_r(im, side, 8, 8, 44, Color("c4c0b8"))
+		_r(im, side + 6, 8, 2, 44, Color("98948e"))
+		_r(im, side, 52, 3, 4, Color("c4c0b8"))
+		_r(im, side + 5, 52, 3, 5, Color("98948e"))
+	for i in 3:                                      # steps
+		_r(im, 0, 62 + i * 4, 249, 1, Color("7a7680"))
+		_r(im, 0, 63 + i * 4, 249, 3, Color("56535c").darkened(i * 0.08))
+	# paving, wet
+	_r(im, 0, 74, 320, 106, Color("3a3840"))
+	for y in range(74, 180, 13):
+		_r(im, 0, y, 320, 1, Color("2e2c34"))
+		var off := (y / 13 % 2) * 14
+		for x in range(off, 320, 28):
+			_r(im, x, y, 1, 13, Color("2e2c34"))
+	_speckle(im, 0, 74, 320, 106, Color("44424c"), 0.05)
+	_r(im, 140, 74, 40, 50, Color("5a1a20"))         # the runner from the office
+	_r(im, 142, 74, 1, 50, Color("8a6a40"))
+	_r(im, 177, 74, 1, 50, Color("8a6a40"))
+	for x in range(252, 320, 6):                     # railing
+		_r(im, x, 58, 1, 16, Color("0f0e13"))
+	_r(im, 249, 58, 71, 2, Color("0f0e13"))
+	_save(im, BG + "assembly_steps.png")
+
+	var box := _img(52, 20)
+	_r(box, 1, 0, 50, 6, Color("e4e0d8"))
+	_r(box, 1, 0, 50, 1, Color("f4f0e8"))
+	_r(box, 2, 6, 48, 9, Color("bcb8b0"))
+	_r(box, 2, 14, 48, 1, Color("8e8a84"))
+	for x in [8, 23, 38]:
+		_r(box, x, 9, 6, 2, Color("c8a860"))
+	for x in [6, 14, 21, 30, 40]:                    # ribbons on the lid
+		_r(box, x, 2, 4, 1, Color("ffffff"))
+		_p(box, x + 1, 3, Color("ffffff"))
+	_r(box, 8, 15, 3, 5, Color("2a2428"))
+	_r(box, 41, 15, 3, 5, Color("2a2428"))
+	_save(box, PROPS + "coffin.png")
+
+	var chair := _img(18, 28)
+	_r(chair, 2, 0, 14, 18, Color("3a2214"))
+	_r(chair, 4, 2, 10, 14, Color("6e1a22"))
+	_r(chair, 2, 0, 14, 1, Color("c8a860"))
+	_r(chair, 2, 17, 14, 4, Color("8a242c"))
+	_r(chair, 0, 12, 2, 10, Color("4e2e1a"))
+	_r(chair, 16, 12, 2, 10, Color("4e2e1a"))
+	_r(chair, 2, 21, 2, 7, Color("3a2214"))
+	_r(chair, 14, 21, 2, 7, Color("3a2214"))
+	_save(chair, PROPS + "president_chair.png")
+
+	_sheet("npc_rook_reading", Color("3c4046"), Color("5e564c"), Color("22242a"), false, func(im2, b):
+		_p(im2, 6, 9 + b, Color("7a6a70"))
+		_p(im2, 9, 9 + b, Color("7a6a70"))
+		_r(im2, 7, 13 + b, 2, 4, Color("b8b4a8"))
+		_r(im2, 5, 17 + b, 6, 6, Color("e4dccb"))      # the letter
+		_r(im2, 6, 19 + b, 4, 1, Color("8a7e6a"))
+		_r(im2, 6, 21 + b, 3, 1, Color("8a7e6a")))
+	_sheet("npc_vera", Color("5c5a58"), Color("2e2420"), Color("242226"), true, func(im2, b):
+		_r(im2, 4, 4 + b, 1, 4, Color("2e2420"))       # short hair, going grey
+		_r(im2, 11, 4 + b, 1, 4, Color("2e2420"))
+		_p(im2, 6, 2 + b, Color("8a8480"))
+		_r(im2, 3, 19, 10, 9, Color("5c5a58"))         # long coat
+		_r(im2, 7, 14 + b, 1, 14, Color("403e3e"))
+		_r(im2, 9, 14 + b, 3, 3, Color("d8b030"))      # tag
+		_r(im2, 2, 16 + b, 2, 1, Color("e8e4da"))      # cigarette
+		_p(im2, 1, 16 + b, Color("ff7a30")))
+
+	var card := _img(16, 16)
+	_r(card, 1, 4, 14, 9, Color("16121a"))
+	_r(card, 2, 5, 12, 7, Color("e4dccb"))
+	_r(card, 4, 7, 8, 1, Color("3a2a22"))
+	_r(card, 5, 9, 6, 1, Color("8a7e6a"))
+	_save(card, ICONS + "card_black.png")

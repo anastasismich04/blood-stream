@@ -6,6 +6,21 @@
 			"branches": [
 				{
 					"requires": {
+						"funeral_done": true,
+						"alibi_rook": true,
+						"alibi_told": false
+					},
+					"next": "rk_al"
+				},
+				{
+					"requires": {
+						"funeral_done": true,
+						"rook_fun": false
+					},
+					"next": "rk_fun"
+				},
+				{
+					"requires": {
 						"rook_desk": true
 					},
 					"next": "rk_again"
@@ -619,6 +634,78 @@
 		"rk_close_1": {
 			"speaker": "Derrick",
 			"text": "He closes it very gently, the way you would on somebody sleeping."
+		},
+		"rk_al": {
+			"speaker": "Rook",
+			"text": "The Inspector wants to know who was in the building. I told her I'd think. I might have left somebody out.",
+			"next": "rk_al_1"
+		},
+		"rk_al_1": {
+			"speaker": "Rook",
+			"text": "You weren't here, were you, Mr. Marrow?",
+			"choices": [
+				{
+					"text": "No, Ansel. I wasn't.",
+					"next": "rk_no"
+				},
+				{
+					"text": "Tell her whatever you remember.",
+					"next": "rk_what",
+					"effects": {
+						"trust": {
+							"rook": 1
+						}
+					}
+				}
+			]
+		},
+		"rk_no": {
+			"speaker": "Rook",
+			"text": "No. No, that's what I thought. I'll write it down, so I remember it.",
+			"next": "rk_no_1"
+		},
+		"rk_no_1": {
+			"speaker": "Derrick",
+			"text": "He writes it down. That makes it true. I watched it happen.",
+			"set_flags": {
+				"alibi_told": true,
+				"alibi_ok": true
+			}
+		},
+		"rk_what": {
+			"speaker": "Rook",
+			"text": "That won't take her long.",
+			"next": "rk_what_1"
+		},
+		"rk_what_1": {
+			"speaker": "Derrick",
+			"text": "He laughs. I laugh. He looks at the book, and stops.",
+			"set_flags": {
+				"alibi_told": true,
+				"alibi_ok": true
+			}
+		},
+		"rk_fun": {
+			"speaker": "Rook",
+			"text": "Was I loud enough? Elspeth says I was. She says she heard every word.",
+			"next": "rk_fun_1"
+		},
+		"rk_fun_1": {
+			"speaker": "Derrick",
+			"text": "I didn't see her there. I say it was very moving.",
+			"next": "rk_fun_2"
+		},
+		"rk_fun_2": {
+			"speaker": "Rook",
+			"text": "The letter was on my desk when I came down. I've looked and looked at it. It isn't my handwriting.",
+			"next": "rk_fun_3"
+		},
+		"rk_fun_3": {
+			"speaker": "Rook",
+			"text": "I can't tell you how pleased I was.",
+			"set_flags": {
+				"rook_fun": true
+			}
 		},
 		"rk_again": {
 			"speaker": "Rook",

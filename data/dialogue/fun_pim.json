@@ -1,0 +1,15 @@
+{
+	"id": "fun_pim",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Pim",
+			"text": "They've put me at the front, sir. I think I'm here to show he was generous.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Pim",
+			"text": "There's a place next to me. We'll start when you're stood in it."
+		}
+	}
+}

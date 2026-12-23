@@ -119,6 +119,11 @@
 			"title": "Something small",
 			"text": "Pell will want a favour one of these nights. He says he writes fewer letters when he has friends."
 		},
+		"p_pell_name": {
+			"subject": "people",
+			"title": "One name",
+			"text": "Pell wants to know who talks at the Bell. Just one name, and he says he only means to write to them."
+		},
 		"h_chair": {
 			"subject": "harlequin",
 			"title": "A blank line",

@@ -13,7 +13,7 @@ extends Node
 ##       "suspicion": { "odile": 2 },    at least this much
 ##       "calm": { "odile": 2 } }        suspicion still below this
 ##   "effects": results, on a line or a choice
-##     { "earn": "wage id", "learn": ["id"], "give": ["id"], "take": ["id"],
+##     { "earn": "wage id", "fine": "fine id", "learn": ["id"], "give": ["id"], "take": ["id"],
 ##       "trust": { "odile": 1 }, "suspicion": { "odile": 1 } }
 
 signal learned(id: String)
@@ -135,6 +135,7 @@ func apply(effects: Dictionary) -> void:
 		var v: Variant = effects[key]
 		match key:
 			"earn": Wallet.earn(str(v))
+			"fine": Wallet.fine(str(v))
 			"learn":
 				for id in v:
 					learn(str(id))

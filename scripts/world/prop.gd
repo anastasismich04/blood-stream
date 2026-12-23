@@ -17,11 +17,18 @@ extends StaticBody2D
 	set(v):
 		flip_h = v
 		_rebuild()
+## Another picture (same size) once all of these flags are set, for things
+## the story changes. Checked when the place loads.
+@export var changed_texture: Texture2D
+@export var changed_by := PackedStringArray()
 
 
 func _ready() -> void:
 	collision_layer = 1
 	collision_mask = 0
+	if changed_texture and not Engine.is_editor_hint() \
+			and Array(changed_by).all(func(f): return GameState.get_flag(f) == true):
+		texture = changed_texture
 	_rebuild()
 
 

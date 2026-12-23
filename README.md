@@ -124,6 +124,15 @@ Appointments Office -> a polite no. After the next sleep his letters arrive:
 dearer rent (`rent_raised`), Tomas, Odile. Once both have been seen the doors
 open for a second meeting. Who Derrick names at the end of the first one
 (`named_tomas` / `named_odile` / `named_nobody`) changes how it lands.
+### The favour
+One sleep after the second meeting a second card arrives: Pell wants one name
+from the Bell. Derrick can talk it over with Tomas and Odile first
+(`tomas_told`, `odile_offered`), then name one of them (`gave_name`), lie
+(`gave_lie`) or refuse (`gave_nothing`). After the next sleep it lands
+(`favour_landed`): a reward or a fine, and a different reaction from each of
+them. Fines are `"effects": { "fine": "id" }`; what he can't pay goes on the slate.
+Props can change with the story: `changed_texture` + `changed_by` on `Prop`.
+
 What he wakes up to is chosen in `motel_room.gd`, `_wake_dialogue()`.
 A one-door room like the office or the bar needs no script of its own: use
 `interior.gd` and fill in its exports.

@@ -43,6 +43,19 @@
 						"seen_odile": true,
 						"named_odile": true
 					}
+				},
+				{
+					"text": "They took her paper. She still writes, with nothing in her hand.",
+					"requires": {
+						"odile_fav": true,
+						"gave_odile": true
+					}
+				},
+				{
+					"text": "She told me to give Pell her own name. She meant it.",
+					"requires": {
+						"odile_offered": true
+					}
 				}
 			],
 			"loose": [
@@ -102,6 +115,14 @@
 					"requires": {
 						"pell_reach": true,
 						"seen_odile": false
+					}
+				},
+				{
+					"text": "Tell her what Pell asked me for.",
+					"requires": {
+						"pell_third": true,
+						"favour_done": false,
+						"odile_offered": false
 					}
 				}
 			],
@@ -163,6 +184,19 @@
 						"seen_tomas": true,
 						"named_tomas": true
 					}
+				},
+				{
+					"text": "His taps are sealed. That was my word, and Pell's stamp.",
+					"requires": {
+						"tomas_fav": true,
+						"gave_tomas": true
+					}
+				},
+				{
+					"text": "Give Pell a name it can't hurt, he said.",
+					"requires": {
+						"tomas_told": true
+					}
 				}
 			],
 			"loose": [
@@ -209,6 +243,14 @@
 						"pell_reach": true,
 						"seen_tomas": false
 					}
+				},
+				{
+					"text": "Tell him what Pell asked me for.",
+					"requires": {
+						"pell_third": true,
+						"favour_done": false,
+						"tomas_told": false
+					}
 				}
 			]
 		},
@@ -253,6 +295,12 @@
 					"text": "Asked if I ever write things down and forget I did it. He wasn't joking.",
 					"requires": {
 						"rook_v2": true
+					}
+				},
+				{
+					"text": "Pell asked him for a name once, too. He can't remember whose he gave.",
+					"requires": {
+						"rook_vname": true
 					}
 				}
 			],
@@ -338,6 +386,30 @@
 				},
 				{
 					"intel": "p_pell_favour"
+				},
+				{
+					"intel": "p_pell_name"
+				},
+				{
+					"text": "I gave him a name. He paid me for it, promptly.",
+					"requires": {
+						"gave_name": true,
+						"favour_landed": true
+					}
+				},
+				{
+					"text": "I lied to him. He knows, and he's kept it.",
+					"requires": {
+						"gave_lie": true,
+						"favour_done": true
+					}
+				},
+				{
+					"text": "I told him no. He put the cap back on his pen.",
+					"requires": {
+						"gave_nothing": true,
+						"favour_done": true
+					}
 				}
 			],
 			"loose": [
@@ -384,7 +456,29 @@
 				{
 					"text": "He'll send a card when he wants his favour. Nothing to do until then.",
 					"requires": {
-						"pell_second": true
+						"pell_second": true,
+						"pell_card_2": false
+					}
+				},
+				{
+					"text": "Another card. The main doors, when convenient. That means now.",
+					"requires": {
+						"pell_card_2": true,
+						"pell_third": false
+					}
+				},
+				{
+					"text": "He wants one name. Tomas and Odile might have something to say about that first.",
+					"requires": {
+						"pell_third": true,
+						"favour_done": false
+					}
+				},
+				{
+					"text": "See what it did at the Bell.",
+					"requires": {
+						"favour_landed": true,
+						"tomas_fav": false
 					}
 				}
 			],

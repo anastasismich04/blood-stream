@@ -6,7 +6,15 @@
 			"branches": [
 				{
 					"requires": {
-						"pell_reach": true
+						"pell_card_2": true,
+						"favour_done": false
+					},
+					"next": "card2"
+				},
+				{
+					"requires": {
+						"pell_reach": true,
+						"favour_paid": false
 					},
 					"next": "raised"
 				},
@@ -37,6 +45,28 @@
 				}
 			],
 			"next": "l0"
+		},
+		"card2": {
+			"speaker": "Derrick",
+			"text": "Pell's still waiting on me. Main doors, between the columns.",
+			"next": "card2_1"
+		},
+		"card2_1": {
+			"speaker": "Derrick",
+			"text": "He'd let me sleep. He'd just make a note of it.",
+			"choices": [
+				{
+					"text": "Sleep.",
+					"next": "",
+					"set_flags": {
+						"sleep_now": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
 		},
 		"card": {
 			"speaker": "Derrick",

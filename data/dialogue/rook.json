@@ -7,6 +7,20 @@
 				{
 					"requires": {
 						"nightly_rook_talked": true,
+						"favour_done": true
+					},
+					"next": "n_done"
+				},
+				{
+					"requires": {
+						"nightly_rook_talked": true,
+						"pell_card_2": true
+					},
+					"next": "n_name"
+				},
+				{
+					"requires": {
+						"nightly_rook_talked": true,
 						"pell_second": true
 					},
 					"next": "n_sent"
@@ -48,6 +62,14 @@
 						"rook_v1": false
 					},
 					"next": "v1_used"
+				},
+				{
+					"requires": {
+						"pell_card_2": true,
+						"favour_done": false,
+						"rook_vname": false
+					},
+					"next": "v_name"
 				},
 				{
 					"requires": {
@@ -711,6 +733,47 @@
 			"set_flags": {
 				"nightly_rook_talked": true
 			}
+		},
+		"v_name": {
+			"speaker": "Rook",
+			"text": "He's asked you for a name.",
+			"next": "v_name_1"
+		},
+		"v_name_1": {
+			"speaker": "Derrick",
+			"text": "He said it was something small.",
+			"next": "v_name_2"
+		},
+		"v_name_2": {
+			"speaker": "Rook",
+			"text": "He asked me once. When I was new.",
+			"next": "v_name_3"
+		},
+		"v_name_3": {
+			"speaker": "Derrick",
+			"text": "What did you give him?",
+			"next": "v_name_4"
+		},
+		"v_name_4": {
+			"speaker": "Rook",
+			"text": "I don't... It was a long time ago.",
+			"next": "v_name_5"
+		},
+		"v_name_5": {
+			"speaker": "Rook",
+			"text": "He was very pleased with me.",
+			"set_flags": {
+				"rook_vname": true,
+				"nightly_rook_talked": true
+			}
+		},
+		"n_name": {
+			"speaker": "Rook",
+			"text": "He's at his desk. The main doors. He won't hurry you, Mr. Marrow. I always thought that was the worst of it."
+		},
+		"n_done": {
+			"speaker": "Rook",
+			"text": "It's done, then. He was humming, when I brought the diary down."
 		},
 		"n_card": {
 			"speaker": "Rook",

@@ -358,12 +358,13 @@ func _bar_props() -> void:
 	_r(table, 9, 19, 12, 2, Color("2e2016"))
 	_save(table.duplicate(), PROPS + "bar_table.png")
 	# Odile's: papers in neat piles, a glass, a green lamp
-	_r(table, 5, 3, 7, 4, Color("d0c8b0"))
-	_r(table, 6, 4, 5, 1, Color("5a5448"))
-	_r(table, 13, 4, 5, 3, Color("d0c8b0"))
 	_r(table, 21, 2, 2, 4, Color("7a2024"))
 	_r(table, 24, 0, 4, 2, Color("4a8a64"))
 	_r(table, 25, 2, 1, 4, Color("8a7440"))
+	_save(table.duplicate(), PROPS + "odile_table_bare.png")
+	_r(table, 5, 3, 7, 4, Color("d0c8b0"))
+	_r(table, 6, 4, 5, 1, Color("5a5448"))
+	_r(table, 13, 4, 5, 3, Color("d0c8b0"))
 	_save(table, PROPS + "odile_table.png")
 
 	var cup := _img(5, 6)   # one of Osk's, left lying about

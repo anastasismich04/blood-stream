@@ -1,0 +1,99 @@
+{
+	"id": "motel_wake_landed",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"gave_name": true
+					},
+					"next": "paid"
+				},
+				{
+					"requires": {
+						"gave_lie": true
+					},
+					"next": "bill"
+				}
+			],
+			"next": "levy"
+		},
+		"paid": {
+			"speaker": "Derrick",
+			"text": "Dark again. Good morning.",
+			"next": "paid_1"
+		},
+		"paid_1": {
+			"speaker": "Derrick",
+			"text": "There's an envelope on the nightstand. Fifteen marks, all new. \"With thanks.\"",
+			"next": "paid_2"
+		},
+		"paid_2": {
+			"speaker": "Derrick",
+			"text": "And under it: \"Room six will be ten marks again.\"",
+			"next": "paid_3"
+		},
+		"paid_3": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "paid_4"
+		},
+		"paid_4": {
+			"speaker": "Derrick",
+			"text": "It's good money. I count it twice, and it's still good money.",
+			"effects": {
+				"earn": "pell_thanks"
+			},
+			"set_flags": {
+				"favour_paid": true,
+				"favour_landed": true
+			}
+		},
+		"bill": {
+			"speaker": "Derrick",
+			"text": "Dark again. Good morning.",
+			"next": "bill_1"
+		},
+		"bill_1": {
+			"speaker": "Derrick",
+			"text": "A slip on the nightstand. \"For the search. Eight marks.\"",
+			"next": "bill_2"
+		},
+		"bill_2": {
+			"speaker": "Derrick",
+			"text": "\"We do so enjoy looking for people. With regret.\"",
+			"next": "bill_3"
+		},
+		"bill_3": {
+			"speaker": "Derrick",
+			"text": "He's charging me for my own lie. I'd be impressed if it were somebody else's eight marks.",
+			"effects": {
+				"fine": "search_fee"
+			},
+			"set_flags": {
+				"favour_landed": true
+			}
+		},
+		"levy": {
+			"speaker": "Derrick",
+			"text": "Dark again. Good morning.",
+			"next": "levy_1"
+		},
+		"levy_1": {
+			"speaker": "Derrick",
+			"text": "A slip on the nightstand. \"Visitors' contribution. Twelve marks. Your loyalty has been noted.\"",
+			"next": "levy_2"
+		},
+		"levy_2": {
+			"speaker": "Derrick",
+			"text": "Twelve marks for one word. I've never been paid that much for a yes.",
+			"effects": {
+				"fine": "contribution"
+			},
+			"set_flags": {
+				"favour_landed": true
+			}
+		}
+	}
+}

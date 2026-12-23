@@ -1,6 +1,6 @@
 extends "res://tests/capture_world.gd"
 ## Dev tool: screenshots of the first evening (desk, Tallow Street, bar).
-##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city]  (no part = both; run the two side by side)
+##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour]  (no part = all; run them side by side)
 
 
 const SEEN := ["odile_met", "had_drink", "rook_met", "rook_gave", "rook_kind", "pell_met", "pell_card", "halloran_met", "osk_met", "pim_met", "ilse_met", "overheard_stair"]
@@ -8,10 +8,12 @@ const SEEN := ["odile_met", "had_drink", "rook_met", "rook_gave", "rook_kind", "
 
 func _shots() -> void:
 	var part := OS.get_cmdline_user_args()[1] if OS.get_cmdline_user_args().size() > 1 else ""
-	if part != "city":
+	if part in ["", "desk"]:
 		await _desk_shots()
-	if part != "desk":
+	if part in ["", "city"]:
 		await _city_shots()
+	if part in ["", "favour"]:
+		await _favour_shots()
 
 
 func _desk_shots() -> void:
@@ -139,3 +141,40 @@ func _city_shots() -> void:
 	await _wait(0.5)
 	await _shot("53_card")
 	GameUI.close_all()
+
+
+func _favour_shots() -> void:
+	for f in SEEN + ["motel_entered", "tallow_seen", "bar_seen", "app_seen", "lead_rook", "pell_reach", "seen_tomas", "seen_odile", "pell_second", "pell_card_2"]:
+		GameState.set_flag(f)
+	await _load(ScenePaths.APPOINTMENTS)
+	var office: Location = get_tree().current_scene
+	office.player.global_position = Vector2(160, 122)
+	office.player.face(Vector2.UP)
+	DialogueManager.start("pell")
+	await _to_choices("60_favour_ask")
+	DialogueManager.choose(0)
+	await _to_choices("61_favour_names")
+	DialogueManager.stop()
+	GameUI.open_document("pell_card_2")
+	await _wait(0.5)
+	await _shot("62_second_card")
+	GameUI.close_all()
+	for f in ["gave_name", "gave_odile", "favour_done", "favour_landed"]:
+		GameState.set_flag(f)
+	await _load(ScenePaths.BAR)
+	DialogueManager.start("bar_odile")
+	DialogueManager.advance()
+	GameUI.dialogue_box._finish_typing()
+	await _wait(0.3)
+	await _shot("63_odile_no_paper")
+	DialogueManager.stop()
+
+
+func _to_choices(shot: String) -> void:
+	for i in 40:  # never loop for ever if a talk ends early
+		if not DialogueManager.get_visible_choices().is_empty() or not DialogueManager.is_active():
+			break
+		DialogueManager.advance()
+	GameUI.dialogue_box._finish_typing()
+	await _wait(0.2)
+	await _shot(shot)

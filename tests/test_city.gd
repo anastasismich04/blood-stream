@@ -4,7 +4,8 @@ extends "res://tests/test_runner.gd"
 ## doesn't depend on the earlier story.
 
 
-## Parts can run side by side: city (the rules), evening and pell (played).
+## Parts can run side by side: city (the rules), evening, pell and favour
+## (played).
 func _part() -> String:
 	var args := OS.get_cmdline_user_args()
 	return args[0] if args.size() > 0 else "city_all"
@@ -17,6 +18,8 @@ func _run(part: String) -> void:
 		await _test_evening()
 	if part in ["pell", "city_all"]:
 		await _test_pell_played()
+	if part in ["favour", "city_all"]:
+		await _test_favour_played()
 
 
 func _test_rules() -> void:
@@ -26,6 +29,7 @@ func _test_rules() -> void:
 	_test_money()
 	_test_ways_with_rook()
 	_test_pell()
+	_test_favour()
 	_test_reminders()
 	_test_profiles()
 
@@ -61,6 +65,8 @@ func _test_story_data() -> void:
 				var fx: Dictionary = l.get("effects", {})
 				if l.has("cost") and not Wallet.has_entry("prices", str(l.cost)):
 					bad.append("%s/%s: price %s" % [file, key, l.cost])
+				if fx.has("fine") and not Wallet.has_entry("fines", str(fx.fine)):
+					bad.append("%s/%s: fine %s" % [file, key, fx.fine])
 				if fx.has("earn") and not Wallet.has_entry("wages", str(fx.earn)):
 					bad.append("%s/%s: wage %s" % [file, key, fx.earn])
 				var needs: Dictionary = l.get("needs", {})
@@ -433,6 +439,103 @@ func _test_pell() -> void:
 		check(_opens_at("rook") == want, "Rook: " + want)
 		_say("rook", ["Get some"] if want == "v2" else [])
 	GameState.reset()
+
+
+# --- the favour --------------------------------------------------------------
+
+## Everything up to the second card, as if played.
+func _second_card() -> void:
+	_card_in_hand()
+	for f in ["pell_met", "named_nobody", "pell_reach", "seen_tomas", "seen_odile", "pell_second", "had_drink", "odile_met", "lead_rook", "asked_who", "asked_quiet"]:
+		GameState.set_flag(f)
+	_say("motel_wake_favour", [])
+
+
+func _test_favour() -> void:
+	print("Pell's favour")
+	_second_card()
+	check(Inventory.has("pell_card_2") and _opens_at("motel_bed") == "card2" and _opens_at("city_front_doors") == "card2", "a second card, and he's reminded of it")
+	check(_opens_at("bar_tomas") == "hub" and _opens_at("bar_odile") == "after", "nothing to tell the Bell yet")
+	check(_say("city_front_doors", ["Go in"]) and _say("pell", ["Let me listen"]), "he can take his time")
+	check(_opens_at("pell") == "third_back" and _opens_at("city_front_doors") == "card2" and Investigation.knows("p_pell_name"), "Pell asks again")
+	check(_opens_at("bar_tomas") == "ask" and _opens_at("bar_odile") == "ask", "the Bell notices")
+	check(_say("bar_odile", ["It's the light"]) and _opens_at("bar_odile") == "ask", "saying nothing keeps the question open")
+	check(_say("bar_tomas", ["Pell wants", "That's all"]) and _say("bar_odile", ["Pell wants"]), "told them both")
+	check(_opens_at("bar_tomas") == "told" and _opens_at("bar_odile") == "told", "they repeat what they said")
+	check(not _say("pell", ["I can give", "A man called Dorsey"]), "can't use a name he hasn't heard (expected miss)")
+
+	# answer, warned them first, money after, wake, Tomas, Odile, grudges (T, O), goodwill (T, O)
+	var ways := [
+		["Tomas", false, 15, "paid", "f_tomas", "f_tomas", 1, 1, 0, 0],
+		["Tomas", true, 15, "paid", "f_told", "f_tomas", 2, 1, 0, 0],
+		["Odile", false, 15, "paid", "f_odile", "f_odile", 0, 1, 0, 0],
+		["Odile", true, 15, "paid", "f_odile", "f_offered", 0, 0, 0, 0],
+		["A man called Dorsey", false, -8, "bill", "f_lie", "f_dorsey", 0, 0, 1, 0],
+		["A man called Fennick", false, -8, "bill", "f_lie", "f_fennick", 0, 0, 1, 1],
+		["", false, -12, "levy", "f_none", "f_none", 0, 0, 1, 1],
+	]
+	for w in ways:
+		var label: String = "%s%s" % [w[0] if w[0] != "" else "no name", ", after telling them" if w[1] else ""]
+		_second_card()
+		GameState.set_flag("overheard_stair")
+		_say("pell", ["Let me listen"])
+		if w[1]:
+			_say("bar_tomas", ["Pell wants", "That's all"])
+			_say("bar_odile", ["Pell wants"])
+		check(_say("pell", ["I can give", w[0]] if w[0] != "" else ["I don't give"]) and GameState.get_flag("favour_done") == true, "answer: " + label)
+		check(_opens_at("pell") == "bye3" and _opens_at("city_front_doors") == "done", "asked once only")
+		check(Investigation.suspicion("pell") == (0 if w[3] == "paid" else 1), "Pell minds a lie or a no, not a name")
+		GameState.money = 30
+		check(_opens_at("motel_wake_landed") == w[3], "what he wakes to: " + w[3])
+		_say("motel_wake_landed", [])
+		check(GameState.money == 30 + int(w[2]) and Wallet.rent() == (10 if w[3] == "paid" else 12), "what it costs him")
+		check(_opens_at("motel_bed") == ("done" if w[3] == "paid" else "raised"), "the bed quotes the right rent")
+		for who in [["tomas", w[4], w[6], w[8]], ["odile", w[5], w[7], w[9]]]:
+			var before := [Investigation.suspicion(who[0]), Investigation.trust(who[0])]
+			var got := _follow("bar_" + who[0])
+			check(who[1] in got, "%s: %s" % [who[0], who[1]])
+			check([Investigation.suspicion(who[0]) - before[0], Investigation.trust(who[0]) - before[1]] == [who[2], who[3]], "%s remembers it" % who[0])
+		check(_opens_at("bar_tomas") == ("sealed" if w[0] == "Tomas" else "hub") and _opens_at("bar_odile") == ("no_paper" if w[0] == "Odile" else "after"), "and it stays that way")
+
+	# Broke: a fine goes on the slate instead of below zero.
+	_second_card()
+	GameState.money = 3
+	Wallet.fine("contribution")
+	check(GameState.money == 3 and GameState.rent_owed == 12, "can't pay a fine: it goes on the slate")
+	var nights := 0
+	while GameState.rent_owed > 0 and nights < 20:
+		_work()
+		Wallet.new_night()
+		nights += 1
+	check(GameState.rent_owed == 0, "and work clears it (%d nights)" % nights)
+
+	_second_card()
+	Wallet.new_night()
+	var seen: Array = []
+	for i in 4:
+		seen.append(_opens_at("rook"))
+		_say("rook", [])
+		if _opens_at("rook") != "n_name":
+			break
+		Wallet.new_night()
+	check("v_name" in seen, "Rook was asked for a name too %s" % str(seen))
+	GameState.reset()
+
+
+## Every line of a conversation without choices, by node id.
+func _follow(dialogue: String) -> Array:
+	GameState.mode = GameState.Mode.EXPLORE
+	var ids: Array = []
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/dialogue/%s.json" % dialogue))
+	DialogueManager.start(dialogue)
+	while DialogueManager.is_active() and DialogueManager.get_visible_choices().is_empty() and ids.size() < 60:
+		var line := GameUI.dialogue_box.current_text().replace("\n", " ").strip_edges()  # long lines show a page at a time
+		for key in d.nodes:
+			if line != "" and str(d.nodes[key].get("text", "")).begins_with(line):
+				ids.append(key)
+		DialogueManager.advance()
+	DialogueManager.stop()
+	return ids
 
 
 # --- reminders --------------------------------------------------------------
@@ -929,4 +1032,46 @@ func _test_pell_played() -> void:
 	await _until(func(): return DialogueManager.is_active(), 4.0)
 	check(GameUI.dialogue_box.current_text().begins_with("No shouting"), "and what he makes of it")
 	await _talk_through()
+	SaveManager.delete_save()
+
+
+func _test_favour_played() -> void:
+	print("Pell's favour, played")
+	_take_over_current_scene()
+	await get_tree().process_frame
+	_second_card()
+	GameState.flags.erase("pell_card_2")
+	Inventory.remove("pell_card_2")
+	for f in ["motel_entered", "prep_started", "prep_done", "rook_thoughts", "pell_thoughts", "pell_thoughts_2", "app_seen", "city_arrived", "tallow_seen", "bar_seen"]:
+		GameState.set_flag(f)
+	GameState.money = 60
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _sleep("Dark again")
+	await _talk_through()
+	check(Inventory.has("pell_card_2") and GameState.can_move(), "the second card after one sleep")
+	await _into_the_office()
+	await _until(func(): return GameState.can_move(), 5.0)
+	await _use(Vector2(160, 118), Vector2.UP)
+	await _to_choice()
+	_press(KEY_S)
+	_press(KEY_SPACE)  # I don't give people names.
+	await _seconds(0.1)
+	await _talk_through()
+	check(GameState.get_flag("gave_nothing") == true and GameState.can_move(), "told him no, with real keys")
+	GameState.spawn_point = "door"
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _until(func(): return DialogueManager.is_active(), 4.0)
+	check(GameUI.dialogue_box.current_text().begins_with("It was a perfectly"), "and what he makes of that")
+	await _talk_through()
+	var had := GameState.money
+	await _sleep("Dark again")
+	await _talk_through()
+	check(GameState.money == had - 12 - 12 and GameState.can_move(), "rent and the contribution (%d to %d)" % [had, GameState.money])
+	SaveManager.load_game()
+	check(GameState.get_flag("favour_landed") == true and Inventory.has("pell_card_2"), "saved")
+	await _go(ScenePaths.BAR)
+	var paper: Texture2D = get_tree().current_scene.get_node("World/OdileTable").texture
+	GameState.set_flag("gave_odile")
+	await _go(ScenePaths.BAR)
+	check(get_tree().current_scene.get_node("World/OdileTable").texture != paper, "Odile's table is bare if he named her")
 	SaveManager.delete_save()

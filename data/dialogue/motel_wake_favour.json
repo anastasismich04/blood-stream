@@ -1,0 +1,33 @@
+{
+	"id": "motel_wake_favour",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Dark again. Good morning.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Another card. This one's on the pillow. The other half of the pillow.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "\"A small thing. When convenient.\"",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "The chain's on. I checked it twice before I lay down.",
+			"effects": {
+				"give": [
+					"pell_card_2"
+				]
+			},
+			"set_flags": {
+				"pell_card_2": true
+			}
+		}
+	}
+}

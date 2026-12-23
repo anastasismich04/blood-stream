@@ -6,6 +6,24 @@
 			"branches": [
 				{
 					"requires": {
+						"favour_done": true
+					},
+					"next": "bye3"
+				},
+				{
+					"requires": {
+						"pell_third": true
+					},
+					"next": "third_back"
+				},
+				{
+					"requires": {
+						"pell_card_2": true
+					},
+					"next": "third"
+				},
+				{
+					"requires": {
 						"pell_second": true
 					},
 					"next": "bye2"
@@ -365,6 +383,238 @@
 			"set_flags": {
 				"pell_second": true
 			}
+		},
+		"third": {
+			"speaker": "Pell",
+			"text": "Mr. Marrow. You came straight away. I do like that in a person.",
+			"next": "third_1"
+		},
+		"third_1": {
+			"speaker": "Pell",
+			"text": "It really is very small. People talk, at the Bell.",
+			"next": "third_2"
+		},
+		"third_2": {
+			"speaker": "Pell",
+			"text": "I don't mind what they say. I'd only like to know who says it.",
+			"next": "third_3"
+		},
+		"third_3": {
+			"speaker": "Derrick",
+			"text": "He takes the cap off his pen, and lines it up with the edge of the page.",
+			"next": "third_4"
+		},
+		"third_4": {
+			"speaker": "Pell",
+			"text": "One name. I shan't do anything dreadful with it. I'll write to them.",
+			"choices": [
+				{
+					"text": "I can give you a name.",
+					"next": "names"
+				},
+				{
+					"text": "I don't give people names.",
+					"next": "refuse",
+					"effects": {
+						"suspicion": {
+							"pell": 1
+						}
+					}
+				},
+				{
+					"text": "Let me listen for a while first.",
+					"next": "later"
+				}
+			],
+			"effects": {
+				"learn": [
+					"p_pell_name"
+				]
+			},
+			"set_flags": {
+				"pell_third": true
+			}
+		},
+		"third_back": {
+			"speaker": "Pell",
+			"text": "Mr. Marrow. Have you had a chance to listen?",
+			"choices": [
+				{
+					"text": "I can give you a name.",
+					"next": "names"
+				},
+				{
+					"text": "I don't give people names.",
+					"next": "refuse",
+					"effects": {
+						"suspicion": {
+							"pell": 1
+						}
+					}
+				},
+				{
+					"text": "Let me listen for a while first.",
+					"next": "later"
+				}
+			]
+		},
+		"later": {
+			"speaker": "Pell",
+			"text": "How thorough. Take all the time you like. I'll leave the doors."
+		},
+		"names": {
+			"speaker": "Pell",
+			"text": "Whenever you're ready.",
+			"choices": [
+				{
+					"text": "Tomas. The barman.",
+					"next": "g_tomas",
+					"set_flags": {
+						"gave_name": true,
+						"gave_tomas": true
+					}
+				},
+				{
+					"text": "Odile Crane.",
+					"next": "g_odile",
+					"set_flags": {
+						"gave_name": true,
+						"gave_odile": true
+					}
+				},
+				{
+					"text": "A man called Dorsey.",
+					"next": "g_dorsey",
+					"requires": {
+						"overheard_stair": true
+					},
+					"effects": {
+						"suspicion": {
+							"pell": 1
+						}
+					},
+					"set_flags": {
+						"gave_lie": true,
+						"gave_dorsey": true
+					}
+				},
+				{
+					"text": "A man called Fennick.",
+					"next": "g_fennick",
+					"effects": {
+						"suspicion": {
+							"pell": 1
+						}
+					},
+					"set_flags": {
+						"gave_lie": true,
+						"gave_fennick": true
+					}
+				},
+				{
+					"text": "On second thoughts...",
+					"next": "third_back"
+				}
+			]
+		},
+		"g_tomas": {
+			"speaker": "Pell",
+			"text": "Tomas. One does hope it won't be, and then it is.",
+			"next": "g_tomas_1"
+		},
+		"g_tomas_1": {
+			"speaker": "Derrick",
+			"text": "He writes it beautifully. It takes four seconds.",
+			"next": "g_tomas_2"
+		},
+		"g_tomas_2": {
+			"speaker": "Derrick",
+			"text": "I've seen it done with a lot more noise.",
+			"next": "third_end"
+		},
+		"g_odile": {
+			"speaker": "Pell",
+			"text": "Dear Mrs. Craine. And is she still writing it all down?",
+			"next": "g_odile_1"
+		},
+		"g_odile_1": {
+			"speaker": "Derrick",
+			"text": "I say I hadn't noticed.",
+			"next": "g_odile_2"
+		},
+		"g_odile_2": {
+			"speaker": "Pell",
+			"text": "Thank you for noticing.",
+			"next": "third_end"
+		},
+		"g_dorsey": {
+			"speaker": "Pell",
+			"text": "Mr. Dorsey.",
+			"next": "g_dorsey_1"
+		},
+		"g_dorsey_1": {
+			"speaker": "Pell",
+			"text": "He attended, you know. He was very moved.",
+			"next": "g_dorsey_2"
+		},
+		"g_dorsey_2": {
+			"speaker": "Derrick",
+			"text": "I've just informed on a dead man. And Pell has looked him up, so as not to be rude about it.",
+			"next": "g_dorsey_3"
+		},
+		"g_dorsey_3": {
+			"speaker": "Pell",
+			"text": "I shall put it down as a joke. I do like to know who makes them.",
+			"next": "third_end"
+		},
+		"g_fennick": {
+			"speaker": "Pell",
+			"text": "Fennick. How is that spelled?",
+			"next": "g_fennick_1"
+		},
+		"g_fennick_1": {
+			"speaker": "Derrick",
+			"text": "However he likes.",
+			"next": "g_fennick_2"
+		},
+		"g_fennick_2": {
+			"speaker": "Pell",
+			"text": "I know everyone in the City, Mr. Marrow. It's my one vanity. How lovely, to have missed somebody.",
+			"next": "third_end"
+		},
+		"refuse": {
+			"speaker": "Pell",
+			"text": "......",
+			"next": "refuse_1"
+		},
+		"refuse_1": {
+			"speaker": "Pell",
+			"text": "No. Well. That's very clear.",
+			"next": "refuse_2"
+		},
+		"refuse_2": {
+			"speaker": "Derrick",
+			"text": "He puts the cap back on the pen. It's the loudest thing I've ever heard him do.",
+			"next": "refuse_3"
+		},
+		"refuse_3": {
+			"speaker": "Pell",
+			"text": "I'll remember how nicely you said it.",
+			"next": "third_end",
+			"set_flags": {
+				"gave_nothing": true
+			}
+		},
+		"third_end": {
+			"speaker": "Pell",
+			"text": "There. That was all. You see? Small.",
+			"set_flags": {
+				"favour_done": true
+			}
+		},
+		"bye3": {
+			"speaker": "Pell",
+			"text": "So good of you, Mr. Marrow. Do mind the step."
 		},
 		"bye2": {
 			"speaker": "Pell",

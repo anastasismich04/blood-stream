@@ -13,7 +13,12 @@
 		"cups": { "amount": 6, "label": "Cups, for Osk" },
 		"crate": { "amount": 8, "label": "Crate, Halloran's" },
 		"crate_late": { "amount": 10, "label": "Crate, Halloran's" },
-		"crate_first": { "amount": 12, "label": "Crate, Halloran's" }
+		"crate_first": { "amount": 12, "label": "Crate, Halloran's" },
+		"pell_thanks": { "amount": 15, "label": "With thanks" }
+	},
+	"fines": {
+		"search_fee": { "amount": 8, "label": "For the search" },
+		"contribution": { "amount": 12, "label": "Contribution" }
 	},
 	"rent": 10,
 	"rent_raised": 12,

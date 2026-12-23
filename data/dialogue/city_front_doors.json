@@ -6,6 +6,18 @@
 			"branches": [
 				{
 					"requires": {
+						"favour_done": true
+					},
+					"next": "done"
+				},
+				{
+					"requires": {
+						"pell_card_2": true
+					},
+					"next": "card2"
+				},
+				{
+					"requires": {
 						"pell_card": true,
 						"pell_met": false
 					},
@@ -96,6 +108,27 @@
 		"reach_1": {
 			"speaker": "Derrick",
 			"text": "The Bell first."
+		},
+		"card2": {
+			"speaker": "Derrick",
+			"text": "\"When convenient,\" says the card. The doors are already open.",
+			"choices": [
+				{
+					"text": "Go in.",
+					"next": "",
+					"set_flags": {
+						"enter_office": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"done": {
+			"speaker": "Derrick",
+			"text": "Shut. He's had what he wanted from me. Or he's had what I gave him."
 		},
 		"sent": {
 			"speaker": "Derrick",

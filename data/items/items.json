@@ -60,5 +60,12 @@
 		"document": "pell_card",
 		"icon": "res://assets/ui/icons/card.png",
 		"description": "Cream card, very neat hand. It was on my nightstand. The chain was on the door."
+	},
+	"pell_card_2": {
+		"name": "Pell's Second Card",
+		"kind": "document",
+		"document": "pell_card_2",
+		"icon": "res://assets/ui/icons/card.png",
+		"description": "The same cream card. It was on the pillow this time."
 	}
 }

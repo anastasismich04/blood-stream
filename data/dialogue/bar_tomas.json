@@ -6,6 +6,35 @@
 			"branches": [
 				{
 					"requires": {
+						"favour_landed": true,
+						"tomas_fav": false
+					},
+					"next": "fav"
+				},
+				{
+					"requires": {
+						"pell_third": true,
+						"favour_done": false,
+						"tomas_told": true
+					},
+					"next": "told"
+				},
+				{
+					"requires": {
+						"pell_third": true,
+						"favour_done": false
+					},
+					"next": "ask"
+				},
+				{
+					"requires": {
+						"gave_tomas": true,
+						"favour_landed": true
+					},
+					"next": "sealed"
+				},
+				{
+					"requires": {
 						"pell_reach": true,
 						"seen_tomas": false
 					},
@@ -49,6 +78,311 @@
 				}
 			],
 			"next": "order"
+		},
+		"ask": {
+			"speaker": "Tomas",
+			"text": "You've been stood there a while. Say it, or order something.",
+			"choices": [
+				{
+					"text": "Pell wants a name from me.",
+					"next": "ask_tell"
+				},
+				{
+					"text": "It's nothing.",
+					"next": "hub"
+				}
+			]
+		},
+		"ask_tell": {
+			"speaker": "Tomas",
+			"text": "......",
+			"next": "ask_tell_1"
+		},
+		"ask_tell_1": {
+			"speaker": "Tomas",
+			"text": "And you're telling me.",
+			"next": "ask_tell_2"
+		},
+		"ask_tell_2": {
+			"speaker": "Derrick",
+			"text": "It seems so.",
+			"next": "ask_tell_3"
+		},
+		"ask_tell_3": {
+			"speaker": "Tomas",
+			"text": "Then give him somebody it can't hurt.",
+			"next": "ask_tell_4"
+		},
+		"ask_tell_4": {
+			"speaker": "Tomas",
+			"text": "There's plenty of those, lately. They've got ribbons on their doors.",
+			"next": "hub",
+			"set_flags": {
+				"tomas_told": true
+			}
+		},
+		"told": {
+			"speaker": "Tomas",
+			"text": "Still owe Pell that name? Somebody it can't hurt. That's all I'll say.",
+			"choices": [
+				{
+					"text": "Who's the lady writing it all down?",
+					"next": "who",
+					"requires": {
+						"asked_who": false
+					},
+					"set_flags": {
+						"asked_who": true
+					}
+				},
+				{
+					"text": "Quiet night?",
+					"next": "quiet",
+					"requires": {
+						"asked_quiet": false
+					},
+					"set_flags": {
+						"asked_quiet": true
+					}
+				},
+				{
+					"text": "I've come for Odile's notebook.",
+					"next": "book",
+					"requires": {
+						"odile_favour": true,
+						"notebook_got": false
+					}
+				},
+				{
+					"text": "Anyone else here worth knowing?",
+					"next": "rook",
+					"requires": {
+						"odile_closed": true,
+						"lead_rook": false
+					}
+				},
+				{
+					"text": "A bottle of red, to take away.",
+					"next": "bottle",
+					"cost": "bottle",
+					"requires": {
+						"rook_met": true,
+						"rook_gave": false,
+						"asked_who": true
+					},
+					"needs": {
+						"no_item": "red_bottle"
+					}
+				},
+				{
+					"text": "That's all.",
+					"next": ""
+				}
+			]
+		},
+		"fav": {
+			"branches": [
+				{
+					"requires": {
+						"gave_tomas": true,
+						"tomas_told": true
+					},
+					"next": "f_told"
+				},
+				{
+					"requires": {
+						"gave_tomas": true
+					},
+					"next": "f_tomas"
+				},
+				{
+					"requires": {
+						"gave_odile": true
+					},
+					"next": "f_odile"
+				},
+				{
+					"requires": {
+						"gave_lie": true
+					},
+					"next": "f_lie"
+				}
+			],
+			"next": "f_none"
+		},
+		"f_told": {
+			"speaker": "Tomas",
+			"text": "They sealed the taps. Two clerks. They wiped their feet first.",
+			"next": "f_told_1"
+		},
+		"f_told_1": {
+			"speaker": "Tomas",
+			"text": "You stood there and told me he wanted a name.",
+			"next": "f_told_2"
+		},
+		"f_told_2": {
+			"speaker": "Tomas",
+			"text": "I gave you advice.",
+			"next": "f_told_3"
+		},
+		"f_told_3": {
+			"speaker": "Derrick",
+			"text": "He's still wiping the counter. There's nothing left to spill on it.",
+			"effects": {
+				"suspicion": {
+					"tomas": 2
+				}
+			},
+			"set_flags": {
+				"tomas_fav": true
+			}
+		},
+		"f_tomas": {
+			"speaker": "Tomas",
+			"text": "They sealed the taps. Two clerks. They wiped their feet first.",
+			"next": "f_tomas_1"
+		},
+		"f_tomas_1": {
+			"speaker": "Tomas",
+			"text": "Somebody told him people talk in here.",
+			"next": "f_tomas_2"
+		},
+		"f_tomas_2": {
+			"speaker": "Tomas",
+			"text": "In a bar.",
+			"next": "f_tomas_3"
+		},
+		"f_tomas_3": {
+			"speaker": "Derrick",
+			"text": "I say it's a terrible thing. It comes out very smoothly.",
+			"effects": {
+				"suspicion": {
+					"tomas": 1
+				}
+			},
+			"set_flags": {
+				"tomas_fav": true
+			}
+		},
+		"f_odile": {
+			"speaker": "Tomas",
+			"text": "They took her paper. All of it. Down to the coasters.",
+			"next": "f_odile_1"
+		},
+		"f_odile_1": {
+			"speaker": "Tomas",
+			"text": "She's been sat there since with her hands flat on the table.",
+			"next": "f_odile_2"
+		},
+		"f_odile_2": {
+			"speaker": "Tomas",
+			"text": "I offered her a menu to write on. She said it wouldn't be the minutes.",
+			"set_flags": {
+				"tomas_fav": true
+			}
+		},
+		"f_lie": {
+			"speaker": "Tomas",
+			"text": "Two clerks in, asking after somebody. Went round every table. Said thank you every time.",
+			"next": "f_lie_1"
+		},
+		"f_lie_1": {
+			"speaker": "Tomas",
+			"text": "Nobody got a letter, though. First quiet week in a while.",
+			"next": "f_lie_2"
+		},
+		"f_lie_2": {
+			"speaker": "Tomas",
+			"text": "I'm not asking. I'm just putting this glass in front of you.",
+			"effects": {
+				"trust": {
+					"tomas": 1
+				}
+			},
+			"set_flags": {
+				"tomas_fav": true
+			}
+		},
+		"f_none": {
+			"speaker": "Tomas",
+			"text": "I hear somebody told Pell no.",
+			"next": "f_none_1"
+		},
+		"f_none_1": {
+			"speaker": "Tomas",
+			"text": "Must have been somebody from outside. Nobody here would know how.",
+			"next": "f_none_2"
+		},
+		"f_none_2": {
+			"speaker": "Derrick",
+			"text": "He slides a glass over. He forgets to charge me. Tomas has never forgotten a mark in his life.",
+			"effects": {
+				"trust": {
+					"tomas": 1
+				}
+			},
+			"set_flags": {
+				"tomas_fav": true
+			}
+		},
+		"sealed": {
+			"speaker": "Tomas",
+			"text": "Taps are still sealed. I'm open. I'm just not allowed to sell anything.",
+			"choices": [
+				{
+					"text": "Who's the lady writing it all down?",
+					"next": "who",
+					"requires": {
+						"asked_who": false
+					},
+					"set_flags": {
+						"asked_who": true
+					}
+				},
+				{
+					"text": "Quiet night?",
+					"next": "quiet",
+					"requires": {
+						"asked_quiet": false
+					},
+					"set_flags": {
+						"asked_quiet": true
+					}
+				},
+				{
+					"text": "I've come for Odile's notebook.",
+					"next": "book",
+					"requires": {
+						"odile_favour": true,
+						"notebook_got": false
+					}
+				},
+				{
+					"text": "Anyone else here worth knowing?",
+					"next": "rook",
+					"requires": {
+						"odile_closed": true,
+						"lead_rook": false
+					}
+				},
+				{
+					"text": "A bottle of red, to take away.",
+					"next": "bottle",
+					"cost": "bottle",
+					"requires": {
+						"rook_met": true,
+						"rook_gave": false,
+						"asked_who": true
+					},
+					"needs": {
+						"no_item": "red_bottle"
+					}
+				},
+				{
+					"text": "That's all.",
+					"next": ""
+				}
+			]
 		},
 		"go_odile": {
 			"speaker": "Tomas",

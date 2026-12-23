@@ -1,0 +1,69 @@
+{
+	"id": "motel_after_favour",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"gave_name": true
+					},
+					"next": "gave"
+				},
+				{
+					"requires": {
+						"gave_lie": true
+					},
+					"next": "lied"
+				}
+			],
+			"next": "refused"
+		},
+		"gave": {
+			"speaker": "Derrick",
+			"text": "One word. I've done worse before breakfast.",
+			"next": "gave_1"
+		},
+		"gave_1": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "gave_2"
+		},
+		"gave_2": {
+			"speaker": "Derrick",
+			"text": "I could have said any name in the City. I notice I didn't.",
+			"set_flags": {
+				"pell_thoughts_3": true
+			}
+		},
+		"lied": {
+			"speaker": "Derrick",
+			"text": "He knew. He knew, and he wrote it down anyway.",
+			"next": "lied_1"
+		},
+		"lied_1": {
+			"speaker": "Derrick",
+			"text": "A man who keeps your lies on file isn't offended. He's collecting.",
+			"set_flags": {
+				"pell_thoughts_3": true
+			}
+		},
+		"refused": {
+			"speaker": "Derrick",
+			"text": "It was a perfectly good offer. One name, and he owes me.",
+			"next": "refused_1"
+		},
+		"refused_1": {
+			"speaker": "Derrick",
+			"text": "Professionally, that was stupid.",
+			"next": "refused_2"
+		},
+		"refused_2": {
+			"speaker": "Derrick",
+			"text": "I'll put it down to the chair.",
+			"set_flags": {
+				"pell_thoughts_3": true
+			}
+		}
+	}
+}

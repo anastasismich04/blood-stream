@@ -6,6 +6,35 @@
 			"branches": [
 				{
 					"requires": {
+						"favour_landed": true,
+						"odile_fav": false
+					},
+					"next": "fav"
+				},
+				{
+					"requires": {
+						"pell_third": true,
+						"favour_done": false,
+						"odile_offered": true
+					},
+					"next": "told"
+				},
+				{
+					"requires": {
+						"pell_third": true,
+						"favour_done": false
+					},
+					"next": "ask"
+				},
+				{
+					"requires": {
+						"gave_odile": true,
+						"favour_landed": true
+					},
+					"next": "no_paper"
+				},
+				{
+					"requires": {
 						"pell_reach": true,
 						"seen_odile": false,
 						"named_odile": true
@@ -131,6 +160,233 @@
 			"set_flags": {
 				"seen_odile": true
 			}
+		},
+		"ask": {
+			"speaker": "Odile",
+			"text": "You have a look about you. Somebody's asked you for something.",
+			"choices": [
+				{
+					"text": "Pell wants a name.",
+					"next": "ask_tell"
+				},
+				{
+					"text": "It's the light in here.",
+					"next": "ask_no"
+				}
+			]
+		},
+		"ask_no": {
+			"speaker": "Odile",
+			"text": "It's been the same light for thirty years. But as you like."
+		},
+		"ask_tell": {
+			"speaker": "Odile",
+			"text": "Then give him mine. He has it already, after a fashion.",
+			"next": "ask_tell_1"
+		},
+		"ask_tell_1": {
+			"speaker": "Odile",
+			"text": "I've been dismissed by him once. I can't think it hurts more the second time.",
+			"next": "ask_tell_2"
+		},
+		"ask_tell_2": {
+			"speaker": "Derrick",
+			"text": "She writes that down, and underlines it.",
+			"set_flags": {
+				"odile_offered": true
+			}
+		},
+		"told": {
+			"speaker": "Odile",
+			"text": "Well? Have you given him my name yet? The main doors. Do spell it for him."
+		},
+		"fav": {
+			"branches": [
+				{
+					"requires": {
+						"gave_odile": true,
+						"odile_offered": true
+					},
+					"next": "f_offered"
+				},
+				{
+					"requires": {
+						"gave_odile": true
+					},
+					"next": "f_odile"
+				},
+				{
+					"requires": {
+						"gave_tomas": true
+					},
+					"next": "f_tomas"
+				},
+				{
+					"requires": {
+						"gave_dorsey": true
+					},
+					"next": "f_dorsey"
+				},
+				{
+					"requires": {
+						"gave_fennick": true
+					},
+					"next": "f_fennick"
+				}
+			],
+			"next": "f_none"
+		},
+		"f_offered": {
+			"speaker": "Odile",
+			"text": "They took my paper. It's quite all right. I offered.",
+			"next": "f_offered_1"
+		},
+		"f_offered_1": {
+			"speaker": "Derrick",
+			"text": "Her hand's still moving on the table. Small and level. No pencil in it.",
+			"next": "f_offered_2"
+		},
+		"f_offered_2": {
+			"speaker": "Odile",
+			"text": "It's curious. I can't remember what you said when you came in just now.",
+			"next": "f_offered_3"
+		},
+		"f_offered_3": {
+			"speaker": "Derrick",
+			"text": "I said good evening.",
+			"next": "f_offered_4"
+		},
+		"f_offered_4": {
+			"speaker": "Odile",
+			"text": "Did you.",
+			"set_flags": {
+				"odile_fav": true
+			}
+		},
+		"f_odile": {
+			"speaker": "Odile",
+			"text": "They took my paper. Every sheet.",
+			"next": "f_odile_1"
+		},
+		"f_odile_1": {
+			"speaker": "Derrick",
+			"text": "Her hand's still moving on the table. Small and level. No pencil in it.",
+			"next": "f_odile_2"
+		},
+		"f_odile_2": {
+			"speaker": "Odile",
+			"text": "Say whatever you like tonight, Mr. Marrow. It won't have happened.",
+			"effects": {
+				"suspicion": {
+					"odile": 1
+				}
+			},
+			"set_flags": {
+				"odile_fav": true
+			}
+		},
+		"f_tomas": {
+			"speaker": "Odile",
+			"text": "They've sealed his taps. I wrote down who came to the door, and what time.",
+			"next": "f_tomas_1"
+		},
+		"f_tomas_1": {
+			"speaker": "Odile",
+			"text": "I left a blank line for who sent them.",
+			"next": "f_tomas_2"
+		},
+		"f_tomas_2": {
+			"speaker": "Derrick",
+			"text": "She looks at me until I look at the bell.",
+			"effects": {
+				"suspicion": {
+					"odile": 1
+				}
+			},
+			"set_flags": {
+				"odile_fav": true
+			}
+		},
+		"f_dorsey": {
+			"speaker": "Odile",
+			"text": "Two clerks came in, asking for poor Mr. Dorsey. By name.",
+			"next": "f_dorsey_1"
+		},
+		"f_dorsey_1": {
+			"speaker": "Odile",
+			"text": "Maret heard them, from the street. She thought it meant he was back.",
+			"next": "f_dorsey_2"
+		},
+		"f_dorsey_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "f_dorsey_3"
+		},
+		"f_dorsey_3": {
+			"speaker": "Derrick",
+			"text": "It was supposed to be the name that couldn't hurt anyone.",
+			"set_flags": {
+				"odile_fav": true
+			}
+		},
+		"f_fennick": {
+			"speaker": "Odile",
+			"text": "Two clerks came in, asking for a Mr. Fennick.",
+			"next": "f_fennick_1"
+		},
+		"f_fennick_1": {
+			"speaker": "Odile",
+			"text": "Everybody had met him. Tall, with a limp. Short, and rather loud. I have eleven descriptions.",
+			"next": "f_fennick_2"
+		},
+		"f_fennick_2": {
+			"speaker": "Odile",
+			"text": "It's the most helpful I've ever seen this room.",
+			"effects": {
+				"trust": {
+					"odile": 1
+				}
+			},
+			"set_flags": {
+				"odile_fav": true
+			}
+		},
+		"f_none": {
+			"speaker": "Odile",
+			"text": "I am told you said no to him.",
+			"next": "f_none_1"
+		},
+		"f_none_1": {
+			"speaker": "Odile",
+			"text": "I've thirty years of minutes, and I had to stop and think how to write it.",
+			"effects": {
+				"trust": {
+					"odile": 1
+				}
+			},
+			"set_flags": {
+				"odile_fav": true
+			}
+		},
+		"no_paper": {
+			"speaker": "Odile",
+			"text": "Still no paper. Do sit down. We needn't say anything worth keeping.",
+			"choices": [
+				{
+					"text": "I've brought your notebook.",
+					"next": "book",
+					"requires": {
+						"odile_closed": false
+					},
+					"needs": {
+						"item": "odile_notebook"
+					}
+				},
+				{
+					"text": "Good night.",
+					"next": ""
+				}
+			]
 		},
 		"dry": {
 			"speaker": "Odile",

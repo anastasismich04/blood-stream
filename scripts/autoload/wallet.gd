@@ -43,7 +43,7 @@ func wage(key: String) -> int:
 
 
 func rent() -> int:
-	var raised: bool = GameState.get_flag("pell_reach") == true
+	var raised: bool = GameState.get_flag("pell_reach") == true and GameState.get_flag("favour_paid") != true
 	return int(_db.get("rent_raised" if raised else "rent", 0))
 
 
@@ -68,6 +68,17 @@ func earn(key: String) -> void:
 		_move(wage(key), str(_db.wages[key].label))
 	else:
 		push_error("Wallet: unknown wage %s" % key)
+
+
+## Taken while he sleeps. What he can't cover goes on the slate with the rent.
+func fine(key: String) -> void:
+	if not has_entry("fines", key):
+		push_error("Wallet: unknown fine %s" % key)
+	elif can_afford(_amount("fines", key)):
+		_move(-_amount("fines", key), str(_db.fines[key].label))
+	else:
+		GameState.rent_owed += _amount("fines", key)
+		Investigation.dirty = true
 
 
 func text(amount := GameState.money) -> String:

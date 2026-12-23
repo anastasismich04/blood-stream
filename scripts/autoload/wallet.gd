@@ -43,7 +43,8 @@ func wage(key: String) -> int:
 
 
 func rent() -> int:
-	return int(_db.get("rent", 0))
+	var raised: bool = GameState.get_flag("pell_reach") == true
+	return int(_db.get("rent_raised" if raised else "rent", 0))
 
 
 func has_entry(kind: String, key: String) -> bool:

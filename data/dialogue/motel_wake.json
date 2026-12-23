@@ -1,7 +1,43 @@
 {
 	"id": "motel_wake",
-	"start": "l0",
+	"start": "r",
 	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"lead_rook": true,
+						"rook_gave": false
+					},
+					"next": "rook"
+				}
+			],
+			"next": "l0"
+		},
+		"rook": {
+			"speaker": "Derrick",
+			"text": "Dark again. Good morning.",
+			"next": "rook_1"
+		},
+		"rook_1": {
+			"speaker": "Derrick",
+			"text": "I left the rent on the nightstand. It's gone, and the chain's still on the door.",
+			"next": "rook_2"
+		},
+		"rook_2": {
+			"speaker": "Derrick",
+			"text": "I'm choosing to call that good service.",
+			"next": "rook_3"
+		},
+		"rook_3": {
+			"speaker": "Derrick",
+			"text": "Now. Ansel Rook. The building with the columns, just before Tallow Street.",
+			"next": "rook_4"
+		},
+		"rook_4": {
+			"speaker": "Derrick",
+			"text": "He comes out by the side door, late. All I have to do is wait for him."
+		},
 		"l0": {
 			"speaker": "Derrick",
 			"text": "Dark again. Good morning.",

@@ -373,6 +373,12 @@ func _city() -> void:
 	for cx in range(344, 476, 18):
 		_r(im, cx, 32, 6, 40, Color("34323a"))
 		_r(im, cx, 32, 1, 40, Color("3e3c44"))
+	# its main doors, polished, between two of the columns
+	_r(im, 380, 32, 24, 40, Color("1a1820"))
+	_r(im, 383, 36, 18, 36, Color("3a2024"))
+	_r(im, 392, 36, 1, 36, Color("1a1014"))
+	_r(im, 389, 52, 2, 3, Color("c8a860"))
+	_r(im, 394, 52, 2, 3, Color("c8a860"))
 	_r(im, 0, 70, w, 2, Color("141216"))
 	_pavement_and_road(im, w, 72, 112)
 	for x0 in range(260, 320, 8):  # crosswalk

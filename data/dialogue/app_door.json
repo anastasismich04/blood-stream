@@ -1,0 +1,30 @@
+{
+	"id": "app_door",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Oak. Brass hinges, freshly oiled.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "There are footprints in the carpet, right up to it. A lot of them.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "They all point the same way.",
+			"effects": {
+				"learn": [
+					"h_carpet"
+				]
+			}
+		}
+	}
+}

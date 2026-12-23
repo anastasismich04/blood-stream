@@ -53,5 +53,12 @@
 		"kind": "gift",
 		"icon": "res://assets/ui/icons/bottle.png",
 		"description": "Real wine, from outside. Twelve marks. Somebody had better enjoy it."
+	},
+	"pell_card": {
+		"name": "Pell's Card",
+		"kind": "document",
+		"document": "pell_card",
+		"icon": "res://assets/ui/icons/card.png",
+		"description": "Cream card, very neat hand. It was on my nightstand. The chain was on the door."
 	}
 }

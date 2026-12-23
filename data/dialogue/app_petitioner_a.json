@@ -1,0 +1,15 @@
+{
+	"id": "app_petitioner_a",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Petitioner",
+			"text": "You had a card? He must like you.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Petitioner",
+			"text": "I've been here since Tuesday. He brings us water himself. He's ever so kind about it."
+		}
+	}
+}

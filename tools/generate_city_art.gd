@@ -24,6 +24,7 @@ func _init() -> void:
 	_bar_props()
 	_icons()
 	_map()
+	_appointments()
 	print("city art written")
 	quit()
 
@@ -380,6 +381,105 @@ func _bar_props() -> void:
 	_save(stool, PROPS + "bar_stool.png")
 
 
+# --- the Appointments Office (320x180) -------------------------------------
+
+func _appointments() -> void:
+	var im := _img(320, 180)
+	# pale stone floor, laid dead straight, and a runner to the door
+	_r(im, 0, 58, 320, 122, Color("5c5852"))
+	for y in range(58, 180, 16):
+		_r(im, 0, y, 320, 1, Color("4c4842"))
+	for x in range(0, 320, 20):
+		_r(im, x, 58, 1, 122, Color("4c4842"))
+	_r(im, 142, 58, 36, 122, Color("5a1a20"))
+	_r(im, 144, 58, 1, 122, Color("8a6a40"))
+	_r(im, 175, 58, 1, 122, Color("8a6a40"))
+	for y in range(62, 78, 6):        # footprints, all pointing one way
+		_r(im, 154 + (y / 6 % 2) * 9, y, 3, 4, Color("4a1218"))
+	# panelled wall, thin columns
+	_r(im, 0, 0, 320, 58, Color("6a655c"))
+	_r(im, 0, 0, 320, 4, Color("4a463e"))
+	for x in range(10, 320, 30):
+		_r(im, x, 10, 22, 36, Color("625d54"))
+		_r(im, x, 10, 22, 1, Color("7a756a"))
+		_r(im, x, 45, 22, 1, Color("544f47"))
+	_r(im, 0, 54, 320, 4, Color("3a362f"))
+	# the door: too tall for the room
+	_r(im, 134, 0, 52, 58, Color("2a1810"))
+	_r(im, 138, 0, 44, 58, Color("4e2e1a"))
+	_r(im, 159, 0, 2, 58, Color("2a1810"))
+	for px in [142, 164]:
+		for py in [4, 32]:
+			_r(im, px, py, 14, 22, Color("5e3a22"))
+			_r(im, px, py, 14, 1, Color("724a2c"))
+	for hy in [6, 26, 48]:
+		_r(im, 138, hy, 4, 2, Color("d8b868"))
+		_r(im, 178, hy, 4, 2, Color("d8b868"))
+	_r(im, 155, 30, 2, 4, Color("d8b868"))
+	_r(im, 163, 30, 2, 4, Color("d8b868"))
+	# clock without hands
+	_blob(im, 212, 22, 9, 9, Color("3a2a1c"))
+	_blob(im, 212, 22, 7, 7, Color("d0c8b4"))
+	for a in 12:
+		var ang := a * TAU / 12.0
+		_p(im, 212 + int(round(cos(ang) * 6)), 22 + int(round(sin(ang) * 6)), Color("3a3630"))
+	# way out
+	_r(im, 24, 12, 28, 46, Color("2a261f"))
+	_r(im, 26, 14, 24, 43, Color("3a2024"))
+	_r(im, 37, 14, 1, 43, Color("1a1014"))
+	_p(im, 35, 38, Color("c8a860"))
+	for wx in [0, 313]:
+		_r(im, wx, 0, 7, 180, Color("2c2923"))
+	_r(im, 0, 174, 320, 6, Color("24211c"))
+	_save(im, BG + "appointments.png")
+
+	var desk := _img(72, 24)
+	_r(desk, 0, 2, 72, 6, Color("5e3a22"))
+	_r(desk, 0, 2, 72, 1, Color("8a5c38"))
+	_r(desk, 1, 8, 70, 16, Color("3a2214"))
+	for x in [4, 26, 48]:
+		_r(desk, x, 11, 20, 10, Color("462a19"))
+	_r(desk, 6, 0, 12, 4, Color("d8d0bc"))     # letters, squared off
+	_r(desk, 20, 1, 12, 3, Color("d8d0bc"))
+	_r(desk, 52, 0, 3, 4, Color("6e1218"))     # sealing wax
+	_r(desk, 60, 0, 6, 3, Color("c8a860"))     # a small bell
+	_save(desk, PROPS + "pell_desk.png")
+
+	var stand := _img(20, 30)
+	_r(stand, 1, 6, 18, 5, Color("5e3a22"))
+	_r(stand, 2, 2, 16, 6, Color("d8d0bc"))
+	_r(stand, 9, 2, 1, 6, Color("8a8270"))
+	_r(stand, 11, 4, 5, 1, Color("4a463e"))
+	_r(stand, 3, 4, 5, 1, Color("4a463e"))
+	_r(stand, 8, 11, 4, 16, Color("3a2214"))
+	_r(stand, 4, 27, 12, 3, Color("3a2214"))
+	_save(stand, PROPS + "diary_stand.png")
+
+	var chairs := _img(60, 18)
+	for i in 3:
+		_r(chairs, i * 21, 0, 16, 2, Color("4a3020"))
+		_r(chairs, i * 21 + 1, 2, 14, 6, Color("6e2a30"))
+		_r(chairs, i * 21, 9, 16, 3, Color("7e343a"))
+		_r(chairs, i * 21 + 1, 12, 2, 6, Color("2e1e14"))
+		_r(chairs, i * 21 + 13, 12, 2, 6, Color("2e1e14"))
+	_save(chairs, PROPS + "waiting_chairs.png")
+
+	_sheet("npc_pell", Color("3e1c24"), Color("d8d4cc"), Color("1a1418"), false, func(im2, b):
+		_r(im2, 5, 1 + b, 6, 2, Color("d8d4cc"))
+		_r(im2, 6, 12 + b, 4, 2, Color("e8e4da"))      # collar
+		_r(im2, 7, 14 + b, 2, 7, Color("c8a860"))      # gold tie, very straight
+		_p(im2, 10, 15 + b, Color("e8e4da")))          # ribbon in his buttonhole
+	_sheet("npc_guard", Color("26262e"), Color("16161a"), Color("16161a"), false, func(im2, b):
+		_r(im2, 4, 1 + b, 8, 4, Color("1c1c24"))
+		_r(im2, 4, 4 + b, 8, 1, Color("c8a860"))
+		_r(im2, 7, 14 + b, 2, 10, Color("4a4a56")))
+	_sheet("npc_petitioner_a", Color("5a5244"), Color("6a4a30"), Color("2a2620"), false, func(im2, b):
+		_r(im2, 5, 20 + b, 6, 3, Color("d8d0bc")))     # papers, held with both hands
+	_sheet("npc_petitioner_b", Color("4a3a4e"), Color("b0aaa8"), Color("2a222c"), false, func(im2, b):
+		_r(im2, 3, 18, 10, 12, Color("4a3a4e"))
+		_r(im2, 4, 2 + b, 8, 3, Color("6a5a6e")))
+
+
 # --- icons and map ----------------------------------------------------------
 
 func _icons() -> void:
@@ -411,6 +511,14 @@ func _icons() -> void:
 	_r(bottle, 6, 10, 4, 1, Color("6e1218"))
 	_r(bottle, 6, 7, 1, 2, Color("5a8a68"))
 	_save(bottle, ICONS + "bottle.png")
+
+	var card := _img(16, 16)
+	_r(card, 1, 4, 14, 9, Color("e4dccb"))
+	_r(card, 1, 12, 14, 1, Color("a89e84"))
+	_r(card, 4, 7, 8, 1, Color("3a2a22"))
+	_r(card, 5, 9, 6, 1, Color("8a7e6a"))
+	_r(card, 12, 5, 2, 2, Color("6e1218"))
+	_save(card, ICONS + "card.png")
 
 	var letter := _img(16, 16)
 	_r(letter, 2, 1, 12, 14, Color("d0c8b0"))

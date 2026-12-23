@@ -1,0 +1,187 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/interior.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/appointments.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/city/bar_door_open.png" id="3"]
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/city/pell_desk.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/city/diary_stand.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/city/waiting_chairs.png" id="7"]
+[ext_resource type="Script" path="res://scripts/world/npc.gd" id="8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_pell.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_guard.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_petitioner_a.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_petitioner_b.png" id="12"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="14"]
+[ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="15"]
+[ext_resource type="Script" path="res://scripts/audio/ambience.gd" id="16"]
+
+[sub_resource type="Gradient" id="light_grad"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="light_tex"]
+gradient = SubResource("light_grad")
+width = 96
+height = 96
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Appointments" type="Node2D"]
+script = ExtResource("1")
+save_after_talk = true
+exit_to = "res://scenes/locations/city_motel/city_motel.tscn"
+exit_spawn = "front_doors"
+first_dialogue = "office_app_arrive"
+seen_flag = "app_seen"
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+centered = false
+
+[node name="DoorOpen" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(26, 14)
+texture = ExtResource("3")
+centered = false
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="PellDesk" type="StaticBody2D" parent="World"]
+position = Vector2(160, 104)
+script = ExtResource("4")
+texture = ExtResource("5")
+footprint = Vector2(70, 14)
+
+[node name="Stand" type="StaticBody2D" parent="World"]
+position = Vector2(258, 90)
+script = ExtResource("4")
+texture = ExtResource("6")
+footprint = Vector2(14, 5)
+
+[node name="Chairs" type="StaticBody2D" parent="World"]
+position = Vector2(58, 128)
+script = ExtResource("4")
+texture = ExtResource("7")
+footprint = Vector2(58, 6)
+
+[node name="Pell" type="StaticBody2D" parent="World"]
+position = Vector2(160, 88)
+script = ExtResource("8")
+sheet = ExtResource("9")
+dialogue_id = "pell"
+prompt = "Talk"
+
+[node name="Guard1" type="StaticBody2D" parent="World"]
+position = Vector2(238, 88)
+script = ExtResource("8")
+sheet = ExtResource("10")
+dialogue_id = "app_guard"
+prompt = "Talk"
+
+[node name="Guard2" type="StaticBody2D" parent="World"]
+position = Vector2(278, 88)
+script = ExtResource("8")
+sheet = ExtResource("10")
+dialogue_id = "app_guard"
+flip_h = true
+prompt = "Talk"
+
+[node name="PetitionerA" type="StaticBody2D" parent="World"]
+position = Vector2(46, 134)
+script = ExtResource("8")
+sheet = ExtResource("11")
+dialogue_id = "app_petitioner_a"
+prompt = "Talk"
+
+[node name="PetitionerB" type="StaticBody2D" parent="World"]
+position = Vector2(70, 134)
+script = ExtResource("8")
+sheet = ExtResource("12")
+dialogue_id = "app_petitioner_b"
+prompt = "Talk"
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="door" type="Marker2D" parent="Spawns"]
+position = Vector2(38, 61)
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Door" type="Area2D" parent="Interactables"]
+position = Vector2(38, 54)
+script = ExtResource("13")
+prompt = "Leave"
+dialogue_id = ""
+size = Vector2(24, 12)
+
+[node name="Desk" type="Area2D" parent="Interactables"]
+position = Vector2(160, 104)
+script = ExtResource("13")
+prompt = "Talk"
+dialogue_id = "pell"
+size = Vector2(40, 8)
+prompt_offset = Vector2(0, -48)
+
+[node name="Oak" type="Area2D" parent="Interactables"]
+position = Vector2(130, 60)
+script = ExtResource("13")
+prompt = "Examine"
+dialogue_id = "app_door"
+size = Vector2(12, 8)
+
+[node name="Clock" type="Area2D" parent="Interactables"]
+position = Vector2(212, 58)
+script = ExtResource("13")
+prompt = "Look up"
+dialogue_id = "app_clock"
+size = Vector2(16, 8)
+
+[node name="Diary" type="Area2D" parent="Interactables"]
+position = Vector2(258, 92)
+script = ExtResource("13")
+prompt = "Look"
+dialogue_id = "app_diary"
+size = Vector2(14, 8)
+
+[node name="DeskLight" type="PointLight2D" parent="."]
+position = Vector2(160, 70)
+color = Color(1, 0.9, 0.7, 1)
+energy = 0.7
+texture = SubResource("light_tex")
+texture_scale = 1.8
+
+[node name="DiaryLight" type="PointLight2D" parent="."]
+position = Vector2(258, 60)
+color = Color(1, 0.9, 0.7, 1)
+energy = 0.5
+texture = SubResource("light_tex")
+texture_scale = 1.2
+
+[node name="WaitingLight" type="PointLight2D" parent="."]
+position = Vector2(58, 100)
+color = Color(0.8, 0.8, 0.9, 1)
+energy = 0.3
+texture = SubResource("light_tex")
+texture_scale = 1.2
+
+[node name="Derrick" parent="World" instance=ExtResource("14")]
+position = Vector2(38, 88)
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+script = ExtResource("15")
+walk_rect = Rect2(8, 60, 304, 112)
+
+[node name="Gloom" type="CanvasModulate" parent="."]
+color = Color(0.55, 0.53, 0.55, 1)
+
+[node name="Ambience" type="AudioStreamPlayer" parent="."]
+script = ExtResource("16")
+wind = 0.0
+drone = 0.3
+drone_hz = 41.0
+hum = 0.12
+level_db = -14.0

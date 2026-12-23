@@ -80,7 +80,7 @@ func _on_started(_id: String) -> void:
 
 func _on_line(speaker: String, text: String, choices: Array) -> void:
 	_tab.text = speaker.to_upper()
-	_tab.position = box.position + Vector2(8, -9)
+	_tab.position = box.position + Vector2(8, -14)
 	_choices = choices
 	_pages = TextPager.pages(text, Fonts.BODY, Fonts.body_size, TEXT_W, LINES)
 	_page = 0
@@ -188,7 +188,7 @@ func _draw() -> void:
 	# name tab
 	if _tab.text != "":
 		var w := _tab.get_minimum_size().x + 8
-		var tab := Rect2(b.position + Vector2(4, -11), Vector2(w, 12))
+		var tab := Rect2(b.position + Vector2(4, -13), Vector2(w, 14))
 		draw_rect(tab, FRAME_DARK)
 		draw_rect(tab.grow(-1), FRAME)
 	# "more" arrow, blinking, once the page is fully typed

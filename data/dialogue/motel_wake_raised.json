@@ -1,0 +1,28 @@
+{
+	"id": "motel_wake_raised",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Dark again. Good morning.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "A slip on the nightstand. \"Room six will be twelve marks from today. With regret.\"",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "Twelve. I sat in his good chair and thanked him, and it cost me two marks a day.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "I wonder who else got a letter.",
+			"set_flags": {
+				"pell_reach": true
+			}
+		}
+	}
+}

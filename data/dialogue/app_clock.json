@@ -1,0 +1,15 @@
+{
+	"id": "app_clock",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "No hands on this one, either.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Everyone in here keeps glancing at it."
+		}
+	}
+}

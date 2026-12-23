@@ -1,0 +1,33 @@
+{
+	"id": "motel_wake_card",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Dark again. Good morning.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "There's a card on the nightstand. Good stock. Cream.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "\"Secretary Pell will see Mr. Marrow tonight.\"",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "The chain's still on the door. I've stopped finding that funny.",
+			"effects": {
+				"give": [
+					"pell_card"
+				]
+			},
+			"set_flags": {
+				"pell_card": true
+			}
+		}
+	}
+}

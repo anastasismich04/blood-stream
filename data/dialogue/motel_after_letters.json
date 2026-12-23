@@ -1,0 +1,33 @@
+{
+	"id": "motel_after_letters",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "No shouting. No blood. Just stationery.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "I've known killers who'd have been embarrassed by him.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "And he wants a favour, one of these nights. Good. People who want something leave a door open.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "It's nothing to do with Tomas. Or the old lady. I just don't like the rent.",
+			"set_flags": {
+				"pell_thoughts_2": true
+			}
+		}
+	}
+}

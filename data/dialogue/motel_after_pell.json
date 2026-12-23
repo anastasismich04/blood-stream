@@ -1,0 +1,23 @@
+{
+	"id": "motel_after_pell",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "The diary's full. He told me so nicely that I said thank you.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "I've been thrown out of buildings by men with knives and felt better about it.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "One desk, one door, one man. Every lock has a part that moves.",
+			"set_flags": {
+				"pell_thoughts": true
+			}
+		}
+	}
+}

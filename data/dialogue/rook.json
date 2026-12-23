@@ -6,17 +6,71 @@
 			"branches": [
 				{
 					"requires": {
+						"nightly_rook_talked": true,
+						"pell_second": true
+					},
+					"next": "n_sent"
+				},
+				{
+					"requires": {
+						"nightly_rook_talked": true,
+						"pell_reach": true,
+						"seen_tomas": true,
+						"seen_odile": true
+					},
+					"next": "n_back"
+				},
+				{
+					"requires": {
+						"nightly_rook_talked": true,
+						"pell_reach": true
+					},
+					"next": "n_bell"
+				},
+				{
+					"requires": {
+						"nightly_rook_talked": true,
+						"pell_card": true,
+						"pell_met": false
+					},
+					"next": "n_card"
+				},
+				{
+					"requires": {
 						"nightly_rook_talked": true
 					},
 					"next": "night"
 				},
 				{
 					"requires": {
+						"rook_used": true,
 						"rook_gave": true,
-						"rook_v1": false,
-						"rook_used": true
+						"rook_v1": false
 					},
 					"next": "v1_used"
+				},
+				{
+					"requires": {
+						"pell_reach": true,
+						"rook_vreach": false
+					},
+					"next": "v_reach"
+				},
+				{
+					"requires": {
+						"pell_met": true,
+						"pell_reach": false,
+						"rook_vpell": false
+					},
+					"next": "v_pell"
+				},
+				{
+					"requires": {
+						"pell_card": true,
+						"pell_met": false,
+						"rook_vcard": false
+					},
+					"next": "v_card"
 				},
 				{
 					"requires": {
@@ -36,7 +90,7 @@
 					"requires": {
 						"rook_gave": true
 					},
-					"next": "v_more"
+					"next": "v_sit"
 				},
 				{
 					"needs": {
@@ -502,11 +556,6 @@
 			"next": "v1_3"
 		},
 		"v1_3": {
-			"speaker": "Rook",
-			"text": "Nothing from the Secretary yet. These things take the time they take.",
-			"next": "v1_4"
-		},
-		"v1_4": {
 			"speaker": "Derrick",
 			"text": "The bottle's full again. Or still.",
 			"effects": {
@@ -521,7 +570,7 @@
 		},
 		"v1_used": {
 			"speaker": "Rook",
-			"text": "I went home the long way last night. So I wouldn't come to the door too soon.",
+			"text": "I went home the long way, that night. So I wouldn't come to the door too soon.",
 			"next": "v1_used_1"
 		},
 		"v1_used_1": {
@@ -532,11 +581,6 @@
 		"v1_used_2": {
 			"speaker": "Derrick",
 			"text": "I look for something clever to say. I look twice.",
-			"next": "v1_used_3"
-		},
-		"v1_used_3": {
-			"speaker": "Rook",
-			"text": "Nothing from the Secretary yet.",
 			"set_flags": {
 				"rook_v1": true,
 				"nightly_rook_talked": true
@@ -592,17 +636,97 @@
 				"nightly_rook_talked": true
 			}
 		},
-		"v_more": {
+		"v_card": {
 			"speaker": "Rook",
-			"text": "Nothing yet. Sit, if you like.",
-			"next": "v_more_1"
+			"text": "He sent you a card? He doesn't send cards.",
+			"next": "v_card_1"
 		},
-		"v_more_1": {
+		"v_card_1": {
+			"speaker": "Rook",
+			"text": "Take the chair he offers. And don't want anything. He likes people who don't want anything.",
+			"next": "v_card_2"
+		},
+		"v_card_2": {
+			"speaker": "Derrick",
+			"text": "And if I do?",
+			"next": "v_card_3"
+		},
+		"v_card_3": {
+			"speaker": "Rook",
+			"text": "Then want it quietly.",
+			"set_flags": {
+				"rook_vcard": true,
+				"nightly_rook_talked": true
+			}
+		},
+		"v_pell": {
+			"speaker": "Rook",
+			"text": "Was he kind to you?",
+			"next": "v_pell_1"
+		},
+		"v_pell_1": {
+			"speaker": "Derrick",
+			"text": "Very.",
+			"next": "v_pell_2"
+		},
+		"v_pell_2": {
+			"speaker": "Rook",
+			"text": "Yes. He is. It's afterwards you notice.",
+			"set_flags": {
+				"rook_vpell": true,
+				"nightly_rook_talked": true
+			}
+		},
+		"v_reach": {
+			"speaker": "Rook",
+			"text": "I carried those letters. I didn't read them.",
+			"next": "v_reach_1"
+		},
+		"v_reach_1": {
+			"speaker": "Derrick",
+			"text": "They fell open.",
+			"next": "v_reach_2"
+		},
+		"v_reach_2": {
+			"speaker": "Rook",
+			"text": "......",
+			"next": "v_reach_3"
+		},
+		"v_reach_3": {
+			"speaker": "Rook",
+			"text": "Elspeth says you mustn't blame me. She says I only carry things.",
+			"set_flags": {
+				"rook_vreach": true,
+				"nightly_rook_talked": true
+			}
+		},
+		"v_sit": {
+			"speaker": "Rook",
+			"text": "Sit, if you like.",
+			"next": "v_sit_1"
+		},
+		"v_sit_1": {
 			"speaker": "Derrick",
 			"text": "I sit. Neither of us drinks.",
 			"set_flags": {
 				"nightly_rook_talked": true
 			}
+		},
+		"n_card": {
+			"speaker": "Rook",
+			"text": "The main doors, Mr. Marrow. Tonight. And take the chair he offers."
+		},
+		"n_bell": {
+			"speaker": "Rook",
+			"text": "Two of those letters went to the Bell. The barman, and Mrs. Crane. Somebody should see how they are."
+		},
+		"n_back": {
+			"speaker": "Rook",
+			"text": "He's at his desk, if you want him. The main doors. He's always at his desk."
+		},
+		"n_sent": {
+			"speaker": "Rook",
+			"text": "He'll send you a card, when he wants something. Good night, Mr. Marrow."
 		},
 		"night": {
 			"speaker": "Rook",

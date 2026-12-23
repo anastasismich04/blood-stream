@@ -6,6 +6,23 @@
 			"branches": [
 				{
 					"requires": {
+						"nightly_cup_1": true,
+						"nightly_cup_2": true,
+						"nightly_cup_3": true,
+						"cups_job": true,
+						"nightly_cups_paid": false
+					},
+					"next": "cups_all"
+				},
+				{
+					"requires": {
+						"cups_job": true,
+						"nightly_cups_paid": false
+					},
+					"next": "cups_left"
+				},
+				{
+					"requires": {
 						"osk_met": true
 					},
 					"next": "again"
@@ -100,6 +117,110 @@
 		"again": {
 			"speaker": "Osk",
 			"text": "Back again. Cup?",
+			"choices": [
+				{
+					"text": "What's in it?",
+					"next": "what",
+					"requires": {
+						"osk_asked": false
+					},
+					"set_flags": {
+						"osk_asked": true
+					}
+				},
+				{
+					"text": "Go on, then.",
+					"next": "cup",
+					"cost": "cup",
+					"requires": {
+						"osk_cup": false
+					}
+				},
+				{
+					"text": "Where do people go to sit down?",
+					"next": "bell"
+				},
+				{
+					"text": "Got any work going?",
+					"next": "work",
+					"requires": {
+						"cups_job": false
+					},
+					"set_flags": {
+						"cups_job": true
+					}
+				},
+				{
+					"text": "Three cups, as promised.",
+					"next": "cups",
+					"requires": {
+						"nightly_cup_1": true,
+						"nightly_cup_2": true,
+						"nightly_cup_3": true,
+						"nightly_cups_paid": false
+					}
+				},
+				{
+					"text": "I've eaten.",
+					"next": "eaten"
+				}
+			]
+		},
+		"cups_left": {
+			"speaker": "Osk",
+			"text": "Still missing cups, sir. Three of them, up and down the street. Two marks each.",
+			"choices": [
+				{
+					"text": "What's in it?",
+					"next": "what",
+					"requires": {
+						"osk_asked": false
+					},
+					"set_flags": {
+						"osk_asked": true
+					}
+				},
+				{
+					"text": "Go on, then.",
+					"next": "cup",
+					"cost": "cup",
+					"requires": {
+						"osk_cup": false
+					}
+				},
+				{
+					"text": "Where do people go to sit down?",
+					"next": "bell"
+				},
+				{
+					"text": "Got any work going?",
+					"next": "work",
+					"requires": {
+						"cups_job": false
+					},
+					"set_flags": {
+						"cups_job": true
+					}
+				},
+				{
+					"text": "Three cups, as promised.",
+					"next": "cups",
+					"requires": {
+						"nightly_cup_1": true,
+						"nightly_cup_2": true,
+						"nightly_cup_3": true,
+						"nightly_cups_paid": false
+					}
+				},
+				{
+					"text": "I've eaten.",
+					"next": "eaten"
+				}
+			]
+		},
+		"cups_all": {
+			"speaker": "Osk",
+			"text": "Is that my cups I can hear clinking?",
 			"choices": [
 				{
 					"text": "What's in it?",

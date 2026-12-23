@@ -6,12 +6,365 @@
 			"branches": [
 				{
 					"requires": {
+						"pell_reach": true,
+						"seen_tomas": false
+					},
+					"next": "reach"
+				},
+				{
+					"requires": {
+						"pell_reach": true,
+						"seen_odile": false
+					},
+					"next": "go_odile"
+				},
+				{
+					"requires": {
+						"pell_reach": true,
+						"pell_second": false
+					},
+					"next": "go_pell"
+				},
+				{
+					"requires": {
+						"odile_closed": true,
+						"lead_rook": true,
+						"rook_gave": false
+					},
+					"next": "go_rook"
+				},
+				{
+					"requires": {
+						"odile_favour": true,
+						"notebook_got": false,
+						"lead_rook": false
+					},
+					"next": "go_book"
+				},
+				{
+					"requires": {
 						"had_drink": true
 					},
 					"next": "hub"
 				}
 			],
 			"next": "order"
+		},
+		"go_odile": {
+			"speaker": "Tomas",
+			"text": "Odile's had a letter as well. Go and ask her.",
+			"choices": [
+				{
+					"text": "Who's the lady writing it all down?",
+					"next": "who",
+					"requires": {
+						"asked_who": false
+					},
+					"set_flags": {
+						"asked_who": true
+					}
+				},
+				{
+					"text": "Quiet night?",
+					"next": "quiet",
+					"requires": {
+						"asked_quiet": false
+					},
+					"set_flags": {
+						"asked_quiet": true
+					}
+				},
+				{
+					"text": "I've come for Odile's notebook.",
+					"next": "book",
+					"requires": {
+						"odile_favour": true,
+						"notebook_got": false
+					}
+				},
+				{
+					"text": "Anyone else here worth knowing?",
+					"next": "rook",
+					"requires": {
+						"odile_closed": true,
+						"lead_rook": false
+					}
+				},
+				{
+					"text": "A bottle of red, to take away.",
+					"next": "bottle",
+					"cost": "bottle",
+					"requires": {
+						"rook_met": true,
+						"rook_gave": false,
+						"asked_who": true
+					},
+					"needs": {
+						"no_item": "red_bottle"
+					}
+				},
+				{
+					"text": "That's all.",
+					"next": ""
+				}
+			]
+		},
+		"go_pell": {
+			"speaker": "Tomas",
+			"text": "If you're going to see Pell about it, it's the main doors. The building with the columns.",
+			"choices": [
+				{
+					"text": "Who's the lady writing it all down?",
+					"next": "who",
+					"requires": {
+						"asked_who": false
+					},
+					"set_flags": {
+						"asked_who": true
+					}
+				},
+				{
+					"text": "Quiet night?",
+					"next": "quiet",
+					"requires": {
+						"asked_quiet": false
+					},
+					"set_flags": {
+						"asked_quiet": true
+					}
+				},
+				{
+					"text": "I've come for Odile's notebook.",
+					"next": "book",
+					"requires": {
+						"odile_favour": true,
+						"notebook_got": false
+					}
+				},
+				{
+					"text": "Anyone else here worth knowing?",
+					"next": "rook",
+					"requires": {
+						"odile_closed": true,
+						"lead_rook": false
+					}
+				},
+				{
+					"text": "A bottle of red, to take away.",
+					"next": "bottle",
+					"cost": "bottle",
+					"requires": {
+						"rook_met": true,
+						"rook_gave": false,
+						"asked_who": true
+					},
+					"needs": {
+						"no_item": "red_bottle"
+					}
+				},
+				{
+					"text": "That's all.",
+					"next": ""
+				}
+			]
+		},
+		"go_rook": {
+			"speaker": "Tomas",
+			"text": "Found that clerk yet? Ansel Rook. Comes out late, by the columns, across from your motel.",
+			"choices": [
+				{
+					"text": "Who's the lady writing it all down?",
+					"next": "who",
+					"requires": {
+						"asked_who": false
+					},
+					"set_flags": {
+						"asked_who": true
+					}
+				},
+				{
+					"text": "Quiet night?",
+					"next": "quiet",
+					"requires": {
+						"asked_quiet": false
+					},
+					"set_flags": {
+						"asked_quiet": true
+					}
+				},
+				{
+					"text": "I've come for Odile's notebook.",
+					"next": "book",
+					"requires": {
+						"odile_favour": true,
+						"notebook_got": false
+					}
+				},
+				{
+					"text": "Anyone else here worth knowing?",
+					"next": "rook",
+					"requires": {
+						"odile_closed": true,
+						"lead_rook": false
+					}
+				},
+				{
+					"text": "A bottle of red, to take away.",
+					"next": "bottle",
+					"cost": "bottle",
+					"requires": {
+						"rook_met": true,
+						"rook_gave": false,
+						"asked_who": true
+					},
+					"needs": {
+						"no_item": "red_bottle"
+					}
+				},
+				{
+					"text": "That's all.",
+					"next": ""
+				}
+			]
+		},
+		"go_book": {
+			"speaker": "Tomas",
+			"text": "She still wants that notebook, does she? It's still behind the bar.",
+			"choices": [
+				{
+					"text": "Who's the lady writing it all down?",
+					"next": "who",
+					"requires": {
+						"asked_who": false
+					},
+					"set_flags": {
+						"asked_who": true
+					}
+				},
+				{
+					"text": "Quiet night?",
+					"next": "quiet",
+					"requires": {
+						"asked_quiet": false
+					},
+					"set_flags": {
+						"asked_quiet": true
+					}
+				},
+				{
+					"text": "I've come for Odile's notebook.",
+					"next": "book",
+					"requires": {
+						"odile_favour": true,
+						"notebook_got": false
+					}
+				},
+				{
+					"text": "Anyone else here worth knowing?",
+					"next": "rook",
+					"requires": {
+						"odile_closed": true,
+						"lead_rook": false
+					}
+				},
+				{
+					"text": "A bottle of red, to take away.",
+					"next": "bottle",
+					"cost": "bottle",
+					"requires": {
+						"rook_met": true,
+						"rook_gave": false,
+						"asked_who": true
+					},
+					"needs": {
+						"no_item": "red_bottle"
+					}
+				},
+				{
+					"text": "That's all.",
+					"next": ""
+				}
+			]
+		},
+		"reach": {
+			"speaker": "Tomas",
+			"text": "Wine's off.",
+			"next": "reach_1"
+		},
+		"reach_1": {
+			"speaker": "Tomas",
+			"text": "Letter came. \"It has been noted that your licence is irregular.\" It's been regular for eight years.",
+			"next": "reach_r"
+		},
+		"reach_r": {
+			"branches": [
+				{
+					"requires": {
+						"named_tomas": true
+					},
+					"next": "reach_named"
+				}
+			],
+			"next": "reach_else"
+		},
+		"reach_named": {
+			"speaker": "Tomas",
+			"text": "It hoped I was looking after Mr. Marrow. By name.",
+			"next": "reach_named_1"
+		},
+		"reach_named_1": {
+			"speaker": "Tomas",
+			"text": "I never told anybody your name.",
+			"next": "reach_named_2"
+		},
+		"reach_named_2": {
+			"speaker": "Derrick",
+			"text": "I did. I said the barman had been good to me. I was being polite.",
+			"next": "reach_end",
+			"effects": {
+				"suspicion": {
+					"tomas": 1
+				}
+			}
+		},
+		"reach_else": {
+			"speaker": "Tomas",
+			"text": "Very nicely put. You could frame it.",
+			"next": "reach_end"
+		},
+		"reach_end": {
+			"branches": [
+				{
+					"requires": {
+						"owes_tomas_wine": true
+					},
+					"next": "reach_crates"
+				}
+			],
+			"next": "reach_last"
+		},
+		"reach_crates": {
+			"speaker": "Tomas",
+			"text": "And those two crates of yours. Don't. I'd be arrested for standing near them.",
+			"next": "reach_last"
+		},
+		"reach_last": {
+			"speaker": "Derrick",
+			"text": "Who signed it?",
+			"next": "reach_last_1"
+		},
+		"reach_last_1": {
+			"speaker": "Tomas",
+			"text": "Who do you think signed it.",
+			"effects": {
+				"learn": [
+					"c_letters"
+				]
+			},
+			"set_flags": {
+				"seen_tomas": true,
+				"had_drink": true
+			}
 		},
 		"order": {
 			"speaker": "Tomas",

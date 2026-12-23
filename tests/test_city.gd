@@ -4,17 +4,29 @@ extends "res://tests/test_runner.gd"
 ## doesn't depend on the earlier story.
 
 
+## Parts can run side by side: city (the rules), evening and pell (played).
 func _part() -> String:
-	return "city"
+	var args := OS.get_cmdline_user_args()
+	return args[0] if args.size() > 0 else "city_all"
 
 
-func _run(_part_name: String) -> void:
+func _run(part: String) -> void:
+	if part in ["city", "city_all"]:
+		_test_rules()
+	if part in ["evening", "city_all"]:
+		await _test_evening()
+	if part in ["pell", "city_all"]:
+		await _test_pell_played()
+
+
+func _test_rules() -> void:
 	_test_story_data()
 	_test_investigation()
 	_test_ways_to_the_lead()
 	_test_money()
 	_test_ways_with_rook()
-	await _test_evening()
+	_test_pell()
+	_test_reminders()
 
 
 # --- data -----------------------------------------------------------------
@@ -175,7 +187,7 @@ func _test_ways_to_the_lead() -> void:
 	check(_say("bar_odile", ["Lucien", "Thirst"] + TO_SERVICE + ["Would you take"]), "favour offered")
 	check(_say("bar_tomas", ["I've come for", "What if I could", "That's all"]), "the cover story gets the notebook")
 	check(Inventory.has("odile_notebook") and GameState.get_flag("owes_tomas_wine") and GameState.money == 40, "for a promise, not money")
-	check(_say("bar_odile", ["Say a merchant", "I've brought", "Yes"]), "notebook returned")
+	check(_say("bar_odile", ["I've brought", "Yes"]), "notebook returned")
 	check(Investigation.knows("h_chair") and Investigation.knows("p_rook") and not Inventory.has("odile_notebook"), "lead, and something for nothing")
 	check(Investigation.trust("odile") >= 4, "she likes him")
 
@@ -251,6 +263,8 @@ func _test_money() -> void:
 	GameState.reset()
 	check(_work() and GameState.money == Wallet.start_money() + night_one, "both jobs pay")
 	check(not _say("tallow_halloran", ["I'll take it"]) and not _say("tallow_osk", ["Three cups"]), "once a night (expected misses above)")
+	_say("tallow_halloran", [])
+	check(GameState.get_flag("halloran_cousins") == true, "Miss Halloran mentions her cousins once paid")
 	Wallet.new_night()
 	check(GameState.night == 2 and GameState.money == Wallet.start_money() + night_one - Wallet.rent() and GameState.rent_owed == 0, "sleep: rent paid")
 	var before := GameState.money
@@ -330,7 +344,7 @@ func _test_ways_with_rook() -> void:
 	check(not GameState.get_flag("rook_gave"), "with nothing learned")
 	Wallet.new_night()
 	check(not GameState.get_flag("nightly_rook_gone") and _say("rook", ["Tell me about"]) and GameState.get_flag("rook_gave") == true, "but can be won back tomorrow")
-	for want in ["v1", "v2", "v_more", "v_more"]:
+	for want in ["v1", "v2", "v_sit", "v_sit"]:
 		Wallet.new_night()
 		DialogueManager.start("rook")
 		check(DialogueManager.get_current_node_id() == want, "visit: " + want)
@@ -340,6 +354,123 @@ func _test_ways_with_rook() -> void:
 		DialogueManager.start("rook")
 		check(DialogueManager.get_current_node_id() == "night", "one talk a night")
 		DialogueManager.stop()
+	GameState.reset()
+
+
+# --- Secretary Pell --------------------------------------------------------
+
+## Where a conversation would begin right now.
+func _opens_at(dialogue: String) -> String:
+	GameState.mode = GameState.Mode.EXPLORE
+	DialogueManager.start(dialogue)
+	var node: String = DialogueManager.get_current_node_id()
+	DialogueManager.stop()
+	return node
+
+
+func _card_in_hand() -> void:
+	_meet_rook()
+	GameState.set_flag("rook_met")
+	GameState.set_flag("rook_gave")
+	GameState.set_flag("night_one_done")
+	GameState.set_flag("crate_before")
+	_say("motel_wake_card", [])
+
+
+func _test_pell() -> void:
+	print("Secretary Pell")
+	_meet_rook()
+	check(not _say("city_front_doors", ["Go in"]), "no card, no way in (expected miss)")
+	var who := {"The barman": "named_tomas", "An old lady": "named_odile", "Nobody": "named_nobody"}
+	for answer in who:
+		_card_in_hand()
+		check(Inventory.has("pell_card") and _say("city_front_doors", ["Go in"]), "the card opens the doors")
+		check(_say("pell", ["I only came", "No. You've", answer]), "first meeting: " + answer)
+		check(GameState.get_flag("pell_met") == true and GameState.get_flag(who[answer]) == true and Investigation.knows("p_pell_met"), "a polite no, and he remembers " + who[answer])
+		check(_opens_at("city_front_doors") == "met" and _opens_at("pell") == "bye", "shut again afterwards")
+		check(Wallet.rent() == 10, "rent as usual so far")
+		_say("motel_wake_raised", [])
+		check(Wallet.rent() == 12 and _opens_at("motel_bed") == "raised", "then the rent goes up")
+		check(_opens_at("city_front_doors") == "reach" and _opens_at("pell") == "bye", "not back in before seeing what he sent")
+		check(_opens_at("bar_odile") == ("reach_named" if who[answer] == "named_odile" else "reach"), "Odile's letter")
+		_say("bar_odile", [])
+		check(_opens_at("city_front_doors") == "reach", "one letter isn't enough")
+		_say("bar_tomas", [])
+		check(GameState.get_flag("seen_tomas") == true and GameState.get_flag("seen_odile") == true and Investigation.knows("c_letters"), "both letters seen")
+		check(Investigation.suspicion("tomas") == (1 if who[answer] == "named_tomas" else 0) and Investigation.suspicion("odile") == (1 if who[answer] == "named_odile" else 0), "whoever he named minds")
+		check(_opens_at("bar_tomas") != "reach", "said once")
+		check(_say("city_front_doors", ["Go in"]) and _say("pell", ["You've put", "What do you want"]), "second meeting")
+		check(GameState.get_flag("pell_second") == true and Investigation.knows("p_pell_favour"), "and the favour to come")
+		check(_opens_at("city_front_doors") == "sent" and _opens_at("pell") == "bye2", "until he sends for him")
+
+	_card_in_hand()
+	check(_say("pell", ["I need to", "That's a beautiful", "No. You've", "Nobody"]) and Investigation.knows("p_pell_door"), "asking about the door")
+	for f in ["pell_reach", "seen_tomas", "seen_odile"]:
+		GameState.set_flag(f)
+	check(_say("pell", ["Tomas runs", "Do you ever wait"]) and GameState.get_flag("pell_tie") == true, "gives him something to ask later")
+
+	# Dearer nights, dearer crates: the margin stays the same.
+	check(Wallet.wage("cups") + Wallet.wage("crate_late") - Wallet.rent() == Wallet.wage("cups") + Wallet.wage("crate") - 10, "raised rent: work still covers it by the same margin")
+	GameState.money = 0
+	GameState.rent_owed = 24
+	var nights := 0
+	while GameState.rent_owed > 0 and nights < 20:
+		_work()
+		Wallet.new_night()
+		nights += 1
+	check(GameState.rent_owed == 0, "and still clears a debt (%d nights)" % nights)
+	for want in ["v_reach", "v1", "v2", "v_sit", "v_sit"]:
+		Wallet.new_night()
+		check(_opens_at("rook") == want, "Rook: " + want)
+		_say("rook", ["Get some"] if want == "v2" else [])
+	GameState.reset()
+
+
+# --- reminders --------------------------------------------------------------
+
+## What someone says when spoken to again, with these flags set.
+func _reminds(dialogue: String, flags: Array, want: String) -> void:
+	GameState.reset()
+	GameState.night = 2
+	for f in flags:
+		GameState.set_flag(f)
+	var got := _opens_at(dialogue)
+	check(got == want, "%s repeats the task: %s (got %s)" % [dialogue, want, got])
+
+
+func _test_reminders() -> void:
+	print("Reminders")
+	var bar := ["had_drink", "odile_met"]
+	var letters := bar + ["lead_rook", "rook_gave", "pell_card", "pell_met", "pell_reach"]
+	_reminds("tallow_osk", ["osk_met", "cups_job"], "cups_left")
+	_reminds("tallow_osk", ["osk_met", "cups_job", "nightly_cup_1", "nightly_cup_2", "nightly_cup_3"], "cups_all")
+	_reminds("tallow_osk", ["osk_met", "cups_job", "nightly_cups_paid"], "again")
+	_reminds("tallow_halloran", ["nightly_crate_taken"], "waiting")
+	_reminds("bar_odile", bar + ["odile_favour"], "go_book")
+	_reminds("bar_tomas", bar + ["odile_favour"], "go_book")
+	_reminds("bar_odile", bar + ["lead_rook"], "go_rook")
+	_reminds("bar_tomas", bar + ["lead_rook", "odile_closed"], "go_rook")
+	_reminds("bar_odile", bar + ["lead_rook", "odile_closed"], "shut")
+	_reminds("bar_odile", letters + ["seen_odile"], "go_tomas")
+	_reminds("bar_tomas", letters + ["seen_tomas"], "go_odile")
+	for who in ["bar_odile", "bar_tomas"]:
+		_reminds(who, letters + ["seen_tomas", "seen_odile"], "go_pell")
+	_reminds("bar_odile", letters + ["seen_tomas", "seen_odile", "pell_second"], "after")
+	_reminds("rook", ["rook_met", "rook_gave", "pell_card", "nightly_rook_talked"], "n_card")
+	_reminds("rook", letters + ["nightly_rook_talked"], "n_bell")
+	_reminds("rook", letters + ["nightly_rook_talked", "seen_tomas", "seen_odile"], "n_back")
+	_reminds("rook", letters + ["nightly_rook_talked", "seen_tomas", "seen_odile", "pell_second"], "n_sent")
+	_reminds("motel_wake", ["lead_rook"], "rook")
+	_reminds("motel_wake_owing", ["lead_rook"], "rook")
+	_reminds("motel_wake", ["lead_rook", "rook_gave"], "l0")
+	_reminds("motel_bed", ["lead_rook", "night_one_done"], "rook")
+	_reminds("motel_bed", ["lead_rook", "night_one_done", "rook_gave"], "done")
+	_reminds("motel_bed", ["lead_rook", "night_one_done", "rook_gave", "pell_card"], "card")
+	GameState.reset()
+	for f in bar + ["odile_favour", "notebook_got"]:
+		GameState.set_flag(f)
+	Inventory.add("odile_notebook")
+	check(_opens_at("bar_odile") == "have_book" and _say("bar_odile", ["I've brought", "No."]) and GameState.get_flag("lead_rook") == true, "Odile takes the notebook straight away")
 	GameState.reset()
 
 
@@ -617,5 +748,103 @@ func _test_evening() -> void:
 	await _talk_through()
 	await _use(Vector2(96, 76), Vector2.UP)
 	check(_used and _used.name == "LooseBoard", "the board is where he said")
+	await _talk_through()
+	SaveManager.delete_save()
+
+
+## From sleeping in room six to the second meeting, with keys.
+func _sleep(first_words: String) -> void:
+	await _use(Vector2(70, 104), Vector2.LEFT)
+	await _to_choice()
+	_press(KEY_SPACE)
+	await _until(func(): return SceneRouter.is_busy(), 2.0)
+	await _wait_router()
+	await _until(func(): return DialogueManager.is_active(), 4.0)
+	check(GameUI.dialogue_box.current_text().begins_with(first_words), "wakes: " + first_words)
+
+
+func _into_the_office() -> void:
+	await _go(ScenePaths.CITY_MOTEL)
+	await _use(Vector2(392, 84), Vector2.UP)
+	check(_used and _used.name == "FrontDoors", "the main doors")
+	await _to_choice()
+	_press(KEY_SPACE)
+	await _enter("Appointments")
+
+
+func _test_pell_played() -> void:
+	print("Secretary Pell, played")
+	_take_over_current_scene()
+	await get_tree().process_frame
+	_card_in_hand()
+	GameState.flags.erase("pell_card")
+	Inventory.remove("pell_card")
+	for f in ["motel_entered", "prep_started", "prep_done", "rook_thoughts", "city_arrived", "tallow_seen", "bar_seen"]:
+		GameState.set_flag(f)
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _sleep("Dark again")
+	await _talk_through()
+	check(Inventory.has("pell_card"), "the card is there after one sleep")
+
+	await _into_the_office()
+	await _until(func(): return DialogueManager.is_active(), 5.0)
+	check(GameUI.dialogue_box.current_text().begins_with("It's the cleanest"), "first look at the office")
+	await _talk_through()
+	check(GameState.can_move(), "and he can walk about")
+	SaveManager.load_game()
+	check(GameState.current_scene == ScenePaths.APPOINTMENTS and Inventory.has("pell_card"), "saved in the office")
+	await _go(ScenePaths.APPOINTMENTS)
+	var spots := {"Oak": [Vector2(128, 72), Vector2.UP], "Clock": [Vector2(212, 70), Vector2.UP], "Diary": [Vector2(258, 104), Vector2.UP]}
+	for spot in spots:
+		await _use(spots[spot][0], spots[spot][1])
+		check(_used and _used.name == spot, "can look at: " + spot)
+		await _talk_through()
+	check(Investigation.knows("h_carpet"), "the footprints")
+	for who in ["PetitionerA", "PetitionerB", "Guard1", "Guard2"]:
+		var npc: NPC = get_tree().current_scene.get_node("World/" + who)
+		var below: bool = who.begins_with("Guard")
+		await _use(npc.global_position + (Vector2(0, 14) if below else Vector2(0, -14)), Vector2.UP if below else Vector2.DOWN)
+		check(_used == npc.interactable, "can talk to: " + who)
+		await _talk_through()
+	await _use(Vector2(160, 118), Vector2.UP)
+	check(_used != null and DialogueManager.is_active(), "Pell, across his desk")
+	for i in 2:  # first answer, then the last one
+		await _to_choice()
+		if i == 1:
+			_press(KEY_W)
+		_press(KEY_SPACE)
+	await _to_choice()
+	_press(KEY_SPACE)
+	await _seconds(0.1)
+	await _talk_through()
+	check(GameState.get_flag("pell_met") == true and GameState.get_flag("named_tomas") == true, "met him")
+	await _use(Vector2(38, 66), Vector2.UP)
+	await _enter("CityMotel")
+	check(get_tree().current_scene.player.global_position.distance_to(Vector2(392, 84)) < 4.0, "back out by the main doors")
+
+	GameState.spawn_point = "door"
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _until(func(): return DialogueManager.is_active(), 4.0)
+	check(GameUI.dialogue_box.current_text().begins_with("The diary's full"), "thinking about Pell in room six")
+	await _talk_through()
+	await _sleep("Dark again")
+	await _talk_through()
+	check(Wallet.rent() == 12 and GameState.can_move(), "the rent slip")
+	_say("bar_tomas", [])
+	_say("bar_odile", [])
+	GameState.mode = GameState.Mode.EXPLORE
+	await _into_the_office()
+	await _until(func(): return GameState.can_move(), 5.0)
+	await _use(Vector2(160, 118), Vector2.UP)
+	for i in 2:
+		await _to_choice()
+		_press(KEY_SPACE)
+	await _seconds(0.1)
+	await _talk_through()
+	check(GameState.get_flag("pell_second") == true and GameState.can_move(), "second meeting")
+	GameState.spawn_point = "door"
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _until(func(): return DialogueManager.is_active(), 4.0)
+	check(GameUI.dialogue_box.current_text().begins_with("No shouting"), "and what he makes of it")
 	await _talk_through()
 	SaveManager.delete_save()

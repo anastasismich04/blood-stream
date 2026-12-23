@@ -1,0 +1,374 @@
+{
+	"id": "pell",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"pell_second": true
+					},
+					"next": "bye2"
+				},
+				{
+					"requires": {
+						"pell_reach": true,
+						"seen_tomas": true,
+						"seen_odile": true
+					},
+					"next": "second"
+				},
+				{
+					"requires": {
+						"pell_met": true
+					},
+					"next": "bye"
+				}
+			],
+			"next": "first"
+		},
+		"first": {
+			"speaker": "Pell",
+			"text": "Mr. Marrow. Two Rs. Do sit down. Not that one, it's only for show. This one.",
+			"next": "first_1"
+		},
+		"first_1": {
+			"speaker": "Derrick",
+			"text": "It's a very good chair. It's also an inch lower than his.",
+			"next": "first_2"
+		},
+		"first_2": {
+			"speaker": "Pell",
+			"text": "And you're in room six, with that dreadful window. I am sorry about the window.",
+			"next": "first_3"
+		},
+		"first_3": {
+			"speaker": "Pell",
+			"text": "What a heavy coat you have.",
+			"next": "first_4"
+		},
+		"first_4": {
+			"speaker": "Derrick",
+			"text": "He looks at the left side of it. A second longer than a coat deserves.",
+			"next": "first_5"
+		},
+		"first_5": {
+			"speaker": "Pell",
+			"text": "Now. What can I do for you?",
+			"choices": [
+				{
+					"text": "I only came to introduce myself.",
+					"next": "a_intro",
+					"effects": {
+						"trust": {
+							"pell": 1
+						}
+					}
+				},
+				{
+					"text": "I thought the President might like wine.",
+					"next": "a_wine"
+				},
+				{
+					"text": "I need to see the President.",
+					"next": "a_need",
+					"effects": {
+						"suspicion": {
+							"pell": 1
+						}
+					}
+				}
+			]
+		},
+		"a_intro": {
+			"speaker": "Pell",
+			"text": "How refreshing. They usually want something by the second sentence.",
+			"next": "full"
+		},
+		"a_wine": {
+			"speaker": "Pell",
+			"text": "What a kind thought. I'm told he doesn't drink.",
+			"next": "full"
+		},
+		"a_need": {
+			"speaker": "Pell",
+			"text": "Everybody does. It's a great compliment to him.",
+			"next": "full"
+		},
+		"full": {
+			"speaker": "Pell",
+			"text": "I'm afraid the diary is full. It has been full for some time. I do hate to disappoint people.",
+			"next": "talk"
+		},
+		"talk": {
+			"speaker": "Pell",
+			"text": "Was there anything else?",
+			"choices": [
+				{
+					"text": "What's he like?",
+					"next": "t_like",
+					"requires": {
+						"pell_q1": false
+					},
+					"set_flags": {
+						"pell_q1": true
+					}
+				},
+				{
+					"text": "That's a beautiful door.",
+					"next": "t_door",
+					"requires": {
+						"pell_q2": false
+					},
+					"set_flags": {
+						"pell_q2": true
+					}
+				},
+				{
+					"text": "You must be very close to him.",
+					"next": "t_close",
+					"requires": {
+						"pell_q3": false
+					},
+					"set_flags": {
+						"pell_q3": true
+					}
+				},
+				{
+					"text": "No. You've been very kind.",
+					"next": "who"
+				}
+			]
+		},
+		"t_like": {
+			"speaker": "Pell",
+			"text": "Punctual.",
+			"next": "t_like_1"
+		},
+		"t_like_1": {
+			"speaker": "Derrick",
+			"text": "There isn't one time written in that whole diary. I keep that to myself.",
+			"next": "talk"
+		},
+		"t_door": {
+			"speaker": "Pell",
+			"text": "Isn't it? I see to the hinges myself. Every evening.",
+			"next": "t_door_1"
+		},
+		"t_door_1": {
+			"speaker": "Derrick",
+			"text": "And what's it like on the other side?",
+			"next": "t_door_2"
+		},
+		"t_door_2": {
+			"speaker": "Pell",
+			"text": "......",
+			"next": "t_door_3"
+		},
+		"t_door_3": {
+			"speaker": "Pell",
+			"text": "I expect it's much the same.",
+			"next": "t_door_4"
+		},
+		"t_door_4": {
+			"speaker": "Derrick",
+			"text": "He's never been through it. All these years, and nobody's ever called him in.",
+			"next": "talk",
+			"effects": {
+				"learn": [
+					"p_pell_door"
+				],
+				"trust": {
+					"pell": 1
+				}
+			}
+		},
+		"t_close": {
+			"speaker": "Pell",
+			"text": "I sit nearer to him than anyone living or otherwise. Eleven steps.",
+			"next": "t_close_1"
+		},
+		"t_close_1": {
+			"speaker": "Derrick",
+			"text": "He's counted them.",
+			"next": "talk"
+		},
+		"who": {
+			"speaker": "Pell",
+			"text": "One last thing. A stranger, in a strange city. I do worry. Who's been looking after you?",
+			"choices": [
+				{
+					"text": "The barman at the Bell. Good man.",
+					"next": "w_tomas",
+					"set_flags": {
+						"named_tomas": true
+					}
+				},
+				{
+					"text": "An old lady with a pencil.",
+					"next": "w_odile",
+					"set_flags": {
+						"named_odile": true
+					}
+				},
+				{
+					"text": "Nobody. I look after myself.",
+					"next": "w_none",
+					"set_flags": {
+						"named_nobody": true
+					}
+				}
+			]
+		},
+		"w_tomas": {
+			"speaker": "Pell",
+			"text": "Tomas. Of course. I must drop him a line.",
+			"next": "end"
+		},
+		"w_odile": {
+			"speaker": "Pell",
+			"text": "Dear Mrs. Craine. I really ought to write to her.",
+			"next": "end"
+		},
+		"w_none": {
+			"speaker": "Pell",
+			"text": "Oh, I don't believe that. But it's very loyal of you.",
+			"next": "end"
+		},
+		"end": {
+			"speaker": "Pell",
+			"text": "Good night, Mr. Marrow. Mind the step.",
+			"next": "end_1"
+		},
+		"end_1": {
+			"speaker": "Derrick",
+			"text": "He writes something down. He blots it. He smiles at me until I stand up.",
+			"effects": {
+				"learn": [
+					"p_pell_met"
+				]
+			},
+			"set_flags": {
+				"pell_met": true
+			}
+		},
+		"bye": {
+			"speaker": "Pell",
+			"text": "So good of you to come. Do mind the step."
+		},
+		"second": {
+			"speaker": "Pell",
+			"text": "Mr. Marrow. No card, and here you are. I had a feeling.",
+			"choices": [
+				{
+					"text": "Tomas runs a clean bar.",
+					"next": "s_tomas"
+				},
+				{
+					"text": "Mrs. Crane gave you thirty years.",
+					"next": "s_odile"
+				},
+				{
+					"text": "You've put my rent up.",
+					"next": "s_rent"
+				}
+			]
+		},
+		"s_tomas": {
+			"speaker": "Pell",
+			"text": "He does. That's why it would be such a shame.",
+			"next": "s_all"
+		},
+		"s_odile": {
+			"speaker": "Pell",
+			"text": "She did. And I noted it.",
+			"next": "s_all"
+		},
+		"s_rent": {
+			"speaker": "Pell",
+			"text": "Two marks. I'd have thought a wine merchant wouldn't notice.",
+			"next": "s_all"
+		},
+		"s_all": {
+			"speaker": "Pell",
+			"text": "I only write letters, you know. I've never raised a hand to anyone.",
+			"next": "s_all_1"
+		},
+		"s_all_1": {
+			"speaker": "Pell",
+			"text": "You're upset for them. It does you credit. I'd have thought less of you, otherwise.",
+			"next": "s_all_2"
+		},
+		"s_all_2": {
+			"speaker": "Derrick",
+			"text": "I'm not upset. I want that written down.",
+			"choices": [
+				{
+					"text": "What do you want, Mr. Pell?",
+					"next": "e_ask"
+				},
+				{
+					"text": "Do you ever wait for him to call you?",
+					"next": "e_door",
+					"needs": {
+						"intel": "p_pell_door"
+					},
+					"effects": {
+						"trust": {
+							"pell": 1
+						}
+					}
+				}
+			]
+		},
+		"e_ask": {
+			"speaker": "Pell",
+			"text": "To be of use. The same as anyone.",
+			"next": "favour"
+		},
+		"e_door": {
+			"speaker": "Pell",
+			"text": "......",
+			"next": "e_door_1"
+		},
+		"e_door_1": {
+			"speaker": "Pell",
+			"text": "One is always ready.",
+			"next": "e_door_2"
+		},
+		"e_door_2": {
+			"speaker": "Derrick",
+			"text": "He straightens his tie in the brass of the hinge. Then he does it again.",
+			"next": "favour",
+			"set_flags": {
+				"pell_tie": true
+			}
+		},
+		"favour": {
+			"speaker": "Pell",
+			"text": "I may ask you for something small, one of these nights. Nothing that would trouble you.",
+			"next": "favour_1"
+		},
+		"favour_1": {
+			"speaker": "Pell",
+			"text": "I find I write far fewer letters when I have friends.",
+			"next": "favour_2"
+		},
+		"favour_2": {
+			"speaker": "Derrick",
+			"text": "He sees me out himself. He holds the door. The outside one.",
+			"effects": {
+				"learn": [
+					"p_pell_favour"
+				]
+			},
+			"set_flags": {
+				"pell_second": true
+			}
+		},
+		"bye2": {
+			"speaker": "Pell",
+			"text": "I'll send a card, Mr. Marrow."
+		}
+	}
+}

@@ -6,6 +6,13 @@
 			"branches": [
 				{
 					"requires": {
+						"nightly_crate_paid": true,
+						"halloran_cousins": false
+					},
+					"next": "cousins"
+				},
+				{
+					"requires": {
 						"nightly_crate_paid": true
 					},
 					"next": "done"
@@ -19,6 +26,13 @@
 				},
 				{
 					"requires": {
+						"nightly_crate_done": true,
+						"pell_reach": true
+					},
+					"next": "pay_late"
+				},
+				{
+					"requires": {
 						"nightly_crate_done": true
 					},
 					"next": "pay"
@@ -28,6 +42,13 @@
 						"nightly_crate_taken": true
 					},
 					"next": "waiting"
+				},
+				{
+					"requires": {
+						"crate_before": true,
+						"pell_reach": true
+					},
+					"next": "again_late"
 				},
 				{
 					"requires": {
@@ -103,9 +124,33 @@
 				"nightly_crate_taken": true
 			}
 		},
+		"again_late": {
+			"speaker": "Miss Halloran",
+			"text": "Same crate, same door. Ten marks. I'm running short of arms.",
+			"choices": [
+				{
+					"text": "I'll take it.",
+					"next": "take"
+				},
+				{
+					"text": "Another time.",
+					"next": ""
+				}
+			]
+		},
+		"pay_late": {
+			"speaker": "Miss Halloran",
+			"text": "Ten. You're the only one who's come back all week.",
+			"effects": {
+				"earn": "crate_late"
+			},
+			"set_flags": {
+				"nightly_crate_paid": true
+			}
+		},
 		"waiting": {
 			"speaker": "Miss Halloran",
-			"text": "First stoop along. It won't walk there."
+			"text": "The first stoop along the street. Leave the crate, then come back here for your money."
 		},
 		"pay_first": {
 			"speaker": "Miss Halloran",
@@ -131,6 +176,33 @@
 			},
 			"set_flags": {
 				"nightly_crate_paid": true
+			}
+		},
+		"cousins": {
+			"speaker": "Miss Halloran",
+			"text": "Nothing more tonight.",
+			"next": "cousins_1"
+		},
+		"cousins_1": {
+			"speaker": "Miss Halloran",
+			"text": "You're from outside, aren't you? We've cousins out there. The living side. They write every Wednesday.",
+			"next": "cousins_2"
+		},
+		"cousins_2": {
+			"speaker": "Miss Halloran",
+			"text": "Nothing this week.",
+			"next": "cousins_3"
+		},
+		"cousins_3": {
+			"speaker": "Derrick",
+			"text": "Halloran. I've heard that name somewhere lately.",
+			"next": "cousins_4"
+		},
+		"cousins_4": {
+			"speaker": "Derrick",
+			"text": "It'll come to me.",
+			"set_flags": {
+				"halloran_cousins": true
 			}
 		},
 		"done": {

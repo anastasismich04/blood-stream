@@ -1,0 +1,10 @@
+{
+	"id": "app_diary",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "The diary. As big as a paving slab. Two guards, and not one of them watching the door."
+		}
+	}
+}

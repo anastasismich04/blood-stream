@@ -38,6 +38,9 @@ func _on_talked(id: String) -> void:
 		GameState.flags.erase("wait_rook")
 		GameState.set_flag("nightly_rook_here")
 		leave_to(ScenePaths.CITY_MOTEL, "columns", 1.2)  # hours go by
+	elif id == "city_front_doors" and GameState.get_flag("enter_office") == true:
+		GameState.flags.erase("enter_office")
+		leave_to(ScenePaths.APPOINTMENTS, "door")
 	elif id == "rook" and GameState.get_flag("nightly_rook_gone") == true:
 		rook.depart()
 

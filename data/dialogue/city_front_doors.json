@@ -1,0 +1,105 @@
+{
+	"id": "city_front_doors",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"pell_card": true,
+						"pell_met": false
+					},
+					"next": "card"
+				},
+				{
+					"requires": {
+						"pell_reach": true,
+						"seen_tomas": true,
+						"seen_odile": true,
+						"pell_second": false
+					},
+					"next": "again"
+				},
+				{
+					"requires": {
+						"pell_second": true
+					},
+					"next": "sent"
+				},
+				{
+					"requires": {
+						"pell_reach": true
+					},
+					"next": "reach"
+				},
+				{
+					"requires": {
+						"pell_met": true
+					},
+					"next": "met"
+				}
+			],
+			"next": "l0"
+		},
+		"l0": {
+			"speaker": "Derrick",
+			"text": "The main doors. Shut, and polished. Somebody polishes the hinges."
+		},
+		"card": {
+			"speaker": "Derrick",
+			"text": "The main doors are open tonight. A very small brass sign says \"By appointment.\"",
+			"choices": [
+				{
+					"text": "Go in.",
+					"next": "",
+					"set_flags": {
+						"enter_office": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"again": {
+			"speaker": "Derrick",
+			"text": "Two letters and a rent rise. I haven't got a card this time.",
+			"next": "again_1"
+		},
+		"again_1": {
+			"speaker": "Derrick",
+			"text": "The doors are open anyway. I think I'm expected.",
+			"choices": [
+				{
+					"text": "Go in.",
+					"next": "",
+					"set_flags": {
+						"enter_office": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"met": {
+			"speaker": "Derrick",
+			"text": "Shut. \"By appointment.\" I've had mine."
+		},
+		"reach": {
+			"speaker": "Derrick",
+			"text": "Shut. I'd like to know what he's sent, and to who, before I go shouting at a door.",
+			"next": "reach_1"
+		},
+		"reach_1": {
+			"speaker": "Derrick",
+			"text": "The Bell first."
+		},
+		"sent": {
+			"speaker": "Derrick",
+			"text": "He said he'd send for me. He's the kind who does."
+		}
+	}
+}

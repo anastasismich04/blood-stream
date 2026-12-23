@@ -1,0 +1,15 @@
+{
+	"id": "app_petitioner_b",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Old Petitioner",
+			"text": "They called my neighbour in on Monday. Nine years she'd waited. She was so pleased.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Old Petitioner",
+			"text": "I keep meaning to ask her how it went."
+		}
+	}
+}

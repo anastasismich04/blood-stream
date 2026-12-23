@@ -1,0 +1,23 @@
+{
+	"id": "office_app_arrive",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "It's the cleanest room in the City. It's so quiet I can hear the carpet.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "People on chairs, holding paper. None of them look up. They look at the door.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "And in front of the door, a desk. And behind the desk, him.",
+			"set_flags": {
+				"app_seen": true
+			}
+		}
+	}
+}

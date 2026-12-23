@@ -49,7 +49,8 @@ data/documents/     readable documents (contract, papers, newspaper, letters)
 data/items/         item definitions (name, icon, description, document)
 assets/             sprites, tilesets, backgrounds, ui, fonts, audio
 tests/              headless checks: test_runner.tscn (-- units | story) and
-                    test_city.tscn can run at the same time; capture*.tscn
+                    test_city.tscn (-- city | evening | pell); parts can run
+                    at the same time; capture*.tscn
                     take screenshots
 ```
 
@@ -106,8 +107,23 @@ Look at the columns building and wait -> he comes out and sits on the step.
 Ways in: ask about his wife (free), bring wine from Tomas, or use the ribbon on
 the third door of Tallow Street. Mentioning his debt loses the night. After
 that he's there every night with something new to say (`rook.json`: v1, v2,
-v_more; add visits there). People who come and go use NPC `here_flag` /
+v_sit; add visits there). People who come and go use NPC `here_flag` /
 `gone_flag`. Three oddities about him are planted and deliberately unexplained.
+
+## Secretary Pell (the sleep after Rook helps)
+A card on the nightstand -> the main doors between the columns -> the
+Appointments Office -> a polite no. After the next sleep his letters arrive:
+dearer rent (`rent_raised`), Tomas, Odile. Once both have been seen the doors
+open for a second meeting. Who Derrick names at the end of the first one
+(`named_tomas` / `named_odile` / `named_nobody`) changes how it lands.
+What he wakes up to is chosen in `motel_room.gd`, `_wake_dialogue()`.
+A one-door room like the office or the bar needs no script of its own: use
+`interior.gd` and fill in its exports.
+
+## Reminders
+Anyone who gave Derrick something to do repeats it when spoken to again: nodes
+named `go_*`, `n_*`, `cups_left`, `have_book`, `waiting`. He reminds himself on
+waking and at the bed. Give every new task a line like that.
 
 ## Money
 All amounts are in `data/economy/economy.json`. Dialogue refers to them by id:
@@ -137,7 +153,8 @@ Flags starting `nightly_` are cleared when he sleeps, so jobs come back.
   frames (idle breathing / walking).
 - `assets/sprites/props/world/*.png`: street and motel props, `car_side.png`
   60x26 and `car_side_drive.png` 120x26 (two frames, wheels turning).
-- `assets/backgrounds/tallow_street.png` 640x180, `bar.png` 320x180;
+- `assets/backgrounds/tallow_street.png` 640x180, `bar.png` and
+  `appointments.png` 320x180;
   `assets/sprites/props/city/*.png`; `assets/ui/city_map.png` 198x64.
 The blood stream, rain, fog, neon signs and city lights are drawn in code.
 The generators in `tools/` OVERWRITE their files: don't run them after real

@@ -148,6 +148,9 @@ position = Vector2(243, 82)
 [node name="columns" type="Marker2D" parent="Spawns"]
 position = Vector2(332, 90)
 
+[node name="front_doors" type="Marker2D" parent="Spawns"]
+position = Vector2(392, 84)
+
 [node name="east" type="Marker2D" parent="Spawns"]
 position = Vector2(446, 100)
 
@@ -216,6 +219,14 @@ script = ExtResource("15")
 prompt = "Look up"
 dialogue_id = "city_billboard"
 size = Vector2(24, 8)
+
+[node name="FrontDoors" type="Area2D" parent="Interactables"]
+position = Vector2(392, 74)
+script = ExtResource("15")
+prompt = "Main doors"
+dialogue_id = "city_front_doors"
+size = Vector2(18, 8)
+prompt_offset = Vector2(0, -28)
 
 [node name="Clock" type="Area2D" parent="Interactables"]
 position = Vector2(415, 74)

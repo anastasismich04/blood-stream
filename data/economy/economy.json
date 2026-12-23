@@ -12,8 +12,10 @@
 	"wages": {
 		"cups": { "amount": 6, "label": "Cups, for Osk" },
 		"crate": { "amount": 8, "label": "Crate, Halloran's" },
+		"crate_late": { "amount": 10, "label": "Crate, Halloran's" },
 		"crate_first": { "amount": 12, "label": "Crate, Halloran's" }
 	},
 	"rent": 10,
+	"rent_raised": 12,
 	"late_fee": 2
 }

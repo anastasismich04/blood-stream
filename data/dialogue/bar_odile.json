@@ -6,9 +6,45 @@
 			"branches": [
 				{
 					"requires": {
+						"pell_reach": true,
+						"seen_odile": false,
+						"named_odile": true
+					},
+					"next": "reach_named"
+				},
+				{
+					"requires": {
+						"pell_reach": true,
+						"seen_odile": false
+					},
+					"next": "reach"
+				},
+				{
+					"requires": {
+						"pell_reach": true,
+						"seen_tomas": false
+					},
+					"next": "go_tomas"
+				},
+				{
+					"requires": {
+						"pell_reach": true,
+						"pell_second": false
+					},
+					"next": "go_pell"
+				},
+				{
+					"requires": {
 						"odile_closed": true
 					},
 					"next": "shut"
+				},
+				{
+					"requires": {
+						"lead_rook": true,
+						"rook_gave": false
+					},
+					"next": "go_rook"
 				},
 				{
 					"requires": {
@@ -23,6 +59,19 @@
 					"next": "dry"
 				},
 				{
+					"needs": {
+						"item": "odile_notebook"
+					},
+					"next": "have_book"
+				},
+				{
+					"requires": {
+						"odile_favour": true,
+						"notebook_got": false
+					},
+					"next": "go_book"
+				},
+				{
 					"requires": {
 						"odile_met": true
 					},
@@ -30,6 +79,58 @@
 				}
 			],
 			"next": "first"
+		},
+		"reach": {
+			"speaker": "Odile",
+			"text": "They would like my pencils back. Again.",
+			"next": "reach_1"
+		},
+		"reach_1": {
+			"speaker": "Odile",
+			"text": "I returned the pencils. I bought these.",
+			"next": "reach_2"
+		},
+		"reach_2": {
+			"speaker": "Odile",
+			"text": "Eight months, and he still can't spell Crane.",
+			"effects": {
+				"learn": [
+					"c_letters"
+				]
+			},
+			"set_flags": {
+				"seen_odile": true
+			}
+		},
+		"reach_named": {
+			"speaker": "Odile",
+			"text": "They would like my pencils back. Again.",
+			"next": "reach_named_1"
+		},
+		"reach_named_1": {
+			"speaker": "Odile",
+			"text": "He spelled my name correctly this time.",
+			"next": "reach_named_2"
+		},
+		"reach_named_2": {
+			"speaker": "Odile",
+			"text": "I found I preferred it the other way.",
+			"next": "reach_named_3"
+		},
+		"reach_named_3": {
+			"speaker": "Derrick",
+			"text": "I mentioned her to him. One sentence. A kind one.",
+			"effects": {
+				"learn": [
+					"c_letters"
+				],
+				"suspicion": {
+					"odile": 1
+				}
+			},
+			"set_flags": {
+				"seen_odile": true
+			}
 		},
 		"dry": {
 			"speaker": "Odile",
@@ -214,6 +315,153 @@
 				},
 				{
 					"text": "I'll leave you to it.",
+					"next": ""
+				}
+			]
+		},
+		"go_book": {
+			"speaker": "Odile",
+			"text": "My notebook, please. Tomas has it behind the bar.",
+			"next": "go_book_1"
+		},
+		"go_book_1": {
+			"speaker": "Odile",
+			"text": "He'll want my tab paid. Or a very good story.",
+			"choices": [
+				{
+					"text": "What are you writing?",
+					"next": "writing",
+					"requires": {
+						"asked_writing": false
+					},
+					"set_flags": {
+						"asked_writing": true
+					},
+					"effects": {
+						"trust": {
+							"odile": 1
+						}
+					}
+				},
+				{
+					"text": "So who actually runs things here?",
+					"next": "runs",
+					"requires": {
+						"asked_writing": true
+					},
+					"needs": {
+						"no_intel": "c_government"
+					}
+				},
+				{
+					"text": "Say a merchant needed a signature.",
+					"next": "service",
+					"needs": {
+						"intel": "c_government"
+					}
+				},
+				{
+					"text": "And the President? What's he like?",
+					"next": "pres",
+					"requires": {
+						"asked_writing": true,
+						"asked_pres": false
+					},
+					"set_flags": {
+						"asked_pres": true
+					},
+					"effects": {
+						"suspicion": {
+							"odile": 1
+						}
+					}
+				},
+				{
+					"text": "I'll leave you to it.",
+					"next": ""
+				}
+			]
+		},
+		"have_book": {
+			"speaker": "Odile",
+			"text": "Is that mine, under your arm?",
+			"choices": [
+				{
+					"text": "I've brought your notebook.",
+					"next": "book"
+				},
+				{
+					"text": "Not yet.",
+					"next": "hub"
+				}
+			]
+		},
+		"go_tomas": {
+			"speaker": "Odile",
+			"text": "Tomas has had a letter too. Go and ask him. He won't bring it up.",
+			"choices": [
+				{
+					"text": "I've brought your notebook.",
+					"next": "book",
+					"requires": {
+						"odile_closed": false
+					},
+					"needs": {
+						"item": "odile_notebook"
+					}
+				},
+				{
+					"text": "Good night.",
+					"next": ""
+				}
+			]
+		},
+		"go_pell": {
+			"speaker": "Odile",
+			"text": "Somebody ought to ask Mr. Pell about those letters. The main doors, between the columns.",
+			"next": "go_pell_1"
+		},
+		"go_pell_1": {
+			"speaker": "Odile",
+			"text": "I shall want to know exactly what he says.",
+			"choices": [
+				{
+					"text": "I've brought your notebook.",
+					"next": "book",
+					"requires": {
+						"odile_closed": false
+					},
+					"needs": {
+						"item": "odile_notebook"
+					}
+				},
+				{
+					"text": "Good night.",
+					"next": ""
+				}
+			]
+		},
+		"go_rook": {
+			"speaker": "Odile",
+			"text": "Ansel Rook. Side door, the building with the columns, last hour of the night.",
+			"next": "go_rook_1"
+		},
+		"go_rook_1": {
+			"speaker": "Odile",
+			"text": "I don't usually read the minutes back.",
+			"choices": [
+				{
+					"text": "I've brought your notebook.",
+					"next": "book",
+					"requires": {
+						"odile_closed": false
+					},
+					"needs": {
+						"item": "odile_notebook"
+					}
+				},
+				{
+					"text": "Good night.",
 					"next": ""
 				}
 			]
@@ -487,6 +735,9 @@
 				{
 					"text": "I've brought your notebook.",
 					"next": "book",
+					"requires": {
+						"odile_closed": false
+					},
 					"needs": {
 						"item": "odile_notebook"
 					}

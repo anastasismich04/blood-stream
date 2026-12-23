@@ -93,6 +93,32 @@
 			"title": "An appointment",
 			"text": "Lucien Marrow, to see Secretary Pell. No date. Rook wrote it in himself, and something about it bothered him."
 		},
+		"h_carpet": {
+			"subject": "harlequin",
+			"title": "Behind the oak",
+			"text": "Past Pell, behind the oak door. Footprints in the carpet all the way up to it, every one of them going in.",
+			"slot": "whereabouts"
+		},
+		"c_letters": {
+			"subject": "city",
+			"title": "Polite letters",
+			"text": "Tomas has lost his wine licence. Odile owes them pencils. My rent is up. All of it signed by Pell, with regret."
+		},
+		"p_pell_met": {
+			"subject": "people",
+			"title": "Pell, in person",
+			"text": "Perfect manners, straight tie, an eye for coats. The diary is full. He knew my room, my window and my name."
+		},
+		"p_pell_door": {
+			"subject": "people",
+			"title": "Never been in",
+			"text": "Pell has guarded that door for years and never once been called through it. He says he expects it is much the same."
+		},
+		"p_pell_favour": {
+			"subject": "people",
+			"title": "Something small",
+			"text": "Pell will want a favour one of these nights. He says he writes fewer letters when he has friends."
+		},
 		"h_chair": {
 			"subject": "harlequin",
 			"title": "A blank line",

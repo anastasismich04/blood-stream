@@ -50,6 +50,14 @@ func _walk_in() -> void:
 		if not await pause(0.4):
 			return
 		await talk("motel_after_rook")
+	elif GameState.get_flag("pell_met") and not GameState.get_flag("pell_thoughts"):
+		if not await pause(0.4):
+			return
+		await talk("motel_after_pell")
+	elif GameState.get_flag("pell_second") and not GameState.get_flag("pell_thoughts_2"):
+		if not await pause(0.4):
+			return
+		await talk("motel_after_letters")
 	GameState.mode = GameState.Mode.EXPLORE
 	SaveManager.save_game()
 
@@ -64,12 +72,21 @@ func _use_bed() -> void:
 	leave_to(ScenePaths.MOTEL_ROOM, "bed", 1.2)
 
 
+## What the City has left for him while he slept.
+func _wake_dialogue() -> String:
+	if GameState.get_flag("rook_gave") and not GameState.get_flag("pell_card"):
+		return "motel_wake_card"
+	elif GameState.get_flag("pell_met") and not GameState.get_flag("pell_reach"):
+		return "motel_wake_raised"
+	return "motel_wake_owing" if GameState.rent_owed > 0 else "motel_wake"
+
+
 func _wake() -> void:
 	GameState.mode = GameState.Mode.CUTSCENE
 	player.face(Vector2.DOWN)
 	if not await pause(1.6):
 		return
-	await talk("motel_wake_owing" if GameState.rent_owed > 0 else "motel_wake")
+	await talk(_wake_dialogue())
 	GameState.mode = GameState.Mode.EXPLORE
 	SaveManager.save_game()
 

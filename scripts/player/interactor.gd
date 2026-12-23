@@ -36,7 +36,7 @@ func _ready() -> void:
 	bg.name = "Bg"
 	_prompt.add_child(bg)
 	_prompt_label = Fonts.ui("", Palette.FLESH_LIT)
-	_prompt_label.position = Vector2(2, 1)
+	_prompt_label.position = Vector2(2, -2)  # the font sits low in its line
 	_prompt.add_child(_prompt_label)
 
 

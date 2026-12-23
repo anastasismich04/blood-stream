@@ -6,12 +6,98 @@
 			"branches": [
 				{
 					"requires": {
+						"pell_reach": true
+					},
+					"next": "raised"
+				},
+				{
+					"requires": {
+						"pell_card": true,
+						"pell_met": false
+					},
+					"next": "card"
+				},
+				{
+					"requires": {
+						"lead_rook": true,
+						"rook_gave": false,
+						"nightly_rook_gone": false,
+						"night_one_done": true
+					},
+					"needs": {
+						"night": 2
+					},
+					"next": "rook"
+				},
+				{
+					"requires": {
 						"night_one_done": true
 					},
 					"next": "done"
 				}
 			],
 			"next": "l0"
+		},
+		"card": {
+			"speaker": "Derrick",
+			"text": "The card says tonight. Main doors, between the columns.",
+			"next": "card_1"
+		},
+		"card_1": {
+			"speaker": "Derrick",
+			"text": "Or ten marks says I sleep through it.",
+			"choices": [
+				{
+					"text": "Sleep.",
+					"next": "",
+					"set_flags": {
+						"sleep_now": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"rook": {
+			"speaker": "Derrick",
+			"text": "Rook will be out by the columns soon. If I sleep now, I miss him.",
+			"next": "rook_1"
+		},
+		"rook_1": {
+			"speaker": "Derrick",
+			"text": "And it's ten marks either way.",
+			"choices": [
+				{
+					"text": "Sleep.",
+					"next": "",
+					"set_flags": {
+						"sleep_now": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"raised": {
+			"speaker": "Derrick",
+			"text": "Sunrise soon. Twelve marks, for the same four walls.",
+			"choices": [
+				{
+					"text": "Sleep.",
+					"next": "",
+					"set_flags": {
+						"sleep_now": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
 		},
 		"done": {
 			"speaker": "Derrick",

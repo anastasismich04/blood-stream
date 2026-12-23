@@ -5,6 +5,7 @@ extends RefCounted
 ##   met        flags; any one of them = he has met them (and has a photo)
 ##   known_by   note ids; any one = he has heard of them, but no photo yet
 ##   read       his opinion of their character, once met
+##   mood       fixed text, for someone who can't have an opinion of him
 ##   notes      { "text" } or { "intel": note id }
 ##   loose      things still worth asking or doing
 ## Notes and loose ends may have "requires" / "needs", as in dialogue, so
@@ -44,7 +45,7 @@ static func _card(person: Dictionary, met: bool) -> Dictionary:
 			p.merge(change, true)
 	var facts: Array = [p.role]
 	if met:
-		facts.append(mood(p.id))
+		facts.append(p.get("mood", mood(p.id)))
 	var back := "Where: %s.\n" % p.where
 	var notes := _lines(p.notes)
 	if not notes.is_empty():

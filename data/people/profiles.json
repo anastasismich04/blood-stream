@@ -549,6 +549,12 @@
 				},
 				{
 					"intel": "p_pell_dated"
+				},
+				{
+					"text": "He was by my desk at dusk. I hadn't slept. That's all it was.",
+					"requires": {
+						"pell_seen": true
+					}
 				}
 			],
 			"loose": [
@@ -769,6 +775,12 @@
 					"requires": {
 						"vera_truth": true
 					}
+				},
+				{
+					"text": "I told her about my brother. I hadn't planned to.",
+					"requires": {
+						"brother_told": true
+					}
 				}
 			],
 			"loose": [
@@ -802,6 +814,13 @@
 					"requires": {
 						"alibi_steps": true,
 						"vera_visited": false
+					}
+				},
+				{
+					"text": "She's stopped asking about the bell. Go and say good evening before she comes up here.",
+					"requires": {
+						"brother_woke": true,
+						"brother_told": false
 					}
 				}
 			],
@@ -1016,6 +1035,32 @@
 				},
 				{
 					"text": "He won't talk about Harlequin under a lamp. So somebody's listening, or he thinks so."
+				}
+			],
+			"loose": []
+		},
+		{
+			"id": "tobias",
+			"name": "Tobias",
+			"role": "My brother",
+			"mood": "Nine years dead",
+			"where": "A mill, outside",
+			"met": [
+				"gun_cleaned"
+			],
+			"read": "Vampires got him. There's nothing else to write.",
+			"notes": [
+				{
+					"text": "Winter. Ice on the wheel. I was two rooms away.",
+					"requires": {
+						"gun_cleaned": true
+					}
+				},
+				{
+					"text": "August. His sleeves were rolled up.",
+					"requires": {
+						"brother_told": true
+					}
 				}
 			],
 			"loose": []

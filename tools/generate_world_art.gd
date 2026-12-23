@@ -185,7 +185,7 @@ func _npcs() -> void:
 	var people := {
 		"npc_corwin": [Color("4a4238"), Color("332d26"), Color("8a8478"), Color("26221e"), "cap"],
 		"npc_nell": [Color("5a3a3a"), Color("3e2828"), Color("4a3226"), Color("2a2224"), "scarf"],
-		"npc_toby": [Color("2e3a4a"), Color("1e2632"), Color("1a1410"), Color("1c1c22"), "hood"],
+		"npc_wes": [Color("2e3a4a"), Color("1e2632"), Color("1a1410"), Color("1c1c22"), "hood"],
 	}
 	for id in people:
 		var p: Array = people[id]

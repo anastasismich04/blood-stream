@@ -128,7 +128,7 @@ func _person(coat: Color, coat_d: Color, hair: Color, pants: Color, extra: Strin
 			_r(im, 11, 6 + b, 1, 4, Color("6a4a5a"))
 			_r(im, 12, 22 + b, 3, 5, Color("8a7a5a"))
 			_r(im, 13, 21 + b, 1, 1, Color("8a7a5a"))
-		"hood":     # Toby: hood down, hands in pockets
+		"hood":     # Wes: hood down, hands in pockets
 			_r(im, 4, 11 + b, 8, 2, coat_d)
 			_r(im, 2, 22 + b, 2, 2, coat_d)
 			_r(im, 12, 22 + b, 2, 2, coat_d)

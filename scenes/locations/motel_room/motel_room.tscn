@@ -12,11 +12,13 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/props/world/motel_tv.png" id="10"]
 [ext_resource type="Script" path="res://scripts/world/npc.gd" id="11"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_vera.png" id="12"]
-[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="13"]
-[ext_resource type="Script" path="res://scripts/world/flicker_light.gd" id="14"]
-[ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="15"]
-[ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="16"]
-[ext_resource type="Script" path="res://scripts/audio/ambience.gd" id="17"]
+[ext_resource type="Script" path="res://scripts/world/apparition.gd" id="13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_pell.png" id="14"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="15"]
+[ext_resource type="Script" path="res://scripts/world/flicker_light.gd" id="16"]
+[ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="17"]
+[ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="18"]
+[ext_resource type="Script" path="res://scripts/audio/ambience.gd" id="19"]
 
 [sub_resource type="Gradient" id="light_grad"]
 offsets = PackedFloat32Array(0, 1)
@@ -93,6 +95,16 @@ here_flag = "funeral_done"
 gone_flag = "vera_visited"
 visible = false
 
+[node name="Pell" type="StaticBody2D" parent="World"]
+position = Vector2(150, 104)
+script = ExtResource("13")
+sheet = ExtResource("14")
+here_flag = "gun_cleaned"
+gone_flag = "pell_seen"
+near = 0
+modulate = Color(0.8, 0.86, 1, 0.85)
+visible = false
+
 [node name="Spawns" type="Node2D" parent="."]
 
 [node name="door" type="Marker2D" parent="Spawns"]
@@ -105,63 +117,63 @@ position = Vector2(72, 112)
 
 [node name="Bed" type="Area2D" parent="Interactables"]
 position = Vector2(38, 98)
-script = ExtResource("13")
+script = ExtResource("15")
 prompt = "Lie down"
 dialogue_id = ""
 size = Vector2(40, 34)
 
 [node name="Nightstand" type="Area2D" parent="Interactables"]
 position = Vector2(72, 74)
-script = ExtResource("13")
+script = ExtResource("15")
 prompt = "Examine"
 dialogue_id = "motel_nightstand"
 size = Vector2(12, 8)
 
 [node name="LooseBoard" type="Area2D" parent="Interactables"]
 position = Vector2(96, 64)
-script = ExtResource("13")
+script = ExtResource("15")
 prompt = "Lift"
 dialogue_id = "motel_board"
 size = Vector2(12, 8)
 
 [node name="Wardrobe" type="Area2D" parent="Interactables"]
 position = Vector2(124, 70)
-script = ExtResource("13")
+script = ExtResource("15")
 prompt = "Open"
 dialogue_id = "motel_wardrobe"
 size = Vector2(24, 8)
 
 [node name="Desk" type="Area2D" parent="Interactables"]
 position = Vector2(172, 82)
-script = ExtResource("13")
+script = ExtResource("15")
 prompt = "Sit down"
 dialogue_id = ""
 size = Vector2(40, 8)
 
 [node name="TV" type="Area2D" parent="Interactables"]
 position = Vector2(234, 72)
-script = ExtResource("13")
+script = ExtResource("15")
 prompt = "Turn on"
 dialogue_id = "motel_tv"
 size = Vector2(24, 8)
 
 [node name="Window" type="Area2D" parent="Interactables"]
 position = Vector2(62, 52)
-script = ExtResource("13")
+script = ExtResource("15")
 prompt = "Look"
 dialogue_id = "motel_window"
 size = Vector2(60, 8)
 
 [node name="Painting" type="Area2D" parent="Interactables"]
 position = Vector2(162, 52)
-script = ExtResource("13")
+script = ExtResource("15")
 prompt = "Examine"
 dialogue_id = "motel_painting"
 size = Vector2(24, 8)
 
 [node name="Door" type="Area2D" parent="Interactables"]
 position = Vector2(274, 52)
-script = ExtResource("13")
+script = ExtResource("15")
 prompt = "Leave"
 dialogue_id = ""
 size = Vector2(24, 14)
@@ -172,7 +184,7 @@ color = Color(1, 0.3, 0.35, 1)
 energy = 0.7
 texture = SubResource("light_tex")
 texture_scale = 1.6
-script = ExtResource("14")
+script = ExtResource("16")
 steady = 0.5
 
 [node name="DeskLamp" type="PointLight2D" parent="."]
@@ -189,18 +201,18 @@ energy = 0.6
 texture = SubResource("light_tex")
 texture_scale = 1.0
 
-[node name="Derrick" parent="World" instance=ExtResource("15")]
+[node name="Derrick" parent="World" instance=ExtResource("17")]
 position = Vector2(274, 88)
 
 [node name="Bounds" type="StaticBody2D" parent="."]
-script = ExtResource("16")
+script = ExtResource("18")
 walk_rect = Rect2(8, 58, 304, 116)
 
 [node name="Gloom" type="CanvasModulate" parent="."]
 color = Color(0.5, 0.46, 0.52, 1)
 
 [node name="Ambience" type="AudioStreamPlayer" parent="."]
-script = ExtResource("17")
+script = ExtResource("19")
 wind = 0.08
 drone = 0.2
 drone_hz = 49.0

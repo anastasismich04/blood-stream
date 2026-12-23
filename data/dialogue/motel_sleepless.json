@@ -1,5 +1,5 @@
 {
-	"id": "motel_wake_conscience",
+	"id": "motel_sleepless",
 	"start": "r",
 	"nodes": {
 		"r": {
@@ -8,44 +8,44 @@
 					"requires": {
 						"blamed_rook": true
 					},
-					"next": "slept"
+					"next": "first"
 				}
 			],
-			"next": "awake"
+			"next": "again"
 		},
-		"slept": {
+		"first": {
 			"speaker": "Derrick",
-			"text": "Dark again. I slept straight through. I always do, after.",
-			"next": "slept_1"
+			"text": "I lie there with my eyes shut. I always sleep, after. I sleep straight through.",
+			"next": "first_1"
 		},
-		"slept_1": {
+		"first_1": {
 			"speaker": "Derrick",
 			"text": "......",
-			"next": "slept_2"
+			"next": "first_2"
 		},
-		"slept_2": {
+		"first_2": {
 			"speaker": "Derrick",
 			"text": "I used to be proud of that.",
-			"set_flags": {
-				"visit_slept": true
-			}
+			"next": "up"
 		},
-		"awake": {
+		"again": {
 			"speaker": "Derrick",
-			"text": "Dark again. I don't think I slept.",
-			"next": "awake_1"
+			"text": "I lie there with my eyes shut.",
+			"next": "again_1"
 		},
-		"awake_1": {
+		"again_1": {
 			"speaker": "Derrick",
 			"text": "Eleven steps to the door. He had his hand out. Eleven steps to the door.",
-			"next": "awake_2"
+			"next": "again_2"
 		},
-		"awake_2": {
+		"again_2": {
 			"speaker": "Derrick",
 			"text": "Two million marks. I say it out loud. It usually helps.",
-			"set_flags": {
-				"visit_slept": true
-			}
+			"next": "up"
+		},
+		"up": {
+			"speaker": "Derrick",
+			"text": "So I get up and clean the revolver. It still doesn't need it."
 		}
 	}
 }

@@ -1,14 +1,14 @@
 {
-	"id": "street_toby",
+	"id": "street_wes",
 	"start": "l0",
 	"nodes": {
 		"l0": {
-			"speaker": "Toby",
+			"speaker": "Wes",
 			"text": "You're not from the morgue, are you?",
 			"next": "l1"
 		},
 		"l1": {
-			"speaker": "Toby",
+			"speaker": "Wes",
 			"text": "...Good. Sorry. Good."
 		}
 	}

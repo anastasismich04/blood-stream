@@ -6,6 +6,13 @@
 			"branches": [
 				{
 					"requires": {
+						"brother_woke": true,
+						"brother_told": false
+					},
+					"next": "br"
+				},
+				{
+					"requires": {
 						"nightly_vera": true
 					},
 					"next": "again"
@@ -99,6 +106,209 @@
 			"speaker": "Inspector",
 			"text": "You think about who else it might have been. I'll be here.",
 			"set_flags": {
+				"nightly_vera": true
+			}
+		},
+		"br": {
+			"speaker": "Inspector",
+			"text": "There you are. It's all right, I'm having a night off from the bell.",
+			"next": "br_1"
+		},
+		"br_1": {
+			"speaker": "Inspector",
+			"text": "I watched you at the funeral. Everybody else looked at the box. You looked at the ground, and you knew where to put your feet.",
+			"next": "br_2"
+		},
+		"br_2": {
+			"speaker": "Inspector",
+			"text": "You've stood at one of those before. Who was it?",
+			"choices": [
+				{
+					"text": "My brother.",
+					"next": "br_say"
+				},
+				{
+					"text": "Nobody. I've just got good feet.",
+					"next": "br_joke"
+				},
+				{
+					"text": "Who was yours?",
+					"next": "br_turn"
+				}
+			]
+		},
+		"br_joke": {
+			"speaker": "Inspector",
+			"text": "That was quick. People who've lost nobody have to think about it.",
+			"next": "br_joke_1"
+		},
+		"br_joke_1": {
+			"speaker": "Derrick",
+			"text": "I've got another one ready. I open my mouth, and it isn't that one.",
+			"next": "br_say",
+			"effects": {
+				"suspicion": {
+					"vera": 1
+				}
+			}
+		},
+		"br_turn": {
+			"speaker": "Inspector",
+			"text": "My father. Eighty-one, at his own table, and he'd finished his soup. I was lucky.",
+			"next": "br_turn_1"
+		},
+		"br_turn_1": {
+			"speaker": "Inspector",
+			"text": "Your turn.",
+			"next": "br_say",
+			"effects": {
+				"trust": {
+					"vera": 1
+				}
+			}
+		},
+		"br_say": {
+			"speaker": "Derrick",
+			"text": "My brother, I tell her. I hadn't planned to.",
+			"next": "br_say_1"
+		},
+		"br_say_1": {
+			"speaker": "Inspector",
+			"text": "I'm sorry. How did he go?",
+			"choices": [
+				{
+					"text": "Vampires.",
+					"next": "br_vamp"
+				},
+				{
+					"text": "An accident. At a mill.",
+					"next": "br_mill"
+				},
+				{
+					"text": "I'd rather not.",
+					"next": "br_not"
+				}
+			]
+		},
+		"br_vamp": {
+			"speaker": "Inspector",
+			"text": "She looks up the street, then down it.",
+			"next": "br_vamp_1"
+		},
+		"br_vamp_1": {
+			"speaker": "Inspector",
+			"text": "And then you came to live here.",
+			"next": "br_vamp_2"
+		},
+		"br_vamp_2": {
+			"speaker": "Derrick",
+			"text": "The wine's good, I say. It isn't even my worst answer tonight.",
+			"next": "br_when",
+			"effects": {
+				"suspicion": {
+					"vera": 1
+				}
+			},
+			"set_flags": {
+				"said_vampires": true
+			}
+		},
+		"br_mill": {
+			"speaker": "Inspector",
+			"text": "Those places. They'll have the arm off you before you've said good morning.",
+			"next": "br_mill_1"
+		},
+		"br_mill_1": {
+			"speaker": "Derrick",
+			"text": "I nod. It's nearly true. There was a mill.",
+			"next": "br_when",
+			"set_flags": {
+				"said_mill": true
+			}
+		},
+		"br_not": {
+			"speaker": "Inspector",
+			"text": "No. Of course not.",
+			"next": "br_not_1"
+		},
+		"br_not_1": {
+			"speaker": "Derrick",
+			"text": "She doesn't write that down, either. I'd feel better if she did.",
+			"next": "br_when",
+			"set_flags": {
+				"said_nothing_more": true
+			}
+		},
+		"br_when": {
+			"speaker": "Inspector",
+			"text": "Was it winter? It's worse in winter. They can't get the ground open.",
+			"next": "br_when_1"
+		},
+		"br_when_1": {
+			"speaker": "Derrick",
+			"text": "August, I say. It was hot. He had his sleeves rolled up.",
+			"next": "br_when_2"
+		},
+		"br_when_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "br_when_3"
+		},
+		"br_when_3": {
+			"speaker": "Inspector",
+			"text": "You were with him, then.",
+			"choices": [
+				{
+					"text": "I was two rooms away.",
+					"next": "br_rooms"
+				},
+				{
+					"text": "Yes.",
+					"next": "br_yes"
+				}
+			]
+		},
+		"br_rooms": {
+			"speaker": "Inspector",
+			"text": "And you could see his sleeves.",
+			"next": "br_rooms_1"
+		},
+		"br_rooms_1": {
+			"speaker": "Derrick",
+			"text": "It was a small mill, I say.",
+			"next": "br_end",
+			"set_flags": {
+				"said_two_rooms": true
+			}
+		},
+		"br_yes": {
+			"speaker": "Inspector",
+			"text": "Then he wasn't on his own. That's something.",
+			"next": "br_yes_1"
+		},
+		"br_yes_1": {
+			"speaker": "Derrick",
+			"text": "I've heard that before, lately. It was meant kindly that time, too.",
+			"next": "br_end",
+			"set_flags": {
+				"said_with_him": true
+			}
+		},
+		"br_end": {
+			"speaker": "Inspector",
+			"text": "Go and get some sleep, Mr. Marrow. You keep looking over my shoulder.",
+			"next": "br_end_1"
+		},
+		"br_end_1": {
+			"speaker": "Derrick",
+			"text": "Winter. It was winter. There was ice on the wheel.",
+			"next": "br_end_2"
+		},
+		"br_end_2": {
+			"speaker": "Derrick",
+			"text": "So how do I know about his sleeves?",
+			"set_flags": {
+				"brother_told": true,
 				"nightly_vera": true
 			}
 		},

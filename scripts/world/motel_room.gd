@@ -7,6 +7,8 @@ const ENTRY_TO := Vector2(274, 86)
 ## The Inspector, from the door to the end of the bed.
 const VISITOR_PATH := [Vector2(274, 64), Vector2(262, 104), Vector2(112, 114)]
 
+const GRIP := preload("res://assets/ui/closeups/revolver_grip.png")
+
 @onready var door_open: Sprite2D = $DoorOpen
 @onready var door: Interactable = $Interactables/Door
 @onready var bed: Interactable = $Interactables/Bed
@@ -75,6 +77,10 @@ func _walk_in() -> void:
 		if not await pause(0.4):
 			return
 		await talk("motel_after_funeral")
+	elif GameState.get_flag("brother_told") and not GameState.get_flag("brother_thoughts"):
+		if not await pause(0.4):
+			return
+		await talk("motel_after_brother")
 	elif GameState.get_flag("rook_desk") and not GameState.get_flag("book_thoughts"):
 		if not await pause(0.4):
 			return
@@ -97,8 +103,31 @@ func _use_bed() -> void:
 	if not is_inside_tree() or GameState.get_flag("sleep_now") != true:
 		return
 	GameState.flags.erase("sleep_now")
+	if GameState.get_flag("vera_visited") and not GameState.get_flag("gun_cleaned"):
+		await _sleepless()
+		if not is_inside_tree():
+			return
 	Wallet.new_night()
 	leave_to(ScenePaths.MOTEL_ROOM, "bed", 1.2)
+
+
+## One day he can't. The revolver, close up, before he finally does.
+func _sleepless() -> void:
+	GameState.mode = GameState.Mode.CUTSCENE
+	await talk("motel_sleepless")
+	if not is_inside_tree():
+		return
+	var layer := CanvasLayer.new()
+	layer.layer = 5  # over the room, under the text box
+	var picture := TextureRect.new()
+	picture.texture = GRIP
+	picture.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	picture.modulate.a = 0.0
+	layer.add_child(picture)
+	add_child(layer)
+	create_tween().tween_property(picture, "modulate:a", 1.0, 0.8)
+	if await pause(1.0):
+		await talk("revolver_clean")
 
 
 ## What the City has left for him while he slept.
@@ -121,17 +150,19 @@ func _wake_dialogue() -> String:
 		return "motel_wake_funeral"
 	elif GameState.get_flag("funeral_done") and not GameState.get_flag("vera_visited"):
 		return "motel_wake_visit"
-	elif GameState.get_flag("vera_visited") and not GameState.get_flag("visit_slept"):
-		return "motel_wake_conscience"
+	elif GameState.get_flag("gun_cleaned") and not GameState.get_flag("pell_seen"):
+		return "motel_wake_pell"
 	return "motel_wake_owing" if GameState.rent_owed > 0 else "motel_wake"
 
 
 func _wake() -> void:
 	GameState.mode = GameState.Mode.CUTSCENE
 	player.face(Vector2.DOWN)
+	var words := _wake_dialogue()
+	if words == "motel_wake_pell":  # there before Derrick mentions him
+		$World/Pell.visible = true
 	if not await pause(1.6):
 		return
-	var words := _wake_dialogue()
 	if words == "motel_wake_visit":
 		AudioManager.sfx("knock")
 		if not await pause(1.0):
@@ -139,9 +170,37 @@ func _wake() -> void:
 	await talk(words)
 	if words == "motel_wake_visit" and is_inside_tree():
 		await _visit()
+	elif words == "motel_wake_pell" and is_inside_tree():
+		await _haunted()
 	if is_inside_tree():
 		GameState.mode = GameState.Mode.EXPLORE
 		SaveManager.save_game()
+
+
+## Pell, until Derrick shuts his eyes.
+func _haunted() -> void:
+	player.face(Vector2.RIGHT)
+	if not await pause(0.5):
+		return
+	await talk("pell_ghost")
+	if not is_inside_tree():
+		return
+	var layer := CanvasLayer.new()
+	layer.layer = 5
+	var lids := ColorRect.new()
+	lids.color = Color.BLACK
+	lids.size = Vector2(320, 180)
+	lids.modulate.a = 0.0
+	layer.add_child(lids)
+	add_child(layer)
+	var tw := create_tween()
+	tw.tween_property(lids, "modulate:a", 1.0, 0.3)
+	tw.tween_interval(1.4)
+	tw.tween_property(lids, "modulate:a", 0.0, 0.5)
+	await tw.finished
+	layer.queue_free()
+	if await pause(0.6):
+		await talk("motel_after_ghost")
 
 
 ## The Inspector's visit: in, two coffees, and out again.

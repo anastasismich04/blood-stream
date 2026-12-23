@@ -18,7 +18,7 @@
 			"next": "l3"
 		},
 		"l3": {
-			"speaker": "Toby",
+			"speaker": "Wes",
 			"text": "Could be the flu going round.",
 			"next": "l4"
 		},
@@ -38,7 +38,7 @@
 			"next": "l7"
 		},
 		"l7": {
-			"speaker": "Toby",
+			"speaker": "Wes",
 			"text": "My cousin drives for the morgue. He says they've stopped writing a cause on half the forms.",
 			"next": "l8"
 		},
@@ -48,7 +48,7 @@
 			"next": "l9"
 		},
 		"l9": {
-			"speaker": "Toby",
+			"speaker": "Wes",
 			"text": "Nobody. That's the thing. They just don't know what to put.",
 			"next": "l10"
 		},
@@ -68,12 +68,12 @@
 			"next": "l13"
 		},
 		"l13": {
-			"speaker": "Toby",
+			"speaker": "Wes",
 			"text": "......",
 			"next": "l14"
 		},
 		"l14": {
-			"speaker": "Toby",
+			"speaker": "Wes",
 			"text": "You feel it too, though. Don't you? Like the whole place is leaning.",
 			"next": "l15"
 		},

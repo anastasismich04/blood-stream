@@ -78,7 +78,7 @@ contract, and on "Save and quit". Continue returns to the office.
 
 ## After the office
 Gear up (revolver in the desk drawer, papers in the coat) -> door -> street:
-Derrick steps out, walks past three neighbours (Corwin, Nell, Toby) whose
+Derrick steps out, walks past three neighbours (Corwin, Nell, Wes) whose
 conversation about the rising deaths plays when he gets near (TriggerZone);
 E on each of them for a line more -> E at his car's driver door -> the drive
 (journey.tscn, cinematic, hold SPACE skips) -> City: the car pulls up at the
@@ -168,6 +168,13 @@ confess: let him (`blamed_rook`), or say it wasn't him (`cleared_rook`) and give
 reason (`vera_gloves`, `blamed_dead`, `vera_truth`). If he let him, he can still
 talk Rook out of signing (`rook_unsigned` / `rook_signed`). From then on she
 stands on Tallow Street, by the paper box.
+
+### The day he can't sleep
+The next time he uses the bed he gets up again and cleans the revolver
+(`_sleepless()`, `revolver_clean`, close-up in `assets/ui/closeups/`). He
+wakes to a visitor (`_haunted()`, `pell_ghost`, `Apparition`). After that
+the Inspector asks him something on Tallow Street (`tallow_vera`, from node `br`;
+`brother_told`).
 
 What he wakes up to is chosen in `motel_room.gd`, `_wake_dialogue()`.
 A one-door room like the office or the bar needs no script of its own: use

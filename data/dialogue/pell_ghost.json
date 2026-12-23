@@ -1,0 +1,246 @@
+{
+	"id": "pell_ghost",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Pell",
+			"text": "Good evening. Please don't get up.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "His tie's done up. The last time I saw it, it wasn't.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Pell",
+			"text": "You haven't slept, Mr. Llaura. I can always tell.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "I never told him that name.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Pell",
+			"text": "No. You didn't. I only have what you have, I'm afraid. It's rather cramped.",
+			"choices": [
+				{
+					"text": "You were going to shout.",
+					"next": "shout",
+					"requires": {
+						"g_shout": false
+					}
+				},
+				{
+					"text": "It was you or Pim.",
+					"next": "pim",
+					"requires": {
+						"g_pim": false
+					}
+				},
+				{
+					"text": "What did he ask you?",
+					"next": "who",
+					"requires": {
+						"g_who": false
+					}
+				},
+				{
+					"text": "I'm sorry.",
+					"next": "sorry"
+				},
+				{
+					"text": "You're not here.",
+					"next": "denied"
+				}
+			]
+		},
+		"shout": {
+			"speaker": "Pell",
+			"text": "Was I? I had my hand out. One doesn't, as a rule, to shout.",
+			"next": "shout_1"
+		},
+		"shout_1": {
+			"speaker": "Derrick",
+			"text": "You were going to.",
+			"next": "shout_2"
+		},
+		"shout_2": {
+			"speaker": "Pell",
+			"text": "Then I'm sure I was. It's your room.",
+			"next": "more",
+			"set_flags": {
+				"g_shout": true
+			}
+		},
+		"pim": {
+			"speaker": "Pell",
+			"text": "I'd said I would fix her tag. You were standing next to me.",
+			"next": "pim_1"
+		},
+		"pim_1": {
+			"speaker": "Pell",
+			"text": "You nodded. I remember thinking how well it had all gone.",
+			"next": "more",
+			"set_flags": {
+				"g_pim": true
+			}
+		},
+		"who": {
+			"speaker": "Pell",
+			"text": "He asked me who.",
+			"next": "who_1"
+		},
+		"who_1": {
+			"speaker": "Derrick",
+			"text": "Who what?",
+			"next": "who_2"
+		},
+		"who_2": {
+			"speaker": "Pell",
+			"text": "I couldn't say. You were so quick. You'd know the rest if you'd let me have it.",
+			"next": "more",
+			"set_flags": {
+				"g_who": true
+			}
+		},
+		"more": {
+			"speaker": "Pell",
+			"text": "Was there anything else? I'm in no hurry.",
+			"choices": [
+				{
+					"text": "You were going to shout.",
+					"next": "shout",
+					"requires": {
+						"g_shout": false
+					}
+				},
+				{
+					"text": "It was you or Pim.",
+					"next": "pim",
+					"requires": {
+						"g_pim": false
+					}
+				},
+				{
+					"text": "What did he ask you?",
+					"next": "who",
+					"requires": {
+						"g_who": false
+					}
+				},
+				{
+					"text": "I'm sorry.",
+					"next": "sorry"
+				},
+				{
+					"text": "You're not here.",
+					"next": "denied"
+				}
+			]
+		},
+		"sorry": {
+			"speaker": "Pell",
+			"text": "That's kind. People generally are, by the end of the interview.",
+			"next": "sorry_1"
+		},
+		"sorry_1": {
+			"speaker": "Derrick",
+			"text": "He feels in his pocket for a pen. There isn't one. I didn't notice whether he had one.",
+			"next": "gun",
+			"set_flags": {
+				"pell_sorry": true
+			}
+		},
+		"denied": {
+			"speaker": "Pell",
+			"text": "No. But you're the one talking, and I'm being very polite about it.",
+			"next": "gun",
+			"set_flags": {
+				"pell_denied": true
+			}
+		},
+		"gun": {
+			"branches": [
+				{
+					"requires": {
+						"gun_filled": true
+					},
+					"next": "six"
+				}
+			],
+			"next": "five"
+		},
+		"six": {
+			"speaker": "Pell",
+			"text": "You've filled the empty chamber, I see. That one was mine.",
+			"next": "rook"
+		},
+		"five": {
+			"speaker": "Pell",
+			"text": "You've left one empty. I do hope that's for me. It would be the first thing anyone's kept.",
+			"next": "rook"
+		},
+		"rook": {
+			"branches": [
+				{
+					"requires": {
+						"blamed_rook": true,
+						"rook_unsigned": false
+					},
+					"next": "ansel"
+				}
+			],
+			"next": "hand"
+		},
+		"ansel": {
+			"speaker": "Pell",
+			"text": "And poor Ansel thinks it was him. You let him think it. He's so careful with his handwriting.",
+			"next": "hand"
+		},
+		"hand": {
+			"speaker": "Pell",
+			"text": "May I ask you something? It's only for the file.",
+			"next": "hand_1"
+		},
+		"hand_1": {
+			"speaker": "Pell",
+			"text": "When he put his hand out...",
+			"next": "hand_2"
+		},
+		"hand_2": {
+			"speaker": "Derrick",
+			"text": "You. When you put your hand out.",
+			"next": "hand_3"
+		},
+		"hand_3": {
+			"speaker": "Pell",
+			"text": "......",
+			"next": "hand_4"
+		},
+		"hand_4": {
+			"speaker": "Pell",
+			"text": "Yes. I did it, too.",
+			"next": "hand_5"
+		},
+		"hand_5": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "hand_6"
+		},
+		"hand_6": {
+			"speaker": "Pell",
+			"text": "You ought to shut your eyes, Mr. Llaura. That's how it's done.",
+			"next": "hand_7"
+		},
+		"hand_7": {
+			"speaker": "Derrick",
+			"text": "I shut my eyes. I count to eleven.",
+			"set_flags": {
+				"pell_seen": true
+			}
+		}
+	}
+}

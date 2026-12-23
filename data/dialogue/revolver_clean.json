@@ -1,0 +1,145 @@
+{
+	"id": "revolver_clean",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Gold plate. You could see it from the next county. It's a ridiculous thing to carry.",
+			"choices": [
+				{
+					"text": "The barrel.",
+					"next": "barrel",
+					"requires": {
+						"saw_barrel": false
+					}
+				},
+				{
+					"text": "The chambers.",
+					"next": "chambers",
+					"requires": {
+						"saw_chambers": false
+					}
+				},
+				{
+					"text": "The grip.",
+					"next": "grip"
+				}
+			]
+		},
+		"barrel": {
+			"speaker": "Derrick",
+			"text": "One shot since I came to this city. I've had the rag through it every day since.",
+			"next": "barrel_1"
+		},
+		"barrel_1": {
+			"speaker": "Derrick",
+			"text": "It still smells of it.",
+			"next": "more",
+			"set_flags": {
+				"saw_barrel": true
+			}
+		},
+		"chambers": {
+			"speaker": "Derrick",
+			"text": "Six chambers. Five rounds. I've got a box of them in the bag.",
+			"next": "chambers_1"
+		},
+		"chambers_1": {
+			"speaker": "Derrick",
+			"text": "I keep not getting round to it.",
+			"next": "more",
+			"set_flags": {
+				"saw_chambers": true
+			}
+		},
+		"more": {
+			"speaker": "Derrick",
+			"text": "It's clean. It was clean when I started.",
+			"choices": [
+				{
+					"text": "The barrel.",
+					"next": "barrel",
+					"requires": {
+						"saw_barrel": false
+					}
+				},
+				{
+					"text": "The chambers.",
+					"next": "chambers",
+					"requires": {
+						"saw_chambers": false
+					}
+				},
+				{
+					"text": "The grip.",
+					"next": "grip"
+				}
+			]
+		},
+		"grip": {
+			"speaker": "Derrick",
+			"text": "There are two letters scratched into the grip. T. L. Done with a nail. You'd have to know to look.",
+			"next": "grip_1"
+		},
+		"grip_1": {
+			"speaker": "Derrick",
+			"text": "Tobias. My brother. Four years younger, twice as quick, and he never once let it drop.",
+			"next": "grip_2"
+		},
+		"grip_2": {
+			"speaker": "Derrick",
+			"text": "It was his. I had it plated, after. I'd come into some money.",
+			"next": "grip_3"
+		},
+		"grip_3": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "grip_4"
+		},
+		"grip_4": {
+			"speaker": "Derrick",
+			"text": "Vampires got him. Nine years ago. An old mill, the middle of winter, ice on the wheel.",
+			"next": "grip_5"
+		},
+		"grip_5": {
+			"speaker": "Derrick",
+			"text": "He went in first. I was two rooms away. By the time I got there, it was done.",
+			"next": "grip_6"
+		},
+		"grip_6": {
+			"speaker": "Derrick",
+			"text": "That's all there is to it. If anybody asks, that's what I tell them.",
+			"next": "grip_7"
+		},
+		"grip_7": {
+			"speaker": "Derrick",
+			"text": "Nobody's asked in years.",
+			"choices": [
+				{
+					"text": "Load the empty chamber.",
+					"next": "fill"
+				},
+				{
+					"text": "Leave it at five.",
+					"next": "five"
+				}
+			]
+		},
+		"fill": {
+			"speaker": "Derrick",
+			"text": "Six. There. You'd never know.",
+			"set_flags": {
+				"gun_cleaned": true,
+				"gun_filled": true
+			}
+		},
+		"five": {
+			"speaker": "Derrick",
+			"text": "Five's plenty. It only ever takes one.",
+			"set_flags": {
+				"gun_cleaned": true,
+				"gun_five": true
+			}
+		}
+	}
+}

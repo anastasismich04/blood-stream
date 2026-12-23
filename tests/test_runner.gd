@@ -820,7 +820,7 @@ func _test_after_office() -> void:
 	await _talk_through()
 	DialogueManager.line_shown.disconnect(on_line)
 	check(player.global_position.distance_to(stood) < 1.0, "Derrick stands still while listening")
-	check(speakers.has("Nell") and speakers.has("Toby") and speakers.has("Derrick"), "three voices, then Derrick")
+	check(speakers.has("Nell") and speakers.has("Wes") and speakers.has("Derrick"), "three voices, then Derrick")
 	check(GameState.get_flag("overheard_deaths") == true, "overheard flag set")
 	player.global_position = Vector2(190, 100)
 	await _seconds(0.2)

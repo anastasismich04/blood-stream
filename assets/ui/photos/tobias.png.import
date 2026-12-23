@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bf8an5va14kwx"
-path="res://.godot/imported/npc_toby.png-01f4443575e4818c8414bba90fa2ba3a.ctex"
+uid="uid://bj26luar5c0rn"
+path="res://.godot/imported/tobias.png-72b065fef4889db019fbfcf51287ae15.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/characters/npc_toby.png"
-dest_files=["res://.godot/imported/npc_toby.png-01f4443575e4818c8414bba90fa2ba3a.ctex"]
+source_file="res://assets/ui/photos/tobias.png"
+dest_files=["res://.godot/imported/tobias.png-72b065fef4889db019fbfcf51287ae15.ctex"]
 
 [params]
 

@@ -1,0 +1,28 @@
+{
+	"id": "motel_after_brother",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "There's a photograph on my desk, back at the office. Face down.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "It's the two of us. I know that much. I'm the one who put it down.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "I've been trying to remember what he's wearing.",
+			"set_flags": {
+				"brother_thoughts": true
+			}
+		}
+	}
+}

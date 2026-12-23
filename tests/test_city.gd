@@ -26,6 +26,8 @@ func _run(part: String) -> void:
 		await _test_funeral_played()
 	if part in ["visit", "city_all"]:
 		await _test_visit_played()
+	if part in ["brother", "city_all"]:
+		await _test_brother_played()
 
 
 func _test_rules() -> void:
@@ -39,6 +41,7 @@ func _test_rules() -> void:
 	_test_licence()
 	_test_funeral()
 	_test_visit()
+	_test_brother()
 	_test_reminders()
 	_test_profiles()
 
@@ -712,7 +715,7 @@ func _test_visit() -> void:
 		check((GameState.get_flag("cleared_rook") == true) == (end[2] != "blamed_rook"), "and whether Rook is out of it")
 		check(_profile("Vera").back.contains("Tallow Street") and _profile("Rook").back.contains("see how he is"), "in his files")
 		check(_opens_at("tallow_vera") == end[3] and _say("tallow_vera", []) and _opens_at("tallow_vera") == "again", "on Tallow Street: " + end[3])
-		check(_opens_at("motel_wake_conscience") == ("slept" if end[2] == "blamed_rook" else "awake"), "how he sleeps")
+		check(_opens_at("motel_sleepless") == ("first" if end[2] == "blamed_rook" else "again"), "how he lies awake")
 		if end[2] != "blamed_rook":
 			check(_opens_at("pell") == "rk_cleared" and _say("pell", []) and Investigation.knows("h_damp"), "Rook wonders")
 	for second in [["Don't sign", "rook_unsigned", "torn"], ["It's for", "rook_signed", "blamed"]]:
@@ -720,6 +723,57 @@ func _test_visit() -> void:
 		_say("vera_visit", ["Take it", "Then you've"])
 		check(_opens_at("pell") == "rk_blamed" and _say("pell", [second[0]]) and GameState.get_flag(second[1]) == true and Investigation.knows("h_damp"), "a second chance: " + second[1])
 		check(_opens_at("tallow_vera") == second[2] and _opens_at("pell") != "rk_blamed", "and she hears of it")
+	GameState.reset()
+
+
+# --- the brother -------------------------------------------------------------
+
+## Her visit, over. He goes to bed.
+func _after_visit(rook := "It wasn't", why := "Because Pell") -> void:
+	_knock("At the Mute")
+	_say("vera_visit", ["Take it", rook] + ([why] if rook == "It wasn't" else []))
+
+
+func _test_brother() -> void:
+	print("The brother")
+	_after_visit("Then you've")
+	check(_opens_at("motel_sleepless") == "first", "he always sleeps")
+	check(_opens_at("tallow_vera") != "br", "she doesn't ask yet")
+	check(_profile("Tobias").is_empty(), "not a word about him yet")
+	_after_visit()
+	check(_opens_at("motel_sleepless") == "again", "or he's already stopped sleeping")
+	check(_say("revolver_clean", ["The barrel", "The chambers", "The grip", "Load"]) and GameState.get_flag("gun_filled") == true, "all of it, and six rounds")
+	_after_visit()
+	check(_say("revolver_clean", ["The grip", "Leave it"]) and GameState.get_flag("gun_five") == true and GameState.get_flag("gun_cleaned") == true, "straight to the grip, and five")
+	var card := _profile("Tobias")
+	check(card.back.contains("Winter") and not card.back.contains("August"), "one story")
+	check(not card.back.contains("Loose ends"), "nothing to look into")
+	check(_opens_at("motel_bed") != "vera" and _say("pell_ghost", ["I'm sorry"]) and _say("motel_after_ghost", []) and _opens_at("motel_bed") == "vera", "the bed: go and see her")
+	check(_profile("Vera").back.contains("good evening"), "and her page")
+	for who in [["My brother", 0, 0], ["Nobody", 1, 0], ["Who was", 0, 1]]:
+		for how in [["Vampires", "said_vampires", 1], ["An accident", "said_mill", 0], ["I'd rather", "said_nothing_more", 0]]:
+			for near in [["I was two", "said_two_rooms"], ["Yes", "said_with_him"]]:
+				_after_visit()
+				_say("revolver_clean", ["The grip", "Leave it"])
+				_say("motel_after_ghost", [])
+				var doubt := Investigation.suspicion("vera")
+				var trust := Investigation.trust("vera")
+				check(_say("tallow_vera", [who[0], how[0], near[0]]) and GameState.get_flag(how[1]) == true and GameState.get_flag(near[1]) == true, "tells her: %s / %s / %s" % [who[0], how[0], near[0]])
+				check(Investigation.suspicion("vera") == doubt + who[1] + how[2] and Investigation.trust("vera") == trust + who[2], "and what she makes of it")
+				check(GameState.get_flag("brother_told") == true and _opens_at("tallow_vera") == "again" and _opens_at("motel_bed") != "vera", "asked once")
+	for load in [["Load", "six"], ["Leave it", "five"]]:
+		for rook in [["Then you've", true], ["It wasn't", false]]:
+			for last in [["I'm sorry", "pell_sorry"], ["You're not here", "pell_denied"]]:
+				_after_visit(rook[0])
+				_say("revolver_clean", ["The grip", load[0]])
+				check(_say("pell_ghost", ["You were going", "It was you", "What did he", last[0]]) and GameState.get_flag(last[1]) == true, "asks him everything, then: " + last[1])
+				check(GameState.get_flag("pell_seen") == true and _profile("Pell").back.contains("at dusk"), "and writes it off")
+				var heard := _follow("pell_ghost", "I'm sorry")
+				check(load[1] in heard and ("ansel" in heard) == rook[1], "he's noticed: %s, Rook %s" % [load[1], rook[1]])
+	GameState.set_flag("gun_cleaned")
+	GameState.set_flag("brother_told")
+	card = _profile("Tobias")
+	check(card.back.contains("Winter") and card.back.contains("August"), "two stories, side by side")
 	GameState.reset()
 
 
@@ -1458,7 +1512,78 @@ func _test_visit_played() -> void:
 	await _talk_through()
 	check(GameState.get_flag("rook_visit") == true, "Rook, and the damp patch")
 	await _go(ScenePaths.MOTEL_ROOM)
-	await _sleep("Dark again. I don't")
+	SaveManager.delete_save()
+
+
+func _test_brother_played() -> void:
+	print("The brother, played")
+	_take_over_current_scene()
+	await get_tree().process_frame
+	_after_visit()
+	for f in ["motel_entered", "prep_started", "prep_done", "app_seen", "city_arrived", "tallow_seen", "lead_walk", "bar_seen", "steps_seen", "funeral_thoughts"]:
+		GameState.set_flag(f)
+	GameState.money = 60
+	await _go(ScenePaths.MOTEL_ROOM)
+	var night := GameState.night
+	await _use(Vector2(70, 104), Vector2.LEFT)
+	await _to_choice()
+	_press(KEY_SPACE)
+	await _until(func(): return DialogueManager.current_id() == "motel_sleepless", 3.0)
+	check(DialogueManager.current_id() == "motel_sleepless" and GameState.night == night, "he can't sleep, and nothing's charged yet")
 	await _talk_through()
-	check(GameState.get_flag("visit_slept") == true and GameState.can_move(), "a bad night")
+	await _until(func(): return DialogueManager.current_id() == "revolver_clean", 4.0)
+	check(DialogueManager.current_id() == "revolver_clean", "the revolver, close up")
+	await _to_choice()
+	_press(KEY_S)
+	_press(KEY_S)
+	_press(KEY_SPACE)    # the grip
+	await _seconds(0.1)
+	await _to_choice()
+	_press(KEY_S)
+	_press(KEY_SPACE)    # five
+	await _seconds(0.1)
+	await _talk_through()
+	await _until(func(): return DialogueManager.current_id() == "motel_wake_pell", 10.0)
+	var pell: Node2D = get_tree().current_scene.get_node("World/Pell")
+	check(DialogueManager.current_id() == "motel_wake_pell" and GameState.get_flag("gun_five") == true and GameState.night == night + 1, "one night gone")
+	check(pell.visible and pell.collision_layer == 0, "and Pell by the desk")
+	await _talk_through()
+	await _until(func(): return DialogueManager.current_id() == "pell_ghost", 4.0)
+	await _to_choice()
+	_press(KEY_SPACE)    # you were going to shout
+	await _seconds(0.1)
+	await _to_choice()
+	_press(KEY_S)
+	_press(KEY_S)
+	_press(KEY_SPACE)    # I'm sorry
+	await _seconds(0.1)
+	await _talk_through()
+	await _until(func(): return DialogueManager.current_id() == "motel_after_ghost", 6.0)
+	check(GameState.get_flag("pell_sorry") == true and get_tree().current_scene.get_node_or_null("World/Pell") == null, "eyes shut, and he's gone")
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	SaveManager.load_game()
+	await _go(ScenePaths.MOTEL_ROOM)
+	check(get_tree().current_scene.get_node_or_null("World/Pell") == null and GameState.can_move(), "Continue: not twice")
+	await _go(ScenePaths.TALLOW_STREET)
+	var vera: NPC = get_tree().current_scene.get_node("World/Vera")
+	await _use(vera.global_position + Vector2(0, 14), Vector2.UP)
+	for i in 3:
+		await _to_choice()
+		if i == 0:
+			check(get_tree().current_scene.get_node_or_null("World/Pell") != null, "somebody behind her")
+		_press(KEY_SPACE)
+		await _seconds(0.1)
+	await _talk_through()
+	check(GameState.get_flag("brother_told") == true and GameState.can_move(), "she asks, he answers")
+	await _until(func(): return get_tree().current_scene.get_node_or_null("World/Pell") == null, 2.0)
+	check(get_tree().current_scene.get_node_or_null("World/Pell") == null, "and nobody there")
+	GameState.spawn_point = "door"
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _until(func(): return DialogueManager.current_id() == "motel_after_brother", 6.0)
+	check(DialogueManager.current_id() == "motel_after_brother", "the photograph")
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	SaveManager.load_game()
+	check(GameState.get_flag("brother_thoughts") == true and GameState.get_flag("gun_five") == true, "all saved")
 	SaveManager.delete_save()

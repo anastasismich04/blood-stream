@@ -1,0 +1,20 @@
+{
+	"id": "motel_wake_pell",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Dark again. I watched it get dark. I don't think I blinked.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "The rag's still in my hand. The chain's still on the door.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "There's a man standing by the desk."
+		}
+	}
+}

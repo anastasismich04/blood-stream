@@ -12,6 +12,13 @@
 				},
 				{
 					"requires": {
+						"brother_woke": true,
+						"brother_told": false
+					},
+					"next": "vera"
+				},
+				{
+					"requires": {
 						"funeral_done": true,
 						"alibi_tomas": true,
 						"alibi_told": false,
@@ -107,6 +114,23 @@
 				}
 			],
 			"next": "l0"
+		},
+		"vera": {
+			"speaker": "Derrick",
+			"text": "The Inspector's out by the paper box. If I keep lying here, she'll come and knock.",
+			"choices": [
+				{
+					"text": "Sleep.",
+					"next": "",
+					"set_flags": {
+						"sleep_now": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
 		},
 		"al_tomas": {
 			"speaker": "Derrick",

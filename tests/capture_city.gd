@@ -1,6 +1,6 @@
 extends "res://tests/capture_world.gd"
 ## Dev tool: screenshots of the first evening (desk, Tallow Street, bar).
-##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral | visit]  (no part = all; run them side by side)
+##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral | visit | brother]  (no part = all; run them side by side)
 
 
 const SEEN := ["odile_met", "had_drink", "rook_met", "rook_gave", "rook_kind", "pell_met", "pell_card", "halloran_met", "osk_met", "pim_met", "ilse_met", "overheard_stair"]
@@ -20,6 +20,8 @@ func _shots() -> void:
 		await _funeral_shots()
 	if part in ["", "visit"]:
 		await _visit_shots()
+	if part in ["", "brother"]:
+		await _brother_shots()
 
 
 func _desk_shots() -> void:
@@ -318,3 +320,48 @@ func _until_talk() -> void:
 		if DialogueManager.is_active():
 			return
 		await get_tree().process_frame
+
+
+func _brother_shots() -> void:
+	for f in SEEN + ["app_seen", "pell_reach", "pell_second", "pell_card_2", "favour_done", "favour_landed", "pim_note", "pell_night", "pell_dead", "rook_secretary", "funeral_card", "rook_desk", "funeral_done", "vera_met", "alibi_ok", "vera_visited", "vera_truth", "motel_entered", "prep_done", "tallow_seen"]:
+		GameState.set_flag(f)
+	await _load(ScenePaths.MOTEL_ROOM)
+	get_tree().current_scene._sleepless()
+	await _until_talk()
+	_skip_talk()
+	await _wait(1.6)
+	await _until_talk()
+	await _to_choices("96_revolver")
+	DialogueManager.choose(2)
+	await _wait(2.5)
+	await _shot("97_grip")
+	await _to_choices("98_five")
+	DialogueManager.choose(1)
+	_skip_talk()
+	GameState.set_flag("brother_told")
+	await _wait(0.4)
+	GameUI.open_prep()
+	GameUI.prep_screen.open_section("people")
+	GameUI.prep_screen._turn(-1)
+	await _wait(0.2)
+	await _shot("99_tobias")
+	GameUI.prep_screen.flip()
+	await _wait(0.2)
+	await _shot("99_tobias_back")
+	GameUI.close_all()
+	GameState.flags.erase("brother_told")
+	GameState.spawn_point = "bed"
+	await _load(ScenePaths.MOTEL_ROOM)
+	await _until_talk()
+	await _wait(0.6)
+	await _shot("99a_pell")
+	_skip_talk()
+	await _wait(0.9)
+	await _until_talk()
+	await _to_choices("99b_pell_asks")
+	_skip_talk()
+	GameState.set_flag("brother_woke")
+	await _load(ScenePaths.TALLOW_STREET)
+	get_tree().current_scene.player.global_position = Vector2(516, 104)
+	DialogueManager.start("tallow_vera")
+	await _to_choices("99_vera_asks")

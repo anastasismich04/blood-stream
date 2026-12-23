@@ -1,0 +1,33 @@
+{
+	"id": "motel_after_ghost",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Nobody. The desk, the lamp, my own coat on the hook.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "I look at the carpet. I don't know what I was expecting. Four, I suppose.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "I need air. And the Inspector's stopped asking about the bell. I don't like it when they stop.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "She'll be by the paper box. Better I say good evening to her than she comes up here.",
+			"set_flags": {
+				"brother_woke": true
+			}
+		}
+	}
+}

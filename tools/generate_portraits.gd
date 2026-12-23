@@ -23,6 +23,7 @@ func _init() -> void:
 	_stair()
 	_unknown()
 	_vera()
+	_tobias()
 	print("portraits written")
 	quit()
 
@@ -290,3 +291,21 @@ func _vera() -> void:
 	_p(im, 28, 24, Color("ff8a40"))
 	_blob(im, 31, 16, 3, 5, Color("8a8896"), 0.5)
 	_print(im, "vera")
+
+
+## No face: the back of a frame, lying face down.
+func _tobias() -> void:
+	var im := _bg(Color("2a1c14"), Color("1c120c"))
+	_r(im, 5, 6, 34, 42, Color("100a08"))                     # shadow
+	_r(im, 4, 4, 34, 42, Color("5a3c26"))
+	_r(im, 4, 4, 34, 1, Color("7a5638"))
+	_r(im, 7, 7, 28, 36, Color("4a3424"))
+	_r(im, 8, 8, 26, 34, Color("3c2a1e"))
+	for y in range(11, 40, 5):
+		_r(im, 9, y, 24, 1, Color("423022"))
+	_r(im, 18, 12, 6, 28, Color("6a4a30"))                    # the stand, folded in
+	_r(im, 18, 12, 1, 28, Color("8a6444"))
+	_r(im, 17, 11, 8, 2, Color("a08048"))
+	for c in [[6, 6], [35, 6], [6, 43], [35, 43]]:
+		_p(im, c[0], c[1], Color("a08048"))
+	_print(im, "tobias")

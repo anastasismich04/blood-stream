@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/props/world/car_side.png" id="10"]
 [ext_resource type="Script" path="res://scripts/world/npc.gd" id="11"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_nell.png" id="12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_toby.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_wes.png" id="13"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_corwin.png" id="14"]
 [ext_resource type="Script" path="res://scripts/world/window_rain.gd" id="15"]
 [ext_resource type="Script" path="res://scripts/world/interactable.gd" id="16"]
@@ -97,11 +97,11 @@ script = ExtResource("11")
 sheet = ExtResource("12")
 dialogue_id = "street_nell"
 
-[node name="Toby" type="StaticBody2D" parent="World"]
+[node name="Wes" type="StaticBody2D" parent="World"]
 position = Vector2(282, 84)
 script = ExtResource("11")
 sheet = ExtResource("13")
-dialogue_id = "street_toby"
+dialogue_id = "street_wes"
 
 [node name="Corwin" type="StaticBody2D" parent="World"]
 position = Vector2(306, 94)

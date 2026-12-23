@@ -26,6 +26,7 @@ func _init() -> void:
 	_map()
 	_appointments()
 	_assembly()
+	_revolver_grip()
 	print("city art written")
 	quit()
 
@@ -689,3 +690,68 @@ func _assembly() -> void:
 	_r(card, 4, 7, 8, 1, Color("3a2a22"))
 	_r(card, 5, 9, 6, 1, Color("8a7e6a"))
 	_save(card, ICONS + "card_black.png")
+
+
+## The revolver on the desk at noon, near enough to read the grip.
+func _revolver_grip() -> void:
+	DirAccess.make_dir_recursive_absolute("res://assets/ui/closeups")
+	var im := _img(320, 180)
+	for y in 180:
+		_r(im, 0, y, 320, 1, Color("1a100c").lerp(Color("0c0708"), y / 180.0))
+	for y in range(8, 180, 22):                               # the desk's boards
+		_r(im, 0, y, 320, 1, Color("0a0606"))
+		_r(im, 0, y + 1, 320, 1, Color("22160f"))
+	for y in range(6, 134):                                   # the rag
+		var wob := int(3.0 * sin(y * 0.23) + 2.0 * sin(y * 0.61))
+		_r(im, 40 + wob, y, 236 - wob * 2, 1, Color("3a3634") if y % 9 else Color("322e2d"))
+	var gold := [Color("6a4818"), Color("a87828"), Color("d8a83c"), Color("f4d880")]
+	# barrel, off the left edge
+	for y in range(32, 54):
+		var t := (y - 32) / 22.0
+		_r(im, 0, y, 128, 1, gold[3] if t < 0.12 else gold[2] if t < 0.45 else gold[1] if t < 0.8 else gold[0])
+	_r(im, 0, 58, 104, 7, gold[1])
+	_r(im, 0, 58, 104, 1, gold[2])
+	_r(im, 0, 64, 104, 1, gold[0])
+	# frame and cylinder
+	_r(im, 112, 26, 82, 52, gold[1])
+	_r(im, 112, 26, 82, 3, gold[3])
+	_r(im, 112, 74, 82, 4, gold[0])
+	for y in range(30, 72):
+		var t := absf((y - 48) / 24.0)
+		_r(im, 122, y, 50, 1, gold[3] if t < 0.1 else gold[2] if t < 0.5 else gold[1] if t < 0.8 else gold[0])
+	for y in [36, 50, 63]:                                    # flutes
+		_r(im, 128, y, 30, 4, gold[0])
+		_r(im, 128, y + 4, 30, 1, gold[3])
+	_r(im, 121, 30, 1, 42, Color("3a260c"))
+	_r(im, 172, 30, 1, 42, Color("3a260c"))
+	# hammer
+	for i in 14:
+		_r(im, 184 + i, 26 - i, 9, 2, gold[2] if i % 4 else gold[1])
+	# trigger guard
+	for a in range(0, 181, 2):
+		var at := Vector2(150, 78) + Vector2(cos(deg_to_rad(a)) * 24.0, sin(deg_to_rad(a)) * 22.0)
+		_r(im, int(at.x), int(at.y), 3, 3, gold[1])
+	_r(im, 152, 78, 3, 12, gold[2])
+	# grip: dark wood, falling away to the right
+	for y in range(40, 128):
+		var t := (y - 40) / 88.0
+		var x := int(182.0 + 46.0 * t + 6.0 * sin(t * PI))
+		var w := int(44.0 + 8.0 * t)
+		_r(im, x, y, w, 1, Color("4a2618"))
+		_r(im, x, y, 3, 1, gold[1])
+		_r(im, x + w - 4, y, 4, 1, gold[0])
+		_r(im, x + 5, y, 4, 1, Color("6a3a24"))
+		if y % 7 == 0:
+			_r(im, x + 12, y, w - 22, 1, Color("402014"))
+	# T. L., scratched with a nail
+	var cut := Color("d8b48c")
+	_r(im, 218, 76, 13, 1, cut)
+	_r(im, 224, 76, 1, 15, cut)
+	_p(im, 231, 75, cut)
+	_p(im, 225, 91, cut)
+	_p(im, 230, 90, cut)
+	_r(im, 236, 77, 1, 15, cut)
+	_r(im, 236, 92, 9, 1, cut)
+	_p(im, 245, 91, cut)
+	_p(im, 248, 92, cut)
+	_save(im, "res://assets/ui/closeups/revolver_grip.png")

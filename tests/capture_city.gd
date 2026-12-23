@@ -1,6 +1,6 @@
 extends "res://tests/capture_world.gd"
 ## Dev tool: screenshots of the first evening (desk, Tallow Street, bar).
-##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral | visit | brother]  (no part = all; run them side by side)
+##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral | visit | brother | lair | lair2 | questions]  (no part = all; run them side by side)
 
 
 const SEEN := ["odile_met", "had_drink", "rook_met", "rook_gave", "rook_kind", "pell_met", "pell_card", "halloran_met", "osk_met", "pim_met", "ilse_met", "overheard_stair"]
@@ -22,6 +22,12 @@ func _shots() -> void:
 		await _visit_shots()
 	if part in ["", "brother"]:
 		await _brother_shots()
+	if part in ["", "questions"]:
+		await _question_shots()
+	if part in ["", "lair"]:
+		await _lair_shots("hid_left")
+	if part in ["", "lair2"]:
+		await _lair_shots("hid_right")
 
 
 func _desk_shots() -> void:
@@ -365,3 +371,81 @@ func _brother_shots() -> void:
 	get_tree().current_scene.player.global_position = Vector2(516, 104)
 	DialogueManager.start("tallow_vera")
 	await _to_choices("99_vera_asks")
+
+
+## lair = behind the screen, lair2 = in the wardrobe.
+func _lair_shots(hide: String) -> void:
+	var n := "a_" if hide == "hid_left" else "b_"
+	for f in SEEN + ["pell_dead", "rook_desk", "vera_visited", "gun_cleaned", "brother_told", "lair_open", "lair_seen"]:
+		GameState.set_flag(f)
+	Investigation.learn("h_descriptions")
+	await _load(ScenePaths.LAIR)
+	await _wait(1.6)
+	var lair: Location = get_tree().current_scene
+	lair.player.global_position = Vector2(100, 116) if n == "a_" else Vector2(380, 116)
+	await _wait(0.3)
+	await _shot(n + "1_room")
+	lair._meeting()
+	await _until_talk()
+	await _to_choices(n + "2_hide")
+	DialogueManager.choose(0 if n == "a_" else 1)
+	_skip_talk()
+	await _wait(3.0)
+	await _until_talk()
+	await _wait(0.8)
+	await _shot(n + "3_heard")
+	_skip_talk()
+	await _wait(3.0)
+	await _until_talk()
+	await _to_choices(n + "4_woman")
+	DialogueManager.choose(1)
+	_skip_talk()
+	await _wait(2.0)
+	await _shot(n + "5_hatch")
+	await _until_talk()
+	await _shot(n + "6_after")
+	_skip_talk()
+	await _wait(0.5)
+	await _until_talk()
+	_skip_talk()
+	await _wait(1.0)
+	await _until_talk()
+	await _to_choices(n + "7_offer")
+	if n == "a_":
+		GameState.set_flag("lair_done")
+		Investigation.learn("h_brown")
+		GameUI.open_prep()
+		GameUI.prep_screen.open_section("people")
+		GameUI.prep_screen._turn(-1)
+		await _wait(0.2)
+		await _shot("a_8_cough")
+		GameUI.prep_screen._turn(-1)
+		await _wait(0.2)
+		await _shot("a_9_gloves")
+
+
+func _question_shots() -> void:
+	for f in SEEN + ["office_entered", "prep_started", "city_arrived", "motel_entered", "tallow_seen", "bar_seen", "pell_dead", "rook_desk", "gun_cleaned", "brother_told", "lair_open", "lair_done", "prep_done"]:
+		GameState.set_flag(f)
+	for id in ["h_face", "h_gloves", "h_brown", "h_worth", "c_low"]:
+		Investigation.learn(id)
+	await _load(ScenePaths.MOTEL_ROOM)
+	await _wait(3.0)
+	GameState.mode = GameState.Mode.EXPLORE
+	GameUI._push(GameUI.recap_card)
+	await _wait(0.2)
+	await _shot("q_1_recap")
+	GameUI.close_all()
+	GameUI.open_prep()
+	GameUI.prep_screen.open_section("questions")
+	GameUI.prep_screen._turn(2)
+	await _wait(0.2)
+	await _shot("q_2_front")
+	GameUI.prep_screen.flip()
+	await _wait(0.2)
+	await _shot("q_3_back")
+	GameUI.prep_screen._turn(-1)
+	GameUI.prep_screen._turn(-1)
+	GameUI.prep_screen._turn(-1)
+	await _wait(0.2)
+	await _shot("q_4_tobias")

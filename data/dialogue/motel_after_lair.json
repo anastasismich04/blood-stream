@@ -1,0 +1,55 @@
+{
+	"id": "motel_after_lair",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"woman_calm": true
+					},
+					"next": "calm"
+				},
+				{
+					"requires": {
+						"woman_asked": true
+					},
+					"next": "ask"
+				}
+			],
+			"next": "quiet"
+		},
+		"calm": {
+			"speaker": "Derrick",
+			"text": "It's all right, I said. She believed me. They always do.",
+			"next": "sum"
+		},
+		"ask": {
+			"speaker": "Derrick",
+			"text": "She got my message right. Word for word. I never asked her name.",
+			"next": "sum"
+		},
+		"quiet": {
+			"speaker": "Derrick",
+			"text": "She asked if it was a surprise.",
+			"next": "sum"
+		},
+		"sum": {
+			"speaker": "Derrick",
+			"text": "One old woman, one board. Four a week. I've done the sum twice, and I did it before I'd taken my coat off.",
+			"next": "sum_1"
+		},
+		"sum_1": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "sum_2"
+		},
+		"sum_2": {
+			"speaker": "Derrick",
+			"text": "It's steady work. That's all I ever wanted from a town.",
+			"set_flags": {
+				"lair_thoughts": true
+			}
+		}
+	}
+}

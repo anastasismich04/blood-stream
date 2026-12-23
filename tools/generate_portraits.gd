@@ -24,6 +24,8 @@ func _init() -> void:
 	_unknown()
 	_vera()
 	_tobias()
+	_gloves()
+	_cough()
 	print("portraits written")
 	quit()
 
@@ -309,3 +311,28 @@ func _tobias() -> void:
 	for c in [[6, 6], [35, 6], [6, 43], [35, 43]]:
 		_p(im, c[0], c[1], Color("a08048"))
 	_print(im, "tobias")
+
+
+## Hands only. Nobody has ever managed more.
+func _gloves() -> void:
+	var im := _bg(Color("4a4a4c"), Color("1a1a1e"))
+	_blob(im, 19, 14, 9, 12, Color("0a0a0e"))
+	_r(im, 5, 24, 29, 22, Color("101014"))
+	_r(im, 17, 24, 5, 3, Color("d8d4cc"))
+	for s in [-1, 1]:
+		_blob(im, 19 + s * 6, 38, 5, 4, Color("f4f2ec"))
+		for i in 3:
+			_r(im, 16 + s * 6 + i * 2, 40, 1, 4, Color("c0bcb4"))
+	_print(im, "gloves")
+
+
+func _cough() -> void:
+	var im := _bg(Color("3a3022"), Color("16110c"))
+	_blob(im, 19, 16, 8, 9, Color("120c0a"))
+	_blob(im, 19, 36, 15, 14, Color("6a343a"))
+	for y in range(27, 46, 5):
+		_r(im, 6, y, 27, 1, Color("94805a"))
+	_r(im, 30, 26, 5, 12, Color("6a2c1c"))                    # the bottle at his elbow
+	_r(im, 31, 23, 3, 3, Color("c8b48a"))
+	_r(im, 30, 30, 5, 4, Color("d8d0bc"))
+	_print(im, "cough")

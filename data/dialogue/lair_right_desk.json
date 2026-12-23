@@ -1,0 +1,38 @@
+{
+	"id": "lair_right_desk",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Cough medicine. A blanket. Soup, gone cold, with a skin on it.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Letters. Dozens of them, all started, none of them finished. \"I am so sorry to\". \"I am so very sorry\".",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "Brown ink.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "I know that brown. It's at the bottom of my contract.",
+			"effects": {
+				"learn": [
+					"h_brown"
+				]
+			},
+			"set_flags": {
+				"lair_right": true
+			}
+		}
+	}
+}

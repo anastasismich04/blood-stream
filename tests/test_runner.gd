@@ -738,6 +738,8 @@ func _test_opening() -> void:
 	_press(KEY_SPACE)  # Continue
 	await _wait_router()
 	check(_scene_name() == "Office", "Continue returns to the office")
+	check(GameUI.top_overlay() == GameUI.recap_card and GameUI.recap_card._text.text.contains("my revolver"), "where was I")
+	_press(KEY_SPACE)
 	check(Inventory.has("contract_harlequin"), "contract survives save, quit and continue")
 	check(GameState.mode == GameState.Mode.EXPLORE, "no repeat of the entry scene")
 	player = get_tree().current_scene.player
@@ -913,6 +915,8 @@ func _test_after_office() -> void:
 	_press(KEY_SPACE)
 	await _wait_router()
 	check(_scene_name() == "MotelRoom", "Continue returns to the motel room")
+	check(GameUI.top_overlay() == GameUI.recap_card, "where was I, again")
+	_press(KEY_ESCAPE)
 	check(Inventory.items().size() == 3, "inventory survives the whole journey")
 	check(get_tree().current_scene.player.global_position.distance_to(Vector2(150, 130)) < 2.0, "where he stood")
 	check(GameState.mode == GameState.Mode.EXPLORE, "no repeat of the walk-in")

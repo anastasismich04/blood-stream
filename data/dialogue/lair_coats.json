@@ -1,0 +1,94 @@
+{
+	"id": "lair_coats",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"coat_seen": true
+					},
+					"next": "again"
+				}
+			],
+			"next": "l0"
+		},
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Three coats on three hooks. Good boots under them, in pairs. Hunters' boots. I'd know those soles anywhere.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "There's a letter in one of the pockets. Sealed, stamped, addressed to a Mrs. Somebody. And there's money in the lining.",
+			"choices": [
+				{
+					"text": "Take the money.",
+					"next": "money"
+				},
+				{
+					"text": "Post the letter for him.",
+					"next": "letter"
+				},
+				{
+					"text": "Leave it all.",
+					"next": "leave"
+				}
+			]
+		},
+		"money": {
+			"speaker": "Derrick",
+			"text": "He isn't going to spend it.",
+			"next": "money_1"
+		},
+		"money_1": {
+			"speaker": "Derrick",
+			"text": "I put the letter back. I'm not an animal.",
+			"effects": {
+				"earn": "coat"
+			},
+			"set_flags": {
+				"coat_seen": true,
+				"coat_robbed": true
+			}
+		},
+		"letter": {
+			"speaker": "Derrick",
+			"text": "I'll post it. There's a stamp on it already. It's practically no trouble.",
+			"next": "letter_1"
+		},
+		"letter_1": {
+			"speaker": "Derrick",
+			"text": "I leave the money.",
+			"next": "letter_2"
+		},
+		"letter_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "letter_3"
+		},
+		"letter_3": {
+			"speaker": "Derrick",
+			"text": "I go back for the money.",
+			"effects": {
+				"earn": "coat"
+			},
+			"set_flags": {
+				"coat_seen": true,
+				"coat_letter": true
+			}
+		},
+		"leave": {
+			"speaker": "Derrick",
+			"text": "I leave it. It isn't going anywhere, and neither is he.",
+			"set_flags": {
+				"coat_seen": true,
+				"coat_left": true
+			}
+		},
+		"again": {
+			"speaker": "Derrick",
+			"text": "Three hooks, three coats. There's a fourth hook. I'd rather not think about the fourth hook."
+		}
+	}
+}

@@ -48,7 +48,7 @@ func _ready() -> void:
 
 	_list = MenuList.new()
 	_list.align_left = true
-	_list.line_height = 14
+	_list.line_height = 12
 	_list.position = Vector2(14, 38)
 	_list.size = Vector2(86, 114)
 	_list.active = false

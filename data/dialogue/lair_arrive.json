@@ -1,0 +1,23 @@
+{
+	"id": "lair_arrive",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Stairs. Going down. There's nothing behind this building but an alley, so I suppose they'd have to.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Thirty-one of them. I count, so I'll know how many there are on the way back.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "Cellar air. And something under it, like a coin you've held for too long.",
+			"set_flags": {
+				"lair_seen": true
+			}
+		}
+	}
+}

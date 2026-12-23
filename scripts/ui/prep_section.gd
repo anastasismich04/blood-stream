@@ -32,6 +32,7 @@ func cards() -> Array:
 static func all() -> Array[PrepSection]:
 	return [
 		PrepSection.new("contract", "CONTRACT", _contract),
+		PrepSection.new("questions", "QUESTIONS", Questions.cards),
 		PrepSection.new("harlequin", "HARLEQUIN", _harlequin),
 		PrepSection.new("city", "THE CITY", _notes.bind("city", "Nothing yet. I know how to park here. That's about it.")),
 		PrepSection.new("people", "PEOPLE", Profiles.cards),

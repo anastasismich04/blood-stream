@@ -1,0 +1,62 @@
+{
+	"id": "lair_steps",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"needs": {
+						"intel": "h_descriptions"
+					},
+					"next": "bar"
+				}
+			],
+			"next": "l0"
+		},
+		"bar": {
+			"speaker": "Derrick",
+			"text": "Two desks. Two chairs. One President.",
+			"next": "bar_1"
+		},
+		"bar_1": {
+			"speaker": "Derrick",
+			"text": "Nobody in that bar was lying.",
+			"next": "feet"
+		},
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Two desks. Two chairs. One President.",
+			"next": "feet"
+		},
+		"feet": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "feet_1"
+		},
+		"feet_1": {
+			"speaker": "Derrick",
+			"text": "Feet, on the stairs. Coming down.",
+			"next": "feet_2"
+		},
+		"feet_2": {
+			"speaker": "Derrick",
+			"text": "There's a screen on the tidy side. There's a wardrobe on the other.",
+			"choices": [
+				{
+					"text": "Behind the screen.",
+					"next": "",
+					"set_flags": {
+						"hid_left": true
+					}
+				},
+				{
+					"text": "In the wardrobe.",
+					"next": "",
+					"set_flags": {
+						"hid_right": true
+					}
+				}
+			]
+		}
+	}
+}

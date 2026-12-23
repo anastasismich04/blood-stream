@@ -148,6 +148,12 @@ gone_flag = "office_empty"
 [node name="door" type="Marker2D" parent="Spawns"]
 position = Vector2(38, 61)
 
+[node name="oak" type="Marker2D" parent="Spawns"]
+position = Vector2(130, 74)
+
+[node name="waited" type="Marker2D" parent="Spawns"]
+position = Vector2(104, 124)
+
 [node name="Interactables" type="Node2D" parent="."]
 
 [node name="Door" type="Area2D" parent="Interactables"]

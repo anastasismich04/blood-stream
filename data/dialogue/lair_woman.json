@@ -1,0 +1,113 @@
+{
+	"id": "lair_woman",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "A little bell. Then the stairs again. Slower, this time.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "It's the old woman from the chairs upstairs. She's got her good hat on.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Old Petitioner",
+			"text": "Oh. Hello. Are you before me?",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "She isn't frightened. She's looking at me the way you'd look at anybody in a queue.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Old Petitioner",
+			"text": "Is it that one? With the ring? Only my eyes aren't what they were. Would you?",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Derrick",
+			"text": "She holds out her hand.",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_7"
+		},
+		"l0_7": {
+			"speaker": "Derrick",
+			"text": "There's a sleeve rolled up to the elbow. It's August.",
+			"next": "l0_8"
+		},
+		"l0_8": {
+			"speaker": "Derrick",
+			"text": "Then it's her again. Somebody's darned her glove.",
+			"choices": [
+				{
+					"text": "Put a finger to my lips.",
+					"next": "quiet"
+				},
+				{
+					"text": "It's all right. Take my arm.",
+					"next": "calm"
+				},
+				{
+					"text": "Ask them something for me.",
+					"next": "ask"
+				}
+			]
+		},
+		"quiet": {
+			"speaker": "Old Petitioner",
+			"text": "Oh, I see. Is it a surprise?",
+			"next": "quiet_1"
+		},
+		"quiet_1": {
+			"speaker": "Derrick",
+			"text": "She finds the ring by herself. It takes her a while. I watch it take her a while.",
+			"set_flags": {
+				"woman_gone": true,
+				"woman_quiet": true
+			}
+		},
+		"calm": {
+			"speaker": "Derrick",
+			"text": "It's all right, I say. I've got a very good voice for it. I've used it before.",
+			"next": "calm_1"
+		},
+		"calm_1": {
+			"speaker": "Derrick",
+			"text": "I walk her across and lift the lid for her. She weighs nothing at all.",
+			"next": "calm_2"
+		},
+		"calm_2": {
+			"speaker": "Old Petitioner",
+			"text": "You are kind. I'll tell them so.",
+			"set_flags": {
+				"woman_gone": true,
+				"woman_calm": true
+			}
+		},
+		"ask": {
+			"speaker": "Derrick",
+			"text": "If anybody talks to you, I say, would you ask them who hired me?",
+			"next": "ask_1"
+		},
+		"ask_1": {
+			"speaker": "Old Petitioner",
+			"text": "Who hired you. Who hired you. I'll get it right. I'm good with messages.",
+			"next": "ask_2"
+		},
+		"ask_2": {
+			"speaker": "Derrick",
+			"text": "She says it to herself all the way across the room.",
+			"set_flags": {
+				"woman_gone": true,
+				"woman_asked": true
+			}
+		}
+	}
+}

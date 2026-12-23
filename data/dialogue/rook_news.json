@@ -1,0 +1,102 @@
+{
+	"id": "rook_news",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Rook",
+			"text": "There you are. I've been stood here with it open. I thought one of us should.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Rook",
+			"text": "It's nearly light. Was there... did you see anybody?",
+			"choices": [
+				{
+					"text": "Elspeth's well. She asked after you.",
+					"next": "lie"
+				},
+				{
+					"text": "Nobody mentioned her.",
+					"next": "none"
+				},
+				{
+					"text": "I forgot to ask.",
+					"next": "forgot"
+				}
+			]
+		},
+		"lie": {
+			"speaker": "Rook",
+			"text": "......",
+			"next": "lie_1"
+		},
+		"lie_1": {
+			"speaker": "Rook",
+			"text": "What did she say?",
+			"next": "lie_2"
+		},
+		"lie_2": {
+			"speaker": "Derrick",
+			"text": "That you mumble.",
+			"next": "lie_3"
+		},
+		"lie_3": {
+			"speaker": "Derrick",
+			"text": "He laughs until he has to hold on to the desk. It didn't cost me a thing.",
+			"next": "end",
+			"effects": {
+				"trust": {
+					"rook": 2
+				}
+			},
+			"set_flags": {
+				"news_lie": true
+			}
+		},
+		"none": {
+			"speaker": "Rook",
+			"text": "No. Well, they wouldn't. She's at home.",
+			"next": "none_1"
+		},
+		"none_1": {
+			"speaker": "Derrick",
+			"text": "He looks past me, down the stairs, until I shut the door.",
+			"next": "end",
+			"set_flags": {
+				"news_none": true
+			}
+		},
+		"forgot": {
+			"speaker": "Rook",
+			"text": "That's all right. You'll have been busy.",
+			"next": "forgot_1"
+		},
+		"forgot_1": {
+			"speaker": "Derrick",
+			"text": "He means it. That's the trouble with him.",
+			"next": "end",
+			"effects": {
+				"suspicion": {
+					"rook": 1
+				}
+			},
+			"set_flags": {
+				"news_forgot": true
+			}
+		},
+		"end": {
+			"speaker": "Rook",
+			"text": "The old lady's been ticked. The one in the hat. She wasn't ticked when I came down.",
+			"next": "end_1"
+		},
+		"end_1": {
+			"speaker": "Derrick",
+			"text": "Attended, I say.",
+			"next": "end_2"
+		},
+		"end_2": {
+			"speaker": "Rook",
+			"text": "Oh, good. She'd waited such a long time."
+		}
+	}
+}

@@ -1,0 +1,33 @@
+{
+	"id": "lair_blood",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "A line of blood across the floor, out of one office and into the other. Thin. Very straight. Nobody's tried to clean it up.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "So they bleed people and they drink it. Fine. That's an ordinary sort of horrible. I can work with that.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "Except it isn't running down between the boards. It's coming up.",
+			"effects": {
+				"learn": [
+					"h_line"
+				]
+			},
+			"set_flags": {
+				"lair_blood": true
+			}
+		}
+	}
+}

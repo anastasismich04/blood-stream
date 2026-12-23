@@ -27,6 +27,7 @@ func _init() -> void:
 	_appointments()
 	_assembly()
 	_revolver_grip()
+	_lair()
 	print("city art written")
 	quit()
 
@@ -755,3 +756,165 @@ func _revolver_grip() -> void:
 	_p(im, 245, 91, cut)
 	_p(im, 248, 92, cut)
 	_save(im, "res://assets/ui/closeups/revolver_grip.png")
+
+
+## Behind the oak door: one cellar, two offices, a stair between them.
+func _lair() -> void:
+	var im := _img(480, 180)
+	for y in range(58, 180):                                  # long boards, left to right
+		var row := (y - 58) / 9
+		_r(im, 0, y, 480, 1, [Color("3a2c22"), Color("352820"), Color("3e3026")][row % 3])
+	for row in range(0, 14):
+		_r(im, 0, 58 + row * 9, 480, 1, Color("1e1510"))
+		for x in range((row * 67) % 90, 480, 90):
+			_r(im, x, 58 + row * 9, 1, 9, Color("1e1510"))
+	# left: pale panels, everything in line
+	_r(im, 0, 0, 206, 58, Color("7c7a78"))
+	for x in range(8, 196, 24):
+		_r(im, x, 8, 18, 40, Color("878583"))
+		_r(im, x, 8, 18, 1, Color("989694"))
+		_r(im, x, 47, 18, 1, Color("66645f"))
+	_r(im, 0, 54, 206, 4, Color("4a4846"))
+	_r(im, 60, 12, 20, 24, Color("2a2a30"))                   # the mask, framed
+	_blob(im, 70, 24, 6, 8, Color("e8e4da"))
+	_r(im, 66, 22, 3, 2, Color("2a2a30"))
+	_r(im, 72, 22, 3, 2, Color("2a2a30"))
+	# right: green paper, coming off the wall
+	_r(im, 274, 0, 206, 58, Color("2e3a30"))
+	for x in range(276, 480, 8):
+		_r(im, x, 0, 1, 54, Color("36443a"))
+	for d in [[312, 6, 10, 20], [404, 0, 14, 12], [462, 22, 9, 28]]:
+		_r(im, d[0], d[1], d[2], d[3], Color("241e18"))
+		_r(im, d[0], d[1] + d[3], d[2] - 3, 2, Color("44544a"))
+	_r(im, 274, 54, 206, 4, Color("1c1712"))
+	for i in 14:                                              # letters pinned up, none finished
+		_r(im, 326 + (i * 13) % 62, 10 + (i * 17) % 34, 8, 6, Color("b8ab90") if i % 3 else Color("9c9078"))
+		_r(im, 327 + (i * 13) % 62, 12 + (i * 17) % 34, 4, 1, Color("5a3a22"))
+	# the stair
+	_r(im, 206, 0, 68, 58, Color("14100e"))
+	for i in 9:
+		_r(im, 220 + i, i * 6 + 4, 40 - i * 2 + i * 2, 2, Color("4a4038").darkened(0.6 - i * 0.06))
+		_r(im, 220 + i, i * 6 + 6, 40, 4, Color("2c2520").darkened(0.6 - i * 0.06))
+	_r(im, 206, 0, 6, 58, Color("3a302a"))
+	_r(im, 268, 0, 6, 58, Color("3a302a"))
+	# four hooks, three coats, and the boots under them
+	_r(im, 277, 12, 30, 2, Color("5a4432"))
+	for i in 4:
+		_r(im, 279 + i * 8, 14, 1, 3, Color("a08048"))
+	for i in 3:
+		var coat: Color = [Color("4a3a2a"), Color("2c3038"), Color("463028")][i]
+		_r(im, 277 + i * 8, 17, 6, 26, coat)
+		_r(im, 277 + i * 8, 17, 1, 26, coat.lightened(0.15))
+		_r(im, 277 + i * 8, 51, 3, 5, Color("1a1410"))
+		_r(im, 281 + i * 8, 51, 3, 5, Color("1a1410"))
+	# the hatch, shut
+	_r(im, 222, 104, 36, 20, Color("241812"))
+	_r(im, 224, 106, 32, 16, Color("4a3424"))
+	for x in range(224, 256, 8):
+		_r(im, x, 106, 1, 16, Color("2e2018"))
+	_r(im, 238, 112, 5, 1, Color("e0c070"))
+	_r(im, 237, 113, 1, 3, Color("e0c070"))
+	_r(im, 243, 113, 1, 3, Color("e0c070"))
+	_r(im, 238, 116, 5, 1, Color("e0c070"))
+	_r(im, 0, 0, 6, 180, Color("120e0c"))
+	_r(im, 474, 0, 6, 180, Color("120e0c"))
+	_r(im, 0, 172, 480, 8, Color("120e0c"))
+	_save(im, BG + "lair.png")
+
+	for kind in ["long", "short"]:
+		var line := _img(352, 5)
+		var a := 0 if kind == "long" else 46
+		for x in range(a, 352 - a):
+			if x > 156 and x < 196:                          # under the hatch
+				continue
+			_p(line, x, 2, Color("8a1018"))
+			_p(line, x, 1 if (x / 7) % 3 else 2, Color("6a0c14"))
+			if (x / 5) % 4 == 0:
+				_p(line, x, 3, Color("4e080e"))
+			if x % 23 == 0:                                  # beading up between the boards
+				_r(line, x, 1, 2, 2, Color("c8303a"))
+		_save(line, PROPS + "blood_line_%s.png" % kind)
+
+	var hatch := _img(36, 20)
+	_r(hatch, 0, 0, 36, 20, Color("241812"))
+	_r(hatch, 2, 2, 32, 16, Color("0a0204"))
+	for i in 3:
+		_r(hatch, 6, 4 + i * 4, 24, 2, Color("4a1016").darkened(i * 0.28))
+	_save(hatch, PROPS + "hatch_open.png")
+
+	var chair := _img(18, 38)
+	_r(chair, 2, 0, 14, 28, Color("d0ccc4"))
+	_r(chair, 3, 1, 12, 26, Color("aeaaa4"))
+	_r(chair, 2, 0, 14, 1, Color("f0ece4"))
+	_r(chair, 1, 26, 16, 4, Color("d0ccc4"))
+	_r(chair, 2, 30, 2, 8, Color("8a8680"))
+	_r(chair, 14, 30, 2, 8, Color("8a8680"))
+	_save(chair, PROPS + "tidy_chair.png")
+
+	var tidy := _img(58, 24)
+	_r(tidy, 0, 4, 58, 5, Color("c4c0b8"))
+	_r(tidy, 0, 4, 58, 1, Color("ece8e0"))
+	_r(tidy, 2, 9, 54, 15, Color("8c8882"))
+	_r(tidy, 4, 11, 50, 10, Color("989490"))
+	_r(tidy, 24, 3, 14, 3, Color("ece8e0"))                   # blotter
+	_r(tidy, 41, 3, 8, 1, Color("1a1a20"))                    # one pen
+	for i in 4:
+		_r(tidy, 6, 4 - i, 11, 1, Color("ffffff") if i % 2 else Color("d8d4cc"))
+	_save(tidy, PROPS + "tidy_desk.png")
+
+	var screen := _img(36, 34)
+	for i in 3:
+		_r(screen, i * 12, i % 2, 11, 32, Color("b4afa6") if i % 2 else Color("c4c0b8"))
+		_r(screen, i * 12, i % 2, 1, 32, Color("e4e0d8"))
+		_r(screen, i * 12 + 10, i % 2, 1, 32, Color("7c7872"))
+	_save(screen, PROPS + "folding_screen.png")
+
+	var arm := _img(28, 28)
+	_r(arm, 3, 0, 22, 18, Color("5a3a2c"))
+	_r(arm, 0, 10, 6, 14, Color("6a4634"))
+	_r(arm, 22, 10, 6, 14, Color("6a4634"))
+	_r(arm, 5, 14, 18, 9, Color("70503c"))
+	_r(arm, 4, 3, 12, 18, Color("7a3a40"))                    # blanket
+	for y in range(5, 20, 4):
+		_r(arm, 4, y, 12, 1, Color("a08c60"))
+	_r(arm, 2, 24, 3, 4, Color("241812"))
+	_r(arm, 23, 24, 3, 4, Color("241812"))
+	_save(arm, PROPS + "armchair.png")
+
+	var mess := _img(54, 26)
+	_r(mess, 0, 6, 54, 5, Color("5e4028"))
+	_r(mess, 0, 6, 54, 1, Color("7e5a3a"))
+	_r(mess, 2, 11, 50, 15, Color("3a2618"))
+	for i in 9:
+		_r(mess, 3 + i * 4, 4 + (i * 5) % 4, 8, 4, Color("d0c4a4") if i % 2 else Color("b8aa8a"))
+		_r(mess, 5 + i * 4, 5 + (i * 5) % 4, 4, 1, Color("6a4224"))
+	_r(mess, 42, 0, 4, 8, Color("6a2c1c"))                    # medicine
+	_r(mess, 42, 3, 4, 2, Color("d8d0bc"))
+	_r(mess, 47, 2, 3, 6, Color("6a2c1c"))
+	_r(mess, 1, 3, 3, 4, Color("3a2010"))                     # brown ink
+	_save(mess, PROPS + "messy_desk.png")
+
+	var robe := _img(34, 46)
+	_r(robe, 0, 0, 34, 44, Color("3e281a"))
+	_r(robe, 0, 0, 34, 2, Color("5e4028"))
+	_r(robe, 3, 4, 13, 36, Color("4a3020"))
+	_r(robe, 18, 4, 13, 36, Color("4a3020"))
+	_r(robe, 16, 3, 2, 38, Color("120a06"))
+	_p(robe, 14, 22, Color("c8a860"))
+	_p(robe, 19, 22, Color("c8a860"))
+	_r(robe, 2, 44, 4, 2, Color("1e120a"))
+	_r(robe, 28, 44, 4, 2, Color("1e120a"))
+	_save(robe, PROPS + "lair_wardrobe.png")
+
+	# neither of them has a face to draw
+	_sheet("npc_gloves", Color("141418"), Color("0c0c10"), Color("0c0c10"), false, func(im2, b):
+		_r(im2, 4, 1 + b, 8, 11, Color("0a0a0e"))
+		_r(im2, 5, 0, 6, 2, Color("0a0a0e"))
+		_r(im2, 6, 12 + b, 4, 1, Color("c8c4bc"))
+		_r(im2, 2, 21 + b, 3, 4, Color("ffffff"))
+		_r(im2, 11, 21 + b, 3, 4, Color("ffffff")))
+	_sheet("npc_cough", Color("4a2c30"), Color("0e0a0a"), Color("1a1412"), false, func(im2, b):
+		_r(im2, 4, 3 + b, 8, 10, Color("0e0a0a"))             # from behind
+		_r(im2, 2, 13 + b, 12, 13, Color("6a343a"))
+		for y in range(15, 26, 4):
+			_r(im2, 2, y + b, 12, 1, Color("94805a")))

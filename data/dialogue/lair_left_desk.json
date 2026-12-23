@@ -1,0 +1,23 @@
+{
+	"id": "lair_left_desk",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "One pen. One blotter, never used. A dozen pairs of white gloves, folded like napkins.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "A tall chair. Not a hair on it. Not a crumb.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "I've met undertakers who lived more than this.",
+			"set_flags": {
+				"lair_left": true
+			}
+		}
+	}
+}

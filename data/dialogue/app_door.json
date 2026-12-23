@@ -6,12 +6,42 @@
 			"branches": [
 				{
 					"requires": {
+						"lair_open": true,
+						"lair_done": false,
+						"nightly_key": true
+					},
+					"next": "key"
+				},
+				{
+					"requires": {
 						"pell_dead": true
 					},
 					"next": "after"
 				}
 			],
 			"next": "l0"
+		},
+		"key": {
+			"speaker": "Derrick",
+			"text": "The cloth on the sill's soaked through. Rook was right. It's a funny colour.",
+			"next": "key_1"
+		},
+		"key_1": {
+			"speaker": "Derrick",
+			"text": "Two million marks, and a key.",
+			"choices": [
+				{
+					"text": "Unlock it.",
+					"next": "",
+					"set_flags": {
+						"go_down": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
 		},
 		"after": {
 			"speaker": "Derrick",

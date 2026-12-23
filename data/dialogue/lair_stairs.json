@@ -1,0 +1,10 @@
+{
+	"id": "lair_stairs",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Not yet. Somebody works down here. I'd like to know who I'm killing."
+		}
+	}
+}

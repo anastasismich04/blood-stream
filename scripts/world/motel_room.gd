@@ -77,6 +77,10 @@ func _walk_in() -> void:
 		if not await pause(0.4):
 			return
 		await talk("motel_after_funeral")
+	elif GameState.get_flag("lair_done") and not GameState.get_flag("lair_thoughts"):
+		if not await pause(0.4):
+			return
+		await talk("motel_after_lair")
 	elif GameState.get_flag("brother_told") and not GameState.get_flag("brother_thoughts"):
 		if not await pause(0.4):
 			return
@@ -108,6 +112,8 @@ func _use_bed() -> void:
 		if not is_inside_tree():
 			return
 	Wallet.new_night()
+	if GameState.get_flag("lair_open") and not GameState.get_flag("lair_done"):
+		GameState.set_flag("office_empty", false)  # he waited, and didn't go in
 	leave_to(ScenePaths.MOTEL_ROOM, "bed", 1.2)
 
 
@@ -152,6 +158,8 @@ func _wake_dialogue() -> String:
 		return "motel_wake_visit"
 	elif GameState.get_flag("gun_cleaned") and not GameState.get_flag("pell_seen"):
 		return "motel_wake_pell"
+	elif GameState.get_flag("lair_done") and not GameState.get_flag("chair_card"):
+		return "motel_wake_chair"
 	return "motel_wake_owing" if GameState.rent_owed > 0 else "motel_wake"
 
 

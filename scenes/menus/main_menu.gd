@@ -196,6 +196,7 @@ func _continue_game() -> void:
 		path = ScenePaths.OPENING
 	_menu.active = false
 	SceneRouter.change_scene(path)
+	GameUI.recap_on_arrival()
 
 
 func _start_new_game() -> void:

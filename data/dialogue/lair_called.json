@@ -1,0 +1,36 @@
+{
+	"id": "lair_called",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"woman_asked": true
+					},
+					"next": "msg"
+				}
+			],
+			"next": "l0"
+		},
+		"msg": {
+			"speaker": "Gloves",
+			"text": "Mr. Llaura. You can come out now.",
+			"next": "msg_1"
+		},
+		"msg_1": {
+			"speaker": "Gloves",
+			"text": "She gave us your message. She got it quite right.",
+			"next": "end"
+		},
+		"l0": {
+			"speaker": "Gloves",
+			"text": "Mr. Llaura. You can come out now. You've been very patient.",
+			"next": "end"
+		},
+		"end": {
+			"speaker": "Gloves",
+			"text": "Thirty-one stairs. You count under your breath."
+		}
+	}
+}

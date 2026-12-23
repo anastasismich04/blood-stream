@@ -1,0 +1,15 @@
+{
+	"id": "lair_hatch",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "A hatch, with a brass ring. The ring's worn bright.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "It's warm. I take my hand away."
+		}
+	}
+}

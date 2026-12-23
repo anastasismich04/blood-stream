@@ -1,0 +1,229 @@
+{
+	"id": "lair_offer",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Gloves",
+			"text": "You saw what it does, and what it costs. Most people shout, about now.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "He opens a book. Names. Dates. And down the side, in pencil, what people have sent to be moved further down the list.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "Wedding rings. A house. Somebody's offered a daughter.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "And that's all the feeling I've got. After that I'm adding up the column.",
+			"choices": [
+				{
+					"text": "What did Pell do with all this?",
+					"next": "pell",
+					"requires": {
+						"o_pell": false
+					}
+				},
+				{
+					"text": "And if you stopped asking people?",
+					"next": "stop",
+					"requires": {
+						"o_stop": false
+					}
+				},
+				{
+					"text": "I was hired to kill you.",
+					"next": "kill",
+					"requires": {
+						"o_kill": false
+					}
+				},
+				{
+					"text": "What do you want from me?",
+					"next": "job"
+				}
+			]
+		},
+		"pell": {
+			"speaker": "Gloves",
+			"text": "He sent it back. Every time, with a note.",
+			"next": "pell_1"
+		},
+		"pell_1": {
+			"speaker": "Derrick",
+			"text": "All of it?",
+			"next": "pell_2"
+		},
+		"pell_2": {
+			"speaker": "Gloves",
+			"text": "He was a man of principle.",
+			"next": "pell_3"
+		},
+		"pell_3": {
+			"speaker": "Derrick",
+			"text": "Poor old Pell. He sat on a fortune for years, and he spent it on stationery.",
+			"next": "more",
+			"set_flags": {
+				"o_pell": true
+			}
+		},
+		"stop": {
+			"speaker": "Gloves",
+			"text": "Then it wouldn't wait to be asked.",
+			"next": "stop_1"
+		},
+		"stop_1": {
+			"speaker": "Derrick",
+			"text": "It's a good answer. It's the one I'd give, if I had this job.",
+			"next": "more",
+			"set_flags": {
+				"o_stop": true
+			}
+		},
+		"kill": {
+			"speaker": "Gloves",
+			"text": "Yes. One of us, at any rate. We thought you might like to be paid while you decide.",
+			"next": "kill_1"
+		},
+		"kill_1": {
+			"speaker": "Derrick",
+			"text": "Somebody coughs, in the other office. It goes on for slightly too long.",
+			"next": "more",
+			"set_flags": {
+				"o_kill": true
+			}
+		},
+		"more": {
+			"speaker": "Gloves",
+			"text": "Do ask. Nobody ever does.",
+			"choices": [
+				{
+					"text": "What did Pell do with all this?",
+					"next": "pell",
+					"requires": {
+						"o_pell": false
+					}
+				},
+				{
+					"text": "And if you stopped asking people?",
+					"next": "stop",
+					"requires": {
+						"o_stop": false
+					}
+				},
+				{
+					"text": "I was hired to kill you.",
+					"next": "kill",
+					"requires": {
+						"o_kill": false
+					}
+				},
+				{
+					"text": "What do you want from me?",
+					"next": "job"
+				}
+			]
+		},
+		"job": {
+			"speaker": "Gloves",
+			"text": "There's a chair upstairs with the wrong man in it. You shot the right one.",
+			"next": "job_1"
+		},
+		"job_1": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "job_2"
+		},
+		"job_2": {
+			"speaker": "Gloves",
+			"text": "We aren't cross. Mr. Pell could do everything but choose. We asked him who should be next, and he came back up the stairs.",
+			"next": "job_3"
+		},
+		"job_3": {
+			"speaker": "Gloves",
+			"text": "You don't seem to have that trouble.",
+			"next": "job_4"
+		},
+		"job_4": {
+			"speaker": "Derrick",
+			"text": "There were three before me, I say. There are coats.",
+			"next": "job_5"
+		},
+		"job_5": {
+			"speaker": "Gloves",
+			"text": "We offered them the chair, too. They were very principled.",
+			"next": "job_6"
+		},
+		"job_6": {
+			"speaker": "Derrick",
+			"text": "Rook left that door open for me. He thinks I'm his friend.",
+			"next": "job_7"
+		},
+		"job_7": {
+			"speaker": "Gloves",
+			"text": "Thirty marks a night.",
+			"choices": [
+				{
+					"text": "Done.",
+					"next": "thirty"
+				},
+				{
+					"text": "Sixty.",
+					"next": "sixty"
+				}
+			]
+		},
+		"thirty": {
+			"speaker": "Derrick",
+			"text": "Three times what I pay for the room. I'd have done it for the room.",
+			"next": "end",
+			"set_flags": {
+				"pay_30": true
+			}
+		},
+		"sixty": {
+			"speaker": "Gloves",
+			"text": "Of course.",
+			"next": "sixty_1"
+		},
+		"sixty_1": {
+			"speaker": "Derrick",
+			"text": "He says it so quickly that I ought to have said a hundred.",
+			"next": "end",
+			"set_flags": {
+				"pay_60": true
+			}
+		},
+		"end": {
+			"speaker": "Gloves",
+			"text": "You may leave your coat, if you like. There's a hook.",
+			"next": "end_1"
+		},
+		"end_1": {
+			"speaker": "Derrick",
+			"text": "I keep my coat on.",
+			"next": "end_2"
+		},
+		"end_2": {
+			"speaker": "Gloves",
+			"text": "Mind the step, Mr. Llaura. It's wet.",
+			"effects": {
+				"learn": [
+					"h_job"
+				]
+			},
+			"set_flags": {
+				"lair_done": true
+			}
+		}
+	}
+}

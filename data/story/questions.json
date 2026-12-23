@@ -1,0 +1,442 @@
+{
+	"questions": [
+		{
+			"title": "Who hired me?",
+			"show": {
+				"requires": {
+					"prep_started": true
+				}
+			},
+			"answers": [
+				{
+					"text": "No name. No address. It said not to look, so I haven't."
+				},
+				{
+					"text": "Somebody who works under the oak door. They wanted their own President dead.",
+					"needs": {
+						"intel": "h_brown"
+					}
+				},
+				{
+					"text": "The one with the cough. He wants the other one dead, and he'd like me to say it first.",
+					"needs": {
+						"intel": "h_him_first"
+					}
+				}
+			],
+			"clues": [
+				{
+					"text": "The contract is signed in brown ink. Nobody could read it."
+				},
+				{
+					"text": "Under the oak door there are letters in the same brown ink.",
+					"needs": {
+						"intel": "h_brown"
+					},
+					"hint": {
+						"text": "I haven't seen what's behind the oak door yet.",
+						"requires": {
+							"pell_met": true,
+							"lair_done": false
+						}
+					}
+				},
+				{
+					"text": "A note on my nightstand, same ink. \"Him first, please. Not me.\"",
+					"needs": {
+						"intel": "h_him_first"
+					}
+				}
+			]
+		},
+		{
+			"title": "Who is Harlequin?",
+			"show": {
+				"requires": {
+					"prep_started": true
+				}
+			},
+			"answers": [
+				{
+					"text": "A title and a price. Nobody has a face to go with it."
+				},
+				{
+					"text": "Tall with gloves, or average with a cough. It depends who you ask.",
+					"needs": {
+						"intel": "h_descriptions"
+					}
+				},
+				{
+					"text": "Two men with one name. Gloves runs it. Cough is sorry about it. Neither of them has stopped.",
+					"needs": {
+						"intel": "h_gloves"
+					}
+				}
+			],
+			"clues": [
+				{
+					"text": "The posters use a mask. No portrait, no photograph.",
+					"needs": {
+						"intel": "h_face"
+					},
+					"hint": {
+						"text": "There's a poster on the motel block. I ought to look at it properly.",
+						"requires": {
+							"city_arrived": true
+						}
+					}
+				},
+				{
+					"text": "Two regulars at the Bell saw him up close. They didn't see the same man.",
+					"needs": {
+						"intel": "h_descriptions"
+					},
+					"hint": {
+						"text": "Two regulars at the Bell were arguing about him. I didn't stay to listen.",
+						"requires": {
+							"bar_seen": true
+						}
+					}
+				},
+				{
+					"text": "Odile never once saw him arrive. He was always already in the chair.",
+					"needs": {
+						"intel": "h_chair"
+					},
+					"hint": {
+						"text": "Odile watched him for thirty years. I never got it out of her.",
+						"requires": {
+							"odile_met": true
+						}
+					}
+				},
+				{
+					"text": "Pell got notes from behind the door in two different hands.",
+					"needs": {
+						"intel": "h_two_hands"
+					}
+				},
+				{
+					"text": "I heard both of them, under the oak door, having an argument.",
+					"needs": {
+						"intel": "h_gloves"
+					}
+				}
+			]
+		},
+		{
+			"title": "What is an appointment?",
+			"show": {
+				"requires": {
+					"pell_met": true
+				}
+			},
+			"answers": [
+				{
+					"text": "People wait years for one. I haven't met anybody who's had one."
+				},
+				{
+					"text": "They go down the hatch, and the blood goes down with them. One person, one board.",
+					"needs": {
+						"intel": "h_worth"
+					}
+				}
+			],
+			"clues": [
+				{
+					"text": "The footprints at the oak door all go in.",
+					"needs": {
+						"intel": "h_carpet"
+					},
+					"hint": {
+						"text": "There's something about the carpet by the oak door.",
+						"requires": {
+							"lair_done": false
+						}
+					}
+				},
+				{
+					"text": "The diary has names in it, but no times.",
+					"needs": {
+						"intel": "h_times"
+					}
+				},
+				{
+					"text": "Dead people are still booked in, and ticked off as attended.",
+					"needs": {
+						"intel": "c_diary"
+					}
+				},
+				{
+					"text": "Pell went in and came back out. He started to tell me something.",
+					"requires": {
+						"pell_dead": true
+					}
+				},
+				{
+					"text": "The old woman in the hat went down. The line got shorter.",
+					"needs": {
+						"intel": "h_worth"
+					}
+				}
+			]
+		},
+		{
+			"title": "What did Pell mean to say?",
+			"show": {
+				"requires": {
+					"pell_dead": true
+				}
+			},
+			"answers": [
+				{
+					"text": "\"He asked me who.\" Who what? I had other things on my mind."
+				},
+				{
+					"text": "They needed somebody who could choose who's next. Pell came back up because he couldn't.",
+					"requires": {
+						"lair_done": true
+					}
+				}
+			],
+			"clues": [
+				{
+					"text": "\"He was so polite. He only wanted to know one thing. He asked me who\"",
+					"requires": {
+						"pell_dead": true
+					}
+				},
+				{
+					"text": "The one with gloves said Pell could do everything except choose.",
+					"requires": {
+						"lair_done": true
+					}
+				}
+			]
+		},
+		{
+			"title": "Why are people dying?",
+			"show": {
+				"requires": {
+					"city_arrived": true
+				}
+			},
+			"answers": [
+				{
+					"text": "It's going round. It isn't what I'm paid for."
+				},
+				{
+					"text": "It starts in the cellars and it's climbing. Damp, probably.",
+					"needs": {
+						"intel": "c_low"
+					}
+				},
+				{
+					"text": "Something is coming up under the City. If nobody goes down to it, it comes up to them.",
+					"needs": {
+						"intel": "h_gloves"
+					}
+				}
+			],
+			"clues": [
+				{
+					"text": "A white ribbon on the door means somebody inside is gone.",
+					"needs": {
+						"intel": "c_ribbons"
+					},
+					"hint": {
+						"text": "White ribbons on the doors. Somebody could tell me what they're for.",
+						"requires": {
+							"tallow_seen": true
+						}
+					}
+				},
+				{
+					"text": "One a year, then four a week. Cellars first, then ground floors.",
+					"needs": {
+						"intel": "c_low"
+					}
+				},
+				{
+					"text": "There's a damp patch by the oak door.",
+					"needs": {
+						"intel": "h_damp"
+					}
+				},
+				{
+					"text": "A line of blood, coming up between the boards.",
+					"needs": {
+						"intel": "h_line"
+					}
+				}
+			]
+		},
+		{
+			"title": "What happened to the three before me?",
+			"show": {
+				"requires": {
+					"prep_started": true
+				}
+			},
+			"answers": [
+				{
+					"text": "Three hunters took this job. None of them were found."
+				},
+				{
+					"text": "They were offered the same chair as me. They said no. There's a fourth hook.",
+					"requires": {
+						"lair_done": true
+					}
+				}
+			],
+			"clues": [
+				{
+					"text": "The contract says three. It sounds proud of it."
+				},
+				{
+					"text": "Three coats at the bottom of the stairs, and three pairs of boots.",
+					"requires": {
+						"coat_seen": true
+					},
+					"hint": {
+						"text": "There were coats at the bottom of those stairs. I didn't go through the pockets.",
+						"requires": {
+							"lair_done": true
+						}
+					}
+				}
+			]
+		},
+		{
+			"title": "What's wrong with Rook?",
+			"show": {
+				"requires": {
+					"rook_met": true
+				}
+			},
+			"answers": [
+				{
+					"text": "He's tired, he's married, and he's never once drunk from that bottle."
+				},
+				{
+					"text": "His wife's dead, and nobody's managed to tell him. I haven't tried.",
+					"needs": {
+						"intel": "p_rook_wife"
+					}
+				},
+				{
+					"text": "Elspeth went in for an appointment. He says she came home. Nobody comes home.",
+					"requires": {
+						"lair_open": true
+					}
+				}
+			],
+			"clues": [
+				{
+					"text": "He says his wife waits up for him.",
+					"needs": {
+						"intel": "p_rook_met"
+					}
+				},
+				{
+					"text": "There's a ribbon on his door with her name on it.",
+					"needs": {
+						"intel": "p_rook_wife"
+					},
+					"hint": {
+						"text": "He goes home along Tallow Street. I haven't found which door is his."
+					}
+				},
+				{
+					"text": "He knew about the loose board in my room. I never told him which room.",
+					"needs": {
+						"intel": "p_rook_odd"
+					}
+				},
+				{
+					"text": "He told me she had an appointment, once.",
+					"requires": {
+						"lair_open": true
+					}
+				}
+			]
+		},
+		{
+			"title": "Who wrote Pell's name down?",
+			"show": {
+				"requires": {
+					"rook_desk": true
+				}
+			},
+			"answers": [
+				{
+					"text": "Rook did, the night before I got here. He doesn't remember why."
+				}
+			],
+			"clues": [
+				{
+					"text": "Pell was in the diary twice. The first time was before I had met him.",
+					"needs": {
+						"intel": "p_pell_dated"
+					}
+				},
+				{
+					"text": "It's Rook's handwriting. He doesn't remember doing it.",
+					"requires": {
+						"rook_desk": true
+					}
+				}
+			]
+		},
+		{
+			"title": "Who comes into room six?",
+			"show": {
+				"requires": {
+					"pell_card": true
+				}
+			},
+			"answers": [
+				{
+					"text": "Somebody with no use for a chain."
+				}
+			],
+			"clues": [
+				{
+					"text": "Cards on my nightstand, and the chain still on the door.",
+					"requires": {
+						"pell_card": true
+					}
+				},
+				{
+					"text": "The rent goes, too. The door never opens."
+				},
+				{
+					"text": "There's a hole under the loose board, with nothing in it and no dust.",
+					"requires": {
+						"board_lifted": true
+					},
+					"hint": {
+						"text": "Rook told me to mind a loose board. I never lifted it.",
+						"needs": {
+							"intel": "p_rook_odd"
+						}
+					}
+				}
+			]
+		},
+		{
+			"title": "What happened to Tobias?",
+			"show": {
+				"requires": {
+					"gun_cleaned": true
+				}
+			},
+			"answers": [
+				{
+					"text": "Vampires got him. Nothing missing here."
+				}
+			],
+			"clues": []
+		}
+	]
+}

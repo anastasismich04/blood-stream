@@ -1,0 +1,15 @@
+{
+	"id": "office_waited",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "The last hour. The guards took the book, the chairs emptied, and nobody asked me what I was waiting for.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Rook put his key down on the desk. Then he said good night to it."
+		}
+	}
+}

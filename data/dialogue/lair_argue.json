@@ -1,0 +1,82 @@
+{
+	"id": "lair_argue",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"hid_left": true
+					},
+					"next": "left"
+				}
+			],
+			"next": "right"
+		},
+		"left": {
+			"speaker": "Derrick",
+			"text": "White gloves. That's all I could swear to. The rest of him's only tall.",
+			"next": "l0"
+		},
+		"right": {
+			"speaker": "Derrick",
+			"text": "He's got his back to me. A blanket, and a cough with a good many years in it.",
+			"next": "l0"
+		},
+		"l0": {
+			"speaker": "Derrick",
+			"text": "There's another one, in the other office. They talk across the stairs, like an old couple.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Gloves",
+			"text": "It was at the seventh board on Sunday. It's at the ninth.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Cough",
+			"text": "It doesn't work. It only waits.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Gloves",
+			"text": "It used to want one a year. Now it's four a week. If nobody goes down to it, it comes up to them.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Cough",
+			"text": "We could stop asking. One night. We could see.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Gloves",
+			"text": "We know what we'd see. A few of them, or all of them. It's only arithmetic.",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Cough",
+			"text": "......",
+			"next": "l0_7"
+		},
+		"l0_7": {
+			"speaker": "Cough",
+			"text": "I'm tired of being thanked for it.",
+			"next": "l0_8"
+		},
+		"l0_8": {
+			"speaker": "Gloves",
+			"text": "I know you are.",
+			"next": "l0_9"
+		},
+		"l0_9": {
+			"speaker": "Derrick",
+			"text": "Two voices, one name. One of them wants to stop. The other one can count.",
+			"effects": {
+				"learn": [
+					"h_gloves",
+					"h_cough"
+				]
+			}
+		}
+	}
+}

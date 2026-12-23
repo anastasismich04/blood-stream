@@ -397,6 +397,32 @@
 						"cleared_rook": true,
 						"rook_visit": true
 					}
+				},
+				{
+					"text": "He left the oak door open for me. I told him it might cost him the chair.",
+					"requires": {
+						"key_warned": true,
+						"lair_done": true
+					}
+				},
+				{
+					"text": "He left the oak door open for me. I told him it wouldn't cost him anything.",
+					"requires": {
+						"key_unwarned": true,
+						"lair_done": true
+					}
+				},
+				{
+					"text": "I told him Elspeth asked after him. He laughed.",
+					"requires": {
+						"news_lie": true
+					}
+				},
+				{
+					"text": "He wrote down that we're friends. With the date.",
+					"requires": {
+						"key_friend": true
+					}
 				}
 			],
 			"loose": [
@@ -467,6 +493,20 @@
 						"vera_visited": true,
 						"rook_visit": false
 					}
+				},
+				{
+					"text": "He has the key to the oak door, round his neck. He'd give it to anybody who was nice about it.",
+					"requires": {
+						"brother_told": true,
+						"lair_open": false
+					}
+				},
+				{
+					"text": "The oak door, in the last hour. He'll leave the key on the desk.",
+					"requires": {
+						"lair_open": true,
+						"lair_done": false
+					}
 				}
 			],
 			"known_by": [
@@ -480,6 +520,12 @@
 					},
 					"role": "The new Secretary",
 					"where": "Pell's old desk, through the main doors"
+				},
+				{
+					"requires": {
+						"chair_card": true
+					},
+					"role": "Back to under-clerk, from tomorrow"
 				}
 			]
 		},
@@ -1061,6 +1107,61 @@
 					"requires": {
 						"brother_told": true
 					}
+				}
+			],
+			"loose": []
+		},
+		{
+			"id": "gloves",
+			"name": "Harlequin",
+			"role": "The one with gloves",
+			"mood": "Very pleased with me",
+			"where": "Under the oak door, the tidy side",
+			"met": [
+				"lair_done"
+			],
+			"read": "He never raises his voice, and he never touches anything. He knew the number of stairs. Ask for more money. He won't blink.",
+			"notes": [
+				{
+					"intel": "h_gloves"
+				},
+				{
+					"intel": "h_worth"
+				},
+				{
+					"text": "Thirty marks a night. I said yes before he had finished.",
+					"requires": {
+						"pay_30": true
+					}
+				},
+				{
+					"text": "Sixty marks a night. I should have said a hundred.",
+					"requires": {
+						"pay_60": true
+					}
+				}
+			],
+			"loose": []
+		},
+		{
+			"id": "cough",
+			"name": "Harlequin",
+			"role": "The one with the cough",
+			"mood": "Hasn't said a word to me",
+			"where": "Under the oak door, the untidy side",
+			"met": [
+				"lair_done"
+			],
+			"read": "Letters he can't finish, soup he can't finish. He's sorry about all of it. That's the most useful thing about him.",
+			"notes": [
+				{
+					"intel": "h_brown"
+				},
+				{
+					"intel": "h_cough"
+				},
+				{
+					"intel": "h_him_first"
 				}
 			],
 			"loose": []

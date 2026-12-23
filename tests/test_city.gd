@@ -5,7 +5,7 @@ extends "res://tests/test_runner.gd"
 
 
 ## Parts can run side by side: city (the rules), evening, pell, favour
-## night, funeral and visit (played).
+## night, funeral, visit, brother and lair (played).
 func _part() -> String:
 	var args := OS.get_cmdline_user_args()
 	return args[0] if args.size() > 0 else "city_all"
@@ -28,6 +28,8 @@ func _run(part: String) -> void:
 		await _test_visit_played()
 	if part in ["brother", "city_all"]:
 		await _test_brother_played()
+	if part in ["lair", "city_all"]:
+		await _test_lair_played()
 
 
 func _test_rules() -> void:
@@ -42,8 +44,10 @@ func _test_rules() -> void:
 	_test_funeral()
 	_test_visit()
 	_test_brother()
+	_test_lair()
 	_test_reminders()
 	_test_profiles()
+	_test_questions()
 
 
 # --- data -----------------------------------------------------------------
@@ -118,6 +122,9 @@ func _test_story_data() -> void:
 		for entry in p.notes + p.loose:
 			for f in entry.get("requires", {}):
 				GameState.set_flag(f, entry.requires[f] or GameState.get_flag(f))
+	for q in Questions.all():
+		for f in q.show.get("requires", {}):
+			GameState.set_flag(f, q.show.requires[f])
 	GameState.mode = GameState.Mode.EXPLORE
 	var desk: PrepScreen = GameUI.prep_screen
 	for size_name in ["LARGE", "MEDIUM"]:
@@ -777,6 +784,57 @@ func _test_brother() -> void:
 	GameState.reset()
 
 
+# --- behind the oak door -----------------------------------------------------
+
+## Up to the evening he asks Rook for the key.
+func _before_the_key() -> void:
+	_after_visit()
+	_say("pell", [])
+	_say("revolver_clean", ["The grip", "Leave it"])
+	_say("pell_ghost", ["I'm sorry"])
+	_say("motel_after_ghost", [])
+	_say("tallow_vera", ["My brother", "Vampires", "Yes"])
+
+
+func _test_lair() -> void:
+	print("Behind the oak door")
+	_before_the_key()
+	check(_opens_at("motel_bed") == "lair" and _profile("Rook").back.contains("round his neck"), "where next: the key")
+	check(_opens_at("app_door") == "after", "locked until then")
+	for how in [["I could ask", "key_elspeth"], ["You already", "key_book"], ["I'm only", "key_friend"]]:
+		for told in [["Yes", "key_warned", "rk_after_w"], ["None", "key_unwarned", "rk_after_n"]]:
+			_before_the_key()
+			check(_opens_at("pell") == "rk_key" and _say("pell", [how[0], told[0], "Another"]) and GameState.get_flag(how[1]) == true and GameState.get_flag(told[1]) == true, "the key: %s, %s" % [how[1], told[1]])
+			check(_opens_at("pell") == "rk_wait" and _profile("Rook").back.contains("last hour"), "he repeats it")
+			check(_say("pell", ["Sit down"]) and GameState.get_flag("lair_wait") == true, "and wait")
+			check(_opens_at("app_door") == "after", "not before the last hour")
+			GameState.set_flag("nightly_key")
+			check(_opens_at("app_door") == "key", "then it opens")
+			GameState.set_flag("lair_done")
+			GameState.set_flag("chair_card")
+			check(_opens_at("pell") == told[2] and _opens_at("app_door") == "after", "afterwards: " + told[2])
+	for coat in [["Take the money", "coat_robbed", 20], ["Post the", "coat_letter", 20], ["Leave", "coat_left", 0]]:
+		_before_the_key()
+		var had := GameState.money
+		check(_say("lair_coats", [coat[0]]) and GameState.money == had + coat[2] and _opens_at("lair_coats") == "again", "the coats: " + coat[1])
+	for end in [["Put a", "woman_quiet", "l0", "quiet"], ["It's all right", "woman_calm", "l0", "calm"], ["Ask them", "woman_asked", "msg", "ask"]]:
+		_before_the_key()
+		check(_opens_at("app_petitioner_a") == "l0", "still waiting upstairs")
+		check(_say("lair_woman", [end[0]]) and GameState.get_flag(end[1]) == true and GameState.get_flag("woman_gone") == true, "she goes down: " + end[1])
+		check(_opens_at("lair_called") == end[2] and _opens_at("motel_after_lair") == end[3] and _opens_at("app_petitioner_a") == "gone", "and it's remembered")
+	for pay in [["Done", "pay_30"], ["Sixty", "pay_60"]]:
+		for f in ["o_pell", "o_stop", "o_kill"]:
+			GameState.flags.erase(f)
+		check(_say("lair_offer", ["What did Pell", "And if you", "I was hired", "What do you want", pay[0]]) and GameState.get_flag(pay[1]) == true and GameState.get_flag("lair_done") == true, "the offer: " + pay[1])
+	for news in [["Elspeth", "news_lie"], ["Nobody", "news_none"], ["I forgot", "news_forgot"]]:
+		check(_say("rook_news", [news[0]]) and GameState.get_flag(news[1]) == true, "Rook: " + news[1])
+	_say("motel_wake_chair", [])
+	check(Investigation.knows("h_him_first") and GameState.get_flag("office_empty") == false, "two notes on the nightstand")
+	var both: Array = Profiles.cards().filter(func(c): return c.title == "Harlequin")
+	check(both.size() == 2 and both[0].text != both[1].text, "two pages, one name")
+	GameState.reset()
+
+
 # --- reminders --------------------------------------------------------------
 
 ## What someone says when spoken to again, with these flags set.
@@ -898,6 +956,80 @@ func _test_profiles() -> void:
 	GameState.reset()
 
 
+# --- questions and "Where was I?" ---------------------------------------------
+
+func _question(title: String) -> Dictionary:
+	for c in Questions.cards():
+		if c.title == title:
+			return c
+	return {}
+
+
+func _test_questions() -> void:
+	print("Questions")
+	GameState.reset()
+	check(Questions.cards().is_empty(), "nothing to ask before it starts")
+	# Every flag and note they ask about must be one the game really has.
+	var source := ""
+	for file in DirAccess.get_files_at("res://data/dialogue"):
+		source += FileAccess.get_file_as_string("res://data/dialogue/" + file)
+	for file in DirAccess.get_files_at("res://scripts/world"):
+		if file.ends_with(".gd"):
+			source += FileAccess.get_file_as_string("res://scripts/world/" + file)
+	var bad: Array = []
+	var entries: Array = Questions.recap_entries().duplicate()
+	for q in Questions.all():
+		entries += [q.show] + q.answers + q.clues
+		for c in q.clues:
+			if c.has("hint"):
+				entries.append(c.hint)
+	for e in entries:
+		for f in e.get("requires", {}):
+			if not (source.contains('"%s": true' % f) or source.contains('set_flag("%s")' % f)):
+				bad.append("flag never set: " + f)
+		var note: String = e.get("needs", {}).get("intel", "")
+		if note != "" and Investigation.note(note).is_empty():
+			bad.append("no note: " + note)
+	check(bad.is_empty(), "they match the game %s" % str(bad))
+
+	GameState.set_flag("prep_started")
+	check(_question("Who hired me?").back.contains("brown ink") and not _question("Who hired me?").back.contains("?"), "one clue, and no hint too early")
+	GameState.set_flag("pell_met")
+	check(_question("Who hired me?").back.contains("? I haven't seen what's behind") and _question("What is an appointment?").back.contains("? There's something about the carpet"), "hints, once they're any use")
+	GameState.set_flag("lair_done")
+	check(not _question("What is an appointment?").back.contains("? There's"), "and not when it's too late")
+	GameState.set_flag("bar_seen")
+	var who := _question("Who is Harlequin?")
+	check(who.back.contains("? Two regulars") and who.text.contains("missed something"), "a gap says where to look")
+	Investigation.learn("h_descriptions")
+	who = _question("Who is Harlequin?")
+	check(who.back.contains("- Two regulars") and not who.back.contains("? Two regulars") and who.text.contains("It depends"), "found: a clue and a better answer")
+	for id in ["h_gloves", "h_brown", "h_him_first"]:
+		Investigation.learn(id)
+	check(_question("Who is Harlequin?").text.contains("Two men") and _question("Who hired me?").text.contains("cough"), "the big answers, in plain words")
+	GameState.set_flag("gun_cleaned")
+	check(_question("What happened to Tobias?").back == "", "he isn't asking that one")
+
+	# After every step, there is something to say and it fits.
+	GameState.reset()
+	var was := Fonts.body_size
+	var over: Array = []
+	for e in Questions.recap_entries():
+		for f in e.requires:
+			GameState.set_flag(f)
+		if Questions.recap() != e:
+			bad.append(e.last)
+		for size_name in Fonts.TEXT_SIZES:
+			Fonts.body_size = Fonts.TEXT_SIZES[size_name]
+			GameUI.recap_card.open()
+			if not GameUI.recap_card.fits():
+				over.append("%s: %s" % [size_name, e.last])
+			GameUI.recap_card.close()
+	Fonts.body_size = was
+	check(bad.is_empty() and over.is_empty(), "where was I, step by step %s %s" % [bad, over])
+	GameState.reset()
+
+
 # --- played with real keys --------------------------------------------------
 
 ## What Derrick was about to use when E was pressed.
@@ -971,6 +1103,7 @@ func _test_evening() -> void:
 	check(GameUI.top_overlay() == GameUI.document_viewer, "read the contract from the desk")
 	_press(KEY_ESCAPE)
 	await _seconds(0.1)
+	_press(KEY_S)  # questions
 	_press(KEY_S)
 	check(desk.section().id == "harlequin" and desk.current_card().text.count("nothing") == 6, "file on Harlequin: nothing, six times")
 	desk.open_section("map")
@@ -1184,7 +1317,7 @@ func _sleep(first_words: String) -> void:
 	await _until(func(): return SceneRouter.is_busy(), 2.0)
 	await _wait_router()
 	await _until(func(): return DialogueManager.is_active(), 4.0)
-	check(GameUI.dialogue_box.current_text().begins_with(first_words), "wakes: " + first_words)
+	check(GameUI.dialogue_box.current_text().begins_with(first_words), "wakes: %s (%s: %s)" % [first_words, DialogueManager.current_id(), GameUI.dialogue_box.current_text()])
 
 
 func _into_the_office() -> void:
@@ -1586,4 +1719,120 @@ func _test_brother_played() -> void:
 	await _until(func(): return GameState.can_move(), 3.0)
 	SaveManager.load_game()
 	check(GameState.get_flag("brother_thoughts") == true and GameState.get_flag("gun_five") == true, "all saved")
+	SaveManager.delete_save()
+
+
+func _test_lair_played() -> void:
+	print("The lair, played")
+	_take_over_current_scene()
+	await get_tree().process_frame
+	_before_the_key()
+	for f in ["motel_entered", "prep_started", "prep_done", "app_seen", "city_arrived", "tallow_seen", "lead_walk", "bar_seen", "steps_seen", "funeral_thoughts", "brother_thoughts", "rook_secretary"]:
+		GameState.set_flag(f)
+	GameState.set_flag("office_empty", false)
+	GameState.money = 60
+	await _go(ScenePaths.APPOINTMENTS)
+	check(get_tree().current_scene.has_node("World/PetitionerB"), "she's waiting upstairs")
+	await _use(Vector2(160, 118), Vector2.UP)
+	await _to_choice()
+	_press(KEY_SPACE)    # I could ask after Elspeth
+	await _seconds(0.1)
+	await _to_choice()
+	_press(KEY_S)
+	_press(KEY_SPACE)    # none at all
+	await _seconds(0.1)
+	await _to_choice()
+	_press(KEY_SPACE)    # sit down and wait
+	await _until(func(): return DialogueManager.current_id() == "office_waited", 8.0)
+	var office: Location = get_tree().current_scene
+	check(DialogueManager.current_id() == "office_waited" and not office.has_node("World/SecretaryRook") and not office.has_node("World/Guard1"), "everybody's gone home")
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	await _use(Vector2(130, 74), Vector2.UP)
+	check(_used and _used.name == "Oak", "the oak door")
+	await _to_choice()
+	_press(KEY_SPACE)
+	await _until(func(): return DialogueManager.current_id() == "lair_arrive", 8.0)
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	var lair: Location = get_tree().current_scene
+	check(lair.name == "Lair" and lair.camera != null and GameState.can_move(), "downstairs")
+	await _use(Vector2(70, 116), Vector2.UP)
+	check(_used and _used.name == "LeftDesk", "the tidy desk")
+	await _talk_through()
+	await _use(Vector2(150, 138), Vector2.UP)
+	await _talk_through()
+	check(GameState.get_flag("lair_blood") == true and GameState.can_move(), "the line")
+	SaveManager.load_game()
+	check(GameState.current_scene == ScenePaths.LAIR, "Continue: back down here")
+	await _use(Vector2(290, 74), Vector2.UP)
+	check(_used and _used.name == "Coats", "the coats")
+	await _to_choice()
+	_press(KEY_SPACE)
+	await _seconds(0.1)
+	await _talk_through()
+	await _use(Vector2(340, 110), Vector2.UP)
+	check(_used and _used.name == "RightDesk", "the other desk")
+	await _talk_through()
+	await _until(func(): return DialogueManager.current_id() == "lair_steps", 4.0)
+	await _to_choice()
+	_press(KEY_SPACE)    # behind the screen
+	await _until(func(): return DialogueManager.current_id() == "lair_argue", 10.0)
+	check(DialogueManager.current_id() == "lair_argue" and not lair.player.visible and lair.get_node("World/Gloves").visible and not lair.get_node("World/Cough").visible, "hidden, and only one of them in sight")
+	await _talk_through()
+	await _until(func(): return DialogueManager.current_id() == "lair_woman", 10.0)
+	check(lair.get_node("World/Woman").visible, "the woman from upstairs")
+	await _to_choice()
+	_press(KEY_S)
+	_press(KEY_SPACE)    # it's all right
+	await _seconds(0.1)
+	await _talk_through()
+	await _until(func(): return DialogueManager.current_id() == "lair_after", 14.0)
+	check(lair.line_long.modulate.a < 0.05 and not lair.hatch_open.visible, "one board shorter")
+	await _talk_through()
+	await _until(func(): return DialogueManager.current_id() == "lair_called", 4.0)
+	await _talk_through()
+	await _until(func(): return DialogueManager.current_id() == "lair_offer", 8.0)
+	check(lair.player.visible, "out he comes")
+	await _to_choice()
+	for i in 3:
+		_press(KEY_S)
+	_press(KEY_SPACE)    # what do you want from me
+	await _seconds(0.1)
+	await _to_choice()
+	_press(KEY_S)
+	_press(KEY_SPACE)    # sixty
+	await _seconds(0.1)
+	await _talk_through()
+	await _until(func(): return DialogueManager.current_id() == "rook_news", 10.0)
+	check(DialogueManager.current_id() == "rook_news" and get_tree().current_scene.has_node("World/SecretaryRook"), "Rook, at the top of the stairs")
+	await _to_choice()
+	_press(KEY_SPACE)
+	await _seconds(0.1)
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	check(GameState.get_flag("pay_60") == true and GameState.get_flag("news_lie") == true, "answers kept")
+	await _wait_router()
+	GameState.spawn_point = "door"
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _until(func(): return DialogueManager.current_id() == "motel_after_lair", 6.0)
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	await _sleep("Dark again. I slept")
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	await _go(ScenePaths.APPOINTMENTS)
+	check(GameState.get_flag("chair_card") == true and not get_tree().current_scene.has_node("World/PetitionerB") and get_tree().current_scene.has_node("World/Guard1"), "the next evening: one chair empty")
+	# from the wardrobe, and after a reload in the middle of it
+	for f in ["lair_done", "woman_gone"]:
+		GameState.flags.erase(f)
+	await _go(ScenePaths.LAIR)
+	await _until(func(): return DialogueManager.current_id() == "lair_steps", 5.0)
+	await _to_choice()
+	_press(KEY_S)
+	_press(KEY_SPACE)
+	await _until(func(): return DialogueManager.current_id() == "lair_argue", 10.0)
+	lair = get_tree().current_scene
+	check(DialogueManager.current_id() == "lair_argue" and lair.get_node("World/Cough").visible and not lair.get_node("World/Gloves").visible, "or the other one")
+	DialogueManager.stop() if DialogueManager.has_method("stop") else await _talk_through()
 	SaveManager.delete_save()

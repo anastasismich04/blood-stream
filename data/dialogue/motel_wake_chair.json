@@ -1,0 +1,54 @@
+{
+	"id": "motel_wake_chair",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Dark again. I slept. Straight through.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "There are two things on the nightstand. The chain's on the door, for all the good it does.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "A cream card. \"Secretary Marrow. From tomorrow. We have raised the chair an inch.\"",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "And under it, a scrap torn off something longer. Brown ink.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "\"Him first, please. Not me. I can explain what it pays.\"",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Derrick",
+			"text": "The pen's skipped at the end, as if he'd had to stop and cough.",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_7"
+		},
+		"l0_7": {
+			"speaker": "Derrick",
+			"text": "One contract, two employers. I've had worse weeks.",
+			"effects": {
+				"learn": [
+					"h_him_first"
+				]
+			},
+			"set_flags": {
+				"chair_card": true,
+				"office_empty": false
+			}
+		}
+	}
+}

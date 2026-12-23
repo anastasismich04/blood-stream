@@ -1,0 +1,242 @@
+{
+	"recap": [
+		{
+			"last": "I'm broke, and there's an envelope on my desk with a great deal of money written in it.",
+			"next": "read the contract on the desk.",
+			"requires": {
+				"office_entered": true
+			}
+		},
+		{
+			"last": "I've read the contract. Two million, for one President.",
+			"next": "my papers, my revolver, and then the door.",
+			"requires": {
+				"contract_read": true
+			}
+		},
+		{
+			"last": "I've left the office with everything I'm not ashamed to carry.",
+			"next": "the car. The City's a long drive.",
+			"requires": {
+				"street_entered": true
+			}
+		},
+		{
+			"last": "I'm in the City, and nobody's looked at me twice.",
+			"next": "the motel. Room six.",
+			"requires": {
+				"city_arrived": true
+			}
+		},
+		{
+			"last": "I've got a room, a bag, and a contract I haven't read properly.",
+			"next": "sit down at the desk.",
+			"requires": {
+				"motel_entered": true
+			}
+		},
+		{
+			"last": "The contract says who, and how much. It doesn't say anything useful.",
+			"next": "find out where people here go for a drink. Tallow Street, past the motel.",
+			"requires": {
+				"prep_done": true
+			}
+		},
+		{
+			"last": "I've found the Mute Bell. Everybody there knows something.",
+			"next": "talk to the old lady with the pencil, or to the barman.",
+			"requires": {
+				"bar_seen": true
+			}
+		},
+		{
+			"last": "I've got a name. Ansel Rook, a clerk who drinks.",
+			"next": "back to room six and sleep. He comes out late.",
+			"requires": {
+				"lead_rook": true
+			}
+		},
+		{
+			"last": "I've slept once and I've still got my neck. Rook's my way in.",
+			"next": "the building with the columns. Wait for him by the side door.",
+			"requires": {
+				"night_one_done": true
+			}
+		},
+		{
+			"last": "I've met Ansel Rook. He's lonely, and he carries the diary.",
+			"next": "get him talking. Then sleep on it.",
+			"requires": {
+				"rook_met": true
+			}
+		},
+		{
+			"last": "Rook's put me in the diary, to see Secretary Pell.",
+			"next": "sleep, and see what turns up.",
+			"requires": {
+				"rook_gave": true
+			}
+		},
+		{
+			"last": "Pell's sent me a card.",
+			"next": "the main doors, between the columns.",
+			"requires": {
+				"pell_card": true
+			}
+		},
+		{
+			"last": "I've met Pell. Perfect manners. The diary's full.",
+			"next": "sleep. He'll write to somebody. He can't help it.",
+			"requires": {
+				"pell_met": true
+			}
+		},
+		{
+			"last": "Pell's been writing letters. The rent's up, and Tomas and Odile are paying for it.",
+			"next": "see them both at the Bell, then go back to Pell.",
+			"requires": {
+				"pell_reach": true
+			}
+		},
+		{
+			"last": "Pell says he may want something small from me.",
+			"next": "sleep. He'll send another card.",
+			"requires": {
+				"pell_second": true
+			}
+		},
+		{
+			"last": "Another card from Pell.",
+			"next": "the main doors.",
+			"requires": {
+				"pell_card_2": true
+			}
+		},
+		{
+			"last": "Pell wants one name, of somebody who talks at the Bell.",
+			"next": "ask Tomas and Odile, or go straight back and give him an answer.",
+			"requires": {
+				"pell_third": true
+			}
+		},
+		{
+			"last": "I've given Pell his answer.",
+			"next": "sleep, and see where it lands.",
+			"requires": {
+				"favour_done": true
+			}
+		},
+		{
+			"last": "It's landed at the Bell.",
+			"next": "see what it did there. Then sleep.",
+			"requires": {
+				"favour_landed": true
+			}
+		},
+		{
+			"last": "Pim's sent me a note. Pell's taken her tag, and she knows I breathe.",
+			"next": "find Pim on Tallow Street.",
+			"requires": {
+				"pim_note": true
+			}
+		},
+		{
+			"last": "If they question Pim, I'm finished. Pell's the one who can stop it.",
+			"next": "the main doors. Talk to Pell.",
+			"requires": {
+				"pim_told": true
+			}
+		},
+		{
+			"last": "Pell won't budge. But if his own name was in the diary, he'd go through that door.",
+			"next": "get Rook to write it, and get somebody to ring the Bell. Then sleep.",
+			"requires": {
+				"plan_idea": true
+			}
+		},
+		{
+			"last": "Pell's name is in the diary, and the Bell's going to ring.",
+			"next": "the main doors, in the last hour.",
+			"requires": {
+				"pell_night": true
+			}
+		},
+		{
+			"last": "I shot Pell. He came back out of that door, and I shot him.",
+			"next": "sleep. See who gets his desk.",
+			"requires": {
+				"pell_dead": true
+			}
+		},
+		{
+			"last": "Rook's got Pell's desk.",
+			"next": "the main doors. He'd like to see me.",
+			"requires": {
+				"rook_secretary": true
+			}
+		},
+		{
+			"last": "Pell was in the diary before I ever met him. Rook wrote it, and doesn't know why.",
+			"next": "sleep.",
+			"requires": {
+				"rook_desk": true
+			}
+		},
+		{
+			"last": "I've been invited to Pell's funeral. As a friend.",
+			"next": "the Assembly steps, past the Bell.",
+			"requires": {
+				"funeral_card": true
+			}
+		},
+		{
+			"last": "I've met Inspector Sallow. She wants to know where I was.",
+			"next": "square my story with whoever I named. Then sleep.",
+			"requires": {
+				"funeral_done": true
+			}
+		},
+		{
+			"last": "The Inspector's been to my room. She thinks Rook may have killed Pell, or she thinks I did.",
+			"next": "see how Rook is. Then try to sleep.",
+			"requires": {
+				"vera_visited": true
+			}
+		},
+		{
+			"last": "I haven't slept. I've had a visitor who can't have been there.",
+			"next": "the Inspector, by the paper box on Tallow Street.",
+			"requires": {
+				"brother_woke": true
+			}
+		},
+		{
+			"last": "I told the Inspector about my brother. I didn't mean to.",
+			"next": "Rook has the key to the oak door. Get it.",
+			"requires": {
+				"brother_told": true
+			}
+		},
+		{
+			"last": "Rook's going to leave his key on the desk for me.",
+			"next": "the main doors. Wait for the last hour, then the oak door.",
+			"requires": {
+				"lair_open": true
+			}
+		},
+		{
+			"last": "There are two Harlequins under the oak door. They've offered me Pell's chair, and I've said yes.",
+			"next": "room six, and sleep.",
+			"requires": {
+				"lair_done": true
+			}
+		},
+		{
+			"last": "I'm Secretary from tomorrow. And the one with the cough wants me to kill the other one.",
+			"next": "Rook's got my desk ready.",
+			"requires": {
+				"chair_card": true
+			}
+		}
+	]
+}

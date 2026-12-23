@@ -195,6 +195,48 @@
 			"text": "Something is coming up by the sill of the oak door. Rook put a cloth on it. He has the key now, on a string.",
 			"slot": "whereabouts"
 		},
+		"h_brown": {
+			"subject": "harlequin",
+			"title": "Brown ink",
+			"text": "The untidy desk under the oak door is covered in letters nobody finished. The ink is the brown on my contract.",
+			"slot": "habits"
+		},
+		"h_line": {
+			"subject": "harlequin",
+			"title": "The line",
+			"text": "Under the oak door there are two offices, and a line of blood across both floors. It comes up between the boards, not down.",
+			"slot": "whereabouts"
+		},
+		"h_gloves": {
+			"subject": "harlequin",
+			"title": "The one with gloves",
+			"text": "Tall, and very tidy. He counts the boards the blood has reached. A few people a week, he says, or everyone. He calls it arithmetic.",
+			"slot": "habits"
+		},
+		"h_cough": {
+			"subject": "harlequin",
+			"title": "The one with the cough",
+			"text": "A blanket and a bad chest. He says it does not work, it only waits. He wants to stop asking people. He has not stopped.",
+			"slot": "habits"
+		},
+		"h_worth": {
+			"subject": "harlequin",
+			"title": "One board",
+			"text": "Somebody goes down through the hatch, and the line gets shorter. One person, one board. That is what an appointment is for.",
+			"slot": "routine"
+		},
+		"h_job": {
+			"subject": "harlequin",
+			"title": "An offer",
+			"text": "They knew I was there. They have offered me the chair upstairs, and what people pay to be moved down the list.",
+			"slot": "security"
+		},
+		"h_him_first": {
+			"subject": "harlequin",
+			"title": "Him first",
+			"text": "A scrap in brown ink on my nightstand. \"Him first, please. Not me.\" So one of them hired me, to kill the other.",
+			"slot": "habits"
+		},
 		"p_vera_visit": {
 			"subject": "people",
 			"title": "Two coffees",

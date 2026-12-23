@@ -30,6 +30,33 @@
 				},
 				{
 					"requires": {
+						"chair_card": true,
+						"key_warned": true
+					},
+					"next": "rk_after_w"
+				},
+				{
+					"requires": {
+						"chair_card": true
+					},
+					"next": "rk_after_n"
+				},
+				{
+					"requires": {
+						"lair_open": true,
+						"lair_done": false
+					},
+					"next": "rk_wait"
+				},
+				{
+					"requires": {
+						"brother_told": true,
+						"lair_open": false
+					},
+					"next": "rk_key"
+				},
+				{
+					"requires": {
 						"funeral_done": true,
 						"rook_fun": false
 					},
@@ -852,6 +879,186 @@
 			"set_flags": {
 				"rook_fun": true
 			}
+		},
+		"rk_key": {
+			"speaker": "Rook",
+			"text": "Mr. Marrow. You look dreadful. Elspeth would say so.",
+			"next": "rk_key_1"
+		},
+		"rk_key_1": {
+			"speaker": "Derrick",
+			"text": "There's a key round his neck, on a string. He's already stopped noticing it.",
+			"next": "rk_key_2"
+		},
+		"rk_key_2": {
+			"speaker": "Derrick",
+			"text": "I tell him I'd like to see the other side of that door. Just once. The last hour, when nobody's about.",
+			"next": "rk_key_3"
+		},
+		"rk_key_3": {
+			"speaker": "Rook",
+			"text": "Nobody goes through without being asked.",
+			"choices": [
+				{
+					"text": "I could ask after Elspeth.",
+					"next": "k_els"
+				},
+				{
+					"text": "You already said yes. It's written down.",
+					"next": "k_book"
+				},
+				{
+					"text": "I'm only asking because we're friends.",
+					"next": "k_friend"
+				}
+			]
+		},
+		"k_els": {
+			"speaker": "Rook",
+			"text": "Why would Elspeth be down there?",
+			"next": "k_els_1"
+		},
+		"k_els_1": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "k_els_2"
+		},
+		"k_els_2": {
+			"speaker": "Rook",
+			"text": "You could ask, I suppose.",
+			"next": "k_all",
+			"set_flags": {
+				"key_elspeth": true
+			}
+		},
+		"k_book": {
+			"speaker": "Derrick",
+			"text": "He goes back through the diary. He can't find it. He looks so ashamed that I nearly help him look.",
+			"next": "k_book_1"
+		},
+		"k_book_1": {
+			"speaker": "Rook",
+			"text": "I'll have forgotten. I do forget things. I'm so sorry, Mr. Marrow.",
+			"next": "k_all",
+			"set_flags": {
+				"key_book": true
+			}
+		},
+		"k_friend": {
+			"speaker": "Rook",
+			"text": "Are we?",
+			"next": "k_friend_1"
+		},
+		"k_friend_1": {
+			"speaker": "Derrick",
+			"text": "He writes it down. I watch him do it. \"Friends.\" With the date.",
+			"next": "k_all",
+			"set_flags": {
+				"key_friend": true
+			},
+			"effects": {
+				"trust": {
+					"rook": 1
+				}
+			}
+		},
+		"k_all": {
+			"speaker": "Rook",
+			"text": "She had an appointment once, Elspeth. Through there. She came back. She's at home.",
+			"next": "k_all_1"
+		},
+		"k_all_1": {
+			"speaker": "Derrick",
+			"text": "Of course she is.",
+			"next": "k_all_2"
+		},
+		"k_all_2": {
+			"speaker": "Rook",
+			"text": "I suppose I could put the key down somewhere. I put things down all the time.",
+			"next": "k_all_3"
+		},
+		"k_all_3": {
+			"speaker": "Rook",
+			"text": "Would I be in any trouble?",
+			"choices": [
+				{
+					"text": "Yes. You might lose the chair.",
+					"next": "k_yes"
+				},
+				{
+					"text": "None at all.",
+					"next": "k_no"
+				}
+			]
+		},
+		"k_yes": {
+			"speaker": "Rook",
+			"text": "Oh.",
+			"next": "k_yes_1"
+		},
+		"k_yes_1": {
+			"speaker": "Rook",
+			"text": "Well. I never did work out which was the good one.",
+			"next": "rk_wait",
+			"set_flags": {
+				"lair_open": true,
+				"key_warned": true
+			}
+		},
+		"k_no": {
+			"speaker": "Rook",
+			"text": "No. You'd have said.",
+			"next": "rk_wait",
+			"set_flags": {
+				"lair_open": true,
+				"key_unwarned": true
+			}
+		},
+		"rk_wait": {
+			"speaker": "Rook",
+			"text": "The last hour, then. Everybody goes home. I might forget something on the desk.",
+			"choices": [
+				{
+					"text": "Sit down and wait.",
+					"next": "",
+					"set_flags": {
+						"lair_wait": true
+					}
+				},
+				{
+					"text": "Another night.",
+					"next": ""
+				}
+			]
+		},
+		"rk_after_w": {
+			"speaker": "Rook",
+			"text": "They've sent a note down. It's to be you, from tomorrow. I'm back on the side door.",
+			"next": "rk_after_w_1"
+		},
+		"rk_after_w_1": {
+			"speaker": "Rook",
+			"text": "You did say.",
+			"next": "rk_after"
+		},
+		"rk_after_n": {
+			"speaker": "Rook",
+			"text": "They've sent a note down. It's to be you, from tomorrow. I'm back on the side door.",
+			"next": "rk_after_n_1"
+		},
+		"rk_after_n_1": {
+			"speaker": "Rook",
+			"text": "I expect you didn't know.",
+			"next": "rk_after"
+		},
+		"rk_after": {
+			"speaker": "Rook",
+			"text": "I've filled the pen for you. And I've put the chair up an inch. It was in the note.",
+			"next": "rk_after_1"
+		},
+		"rk_after_1": {
+			"speaker": "Derrick",
+			"text": "He shows me which one's the good one. He worked it out in the end."
 		},
 		"rk_again": {
 			"speaker": "Rook",

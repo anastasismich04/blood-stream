@@ -20,6 +20,11 @@
 		"l0_3": {
 			"speaker": "Derrick",
 			"text": "I've been trying to remember what he's wearing.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "Never mind. Rook's got the key to that oak door, on a string. Two million marks behind it. That, I can think about.",
 			"set_flags": {
 				"brother_thoughts": true
 			}

@@ -176,9 +176,23 @@ wakes to a visitor (`_haunted()`, `pell_ghost`, `Apparition`). After that
 the Inspector asks him something on Tallow Street (`tallow_vera`, from node `br`;
 `brother_told`).
 
+### Behind the oak door
+Once `brother_told`, Rook can be talked into leaving his key (`rk_key` in
+`pell.json`: `lair_open`). Waiting reloads the office empty (`nightly_key`), and
+the oak door leads to `lair.tscn`. In `lair.gd` the room is free to explore until
+he has seen both desks and the floor (`LOOKS`); then `_meeting()` runs as one
+scene. Where he hides (`hid_left` / `hid_right`) decides which of them he sees.
+
 What he wakes up to is chosen in `motel_room.gd`, `_wake_dialogue()`.
 A one-door room like the office or the bar needs no script of its own: use
 `interior.gd` and fill in its exports.
+
+## Questions and "Where was I?"
+The desk's QUESTIONS tab (`Questions`, `data/story/questions.json`) gathers what
+the player should know under plain questions: his conclusion on the front, clues on
+the back, and a hint for each one missed. `data/story/recap.json` is the short
+"Where was I?", first on that tab and shown once after Continue (`RecapCard`).
+New story: add a recap line, and a clue or an answer.
 
 ## Reminders
 Anyone who gave Derrick something to do repeats it when spoken to again: nodes

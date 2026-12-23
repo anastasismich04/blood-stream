@@ -1,0 +1,35 @@
+{
+	"id": "lair_after",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "I was ready for a noise. There isn't one.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Then the line on the floor gets shorter. It goes back between the boards, like something breathing in.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "One board. That's what she was worth.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "I notice I've counted.",
+			"effects": {
+				"learn": [
+					"h_worth"
+				]
+			}
+		}
+	}
+}

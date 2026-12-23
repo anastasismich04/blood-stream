@@ -15,14 +15,48 @@ const AT_DOOR := Vector2(160, 62)    # Pell, on the threshold
 
 func _ready() -> void:
 	tracks.visible = GameState.get_flag("pell_dead") == true
+	if GameState.get_flag("nightly_key") and not GameState.get_flag("lair_done"):
+		$World/SecretaryRook.queue_free()  # gone home, without his key
+	if GameState.get_flag("woman_gone") and has_node("World/PetitionerB"):
+		$World/PetitionerB.queue_free()
 	super()
 
 
 func _arrive(from_save: bool, spawn: String) -> void:
 	if GameState.get_flag("pell_night") and not GameState.get_flag("pell_dead"):
 		_last_hour()
+	elif spawn == "waited" or spawn == "oak":
+		GameState.mode = GameState.Mode.CUTSCENE
+		player.face(Vector2.DOWN if spawn == "waited" else Vector2.RIGHT)
+		if not await pause(0.8):
+			return
+		await talk("office_waited" if spawn == "waited" else "rook_news")
+		if is_inside_tree():
+			GameState.mode = GameState.Mode.EXPLORE
+			SaveManager.save_game()
 	else:
 		super(from_save, spawn)
+
+
+func _on_talk_ended(id: String) -> void:
+	super(id)
+	if GameState.get_flag("lair_wait"):     # sits until everybody has gone
+		GameState.flags.erase("lair_wait")
+		GameState.set_flag("nightly_key")
+		GameState.set_flag("office_empty")
+		leave_to(ScenePaths.APPOINTMENTS, "waited", 1.2)
+	elif GameState.get_flag("go_down"):
+		GameState.flags.erase("go_down")
+		_go_down()
+
+
+func _go_down() -> void:
+	GameState.mode = GameState.Mode.CUTSCENE
+	_oak(true)
+	await walk(AT_DOOR, 1.5)
+	if is_inside_tree():
+		player.visible = false
+		leave_to(ScenePaths.LAIR, "", 1.2)
 
 
 func _last_hour() -> void:

@@ -1,7 +1,32 @@
 {
 	"id": "app_petitioner_a",
-	"start": "l0",
+	"start": "r",
 	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"woman_gone": true
+					},
+					"next": "gone"
+				}
+			],
+			"next": "l0"
+		},
+		"gone": {
+			"speaker": "Petitioner",
+			"text": "They called her. The lady in the hat. I'd only known her since Tuesday.",
+			"next": "gone_1"
+		},
+		"gone_1": {
+			"speaker": "Petitioner",
+			"text": "She was so pleased.",
+			"next": "gone_2"
+		},
+		"gone_2": {
+			"speaker": "Derrick",
+			"text": "I tell her that's nice."
+		},
 		"l0": {
 			"speaker": "Petitioner",
 			"text": "You had a card? He must like you.",

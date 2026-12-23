@@ -13,6 +13,7 @@ var document_viewer: DocumentViewer
 var pause_menu: PauseMenu
 var prep_screen: PrepScreen
 var sound_screen: SoundScreen
+var recap_card: RecapCard
 
 var _stack: Array[Overlay] = []
 var _mode_before: int = GameState.Mode.EXPLORE
@@ -37,6 +38,8 @@ func _ready() -> void:
 	add_child(pause_menu)
 	sound_screen = SoundScreen.new()
 	add_child(sound_screen)
+	recap_card = RecapCard.new()
+	add_child(recap_card)
 
 	inventory_screen.read_requested.connect(func(id): open_document(id))
 	prep_screen.read_requested.connect(func(id): open_document(id))
@@ -72,6 +75,13 @@ func open_inventory() -> void:
 ## The desk: contract, notes, map, documents.
 func open_prep() -> void:
 	_push(prep_screen)
+
+
+## "Where was I?", once the next scene has faded in. For Continue.
+func recap_on_arrival() -> void:
+	await SceneRouter.transition_finished
+	if GameState.mode == GameState.Mode.EXPLORE and not Questions.recap().is_empty():
+		_push(recap_card)
 
 
 func open_pause() -> void:

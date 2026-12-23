@@ -84,6 +84,10 @@ func _walk_in() -> void:
 		if not await pause(0.4):
 			return
 		await talk("motel_after_funeral")
+	elif GameState.get_flag("friday_done") and not GameState.get_flag("friday_thoughts"):
+		if not await pause(0.4):
+			return
+		await talk("motel_after_friday")
 	elif GameState.get_flag("desk_done") and not GameState.get_flag("desk_thoughts"):
 		if not await pause(0.4):
 			return
@@ -193,6 +197,10 @@ func _wake_dialogue() -> String:
 		return "motel_wake_weeks"
 	elif GameState.get_flag("desk_done") and not GameState.get_flag("line_done"):
 		return "motel_wake_line"
+	elif GameState.get_flag("line_done") and not GameState.get_flag("friday"):
+		return "motel_wake_friday"
+	elif GameState.get_flag("friday_done") and not GameState.get_flag("friday_woke"):
+		return "motel_wake_after"
 	return "motel_wake_owing" if GameState.rent_owed > 0 else "motel_wake"
 
 

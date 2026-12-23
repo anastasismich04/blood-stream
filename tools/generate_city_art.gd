@@ -32,6 +32,7 @@ func _init() -> void:
 	_car_inside()
 	_better_coat()
 	_diary_pages()
+	_friday()
 	print("city art written")
 	quit()
 
@@ -1067,3 +1068,31 @@ func _diary_pages() -> void:
 					var at := Vector2(188, 116) + Vector2(cos(deg_to_rad(a)) * 7.0, sin(deg_to_rad(a)) * 5.0)
 					_r(im, int(at.x), int(at.y), 2, 2, Color("f0d078"))
 		_save(im, "res://assets/ui/closeups/diary_%d.png" % (page + 1))
+
+
+## Asleep in the armchair with his hat down, and the marks on the floor.
+func _friday() -> void:
+	var sheet := _img(32, 32)
+	for f in 2:
+		var x := f * 16
+		var b: int = f
+		_r(sheet, x + 2, 15 + b, 12, 13 - b, Color("6a343a"))        # blanket
+		for y in range(17, 28, 4):
+			_r(sheet, x + 2, y + b, 12, 1, Color("94805a"))
+		_r(sheet, x + 1, 27, 14, 3, Color("4a2c30"))
+		_r(sheet, x + 4, 30, 3, 2, Color("1a1412"))
+		_r(sheet, x + 9, 30, 3, 2, Color("1a1412"))
+		_r(sheet, x + 4, 11 + b, 8, 4, Color("8a7a5a"))              # scarf, up
+		_r(sheet, x + 4, 7 + b, 8, 4, Color("0e0a0a"))               # hat, down
+		_r(sheet, x + 3, 10 + b, 10, 1, Color("0e0a0a"))
+		_r(sheet, x + 12, 21, 2, 2, PALE)                            # the hand with the pen
+		_r(sheet, x + 14, 18, 1, 4, Color("c8a860"))
+	_save(sheet, PEOPLE + "npc_cough_asleep.png")
+	var marks := _img(224, 8)
+	for at in [9, 32, 101, 125, 147, 170]:
+		_r(marks, at, 1, 1, 5, Color("d8d4c8"))
+		_r(marks, at + 3, 3, 3, 1, Color(0.85, 0.83, 0.78, 0.55))
+	for i in 9:                                                      # rubbed out
+		_r(marks, 189 + i, 2 + (i * 3) % 4, 2, 1, Color(0.85, 0.83, 0.78, 0.28))
+	_r(marks, 217, 0, 1, 6, Color("f0ece0"))
+	_save(marks, PROPS + "chalk_marks.png")

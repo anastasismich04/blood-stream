@@ -1,7 +1,36 @@
 {
 	"id": "lair_stairs",
-	"start": "l0",
+	"start": "r",
 	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"friday": true,
+						"fri_cough": true
+					},
+					"next": "up"
+				},
+				{
+					"requires": {
+						"friday": true
+					},
+					"next": "wait"
+				}
+			],
+			"next": "l0"
+		},
+		"up": {
+			"speaker": "Derrick",
+			"text": "I can still hear pages.",
+			"set_flags": {
+				"go_up": true
+			}
+		},
+		"wait": {
+			"speaker": "Derrick",
+			"text": "Not yet. One of them's busy, and the other one's asleep. That won't happen twice."
+		},
 		"l0": {
 			"speaker": "Derrick",
 			"text": "Not yet. Somebody works down here. I'd like to know who I'm killing."

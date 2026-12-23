@@ -1,0 +1,15 @@
+{
+	"id": "friday_counting",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Gloves",
+			"text": "Page nine.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "He doesn't look up. The oak door isn't even shut."
+		}
+	}
+}

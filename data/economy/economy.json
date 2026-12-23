@@ -18,6 +18,8 @@
 		"pell_thanks": { "amount": 15, "label": "With thanks" },
 		"coat": { "amount": 20, "label": "Found in a coat" },
 		"vail": { "amount": 40, "label": "From Mr. Vail" },
+		"friday_told": { "amount": 100, "label": "For being frank" },
+		"friday_letter": { "amount": 120, "label": "For a letter" },
 		"cough_down": { "amount": 50, "label": "On account" },
 		"weeks_30": { "amount": 90, "label": "Two weeks, less a coat" },
 		"weeks_60": { "amount": 180, "label": "Two weeks, less a coat" },

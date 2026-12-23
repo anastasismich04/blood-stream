@@ -3,6 +3,7 @@ extends Location
 ## gets out, takes it in, and can walk the block before going inside.
 ## Later, somebody is waiting for him in that car (cough_car).
 ## From the second night on, Ansel Rook can be waited for by the columns.
+## On Friday the Inspector is on the steps, and the doors lead to her first.
 
 const PARK := Vector2(214, 150)       # the car's resting place
 const CAR_DOOR := Vector2(200, 120)   # where Derrick stands when he gets out
@@ -11,6 +12,7 @@ const INSIDE_CAR := preload("res://assets/ui/closeups/car_inside.png")
 @onready var car: Node2D = $World/Car
 @onready var entrance: Interactable = $Interactables/MotelEntrance
 @onready var rook: NPC = $World/Rook
+@onready var front_doors: Interactable = $Interactables/FrontDoors
 
 
 func _ready() -> void:
@@ -18,6 +20,8 @@ func _ready() -> void:
 	DialogueManager.dialogue_ended.connect(_on_talked)
 	if rook.is_here():
 		$World/Resident.queue_free()  # nobody else walks this stretch now
+	if GameState.get_flag("vera_on_steps") and not GameState.get_flag("vera_friday"):
+		front_doors.dialogue_id = "vera_steps"
 	super()
 
 
@@ -43,6 +47,8 @@ func _on_talked(id: String) -> void:
 	elif id == "city_front_doors" and GameState.get_flag("enter_office") == true:
 		GameState.flags.erase("enter_office")
 		leave_to(ScenePaths.APPOINTMENTS, "door")
+	elif id == "vera_steps":
+		front_doors.dialogue_id = "city_front_doors"
 	elif id == "city_car" and GameState.get_flag("car_get_in") == true:
 		GameState.flags.erase("car_get_in")
 		_car_meeting()

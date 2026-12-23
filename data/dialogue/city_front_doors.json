@@ -6,6 +6,12 @@
 			"branches": [
 				{
 					"requires": {
+						"vera_on_steps": true
+					},
+					"next": "friday"
+				},
+				{
+					"requires": {
 						"at_funeral": true
 					},
 					"next": "funeral"
@@ -94,6 +100,23 @@
 				}
 			],
 			"next": "l0"
+		},
+		"friday": {
+			"speaker": "Derrick",
+			"text": "On the latch. There's no ribbon on them tonight, and no guard.",
+			"choices": [
+				{
+					"text": "Go in.",
+					"next": "",
+					"set_flags": {
+						"enter_office": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
 		},
 		"funeral": {
 			"speaker": "Derrick",

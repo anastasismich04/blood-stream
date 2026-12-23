@@ -9,6 +9,7 @@ const DEFAULT_FADE := 0.4
 
 var _fade: ColorRect
 var _busy := false
+var _arriving := false  # the new scene is up, the screen is still fading in
 
 
 func _ready() -> void:
@@ -26,22 +27,28 @@ func is_busy() -> bool:
 	return _busy
 
 
+## Ignored while leaving a scene. While arriving in one it waits its turn:
+## the player can already walk then, and may use the next door.
 func change_scene(path: String, fade_time: float = DEFAULT_FADE) -> void:
-	if _busy:
-		return
 	if not ResourceLoader.exists(path):
 		push_error("SceneRouter: scene not found: %s" % path)
+		return
+	if _arriving:
+		await transition_finished
+	if _busy:
 		return
 	_busy = true
 	transition_started.emit(path)
 
 	await _fade_to(1.0, fade_time)
 	get_tree().change_scene_to_file(path)
+	_arriving = true  # from the first frame: he can walk before we get back here
 	# Scene swap is deferred; wait until the new scene is in the tree.
 	await get_tree().process_frame
 	await get_tree().process_frame
 	await _fade_to(0.0, fade_time)
 
+	_arriving = false
 	_busy = false
 	transition_finished.emit(path)
 

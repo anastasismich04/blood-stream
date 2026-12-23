@@ -1,7 +1,46 @@
 {
 	"id": "lair_right_desk",
-	"start": "l0",
+	"start": "r",
 	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"letter_found": true
+					},
+					"next": "more"
+				},
+				{
+					"requires": {
+						"friday": true
+					},
+					"next": "fri"
+				}
+			],
+			"next": "l0"
+		},
+		"fri": {
+			"speaker": "Derrick",
+			"text": "The yellow one's on the top, tonight. He's been at it again.",
+			"next": "fri_1"
+		},
+		"fri_1": {
+			"speaker": "Derrick",
+			"text": "\"Dear Miss Sallow\".",
+			"effects": {
+				"give": [
+					"sallow_letter"
+				]
+			},
+			"set_flags": {
+				"letter_found": true,
+				"letter_have": true
+			}
+		},
+		"more": {
+			"speaker": "Derrick",
+			"text": "\"I am so sorry to\". He's never short of a first line."
+		},
 		"l0": {
 			"speaker": "Derrick",
 			"text": "Cough medicine. A blanket. Soup, gone cold, with a skin on it.",

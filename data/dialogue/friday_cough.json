@@ -1,0 +1,193 @@
+{
+	"id": "friday_cough",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Cough",
+			"text": "Is he up there?",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "He doesn't lift his hat.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Cough",
+			"text": "I moved his chalk. One board. It was all I could think of.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Cough",
+			"text": "He'll come down again when he's finished the book. He holds the rail with his left hand. He won't hear you.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "He's worked it all out. He's even moved the soup.",
+			"choices": [
+				{
+					"text": "He knows. I told him.",
+					"next": "k_told",
+					"requires": {
+						"fri_told": true
+					}
+				},
+				{
+					"text": "He knows. He's always known.",
+					"next": "k_known",
+					"requires": {
+						"fri_told": false
+					}
+				},
+				{
+					"text": "Not tonight.",
+					"next": "k_not"
+				}
+			]
+		},
+		"k_told": {
+			"speaker": "Cough",
+			"text": "Oh.",
+			"next": "k_told_1"
+		},
+		"k_told_1": {
+			"speaker": "Cough",
+			"text": "What did he say?",
+			"next": "k_told_2"
+		},
+		"k_told_2": {
+			"speaker": "Derrick",
+			"text": "That you generally do, around now.",
+			"next": "k_told_3"
+		},
+		"k_told_3": {
+			"speaker": "Derrick",
+			"text": "He laughs, until it's a cough.",
+			"next": "why"
+		},
+		"k_known": {
+			"speaker": "Cough",
+			"text": "Yes. I suppose he would.",
+			"next": "k_known_1"
+		},
+		"k_known_1": {
+			"speaker": "Cough",
+			"text": "He never said. He might have said.",
+			"next": "why"
+		},
+		"k_not": {
+			"speaker": "Cough",
+			"text": "It was to be tonight. I've written him a letter.",
+			"next": "k_not_1"
+		},
+		"k_not_1": {
+			"speaker": "Derrick",
+			"text": "I can see that. He's got as far as \"I am so sorry to\".",
+			"next": "why"
+		},
+		"why": {
+			"speaker": "Derrick",
+			"text": "If I shoot one of them, the other one's got no more use for me. I don't say that. I say the light's bad.",
+			"next": "why_1"
+		},
+		"why_1": {
+			"speaker": "Cough",
+			"text": "There was a letter. On the top.",
+			"choices": [
+				{
+					"text": "What letter?",
+					"next": "lie"
+				},
+				{
+					"text": "This one. What's it worth to you?",
+					"next": "sell"
+				}
+			]
+		},
+		"lie": {
+			"speaker": "Cough",
+			"text": "......",
+			"next": "lie_1"
+		},
+		"lie_1": {
+			"speaker": "Derrick",
+			"text": "He looks at my pocket. He's too well brought up to go on looking.",
+			"next": "end"
+		},
+		"sell": {
+			"speaker": "Cough",
+			"text": "Please. She comes to the door and asks. I can hear her, from here.",
+			"next": "sell_1"
+		},
+		"sell_1": {
+			"speaker": "Derrick",
+			"text": "I tell him I'm asking, too.",
+			"next": "sell_2"
+		},
+		"sell_2": {
+			"speaker": "Cough",
+			"text": "I've the receipt. For your brother. It's the only copy.",
+			"choices": [
+				{
+					"text": "Done.",
+					"next": "swap"
+				},
+				{
+					"text": "I'll keep it for now.",
+					"next": "hold"
+				}
+			]
+		},
+		"swap": {
+			"speaker": "Derrick",
+			"text": "He burns his, and I burn mine. We use the same lamp.",
+			"next": "swap_1"
+		},
+		"swap_1": {
+			"speaker": "Derrick",
+			"text": "I don't read it first. I know what it says.",
+			"next": "end",
+			"effects": {
+				"take": [
+					"sallow_letter"
+				]
+			},
+			"set_flags": {
+				"letter_have": false,
+				"letter_cough": true,
+				"receipt_burned": true
+			}
+		},
+		"hold": {
+			"speaker": "Cough",
+			"text": "......",
+			"next": "hold_1"
+		},
+		"hold_1": {
+			"speaker": "Cough",
+			"text": "You'd tell her?",
+			"next": "hold_2"
+		},
+		"hold_2": {
+			"speaker": "Derrick",
+			"text": "I say I haven't decided. It's worth more if I haven't.",
+			"next": "end",
+			"set_flags": {
+				"cough_afraid": true
+			}
+		},
+		"end": {
+			"speaker": "Cough",
+			"text": "You'd better go up. He's nearly done. He always slows down for the last page.",
+			"effects": {
+				"learn": [
+					"h_chalk"
+				]
+			},
+			"set_flags": {
+				"fri_cough": true
+			}
+		}
+	}
+}

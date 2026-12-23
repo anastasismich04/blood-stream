@@ -30,6 +30,19 @@
 				},
 				{
 					"requires": {
+						"friday_woke": true,
+						"letter_gloves": true
+					},
+					"next": "rk_sat_g"
+				},
+				{
+					"requires": {
+						"friday_woke": true
+					},
+					"next": "rk_sat"
+				},
+				{
+					"requires": {
 						"line_done": true
 					},
 					"next": "rk_friday"
@@ -1116,6 +1129,19 @@
 					"next": ""
 				}
 			]
+		},
+		"rk_sat": {
+			"speaker": "Rook",
+			"text": "He left it ever so tidy, Mr. Marrow. He'd put all the pencils the same way up."
+		},
+		"rk_sat_g": {
+			"speaker": "Rook",
+			"text": "He left it ever so tidy, Mr. Marrow. He had me write something in, before he went down.",
+			"next": "rk_sat_g_1"
+		},
+		"rk_sat_g_1": {
+			"speaker": "Rook",
+			"text": "I've blotted it. I can't think what it was."
 		},
 		"rk_friday": {
 			"speaker": "Rook",

@@ -286,6 +286,48 @@
 			"requires": {
 				"line_done": true
 			}
+		},
+		{
+			"last": "It's Friday. The one with gloves is coming up the stairs tonight.",
+			"next": "the main doors.",
+			"requires": {
+				"friday": true
+			}
+		},
+		{
+			"last": "He's always known about my contract. He'd pay me the same for the other one.",
+			"next": "the oak door, while he's busy counting.",
+			"requires": {
+				"fri_gloves": true
+			}
+		},
+		{
+			"last": "Two of them want each other dead, and they're both paying me.",
+			"next": "room six, and sleep.",
+			"requires": {
+				"friday_done": true
+			}
+		},
+		{
+			"last": "I've got a letter that belongs to the Inspector. It's about her mother.",
+			"next": "decide who gets it. Then sleep.",
+			"requires": {
+				"letter_have": true
+			}
+		},
+		{
+			"last": "The Inspector's put a note under my door.",
+			"next": "find her by the paper box, on Tallow Street.",
+			"requires": {
+				"friday_woke": true
+			}
+		},
+		{
+			"last": "I've seen the Inspector. She isn't finished with me.",
+			"next": "wait for her to ask.",
+			"requires": {
+				"vera_fri": true
+			}
 		}
 	]
 }

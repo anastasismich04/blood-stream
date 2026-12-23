@@ -1,7 +1,37 @@
 {
 	"id": "lair_blood",
-	"start": "l0",
+	"start": "r",
 	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"friday": true
+					},
+					"next": "chalk"
+				}
+			],
+			"next": "l0"
+		},
+		"chalk": {
+			"speaker": "Derrick",
+			"text": "There's a chalk mark on every board, with a date. Neat as a ruler.",
+			"next": "chalk_1"
+		},
+		"chalk_1": {
+			"speaker": "Derrick",
+			"text": "The last one's been rubbed out, and drawn again one board along.",
+			"next": "chalk_2"
+		},
+		"chalk_2": {
+			"speaker": "Derrick",
+			"text": "So the sum was never wrong. Somebody moved the answer.",
+			"effects": {
+				"learn": [
+					"h_chalk"
+				]
+			}
+		},
 		"l0": {
 			"speaker": "Derrick",
 			"text": "A line of blood across the floor, out of one office and into the other. Thin. Very straight. Nobody's tried to clean it up.",

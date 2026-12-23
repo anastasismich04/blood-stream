@@ -1,0 +1,77 @@
+{
+	"id": "motel_after_friday",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"letter_given": true
+					},
+					"next": "given"
+				},
+				{
+					"requires": {
+						"letter_traded": true
+					},
+					"next": "traded"
+				},
+				{
+					"requires": {
+						"letter_cough": true
+					},
+					"next": "cough"
+				},
+				{
+					"requires": {
+						"letter_gloves": true
+					},
+					"next": "gloves"
+				}
+			],
+			"next": "kept"
+		},
+		"given": {
+			"speaker": "Derrick",
+			"text": "I gave it away. For nothing. I've been over it three times, looking for what I get out of it.",
+			"next": "given_1"
+		},
+		"given_1": {
+			"speaker": "Derrick",
+			"text": "She'll go home now. That'll be it.",
+			"next": "two"
+		},
+		"traded": {
+			"speaker": "Derrick",
+			"text": "One shot, and nobody heard it. I paid for that with somebody's mother.",
+			"next": "two"
+		},
+		"cough": {
+			"speaker": "Derrick",
+			"text": "It burned very fast, for a thing that old.",
+			"next": "cough_1"
+		},
+		"cough_1": {
+			"speaker": "Derrick",
+			"text": "There's nothing on paper about that mill now.",
+			"next": "two"
+		},
+		"gloves": {
+			"speaker": "Derrick",
+			"text": "A hundred and twenty marks. He knew I'd have something to sell. He didn't know what. He didn't mind.",
+			"next": "two"
+		},
+		"kept": {
+			"speaker": "Derrick",
+			"text": "It's in my coat. It isn't going anywhere. Neither is she.",
+			"next": "two"
+		},
+		"two": {
+			"speaker": "Derrick",
+			"text": "Two of them, two million each. The trick is never to finish.",
+			"set_flags": {
+				"friday_thoughts": true
+			}
+		}
+	}
+}

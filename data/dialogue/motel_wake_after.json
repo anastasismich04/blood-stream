@@ -1,0 +1,57 @@
+{
+	"id": "motel_wake_after",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"letter_given": true
+					},
+					"next": "given"
+				}
+			],
+			"next": "word"
+		},
+		"given": {
+			"speaker": "Derrick",
+			"text": "There's a page from a notebook, pushed under the door.",
+			"next": "given_1"
+		},
+		"given_1": {
+			"speaker": "Derrick",
+			"text": "\"Where were you standing? V.S.\"",
+			"next": "given_2"
+		},
+		"given_2": {
+			"speaker": "Derrick",
+			"text": "She hasn't gone home.",
+			"set_flags": {
+				"friday_woke": true,
+				"office_empty": false,
+				"vera_on_steps": false,
+				"vera_waiting": false
+			}
+		},
+		"word": {
+			"speaker": "Derrick",
+			"text": "There's a page from a notebook, pushed under the door.",
+			"next": "word_1"
+		},
+		"word_1": {
+			"speaker": "Derrick",
+			"text": "\"Could I have a word? It isn't about the bell. V.S.\"",
+			"next": "word_2"
+		},
+		"word_2": {
+			"speaker": "Derrick",
+			"text": "I'd got used to the bell.",
+			"set_flags": {
+				"friday_woke": true,
+				"office_empty": false,
+				"vera_on_steps": false,
+				"vera_waiting": false
+			}
+		}
+	}
+}

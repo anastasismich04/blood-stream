@@ -1,6 +1,6 @@
 extends "res://tests/capture_world.gd"
 ## Dev tool: screenshots of the first evening (desk, Tallow Street, bar).
-##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral | visit | brother | lair | lair2 | chair | cough | desk2 | questions]  (no part = all; run them side by side)
+##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral | visit | brother | lair | lair2 | chair | cough | desk2 | friday | questions]  (no part = all; run them side by side)
 
 
 const SEEN := ["odile_met", "had_drink", "rook_met", "rook_gave", "rook_kind", "pell_met", "pell_card", "halloran_met", "osk_met", "pim_met", "ilse_met", "overheard_stair"]
@@ -24,6 +24,8 @@ func _shots() -> void:
 		await _brother_shots()
 	if part in ["", "questions"]:
 		await _question_shots()
+	if part in ["", "friday"]:
+		await _friday_shots()
 	if part in ["", "desk2"]:
 		await _inspector_shots()
 	if part in ["", "cough"]:
@@ -571,3 +573,64 @@ func _inspector_shots() -> void:
 	GameUI.prep_screen.open_section("people")
 	await _wait(0.2)
 	await _shot("e_8_profile")
+
+
+func _friday_shots() -> void:
+	for f in SEEN + ["pell_dead", "rook_secretary", "vera_visited", "brother_told", "lair_seen", "lair_left", "lair_right", "lair_blood", "lair_done", "woman_gone", "chair_card", "chair_one", "name_lisle", "chair_woke", "car_met", "pay_60", "motel_entered", "app_seen", "city_arrived", "coat_new", "desk_done", "line_done", "friday", "office_empty", "vera_on_steps", "vera_waiting"]:
+		GameState.set_flag(f)
+	await _load(ScenePaths.CITY_MOTEL)
+	await _wait(0.6)
+	get_tree().current_scene.player.global_position = Vector2(390, 96)
+	await _wait(0.4)
+	DialogueManager.start("vera_steps")
+	await _wait(1.4)
+	await _shot("f_1_steps")
+	_skip_talk()
+	GameState.spawn_point = "door"
+	await _load(ScenePaths.APPOINTMENTS)
+	await _wait(5.0)
+	await _until_talk()
+	await _to_choices("f_2_gloves")
+	DialogueManager.choose(0)
+	_skip_talk()
+	GameState.player_position = Vector2.ZERO
+	await _load(ScenePaths.LAIR)
+	await _until_talk()
+	_skip_talk()
+	await _wait(0.4)
+	get_tree().current_scene.player.global_position = Vector2(340, 112)
+	await _wait(0.5)
+	await _shot("f_3_asleep")
+	DialogueManager.start("lair_right_desk")
+	_skip_talk()
+	await _wait(0.5)
+	await _shot("f_4_letter")
+	GameUI.close_all()
+	await _until_talk()
+	_skip_talk()
+	await _wait(1.2)
+	await _until_talk()
+	await _to_choices("f_5_cough")
+	DialogueManager.choose(0)
+	await _to_choices("f_5_cough_b")
+	DialogueManager.choose(0)
+	_skip_talk()
+	GameState.player_position = Vector2.ZERO
+	GameState.spawn_point = "oak"
+	await _load(ScenePaths.APPOINTMENTS)
+	await _until_talk()
+	await _to_choices("f_6_sell")
+	DialogueManager.choose(1)
+	_skip_talk()
+	GameState.player_position = Vector2.ZERO
+	await _load(ScenePaths.CITY_MOTEL)
+	await _wait(0.4)
+	get_tree().current_scene.player.global_position = Vector2(390, 96)
+	DialogueManager.start("vera_steps")
+	await _to_choices("f_7_give")
+	DialogueManager.choose(0)
+	_skip_talk()
+	GameUI.open_prep()
+	GameUI.prep_screen.open_section("questions")
+	await _wait(0.2)
+	await _shot("f_8_questions")

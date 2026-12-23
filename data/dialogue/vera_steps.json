@@ -1,0 +1,308 @@
+{
+	"id": "vera_steps",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"vera_friday": false
+					},
+					"next": "l0"
+				},
+				{
+					"requires": {
+						"friday_done": false
+					},
+					"next": "wait"
+				},
+				{
+					"requires": {
+						"letter_given": true
+					},
+					"next": "gave2"
+				},
+				{
+					"requires": {
+						"letter_traded": true
+					},
+					"next": "trade2"
+				},
+				{
+					"requires": {
+						"letter_have": true
+					},
+					"next": "have"
+				}
+			],
+			"next": "none"
+		},
+		"l0": {
+			"speaker": "Inspector",
+			"text": "Evening, Secretary. I'm not here about the bell.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "She hasn't got the notebook out. She looks smaller without it.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Inspector",
+			"text": "I ask to go in. The last Friday of every month. They always say the diary's full.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Inspector",
+			"text": "My mother worked in there. She'd a tag, like that girl with the broom. Thirty years ago she went to see to something in the cellar, and she didn't come up.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Inspector",
+			"text": "A man came to the house. He told my father it was damp.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Inspector",
+			"text": "She'd taken her own bucket. She never trusted theirs.",
+			"next": "l0_7"
+		},
+		"l0_7": {
+			"speaker": "Derrick",
+			"text": "I've heard about that bucket. Somebody told me about it in my own car.",
+			"next": "l0_8"
+		},
+		"l0_8": {
+			"speaker": "Inspector",
+			"text": "Eleven years I've been counting other people's doors. If somebody just told me, I think I could stop.",
+			"next": "l0_9"
+		},
+		"l0_9": {
+			"speaker": "Derrick",
+			"text": "She could stop. That's the best news I've had all week.",
+			"next": "l0_10"
+		},
+		"l0_10": {
+			"speaker": "Inspector",
+			"text": "Go on in. I'll be out here until it gets light.",
+			"effects": {
+				"learn": [
+					"p_vera_mother"
+				]
+			},
+			"set_flags": {
+				"vera_friday": true
+			}
+		},
+		"wait": {
+			"speaker": "Inspector",
+			"text": "Go on in. I'll be out here until it gets light."
+		},
+		"have": {
+			"speaker": "Inspector",
+			"text": "You were a long time.",
+			"next": "have_1"
+		},
+		"have_1": {
+			"speaker": "Derrick",
+			"text": "It's in my inside pocket. It doesn't weigh anything.",
+			"choices": [
+				{
+					"text": "This is yours.",
+					"next": "give"
+				},
+				{
+					"text": "What's it worth to you, to know?",
+					"next": "trade"
+				},
+				{
+					"text": "It's late, Inspector.",
+					"next": "keep"
+				}
+			]
+		},
+		"keep": {
+			"speaker": "Inspector",
+			"text": "It always is.",
+			"next": "keep_1"
+		},
+		"keep_1": {
+			"speaker": "Derrick",
+			"text": "It might be worth more next week."
+		},
+		"give": {
+			"speaker": "Inspector",
+			"text": "......",
+			"next": "give_1"
+		},
+		"give_1": {
+			"speaker": "Derrick",
+			"text": "She reads it under the lamp. It isn't long. She reads it again.",
+			"next": "give_2"
+		},
+		"give_2": {
+			"speaker": "Inspector",
+			"text": "He held the lamp.",
+			"next": "give_3"
+		},
+		"give_3": {
+			"speaker": "Derrick",
+			"text": "So I tell her the rest. The stairs, the hatch, the line on the floor. One person, one board.",
+			"next": "give_4"
+		},
+		"give_4": {
+			"speaker": "Derrick",
+			"text": "Hers held it for a whole year, I say. Nobody's has, since.",
+			"next": "give_5"
+		},
+		"give_5": {
+			"speaker": "Inspector",
+			"text": "A year.",
+			"next": "give_6"
+		},
+		"give_6": {
+			"speaker": "Inspector",
+			"text": "What do I owe you?",
+			"next": "give_7"
+		},
+		"give_7": {
+			"speaker": "Derrick",
+			"text": "Nothing, I say. I want my steps back.",
+			"next": "give_8"
+		},
+		"give_8": {
+			"speaker": "Derrick",
+			"text": "It's the only reason I can think of.",
+			"next": "give_9"
+		},
+		"give_9": {
+			"speaker": "Derrick",
+			"text": "She puts it in the front of her notebook. Then she turns to the back.",
+			"next": "give_10"
+		},
+		"give_10": {
+			"speaker": "Inspector",
+			"text": "That's that, then. So that only leaves Mr. Pell.",
+			"effects": {
+				"take": [
+					"sallow_letter"
+				],
+				"trust": {
+					"vera": 2
+				}
+			},
+			"set_flags": {
+				"letter_have": false,
+				"letter_given": true
+			}
+		},
+		"trade": {
+			"speaker": "Inspector",
+			"text": "To know what?",
+			"next": "trade_1"
+		},
+		"trade_1": {
+			"speaker": "Derrick",
+			"text": "I show her the top line. Just the name.",
+			"next": "trade_2"
+		},
+		"trade_2": {
+			"speaker": "Inspector",
+			"text": "......",
+			"next": "trade_3"
+		},
+		"trade_3": {
+			"speaker": "Inspector",
+			"text": "What do you want for it?",
+			"next": "trade_4"
+		},
+		"trade_4": {
+			"speaker": "Derrick",
+			"text": "You never heard anything under that bell, I say.",
+			"next": "trade_5"
+		},
+		"trade_5": {
+			"speaker": "Inspector",
+			"text": "He spelled my name right.",
+			"next": "trade_6"
+		},
+		"trade_6": {
+			"speaker": "Derrick",
+			"text": "I wait. I'm good at waiting.",
+			"next": "trade_7"
+		},
+		"trade_7": {
+			"speaker": "Inspector",
+			"text": "I never heard anything.",
+			"next": "trade_8"
+		},
+		"trade_8": {
+			"speaker": "Derrick",
+			"text": "She reads it under the lamp, twice.",
+			"next": "trade_9"
+		},
+		"trade_9": {
+			"speaker": "Inspector",
+			"text": "It stops in the middle. What else is down there?",
+			"next": "trade_10"
+		},
+		"trade_10": {
+			"speaker": "Derrick",
+			"text": "That's all there is, I say.",
+			"next": "trade_11"
+		},
+		"trade_11": {
+			"speaker": "Inspector",
+			"text": "You sold me this, Secretary. You'd say that if there was a roomful.",
+			"next": "trade_12"
+		},
+		"trade_12": {
+			"speaker": "Inspector",
+			"text": "I'd have to see it for myself.",
+			"effects": {
+				"take": [
+					"sallow_letter"
+				],
+				"trust": {
+					"vera": -2
+				}
+			},
+			"set_flags": {
+				"letter_have": false,
+				"letter_traded": true
+			}
+		},
+		"gave2": {
+			"speaker": "Inspector",
+			"text": "Go home, Mr. Marrow. I'm reading."
+		},
+		"trade2": {
+			"speaker": "Inspector",
+			"text": "I never heard anything. I'm only stood here."
+		},
+		"none": {
+			"speaker": "Inspector",
+			"text": "Did anybody say anything about letting me in?",
+			"next": "none_1"
+		},
+		"none_1": {
+			"speaker": "Derrick",
+			"text": "The diary's full, I say.",
+			"next": "none_2"
+		},
+		"none_2": {
+			"speaker": "Inspector",
+			"text": "It always is.",
+			"next": "none_3"
+		},
+		"none_3": {
+			"speaker": "Derrick",
+			"text": "I had it in my hand an hour ago."
+		}
+	}
+}

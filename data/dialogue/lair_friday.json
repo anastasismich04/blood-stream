@@ -1,0 +1,23 @@
+{
+	"id": "lair_friday",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "One lamp. Somebody snoring, very politely.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "He's in the armchair, under the blanket, with the pen still in his hand.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "He told me he only pretends to sleep. He isn't pretending.",
+			"set_flags": {
+				"fri_down": true
+			}
+		}
+	}
+}

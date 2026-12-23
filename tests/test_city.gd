@@ -4,8 +4,8 @@ extends "res://tests/test_runner.gd"
 ## doesn't depend on the earlier story.
 
 
-## Parts can run side by side: city (the rules), evening, pell, favour
-## night, funeral, visit, brother, lair, chair, cough and desk (played).
+## Parts can run side by side: city (the rules, or city1 to city3), evening, pell, favour
+## night, funeral, visit, brother, lair, chair, cough, desk and friday (played).
 func _part() -> String:
 	var args := OS.get_cmdline_user_args()
 	return args[0] if args.size() > 0 else "city_all"
@@ -14,6 +14,8 @@ func _part() -> String:
 func _run(part: String) -> void:
 	if part in ["city", "city_all"]:
 		_test_rules()
+	if part in ["city1", "city2", "city3"]:
+		_test_rules(int(part.right(1)))
 	if part in ["evening", "city_all"]:
 		await _test_evening()
 	if part in ["pell", "city_all"]:
@@ -36,27 +38,36 @@ func _run(part: String) -> void:
 		await _test_cough_played()
 	if part in ["desk", "city_all"]:
 		await _test_desk_played()
+	if part in ["friday", "city_all"]:
+		await _test_friday_played()
 
 
-func _test_rules() -> void:
-	_test_story_data()
-	_test_investigation()
-	_test_ways_to_the_lead()
-	_test_money()
-	_test_ways_with_rook()
-	_test_pell()
-	_test_favour()
-	_test_licence()
-	_test_funeral()
-	_test_visit()
-	_test_brother()
-	_test_lair()
-	_test_chair()
-	_test_respect()
-	_test_inspector()
-	_test_reminders()
-	_test_profiles()
-	_test_questions()
+## All the rules, or one third of them (city1, city2, city3).
+func _test_rules(third := 0) -> void:
+	var rules: Array[Callable] = [
+		_test_story_data,
+		_test_investigation,
+		_test_ways_to_the_lead,
+		_test_money,
+		_test_ways_with_rook,
+		_test_pell,
+		_test_favour,
+		_test_licence,
+		_test_funeral,
+		_test_visit,
+		_test_brother,
+		_test_lair,
+		_test_chair,
+		_test_respect,
+		_test_inspector,
+		_test_friday,
+		_test_reminders,
+		_test_profiles,
+		_test_questions,
+	]
+	for i in rules.size():
+		if third == 0 or i % 3 == third - 1:
+			rules[i].call()
 
 
 # --- data -----------------------------------------------------------------
@@ -2228,4 +2239,169 @@ func _test_desk_played() -> void:
 	await _talk_through()
 	await _until(func(): return GameState.can_move(), 3.0)
 	check(GameState.get_flag("line_done") == true and Investigation.knows("h_wrong_sum"), "Friday")
+	SaveManager.delete_save()
+
+
+func _before_friday() -> void:
+	_before_the_inspector()
+	_say("desk_vera", ["It was Odile", "I'd swear"])
+	_say("desk_rook", ["I'll do"])
+	_say("motel_wake_line", [])
+	_say("motel_wake_friday", [])
+
+
+## Up to the letter in his pocket. "after" is what he does with it downstairs.
+func _friday_letter(gloves: String, cough: Array) -> void:
+	_before_friday()
+	_say("vera_steps", [])
+	_say("friday_gloves", [gloves])
+	_say("lair_right_desk", [])
+	_say("friday_letter", [])
+	_say("friday_cough", cough)
+
+
+func _test_friday() -> void:
+	print("Friday")
+	_before_friday()
+	check(_opens_at("motel_bed") == "friday" and _opens_at("city_front_doors") == "friday" and _profile("Sallow").back.contains("On the steps"), "where next: the main doors")
+	check(_opens_at("vera_steps") == "l0" and _say("vera_steps", []) and Investigation.knows("p_vera_mother") and _opens_at("vera_steps") == "wait", "her mother")
+	for g in [["You. He wants", "fri_told", 100, "He knows. I told"], ["You. Nobody", "fri_lied", 0, "He knows. He's always"], ["That depends", "fri_price", 0, "He knows. He's always"]]:
+		_before_friday()
+		check(_opens_at("app_door") == "after", "the oak door, before: " + g[1])
+		var had := GameState.money
+		check(_say("friday_gloves", [g[0]]) and GameState.get_flag(g[1]) == true and GameState.money == had + g[2], "which of us: " + g[1])
+		check(Investigation.knows("h_offer") and _opens_at("app_door") == "friday" and _opens_at("lair_stairs") == "wait", "he always hears the offer")
+		check(_opens_at("lair_blood") == "chalk" and _say("lair_right_desk", []) and Inventory.has("sallow_letter") and GameState.get_flag("letter_have") == true, "the yellow one")
+		_say("friday_letter", [])
+		check(_say("friday_cough", [g[3], "What letter"]) and GameState.get_flag("fri_cough") == true and _opens_at("lair_stairs") == "up" and Investigation.knows("h_chalk"), "and what the other one hears")
+		check(_question("How did it start?").text.contains("Inspector's mother"), "the first one, in plain words")
+		GameState.flags.erase("go_up")
+	var fates := ["letter_given", "letter_traded", "letter_cough", "letter_gloves", "letter_kept"]
+	for fate in fates:
+		_friday_letter("You. Nobody", ["Not tonight", "This one", "Done"] if fate == "letter_cough" else ["Not tonight", "This one", "I'll keep"])
+		var had := GameState.money
+		check(_opens_at("friday_down") == "l0" and _say("friday_down", ["I've something"] if fate == "letter_gloves" else ([] if fate == "letter_cough" else ["Good night"])), "he goes back down")
+		check(GameState.get_flag("friday_done") == true and GameState.money == had + (120 if fate == "letter_gloves" else 0), "paid for it, or not")
+		match fate:
+			"letter_given":
+				check(_opens_at("motel_bed") == "letter" and _say("vera_steps", ["This is"]) and _opens_at("vera_steps") == "gave2", "for nothing")
+			"letter_traded":
+				check(_say("vera_steps", ["It's late"]) and _say("vera_steps", ["What's it"]) and _opens_at("vera_steps") == "trade2", "for a noise she never heard")
+			"letter_kept":
+				check(_say("motel_bed", ["Sleep on"]) and GameState.get_flag("sleep_now") == true, "he sleeps on it")
+				GameState.flags.erase("sleep_now")
+			_:
+				check(_opens_at("vera_steps") == "none" and _say("vera_steps", []), "nothing left to give her")
+		check(fates.filter(func(f): return GameState.get_flag(f) == true) == [fate], "one letter, one fate: " + fate)
+		check(Inventory.has("sallow_letter") == (fate == "letter_kept") and (GameState.get_flag("letter_have") == true) == (fate == "letter_kept"), "and it isn't in two places")
+		check(_opens_at("motel_after_friday") == fate.trim_prefix("letter_") and _say("motel_after_friday", []), "what he makes of it")
+		var told: bool = fate == "letter_given"
+		check(_opens_at("motel_wake_after") == ("given" if told else "word") and _say("motel_wake_after", []) and GameState.get_flag("office_empty") == false, "a page under the door")
+		check(_opens_at("tallow_vera") == ("gv" if told else "want") and _say("tallow_vera", []) and not _opens_at("tallow_vera") in ["gv", "want", "af"], "the Inspector, once")
+		check(_opens_at("pell") == ("rk_sat_g" if fate == "letter_gloves" else "rk_sat"), "Rook, tidying")
+		check(_opens_at("motel_bed") != "letter" and _opens_at("motel_bed") != "friday", "and he can sleep")
+	GameState.reset()
+
+
+func _test_friday_played() -> void:
+	print("Friday, played")
+	_take_over_current_scene()
+	await get_tree().process_frame
+	_before_the_inspector()
+	_say("desk_vera", ["It was Odile", "I'd swear"])
+	_say("desk_rook", ["I'll do"])
+	_say("motel_wake_line", [])
+	for f in ["motel_entered", "prep_started", "prep_done", "app_seen", "city_arrived", "tallow_seen", "lead_walk", "bar_seen", "steps_seen", "funeral_thoughts", "brother_thoughts", "lair_thoughts", "chair_thoughts", "car_thoughts", "desk_thoughts", "rook_secretary", "overheard_stair", "respect_seen", "night_one_done", "lair_seen", "lair_left", "lair_right", "lair_blood"]:
+		GameState.set_flag(f)
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _sleep("Friday. Rook's been in")
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	await _go(ScenePaths.TALLOW_STREET)
+	check(not get_tree().current_scene.has_node("World/Vera"), "she isn't in the street")
+	GameState.player_position = Vector2.ZERO
+	await _go(ScenePaths.CITY_MOTEL)
+	check(get_tree().current_scene.has_node("World/Vera"), "she's on the steps")
+	await _use(Vector2(392, 84), Vector2.UP)
+	check(_used and _used.name == "FrontDoors" and DialogueManager.current_id() == "vera_steps", "nobody gets past her")
+	await _talk_through()
+	await _seconds(0.1)
+	await _into_the_office()
+	await _until(func(): return DialogueManager.current_id() == "friday_gloves", 10.0)
+	var office: Location = get_tree().current_scene
+	check(office.has_node("World/GlovesUp") and not office.has_node("World/SecretaryRook") and not office.has_node("World/Guard1"), "somebody in his chair")
+	await _to_choice()
+	_press(KEY_SPACE)    # He wants you dead
+	await _seconds(0.1)
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	await _use(Vector2(160, 118), Vector2.UP)
+	check(DialogueManager.current_id() == "friday_counting", "not to be talked to")
+	await _talk_through()
+	await _use(Vector2(130, 74), Vector2.UP)
+	await _to_choice()
+	_press(KEY_SPACE)    # go down
+	await _until(func(): return DialogueManager.current_id() == "lair_friday", 8.0)
+	var lair: Location = get_tree().current_scene
+	check(lair.name == "Lair" and lair.has_node("World/Asleep") and lair.chalk.visible, "asleep in the armchair")
+	await _talk_through()
+	await _wait_router()  # the fade can outlast a quick reader
+	await _until(func(): return GameState.can_move(), 3.0)
+	await _use(Vector2(240, 74), Vector2.UP)
+	check(DialogueManager.current_id() == "lair_stairs", "not yet")
+	await _talk_through()
+	check(_scene_name() == "Lair" and not SceneRouter.is_busy(), "he stays for it")
+	await _use(Vector2(340, 110), Vector2.UP)
+	check(_used and _used.name == "RightDesk", "the untidy desk")
+	await _talk_through()
+	await _seconds(0.2)
+	check(GameUI.top_overlay() == GameUI.document_viewer, "Dear Miss Sallow")
+	_press(KEY_ESCAPE)
+	await _until(func(): return DialogueManager.current_id() == "friday_letter", 4.0)
+	await _talk_through()
+	await _until(func(): return DialogueManager.current_id() == "friday_cough", 4.0)
+	await _to_choice()
+	_press(KEY_SPACE)    # I told him
+	await _seconds(0.1)
+	await _to_choice()
+	_press(KEY_SPACE)    # What letter?
+	await _seconds(0.1)
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	SaveManager.load_game()
+	check(GameState.current_scene == ScenePaths.LAIR and Inventory.has("sallow_letter") and GameState.get_flag("fri_cough") == true, "Continue: down there, with the letter")
+	await _use(Vector2(240, 74), Vector2.UP)
+	await _talk_through()
+	await _until(func(): return DialogueManager.current_id() == "friday_down", 8.0)
+	check(_scene_name() == "Appointments" and GameState.get_flag("go_up") != true, "back up")
+	await _to_choice()
+	_press(KEY_S)
+	_press(KEY_SPACE)    # Good night
+	await _seconds(0.1)
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 6.0)
+	await get_tree().process_frame
+	check(not get_tree().current_scene.has_node("World/GlovesUp") and GameState.get_flag("friday_done") == true, "his chair again")
+	SaveManager.load_game()
+	check(GameState.get_flag("friday_done") == true and GameState.get_flag("go_down") != true, "saved")
+	GameState.player_position = Vector2.ZERO
+	await _go(ScenePaths.CITY_MOTEL)
+	await _use(Vector2(412, 104), Vector2.UP)
+	check(_used and DialogueManager.current_id() == "vera_steps", "still there")
+	await _to_choice()
+	_press(KEY_SPACE)    # This is yours
+	await _seconds(0.1)
+	await _talk_through()
+	check(GameState.get_flag("letter_given") == true and not Inventory.has("sallow_letter"), "given")
+	GameState.player_position = Vector2.ZERO
+	GameState.spawn_point = "door"
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _until(func(): return DialogueManager.current_id() == "motel_after_friday", 6.0)
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	await _sleep("There's a page from a notebook")
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	await _go(ScenePaths.TALLOW_STREET)
+	check(get_tree().current_scene.has_node("World/Vera"), "back by the paper box")
 	SaveManager.delete_save()

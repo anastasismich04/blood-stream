@@ -934,6 +934,21 @@
 				},
 				{
 					"intel": "c_murder"
+				},
+				{
+					"intel": "p_vera_mother"
+				},
+				{
+					"text": "I gave her the letter, and I told her the rest. It cost me nothing. I've checked.",
+					"requires": {
+						"letter_given": true
+					}
+				},
+				{
+					"text": "I sold her the letter. She never heard a shot. She doesn't believe that's all there is.",
+					"requires": {
+						"letter_traded": true
+					}
 				}
 			],
 			"loose": [
@@ -982,6 +997,19 @@
 						"weeks_woke": true,
 						"desk_done": false
 					}
+				},
+				{
+					"text": "She says she could stop, if somebody just told her. I've got the letter in my coat.",
+					"requires": {
+						"letter_have": true
+					}
+				},
+				{
+					"text": "She's left a note under my door.",
+					"requires": {
+						"friday_woke": true,
+						"vera_fri": false
+					}
 				}
 			],
 			"changes": [
@@ -996,6 +1024,12 @@
 						"vera_waiting": true
 					},
 					"where": "In front of my desk"
+				},
+				{
+					"requires": {
+						"vera_on_steps": true
+					},
+					"where": "On the steps, by the main doors"
 				}
 			]
 		},
@@ -1317,10 +1351,39 @@
 				},
 				{
 					"intel": "h_wrong_sum"
+				},
+				{
+					"intel": "h_offer"
+				},
+				{
+					"text": "I told him what the other one's planning. He thanked me.",
+					"requires": {
+						"fri_told": true
+					}
+				},
+				{
+					"text": "I told him nobody had touched his sum. He didn't believe me, and he was nice about it.",
+					"requires": {
+						"fri_lied": true
+					}
+				},
+				{
+					"text": "I sold him the letter. He'd brought an envelope.",
+					"requires": {
+						"letter_gloves": true
+					}
 				}
 			],
 			"loose": [],
-			"changes": []
+			"changes": [
+				{
+					"requires": {
+						"friday": true,
+						"friday_done": false
+					},
+					"where": "Upstairs, in my chair"
+				}
+			]
 		},
 		{
 			"id": "cough",
@@ -1367,6 +1430,25 @@
 					"text": "I asked what happens if the other one pays more. He expected it.",
 					"requires": {
 						"deal_open": true
+					}
+				},
+				{
+					"intel": "h_chalk"
+				},
+				{
+					"intel": "h_first"
+				},
+				{
+					"text": "One letter for one receipt. We burned them on the same lamp.",
+					"requires": {
+						"letter_cough": true
+					}
+				},
+				{
+					"text": "He knows I've got the letter. He hasn't stopped looking at my pocket.",
+					"requires": {
+						"cough_afraid": true,
+						"letter_have": true
 					}
 				}
 			],

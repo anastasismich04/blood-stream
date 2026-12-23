@@ -74,5 +74,12 @@
 		"document": "funeral_card",
 		"icon": "res://assets/ui/icons/card_black.png",
 		"description": "An invitation to a funeral. I'm down as a friend."
+	},
+	"sallow_letter": {
+		"name": "Dear Miss Sallow",
+		"kind": "document",
+		"document": "sallow_letter",
+		"icon": "res://assets/ui/icons/letter.png",
+		"description": "Thirty years old, and never sent. It's worth something to three people."
 	}
 }

@@ -1,0 +1,158 @@
+{
+	"id": "friday_gloves",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "He's in my chair. He's put a clean handkerchief down first.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Gloves",
+			"text": "Secretary Marrow. Do forgive me. I so seldom come up. It's very bright, isn't it?",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "There are two lamps. He's sent everybody home, even the guards.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Gloves",
+			"text": "Eight names, and one for the Inspector. Nine ticks. And I'm a board short.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Gloves",
+			"text": "I counted it three times. I don't get it wrong, you see. It's the only thing I'm for.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Derrick",
+			"text": "He isn't angry. He looks like a man who's lost a glove.",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Gloves",
+			"text": "Somebody's moved something, and there are only the two of us down there.",
+			"next": "l0_7"
+		},
+		"l0_7": {
+			"speaker": "Gloves",
+			"text": "He hired you. He's hired four of you, now. I've never once mentioned it.",
+			"next": "l0_8"
+		},
+		"l0_8": {
+			"speaker": "Gloves",
+			"text": "So I thought I'd come up and ask. Which of us do you work for, Mr. Llaura?",
+			"choices": [
+				{
+					"text": "You. He wants you dead, tonight.",
+					"next": "told"
+				},
+				{
+					"text": "You. Nobody's touched your sum.",
+					"next": "lied"
+				},
+				{
+					"text": "That depends what you pay.",
+					"next": "price"
+				}
+			]
+		},
+		"told": {
+			"speaker": "Gloves",
+			"text": "Yes. He generally does, around now.",
+			"next": "told_1"
+		},
+		"told_1": {
+			"speaker": "Derrick",
+			"text": "He says it the way you'd say somebody was off his food.",
+			"next": "told_2"
+		},
+		"told_2": {
+			"speaker": "Gloves",
+			"text": "Thank you. That can't have been easy.",
+			"next": "told_3"
+		},
+		"told_3": {
+			"speaker": "Derrick",
+			"text": "It was, though. That's the thing about it.",
+			"next": "offer",
+			"effects": {
+				"earn": "friday_told"
+			},
+			"set_flags": {
+				"fri_told": true
+			}
+		},
+		"lied": {
+			"speaker": "Gloves",
+			"text": "Then I've miscounted.",
+			"next": "lied_1"
+		},
+		"lied_1": {
+			"speaker": "Derrick",
+			"text": "He waits. He's very good at waiting. So am I.",
+			"next": "lied_2"
+		},
+		"lied_2": {
+			"speaker": "Gloves",
+			"text": "I haven't, you know. But it was kind of you to try it.",
+			"next": "offer",
+			"set_flags": {
+				"fri_lied": true
+			}
+		},
+		"price": {
+			"speaker": "Gloves",
+			"text": "Two million. I've read the contract. He puts things very well.",
+			"next": "price_1"
+		},
+		"price_1": {
+			"speaker": "Derrick",
+			"text": "I tell him it's a lot of money for one old man.",
+			"next": "price_2"
+		},
+		"price_2": {
+			"speaker": "Gloves",
+			"text": "I'd have said so, too.",
+			"next": "offer",
+			"set_flags": {
+				"fri_price": true
+			}
+		},
+		"offer": {
+			"speaker": "Gloves",
+			"text": "He's tired. When it's time, I'd like him to go down there with somebody he knows.",
+			"next": "offer_1"
+		},
+		"offer_1": {
+			"speaker": "Gloves",
+			"text": "I can't do it myself. We've shared a staircase for thirty years. But I'd match what he's paying.",
+			"next": "offer_2"
+		},
+		"offer_2": {
+			"speaker": "Derrick",
+			"text": "Two million from each of them. All I have to do is not choose.",
+			"next": "count",
+			"effects": {
+				"learn": [
+					"h_offer"
+				]
+			}
+		},
+		"count": {
+			"speaker": "Gloves",
+			"text": "Now. I'm going to check every tick in this book. It takes me an hour, and I don't care to be talked to.",
+			"next": "count_1"
+		},
+		"count_1": {
+			"speaker": "Derrick",
+			"text": "An hour. He's up here. So downstairs there's one sick man, asleep, and a desk covered in letters.",
+			"set_flags": {
+				"fri_gloves": true
+			}
+		}
+	}
+}

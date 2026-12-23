@@ -292,6 +292,29 @@
 			"title": "The noise under the bell",
 			"text": "Sallow knows what a gunshot sounds like. I gave her somebody from the Bell, and a hired man from outside to go with them."
 		},
+		"h_offer": {
+			"subject": "harlequin",
+			"title": "The same again",
+			"text": "He has always known about my contract. He would pay the same for the other one, if I took him down there by the hand.",
+			"slot": "security"
+		},
+		"h_chalk": {
+			"subject": "harlequin",
+			"title": "A chalk mark",
+			"text": "The sum was never wrong. The one with the cough moved the other one's chalk, to bring him upstairs.",
+			"slot": "routine"
+		},
+		"h_first": {
+			"subject": "harlequin",
+			"title": "Dear Miss Sallow",
+			"text": "The first one was called Sallow. A cleaner. The one with the cough chose her off a list of three, and held the lamp.",
+			"slot": "routine"
+		},
+		"p_vera_mother": {
+			"subject": "people",
+			"title": "Her own bucket",
+			"text": "Thirty years ago the Inspector's mother went down to a cellar in there. They told the family it was damp. She has been counting ever since."
+		},
 		"h_wrong_sum": {
 			"subject": "harlequin",
 			"title": "Wrong by one",

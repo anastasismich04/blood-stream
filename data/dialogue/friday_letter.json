@@ -1,0 +1,30 @@
+{
+	"id": "friday_letter",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "So that's the first one. A cleaner, with her own bucket.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "I know somebody who'd like to read that. She's stood on the steps, in the cold.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "The one upstairs would pay for it. The one in that chair would pay more, to see it burned.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "I fold it up, and put it in next to the gun.",
+			"effects": {
+				"learn": [
+					"h_first"
+				]
+			}
+		}
+	}
+}

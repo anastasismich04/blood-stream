@@ -6,6 +6,13 @@
 			"branches": [
 				{
 					"requires": {
+						"fri_gloves": true,
+						"friday_done": false
+					},
+					"next": "friday"
+				},
+				{
+					"requires": {
 						"lair_open": true,
 						"lair_done": false,
 						"nightly_key": true
@@ -20,6 +27,23 @@
 				}
 			],
 			"next": "l0"
+		},
+		"friday": {
+			"speaker": "Derrick",
+			"text": "It isn't locked. I don't suppose he's ever had to lock it.",
+			"choices": [
+				{
+					"text": "Go down.",
+					"next": "",
+					"set_flags": {
+						"go_down": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
 		},
 		"key": {
 			"speaker": "Derrick",

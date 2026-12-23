@@ -1,0 +1,26 @@
+{
+	"id": "motel_wake_friday",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Friday. Rook's been in. There's a clean collar on my nightstand, starched.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "The one with gloves comes upstairs tonight. The one with the cough would like me to be ready.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "I put the revolver in the good coat. It spoils the line.",
+			"set_flags": {
+				"friday": true,
+				"office_empty": true,
+				"vera_on_steps": true,
+				"vera_waiting": true
+			}
+		}
+	}
+}

@@ -1,0 +1,93 @@
+{
+	"id": "friday_down",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Gloves",
+			"text": "How is he?",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "I went for some air, I say.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Gloves",
+			"text": "Of course.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Gloves",
+			"text": "It was the chalk. He's moved my chalk. He only ever breaks small things.",
+			"next": "r"
+		},
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"letter_have": true
+					},
+					"next": "ask"
+				}
+			],
+			"next": "night"
+		},
+		"ask": {
+			"speaker": "Derrick",
+			"text": "He folds up his handkerchief. I've got a letter in my pocket.",
+			"choices": [
+				{
+					"text": "I've something of his to sell.",
+					"next": "sell"
+				},
+				{
+					"text": "Good night.",
+					"next": "night"
+				}
+			]
+		},
+		"sell": {
+			"speaker": "Gloves",
+			"text": "May I?",
+			"next": "sell_1"
+		},
+		"sell_1": {
+			"speaker": "Derrick",
+			"text": "He reads it once, holding it by the edges.",
+			"next": "sell_2"
+		},
+		"sell_2": {
+			"speaker": "Gloves",
+			"text": "Sallow. Yes. She was the first. I'd no idea he'd kept this.",
+			"next": "sell_3"
+		},
+		"sell_3": {
+			"speaker": "Gloves",
+			"text": "And the daughter's on my steps. How very tidy that would be.",
+			"next": "sell_4"
+		},
+		"sell_4": {
+			"speaker": "Derrick",
+			"text": "He pays me out of an envelope. He'd brought an envelope.",
+			"next": "night",
+			"effects": {
+				"take": [
+					"sallow_letter"
+				],
+				"earn": "friday_letter"
+			},
+			"set_flags": {
+				"letter_have": false,
+				"letter_gloves": true
+			}
+		},
+		"night": {
+			"speaker": "Gloves",
+			"text": "One of us will be the last one who needs you, Mr. Llaura. Do choose carefully.",
+			"set_flags": {
+				"friday_done": true
+			}
+		}
+	}
+}

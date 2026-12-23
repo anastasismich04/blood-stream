@@ -57,7 +57,7 @@ data/map/           places on the desk map, and the flag that reveals each
 data/documents/     readable documents (contract, papers, newspaper, letters)
 data/items/         item definitions (name, icon, description, document)
 assets/             sprites, tilesets, backgrounds, ui, fonts, audio
-tests/              headless checks: test_runner.tscn (-- units | story) and
+tests/              headless checks: test_runner.tscn (-- units | story | doors) and
                     test_city.tscn (-- city | evening | pell); parts can run
                     at the same time; capture*.tscn
                     take screenshots
@@ -206,6 +206,12 @@ Sleeping after the car plays `_weeks()` in `motel_room.gd`: three diary pages
 (`closeups/diary_*.png`) with `weeks_1` to `weeks_3`, then `coat_new` swaps Derrick's
 sheet for `derrick_coat_sheet.png`. The next evening is `_inspector()` in
 `appointments.gd`. It sets `took_tomas` or `took_odile`, and that person leaves the Bell.
+
+### Friday
+The sleep after that sets `friday`. The Inspector is on the steps (`vera_steps`), a visitor
+is in Derrick's chair (`_gloves_upstairs()` in `appointments.gd`), and the way down is open
+(`_letter()` in `lair.gd`). The item `sallow_letter` can go to one of three people or stay
+in his coat: `letter_given`, `letter_traded`, `letter_cough`, `letter_gloves` or `letter_kept`.
 
 ## Questions and "Where was I?"
 The desk's QUESTIONS tab (`Questions`, `data/story/questions.json`) gathers what

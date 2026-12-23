@@ -58,6 +58,12 @@
 					"needs": {
 						"intel": "h_deal"
 					}
+				},
+				{
+					"text": "The one with gloves has always known. He'd pay the same, for the other one.",
+					"needs": {
+						"intel": "h_offer"
+					}
 				}
 			]
 		},
@@ -305,6 +311,12 @@
 			"answers": [
 				{
 					"text": "A damp patch, and two clerks. They sent a woman down with a bucket, and it stopped for a year. One of them picked her."
+				},
+				{
+					"text": "They sent the Inspector's mother down with a bucket, and it stopped for a year. The one with the cough picked her.",
+					"needs": {
+						"intel": "h_first"
+					}
 				}
 			],
 			"clues": [
@@ -313,6 +325,12 @@
 				},
 				{
 					"text": "His desk is covered in letters he can't finish. I'd like to see the first one."
+				},
+				{
+					"text": "\"Dear Miss Sallow.\" He never got to the end of it.",
+					"needs": {
+						"intel": "h_first"
+					}
 				}
 			]
 		},
@@ -539,6 +557,18 @@
 					"needs": {
 						"intel": "c_murder"
 					}
+				},
+				{
+					"text": "She says she never heard anything under the bell. I had to sell her a letter for that.",
+					"requires": {
+						"letter_traded": true
+					}
+				},
+				{
+					"text": "What happened to her mother. I told her myself. Now she's only got one question left.",
+					"requires": {
+						"letter_given": true
+					}
 				}
 			],
 			"clues": [
@@ -571,6 +601,12 @@
 					"requires": {
 						"vera_after": true
 					}
+				},
+				{
+					"text": "Her mother was the first one to go down there. That's what she came here to find out.",
+					"needs": {
+						"intel": "p_vera_mother"
+					}
 				}
 			]
 		},
@@ -586,7 +622,14 @@
 					"text": "Vampires got him. Nothing missing here."
 				}
 			],
-			"clues": []
+			"clues": [
+				{
+					"text": "There was a receipt. There isn't, now.",
+					"requires": {
+						"receipt_burned": true
+					}
+				}
+			]
 		}
 	]
 }

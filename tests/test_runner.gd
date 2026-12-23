@@ -85,6 +85,9 @@ func _run(part: String) -> void:
 		_take_over_current_scene()  # or the first scene change frees this runner
 		await _test_full_flow()
 		await _test_opening()
+	if part in ["all", "doors"]:
+		_take_over_current_scene()
+		await _test_door_while_fading_in()
 
 
 func check(cond: bool, what: String) -> void:
@@ -976,6 +979,23 @@ func _talk_through() -> void:
 func _go(path: String) -> void:
 	SceneRouter.change_scene(path, 0.05)
 	await _wait_router()
+
+
+## He can walk before the fade-in is over, so he can also use a door then.
+func _test_door_while_fading_in() -> void:
+	print("A door used while the screen is still fading in")
+	GameState.reset()
+	GameState.set_flag("tallow_seen")  # no first-visit thought to wait for
+	GameState.spawn_point = "motel_door"
+	SceneRouter.change_scene(ScenePaths.CITY_MOTEL, 0.4)
+	while _scene_name() != "CityMotel" or not GameState.can_move():
+		await get_tree().process_frame
+	check(SceneRouter.is_busy(), "the screen is still fading in")
+	var place: Location = get_tree().current_scene
+	place.leave_to(ScenePaths.TALLOW_STREET, "motel", 0.1)
+	await _wait_router()
+	check(_scene_name() == "TallowStreet", "the door still works (in %s)" % _scene_name())
+	check(GameState.can_move(), "and he can move afterwards")
 
 
 func _wait_router() -> void:

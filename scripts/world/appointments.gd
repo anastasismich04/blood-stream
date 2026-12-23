@@ -1,12 +1,14 @@
 class_name AppointmentsOffice
 extends Interior
-## The Appointments Office. An ordinary Interior on every visit but three:
+## The Appointments Office. An ordinary Interior on every visit but four:
 ##  - the last hour (flag "pell_night", until "pell_dead")
 ##    words: data/dialogue/pell_called, _inside, _back, _shot
 ##  - Derrick's first night in the chair (spawn "chair", until "chair_one")
 ##    words: data/dialogue/chair_*
 ##  - the Inspector's appointment (spawn "desk", until "desk_done")
 ##    words: data/dialogue/desk_vera, desk_rook
+##  - Friday (flag "friday", until "friday_done"): a visitor in his chair
+##    words: data/dialogue/friday_gloves, _counting, _down
 
 const STAND := Vector2(160, 128)     # Derrick, in front of the desk
 const AT_DOOR := Vector2(160, 62)    # Pell, on the threshold
@@ -33,10 +35,15 @@ func _ready() -> void:
 		$World/PetitionerB.queue_free()
 	if GameState.get_flag("name_lisle"):
 		$World/PetitionerA.queue_free()
+	if GameState.get_flag("friday") and not GameState.get_flag("friday_woke"):
+		$World/SecretaryRook.queue_free()  # sent home, with everybody else
 	if GameState.get_flag("chair_one") or GameState.spawn_point == "chair":
 		$World/SecretaryRook.position = ROOK_ASIDE
 		$Interactables/Desk.dialogue_id = "office_chair"
 		$Interactables/Desk.prompt = "Look"
+	if GameState.get_flag("friday") and not GameState.get_flag("friday_done"):
+		$Interactables/Desk.dialogue_id = "friday_counting"
+		$Interactables/Desk.prompt = "Talk"
 	super()
 
 
@@ -47,6 +54,10 @@ func _arrive(from_save: bool, spawn: String) -> void:
 		_chair_night()
 	elif spawn == "desk":
 		_inspector()
+	elif GameState.get_flag("friday") and not GameState.get_flag("fri_gloves"):
+		_gloves_upstairs()
+	elif GameState.get_flag("fri_cough") and not GameState.get_flag("friday_done"):
+		_gloves_goes_down()
 	elif spawn == "waited" or spawn == "oak":
 		GameState.mode = GameState.Mode.CUTSCENE
 		player.face(Vector2.DOWN if spawn == "waited" else Vector2.RIGHT)
@@ -206,6 +217,53 @@ func _chair_night() -> void:
 	if is_inside_tree():
 		GameState.mode = GameState.Mode.EXPLORE
 		SaveManager.save_game()
+
+
+## In his chair, with the diary open. He sits there until Derrick has been
+## down to the untidy desk and back.
+func _gloves_upstairs() -> void:
+	GameState.mode = GameState.Mode.CUTSCENE
+	AudioManager.play_music("", 2.5)
+	player.global_position = entry_from
+	player.face(Vector2.DOWN)
+	door_open.visible = true
+	AudioManager.sfx("door")
+	if not await pause(0.4):
+		return
+	await walk(entry_to, 1.5)
+	door_open.visible = false
+	if not await pause(0.6):
+		return
+	await walk(Vector2(entry_to.x, STAND.y), 2.5)
+	await walk(STAND, 4.0)
+	if not is_inside_tree():
+		return
+	player.face(Vector2.UP)
+	await talk("friday_gloves")
+	if is_inside_tree():
+		GameState.mode = GameState.Mode.EXPLORE
+		SaveManager.save_game()
+
+
+func _gloves_goes_down() -> void:
+	GameState.mode = GameState.Mode.CUTSCENE
+	var gloves: NPC = $World/GlovesUp
+	gloves.collision_layer = 0
+	_oak(true, false)
+	player.face(Vector2.RIGHT)
+	if not await pause(0.8):
+		return
+	await talk("friday_down")
+	await _move(gloves, AT_DOOR, 1.6)
+	await _fade(gloves, 0.0, 0.6)
+	if not is_inside_tree():
+		return
+	gloves.queue_free()
+	_oak(false)
+	$Interactables/Desk.dialogue_id = "office_chair"
+	$Interactables/Desk.prompt = "Look"
+	GameState.mode = GameState.Mode.EXPLORE
+	SaveManager.save_game()
 
 
 func _inspector() -> void:

@@ -6,6 +6,21 @@
 			"branches": [
 				{
 					"requires": {
+						"friday": true,
+						"friday_done": false
+					},
+					"next": "friday"
+				},
+				{
+					"requires": {
+						"friday_done": true,
+						"friday_woke": false,
+						"letter_have": true
+					},
+					"next": "letter"
+				},
+				{
+					"requires": {
 						"at_funeral": true
 					},
 					"next": "funeral"
@@ -164,6 +179,28 @@
 					"next": "",
 					"set_flags": {
 						"sleep_now": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"friday": {
+			"speaker": "Derrick",
+			"text": "He's coming up the stairs tonight. The main doors. I'd hate to miss it."
+		},
+		"letter": {
+			"speaker": "Derrick",
+			"text": "The letter's still in my coat. She's still on the steps.",
+			"choices": [
+				{
+					"text": "Sleep on it.",
+					"next": "",
+					"set_flags": {
+						"sleep_now": true,
+						"letter_kept": true
 					}
 				},
 				{

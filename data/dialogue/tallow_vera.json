@@ -6,6 +6,21 @@
 			"branches": [
 				{
 					"requires": {
+						"friday_woke": true,
+						"vera_fri": false,
+						"letter_given": true
+					},
+					"next": "gv"
+				},
+				{
+					"requires": {
+						"friday_woke": true,
+						"vera_fri": false
+					},
+					"next": "want"
+				},
+				{
+					"requires": {
 						"brother_woke": true,
 						"brother_told": false
 					},
@@ -14,7 +29,8 @@
 				{
 					"requires": {
 						"line_done": true,
-						"vera_after": false
+						"vera_after": false,
+						"friday": false
 					},
 					"next": "af"
 				},
@@ -58,6 +74,42 @@
 				}
 			],
 			"next": "dead"
+		},
+		"gv": {
+			"speaker": "Inspector",
+			"text": "I slept. First time in years. I didn't care for it.",
+			"next": "gv_1"
+		},
+		"gv_1": {
+			"speaker": "Inspector",
+			"text": "You told me the truth, and you'd nothing to gain by it. So I went back and read everything else you've told me.",
+			"next": "gv_2"
+		},
+		"gv_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "gv_3"
+		},
+		"gv_3": {
+			"speaker": "Inspector",
+			"text": "Where were you standing, Mr. Marrow?",
+			"set_flags": {
+				"vera_fri": true,
+				"nightly_vera": true
+			}
+		},
+		"want": {
+			"speaker": "Inspector",
+			"text": "I've a favour to ask you. I'm still working out how.",
+			"next": "want_1"
+		},
+		"want_1": {
+			"speaker": "Derrick",
+			"text": "She's looking over my shoulder, this time. There's nothing there but the road back to the columns.",
+			"set_flags": {
+				"vera_fri": true,
+				"nightly_vera": true
+			}
 		},
 		"af": {
 			"speaker": "Inspector",

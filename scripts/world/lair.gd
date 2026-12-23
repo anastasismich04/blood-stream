@@ -3,6 +3,7 @@ extends Location
 ## Behind the oak door. He can look around freely; once he has seen both
 ## desks and the floor (LOOKS) somebody comes, and the rest is a scene.
 ## The words are in data/dialogue/lair_*.
+## On Friday he comes back alone, for what is on the untidy desk (friday_*).
 
 const LOOKS := ["lair_left", "lair_right", "lair_blood"]
 const STAIRS := Vector2(240, 62)
@@ -19,12 +20,21 @@ const RIGHT := { "hide": Vector2(446, 88), "who": "Cough",
 @onready var hatch_open: Sprite2D = $HatchOpen
 @onready var line_long: Sprite2D = $BloodLong
 @onready var line_short: Sprite2D = $BloodShort
+@onready var chalk: Sprite2D = $Chalk
 
 
 func _arrive(from_save: bool, _spawn: String) -> void:
-	if _seen_all():  # saved in the middle of it: from the footsteps again
+	if GameState.get_flag("friday"):
+		line_long.visible = false
+		chalk.visible = true
+		_come_in(from_save, "lair_friday", "fri_down")
+	elif _seen_all():  # saved in the middle of it: from the footsteps again
 		_meeting()
-		return
+	else:
+		_come_in(from_save, "lair_arrive", "lair_seen")
+
+
+func _come_in(from_save: bool, words: String, seen: String) -> void:
 	GameState.mode = GameState.Mode.CUTSCENE
 	if not from_save:
 		player.global_position = STAIRS
@@ -32,8 +42,8 @@ func _arrive(from_save: bool, _spawn: String) -> void:
 		if not await pause(0.6):
 			return
 		await walk(LANDING, 1.5)
-	if not GameState.get_flag("lair_seen"):
-		await talk("lair_arrive")
+	if not GameState.get_flag(seen):
+		await talk(words)
 	if is_inside_tree():
 		GameState.mode = GameState.Mode.EXPLORE
 		SaveManager.save_game()
@@ -43,11 +53,39 @@ func _seen_all() -> bool:
 	return LOOKS.all(func(f): return GameState.get_flag(f) == true)
 
 
+## Like upstairs: one-shot flags are dealt with before super(), which saves.
 func _on_talk_ended(id: String) -> void:
+	if GameState.get_flag("go_up"):
+		GameState.flags.erase("go_up")
+		leave_to(ScenePaths.APPOINTMENTS, "oak", 1.2)
+		return
+	var exploring := GameState.mode == GameState.Mode.EXPLORE
+	if exploring and GameState.get_flag("letter_found") and not GameState.get_flag("fri_cough"):
+		_letter()  # saved once it's over, never in the middle
+		return
 	super(id)
-	if GameState.mode == GameState.Mode.EXPLORE and _seen_all():
+	if exploring and _seen_all() and not GameState.get_flag("lair_done"):
 		GameState.mode = GameState.Mode.CUTSCENE
 		_meeting()
+
+
+## He reads it, and somebody wakes up.
+func _letter() -> void:
+	GameState.mode = GameState.Mode.CUTSCENE
+	AudioManager.play_music("fall", 2.0)
+	GameUI.open_document("sallow_letter")
+	await GameUI.document_closed
+	if not await pause(0.4):
+		return
+	await talk("friday_letter")
+	if not await pause(0.9):
+		return
+	AudioManager.play_music("", 2.5)
+	player.face(Vector2.RIGHT)
+	await talk("friday_cough")
+	if is_inside_tree():
+		GameState.mode = GameState.Mode.EXPLORE
+		SaveManager.save_game()
 
 
 func _meeting() -> void:

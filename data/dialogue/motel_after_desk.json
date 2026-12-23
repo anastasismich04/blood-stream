@@ -1,0 +1,44 @@
+{
+	"id": "motel_after_desk",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"took_tomas": true
+					},
+					"next": "tomas"
+				}
+			],
+			"next": "odile"
+		},
+		"tomas": {
+			"speaker": "Derrick",
+			"text": "He charged me for every drink until the day he was frightened of me. I should have tipped.",
+			"next": "sum"
+		},
+		"odile": {
+			"speaker": "Derrick",
+			"text": "She'd have made something of that. The chair she sat outside of, and who's sitting in it.",
+			"next": "sum"
+		},
+		"sum": {
+			"speaker": "Derrick",
+			"text": "Sallow had nobody, and now she's got somebody. It's practically a kindness.",
+			"next": "sum_1"
+		},
+		"sum_1": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "sum_2"
+		},
+		"sum_2": {
+			"speaker": "Derrick",
+			"text": "It used to take me longer than that.",
+			"set_flags": {
+				"desk_thoughts": true
+			}
+		}
+	}
+}

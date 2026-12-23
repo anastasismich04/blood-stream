@@ -1,0 +1,79 @@
+{
+	"id": "weeks_3",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "The second week, people started sending things. A ham. A clock with no hands. Somebody's wedding ring.",
+			"choices": [
+				{
+					"text": "Send it all back.",
+					"next": "back"
+				},
+				{
+					"text": "Keep it.",
+					"next": "keep"
+				}
+			]
+		},
+		"back": {
+			"speaker": "Derrick",
+			"text": "I sent it all back, with a note, like Pell. It didn't make any difference to the list. It didn't for him, either.",
+			"next": "back_1"
+		},
+		"back_1": {
+			"speaker": "Derrick",
+			"text": "I kept the ham.",
+			"next": "end",
+			"set_flags": {
+				"gifts_back": true
+			}
+		},
+		"keep": {
+			"speaker": "Derrick",
+			"text": "It'd be rude not to. The ring even fits.",
+			"next": "end",
+			"set_flags": {
+				"gifts_kept": true
+			}
+		},
+		"end": {
+			"speaker": "Derrick",
+			"text": "I didn't tell myself anything, that week. I'd stopped asking.",
+			"next": "pay"
+		},
+		"pay": {
+			"branches": [
+				{
+					"requires": {
+						"pay_60": true
+					},
+					"next": "p60"
+				}
+			],
+			"next": "p30"
+		},
+		"p30": {
+			"speaker": "Derrick",
+			"text": "I bought a coat.",
+			"effects": {
+				"earn": "weeks_30"
+			},
+			"set_flags": {
+				"weeks_done": true,
+				"coat_new": true
+			}
+		},
+		"p60": {
+			"speaker": "Derrick",
+			"text": "I bought a coat.",
+			"effects": {
+				"earn": "weeks_60"
+			},
+			"set_flags": {
+				"weeks_done": true,
+				"coat_new": true
+			}
+		}
+	}
+}

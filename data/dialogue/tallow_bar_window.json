@@ -1,7 +1,22 @@
 {
 	"id": "tallow_bar_window",
-	"start": "l0",
+	"start": "r",
 	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"line_done": true
+					},
+					"next": "ribbon"
+				}
+			],
+			"next": "l0"
+		},
+		"ribbon": {
+			"speaker": "Derrick",
+			"text": "There's a ribbon on the Bell. They've tied it round the handle, so everybody has to touch it."
+		},
 		"l0": {
 			"speaker": "Derrick",
 			"text": "Green glass. Voices. Somebody laughing, quickly, like it might be charged for.",

@@ -75,6 +75,19 @@
 					"requires": {
 						"odile_sec": true
 					}
+				},
+				{
+					"text": "I gave the Inspector this name.",
+					"requires": {
+						"took_odile": true
+					}
+				},
+				{
+					"text": "Knows what I did, and is still here.",
+					"requires": {
+						"desk_after": true,
+						"took_odile": false
+					}
 				}
 			],
 			"loose": [
@@ -83,7 +96,8 @@
 					"requires": {
 						"odile_met": true,
 						"odile_closed": false,
-						"lead_rook": false
+						"lead_rook": false,
+						"took_odile": false
 					},
 					"needs": {
 						"no_intel": "c_government"
@@ -94,7 +108,8 @@
 					"requires": {
 						"odile_closed": false,
 						"lead_rook": false,
-						"odile_favour": false
+						"odile_favour": false,
+						"took_odile": false
 					},
 					"needs": {
 						"intel": "c_government"
@@ -104,7 +119,8 @@
 					"text": "One more wrong question and she stops talking to me.",
 					"requires": {
 						"odile_closed": false,
-						"lead_rook": false
+						"lead_rook": false,
+						"took_odile": false
 					},
 					"needs": {
 						"suspicion": {
@@ -117,13 +133,15 @@
 					"requires": {
 						"odile_favour": true,
 						"notebook_got": false,
-						"odile_closed": false
+						"odile_closed": false,
+						"took_odile": false
 					}
 				},
 				{
 					"text": "I still have her notebook. Give it back. She pays her debts.",
 					"requires": {
-						"odile_closed": false
+						"odile_closed": false,
+						"took_odile": false
 					},
 					"needs": {
 						"item": "odile_notebook"
@@ -133,7 +151,8 @@
 					"text": "She's had a letter from Pell. Go and see what it says.",
 					"requires": {
 						"pell_reach": true,
-						"seen_odile": false
+						"seen_odile": false,
+						"took_odile": false
 					}
 				},
 				{
@@ -141,14 +160,16 @@
 					"requires": {
 						"pell_third": true,
 						"favour_done": false,
-						"odile_offered": false
+						"odile_offered": false,
+						"took_odile": false
 					}
 				},
 				{
 					"text": "If Tomas won't ring that bell, she might.",
 					"requires": {
 						"plan_idea": true,
-						"bell_set": false
+						"bell_set": false,
+						"took_odile": false
 					}
 				},
 				{
@@ -157,14 +178,25 @@
 						"funeral_done": true,
 						"alibi_odile": true,
 						"alibi_told": false,
-						"vera_visited": false
+						"vera_visited": false,
+						"took_odile": false
 					}
 				}
 			],
 			"known_by": [
 				"p_odile"
 			],
-			"changes": []
+			"changes": [
+				{
+					"requires": {
+						"took_odile": true
+					},
+					"role": "Taken, for Pell",
+					"where": "In the diary",
+					"mood": "Did me a favour once",
+					"read": "She wrote down everything anybody said. Nobody asked to see it."
+				}
+			]
 		},
 		{
 			"id": "tomas",
@@ -252,33 +284,50 @@
 					"requires": {
 						"tomas_sec": true
 					}
+				},
+				{
+					"text": "I gave the Inspector this name.",
+					"requires": {
+						"took_tomas": true
+					}
+				},
+				{
+					"text": "Knows what I did, and is still here.",
+					"requires": {
+						"desk_after": true,
+						"took_tomas": false
+					}
 				}
 			],
 			"loose": [
 				{
 					"text": "Ask him about the lady who writes everything down.",
 					"requires": {
-						"asked_who": false
+						"asked_who": false,
+						"took_tomas": false
 					}
 				},
 				{
 					"text": "Ask if it's a quiet night. He'll say more than he means to.",
 					"requires": {
-						"asked_quiet": false
+						"asked_quiet": false,
+						"took_tomas": false
 					}
 				},
 				{
 					"text": "He has Odile's notebook, against her tab. Pay it, or tell him a story a wine man would tell.",
 					"requires": {
 						"odile_favour": true,
-						"notebook_got": false
+						"notebook_got": false,
+						"took_tomas": false
 					}
 				},
 				{
 					"text": "Odile's finished with me. Ask him who else is worth knowing.",
 					"requires": {
 						"odile_closed": true,
-						"lead_rook": false
+						"lead_rook": false,
+						"took_tomas": false
 					}
 				},
 				{
@@ -286,7 +335,8 @@
 					"requires": {
 						"asked_who": true,
 						"rook_met": true,
-						"rook_gave": false
+						"rook_gave": false,
+						"took_tomas": false
 					},
 					"needs": {
 						"no_item": "red_bottle"
@@ -296,7 +346,8 @@
 					"text": "The bar's had a letter from Pell. Go and see him.",
 					"requires": {
 						"pell_reach": true,
-						"seen_tomas": false
+						"seen_tomas": false,
+						"took_tomas": false
 					}
 				},
 				{
@@ -304,14 +355,16 @@
 					"requires": {
 						"pell_third": true,
 						"favour_done": false,
-						"tomas_told": false
+						"tomas_told": false,
+						"took_tomas": false
 					}
 				},
 				{
 					"text": "Ask him if that bell still rings.",
 					"requires": {
 						"plan_idea": true,
-						"bell_set": false
+						"bell_set": false,
+						"took_tomas": false
 					}
 				},
 				{
@@ -320,11 +373,22 @@
 						"funeral_done": true,
 						"alibi_tomas": true,
 						"alibi_told": false,
-						"vera_visited": false
+						"vera_visited": false,
+						"took_tomas": false
 					}
 				}
 			],
-			"changes": []
+			"changes": [
+				{
+					"requires": {
+						"took_tomas": true
+					},
+					"role": "Taken, for Pell",
+					"where": "In the diary",
+					"mood": "Did me a favour once",
+					"read": "He was fair with me. That's how I knew where to find him."
+				}
+			]
 		},
 		{
 			"id": "rook",
@@ -440,6 +504,12 @@
 				},
 				{
 					"intel": "p_rook_room"
+				},
+				{
+					"text": "I let him write the name in. He'll have forgotten.",
+					"requires": {
+						"line_rook": true
+					}
 				}
 			],
 			"loose": [
@@ -861,6 +931,9 @@
 				},
 				{
 					"intel": "c_ledger"
+				},
+				{
+					"intel": "c_murder"
 				}
 			],
 			"loose": [
@@ -902,6 +975,13 @@
 						"brother_woke": true,
 						"brother_told": false
 					}
+				},
+				{
+					"text": "She's got an appointment. The main doors. Rook's keeping her company.",
+					"requires": {
+						"weeks_woke": true,
+						"desk_done": false
+					}
 				}
 			],
 			"changes": [
@@ -910,6 +990,12 @@
 						"vera_visited": true
 					},
 					"where": "Tallow Street, by the paper box"
+				},
+				{
+					"requires": {
+						"vera_waiting": true
+					},
+					"where": "In front of my desk"
 				}
 			]
 		},
@@ -1228,6 +1314,9 @@
 				},
 				{
 					"intel": "h_deal"
+				},
+				{
+					"intel": "h_wrong_sum"
 				}
 			],
 			"loose": [],

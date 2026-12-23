@@ -10,6 +10,8 @@ signal interacted(by: Node)
 @export var prompt := "Examine"
 @export var dialogue_id := ""
 @export var enabled := true
+## Only here once this flag is true (empty = always).
+@export var here_flag := ""
 @export var size := Vector2(12, 12):
 	set(v):
 		size = v
@@ -22,6 +24,9 @@ func _ready() -> void:
 	collision_layer = 4
 	collision_mask = 0
 	monitoring = false
+	if here_flag != "" and not Engine.is_editor_hint() and GameState.get_flag(here_flag) != true:
+		queue_free()
+		return
 	_rebuild()
 
 

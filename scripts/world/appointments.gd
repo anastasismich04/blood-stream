@@ -1,10 +1,12 @@
 class_name AppointmentsOffice
 extends Interior
-## The Appointments Office. An ordinary Interior on every visit but two:
+## The Appointments Office. An ordinary Interior on every visit but three:
 ##  - the last hour (flag "pell_night", until "pell_dead")
 ##    words: data/dialogue/pell_called, _inside, _back, _shot
 ##  - Derrick's first night in the chair (spawn "chair", until "chair_one")
 ##    words: data/dialogue/chair_*
+##  - the Inspector's appointment (spawn "desk", until "desk_done")
+##    words: data/dialogue/desk_vera, desk_rook
 
 const STAND := Vector2(160, 128)     # Derrick, in front of the desk
 const AT_DOOR := Vector2(160, 62)    # Pell, on the threshold
@@ -43,6 +45,8 @@ func _arrive(from_save: bool, spawn: String) -> void:
 		_last_hour()
 	elif spawn == "chair":
 		_chair_night()
+	elif spawn == "desk":
+		_inspector()
 	elif spawn == "waited" or spawn == "oak":
 		GameState.mode = GameState.Mode.CUTSCENE
 		player.face(Vector2.DOWN if spawn == "waited" else Vector2.RIGHT)
@@ -69,6 +73,9 @@ func _on_talk_ended(id: String) -> void:
 		_go_down()
 	elif GameState.get_flag("chair_sit") and GameState.mode == GameState.Mode.EXPLORE:
 		leave_to(ScenePaths.APPOINTMENTS, "chair", 1.2)
+	elif GameState.get_flag("desk_sit"):
+		GameState.flags.erase("desk_sit")
+		leave_to(ScenePaths.APPOINTMENTS, "desk", 0.8)
 	else:
 		super(id)
 
@@ -196,6 +203,26 @@ func _chair_night() -> void:
 		return
 	player.face(Vector2.DOWN)
 	await talk("chair_end")
+	if is_inside_tree():
+		GameState.mode = GameState.Mode.EXPLORE
+		SaveManager.save_game()
+
+
+func _inspector() -> void:
+	GameState.mode = GameState.Mode.CUTSCENE
+	player.face(Vector2.DOWN)
+	var vera: NPC = $World/Vera
+	vera.collision_layer = 0
+	if not await pause(1.0):
+		return
+	await _move(vera, CALLER, 1.8)
+	if not await pause(0.4):
+		return
+	await talk("desk_vera")
+	await _see_out(vera)
+	if not await pause(1.0):
+		return
+	await talk("desk_rook")
 	if is_inside_tree():
 		GameState.mode = GameState.Mode.EXPLORE
 		SaveManager.save_game()

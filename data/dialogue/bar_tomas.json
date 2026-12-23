@@ -6,6 +6,25 @@
 			"branches": [
 				{
 					"requires": {
+						"took_tomas": true
+					},
+					"next": "gone"
+				},
+				{
+					"requires": {
+						"took_odile": true,
+						"desk_after": false
+					},
+					"next": "af"
+				},
+				{
+					"requires": {
+						"took_odile": true
+					},
+					"next": "af2"
+				},
+				{
+					"requires": {
 						"chair_woke": true,
 						"tomas_sec": false
 					},
@@ -130,6 +149,95 @@
 				}
 			],
 			"next": "order"
+		},
+		"gone": {
+			"speaker": "Derrick",
+			"text": "There's nobody behind it. There's a glass, half wiped.",
+			"next": "gone_1"
+		},
+		"gone_1": {
+			"speaker": "Derrick",
+			"text": "Somebody's left the money for a drink on the counter. Then somebody else has. It goes all the way along."
+		},
+		"af": {
+			"speaker": "Tomas",
+			"text": "They came for her at the start of the evening. She asked them how they spelled their names.",
+			"next": "af_1"
+		},
+		"af_1": {
+			"speaker": "Tomas",
+			"text": "She left her pencil. She never leaves her pencil.",
+			"next": "af_r"
+		},
+		"af_r": {
+			"branches": [
+				{
+					"requires": {
+						"bell_by_odile": true
+					},
+					"next": "af_her"
+				}
+			],
+			"next": "af_me"
+		},
+		"af_her": {
+			"speaker": "Tomas",
+			"text": "She rang it for you. I saw her face when she did it.",
+			"next": "af_c"
+		},
+		"af_me": {
+			"speaker": "Tomas",
+			"text": "I rang that bell, Mr. Marrow. With my own poker. You know I did.",
+			"next": "af_c"
+		},
+		"af_c": {
+			"speaker": "Derrick",
+			"text": "He's stopped wiping the glass.",
+			"choices": [
+				{
+					"text": "They'll only ask her some questions.",
+					"next": "af_q"
+				},
+				{
+					"text": "Then you'll want to keep quiet.",
+					"next": "af_k"
+				}
+			]
+		},
+		"af_q": {
+			"speaker": "Tomas",
+			"text": "Nobody's ever come back to say what the questions were.",
+			"set_flags": {
+				"desk_after": true,
+				"after_lied": true
+			}
+		},
+		"af_k": {
+			"speaker": "Tomas",
+			"text": "Forty years I've kept this bar. I know how to keep quiet.",
+			"next": "af_k_1"
+		},
+		"af_k_1": {
+			"speaker": "Tomas",
+			"text": "I know how to stop, too.",
+			"effects": {
+				"suspicion": {
+					"tomas": 1
+				}
+			},
+			"set_flags": {
+				"desk_after": true,
+				"after_threat": true
+			}
+		},
+		"af2": {
+			"speaker": "Tomas",
+			"text": "Secretary.",
+			"next": "af2_1"
+		},
+		"af2_1": {
+			"speaker": "Derrick",
+			"text": "He pours it without looking at the glass, and without looking at me."
 		},
 		"sec": {
 			"speaker": "Tomas",

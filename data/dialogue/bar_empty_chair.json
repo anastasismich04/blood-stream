@@ -1,0 +1,15 @@
+{
+	"id": "bar_empty_chair",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Her pencil's still here. It's been sharpened.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "I can't remember ever seeing it lying down."
+		}
+	}
+}

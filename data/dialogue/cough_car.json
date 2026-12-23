@@ -39,17 +39,37 @@
 		},
 		"l0_7": {
 			"speaker": "Cough",
-			"text": "It was decided that somebody should.",
+			"text": "She'd brought her own bucket.",
 			"next": "l0_8"
 		},
 		"l0_8": {
 			"speaker": "Derrick",
-			"text": "It was decided. He says it to the dashboard.",
+			"text": "......",
 			"next": "l0_9"
 		},
 		"l0_9": {
 			"speaker": "Cough",
+			"text": "It was decided that somebody should.",
+			"next": "l0_10"
+		},
+		"l0_10": {
+			"speaker": "Derrick",
+			"text": "It was decided. He says it to the dashboard.",
+			"next": "l0_11"
+		},
+		"l0_11": {
+			"speaker": "Cough",
 			"text": "The second year, it was easier to decide.",
+			"next": "l0_12"
+		},
+		"l0_12": {
+			"speaker": "Cough",
+			"text": "I wrote the names on cards, so I needn't say them. I've stopped. He won't do it himself. He says it isn't arithmetic.",
+			"next": "l0_13"
+		},
+		"l0_13": {
+			"speaker": "Cough",
+			"text": "So he asks whoever's in the chair. Mr. Pell couldn't.",
 			"choices": [
 				{
 					"text": "Why do you want him dead?",
@@ -123,30 +143,35 @@
 		},
 		"me_2": {
 			"speaker": "Cough",
-			"text": "So I looked for somebody who'd say yes. I read about your brother.",
+			"text": "He's known about all of you. He's never once mentioned it. We have to share a staircase.",
 			"next": "me_3"
 		},
 		"me_3": {
-			"speaker": "Derrick",
-			"text": "Vampires got him.",
+			"speaker": "Cough",
+			"text": "So I looked for somebody who'd say yes. I read about your brother.",
 			"next": "me_4"
 		},
 		"me_4": {
-			"speaker": "Cough",
-			"text": "Yes. That's what it says in the report.",
+			"speaker": "Derrick",
+			"text": "Vampires got him.",
 			"next": "me_5"
 		},
 		"me_5": {
 			"speaker": "Cough",
-			"text": "There was a receipt, as well.",
+			"text": "Yes. That's what it says in the report.",
 			"next": "me_6"
 		},
 		"me_6": {
-			"speaker": "Derrick",
-			"text": "......",
+			"speaker": "Cough",
+			"text": "There was a receipt, as well.",
 			"next": "me_7"
 		},
 		"me_7": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "me_8"
+		},
+		"me_8": {
 			"speaker": "Derrick",
 			"text": "I ask him if he's warm enough.",
 			"next": "more",
@@ -171,15 +196,20 @@
 		},
 		"chain_2": {
 			"speaker": "Cough",
-			"text": "That was his room, the winter his wife was called in. The chain lifts off the wall. He found that out.",
+			"text": "That was his room, after his wife was called in. He couldn't face the house.",
 			"next": "chain_3"
 		},
 		"chain_3": {
 			"speaker": "Cough",
-			"text": "He won't remember. He never remembers what we have him write, either. Mr. Pell's name, for instance. I needed that chair empty by the time you came.",
+			"text": "The chain lifts off the wall. He found that out.",
 			"next": "chain_4"
 		},
 		"chain_4": {
+			"speaker": "Cough",
+			"text": "He won't remember. He never remembers what we have him write, either. Mr. Pell's name, for instance. I needed that chair empty by the time you came.",
+			"next": "chain_5"
+		},
+		"chain_5": {
 			"speaker": "Derrick",
 			"text": "And I thought I'd had the idea myself.",
 			"next": "more",
@@ -322,15 +352,20 @@
 		},
 		"t_chain_3": {
 			"speaker": "Cough",
-			"text": "That was his room, the winter his wife was called in. The chain lifts off the wall. He found that out.",
+			"text": "That was his room, after his wife was called in. He couldn't face the house.",
 			"next": "t_chain_4"
 		},
 		"t_chain_4": {
 			"speaker": "Cough",
-			"text": "He won't remember. He never remembers what we have him write, either. Mr. Pell's name, for instance. I needed that chair empty by the time you came.",
+			"text": "The chain lifts off the wall. He found that out.",
 			"next": "t_chain_5"
 		},
 		"t_chain_5": {
+			"speaker": "Cough",
+			"text": "He won't remember. He never remembers what we have him write, either. Mr. Pell's name, for instance. I needed that chair empty by the time you came.",
+			"next": "t_chain_6"
+		},
+		"t_chain_6": {
 			"speaker": "Derrick",
 			"text": "And I thought I'd had the idea myself.",
 			"next": "r_me",
@@ -372,30 +407,35 @@
 		},
 		"t_me_3": {
 			"speaker": "Cough",
-			"text": "So I looked for somebody who'd say yes. I read about your brother.",
+			"text": "He's known about all of you. He's never once mentioned it. We have to share a staircase.",
 			"next": "t_me_4"
 		},
 		"t_me_4": {
-			"speaker": "Derrick",
-			"text": "Vampires got him.",
+			"speaker": "Cough",
+			"text": "So I looked for somebody who'd say yes. I read about your brother.",
 			"next": "t_me_5"
 		},
 		"t_me_5": {
-			"speaker": "Cough",
-			"text": "Yes. That's what it says in the report.",
+			"speaker": "Derrick",
+			"text": "Vampires got him.",
 			"next": "t_me_6"
 		},
 		"t_me_6": {
 			"speaker": "Cough",
-			"text": "There was a receipt, as well.",
+			"text": "Yes. That's what it says in the report.",
 			"next": "t_me_7"
 		},
 		"t_me_7": {
-			"speaker": "Derrick",
-			"text": "......",
+			"speaker": "Cough",
+			"text": "There was a receipt, as well.",
 			"next": "t_me_8"
 		},
 		"t_me_8": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "t_me_9"
+		},
+		"t_me_9": {
 			"speaker": "Derrick",
 			"text": "I ask him if he's warm enough.",
 			"next": "end",

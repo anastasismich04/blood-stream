@@ -1,0 +1,40 @@
+{
+	"id": "weeks_2",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Thursday. Two sisters. They'd like to go in together. There's only the one line.",
+			"choices": [
+				{
+					"text": "The elder.",
+					"next": "elder"
+				},
+				{
+					"text": "The younger.",
+					"next": "younger"
+				}
+			]
+		},
+		"elder": {
+			"speaker": "Derrick",
+			"text": "She'd had longer. That was how I worked it out.",
+			"next": "end",
+			"set_flags": {
+				"took_elder": true
+			}
+		},
+		"younger": {
+			"speaker": "Derrick",
+			"text": "She cried less. That was how I worked it out.",
+			"next": "end",
+			"set_flags": {
+				"took_younger": true
+			}
+		},
+		"end": {
+			"speaker": "Derrick",
+			"text": "It's one of them or all of them, I told myself. I had the soup."
+		}
+	}
+}

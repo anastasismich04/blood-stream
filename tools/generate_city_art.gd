@@ -30,6 +30,8 @@ func _init() -> void:
 	_lair()
 	_callers()
 	_car_inside()
+	_better_coat()
+	_diary_pages()
 	print("city art written")
 	quit()
 
@@ -999,3 +1001,69 @@ func _car_inside() -> void:
 	for i in 30:                                              # clock light on his near side
 		_p(im, 91, 76 + i % 24, Color("a08c58"))
 	_save(im, "res://assets/ui/closeups/car_inside.png")
+
+
+## Derrick's own sheet, in a coat that cost something.
+func _better_coat() -> void:
+	var im := Image.load_from_file(ProjectSettings.globalize_path("res://assets/sprites/characters/derrick_sheet.png"))
+	im.convert(Image.FORMAT_RGBA8)
+	var dye := {"2d2523": Color("1c2238"), "3e3431": Color("2c3452"), "1b1514": Color("0f1322"), "5a1c1e": Color("d8d0c0"), "b3a894": Color("ece6d8")}
+	for y in im.get_height():
+		for x in im.get_width():
+			var c := im.get_pixel(x, y)
+			var key := c.to_html(false)
+			if c.a > 0.0 and dye.has(key):
+				im.set_pixel(x, y, dye[key])
+	for col in 4:                                             # one brass button, from the front
+		_p(im, col * 16 + 8, 19, Color("c8a860"))
+	_save(im, PEOPLE + "derrick_coat_sheet.png")
+
+
+## A page of the diary, filling up. Nothing on it can be read.
+func _diary_pages() -> void:
+	for page in 3:
+		var im := _img(320, 180)
+		for y in 180:
+			_r(im, 0, y, 320, 1, Color("2a1a12").lerp(Color("120a08"), y / 180.0))
+		_r(im, 36, 6, 250, 174, Color("0c0706"))
+		_r(im, 32, 2, 250, 178, Color("d6c8a6"))
+		_r(im, 32, 2, 6, 178, Color("a8987a"))
+		_r(im, 38, 2, 2, 178, Color("bcac8a"))
+		_r(im, 62, 2, 1, 178, Color("a04a40"))
+		_r(im, 246, 2, 1, 178, Color("a04a40"))
+		var filled: int = [1, 4, 8][page]
+		for row in 14:
+			var y := 17 + row * 10
+			_r(im, 44, y, 232, 1, Color("b4a684"))
+			if row >= filled:
+				continue
+			var x := 68
+			var n := (row * 7 + 3) % 5
+			for word in 2 + n % 2:                            # a name, in a clear hand
+				for i in 5 + (row * 3 + word * 5) % 7:
+					var h := 2 + (i * 5 + row * 3 + word) % 3
+					if i == 0:
+						h = 6
+					_r(im, x, y - 1 - h, 1, h, Color("1c1c2c"))
+					_p(im, x + 1, y - 2 - (i + row) % 2, Color("1c1c2c"))
+					x += 3
+				x += 6
+			for t in 6:                                       # attended
+				_p(im, 256 + t, y - 2 - (t - 2 if t > 2 else 2 - t), Color("8a1c1c"))
+				_p(im, 256 + t, y - 3 - (t - 2 if t > 2 else 2 - t), Color("8a1c1c"))
+		match page:
+			0:                                                # his hand shook
+				for i in 14:
+					_r(im, 150 + (i * 37) % 60, 22 + (i * 11) % 9, 1 + i % 2, 1 + i % 2, Color("1c1c2c"))
+			1:                                                # the soup
+				for a in range(0, 360, 2):
+					var at := Vector2(206, 104) + Vector2(cos(deg_to_rad(a)), sin(deg_to_rad(a))) * 22.0
+					_r(im, int(at.x), int(at.y), 2, 2, Color("b08a5a") if a % 7 else Color("9a7244"))
+			2:                                                # presents
+				for i in 5:
+					_r(im, 210 + i % 2, 122 - i * 3, 14, 3, Color("d8b050") if i % 2 else Color("b88c34"))
+					_r(im, 210 + i % 2, 124 - i * 3, 14, 1, Color("7a5a20"))
+				for a in range(0, 360, 6):
+					var at := Vector2(188, 116) + Vector2(cos(deg_to_rad(a)) * 7.0, sin(deg_to_rad(a)) * 5.0)
+					_r(im, int(at.x), int(at.y), 2, 2, Color("f0d078"))
+		_save(im, "res://assets/ui/closeups/diary_%d.png" % (page + 1))

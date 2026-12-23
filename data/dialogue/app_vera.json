@@ -1,0 +1,15 @@
+{
+	"id": "app_vera",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Inspector",
+			"text": "I've an appointment, Secretary. I'll wait until you're sat down.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "She's the only person in here who's looked at the clock and laughed."
+		}
+	}
+}

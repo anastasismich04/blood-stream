@@ -13,8 +13,16 @@
 				},
 				{
 					"requires": {
+						"line_done": true,
+						"vera_after": false
+					},
+					"next": "af"
+				},
+				{
+					"requires": {
 						"chair_woke": true,
-						"vera_sec": false
+						"vera_sec": false,
+						"desk_done": false
 					},
 					"next": "sec"
 				},
@@ -50,6 +58,29 @@
 				}
 			],
 			"next": "dead"
+		},
+		"af": {
+			"speaker": "Inspector",
+			"text": "I walked them there myself. All the way up to your door, I was told it was you.",
+			"next": "af_1"
+		},
+		"af_1": {
+			"speaker": "Derrick",
+			"text": "And?",
+			"next": "af_2"
+		},
+		"af_2": {
+			"speaker": "Inspector",
+			"text": "And they're gone, and I can't ask again. That's twice now.",
+			"next": "af_3"
+		},
+		"af_3": {
+			"speaker": "Inspector",
+			"text": "I'm not finished, Mr. Marrow.",
+			"set_flags": {
+				"vera_after": true,
+				"nightly_vera": true
+			}
 		},
 		"sec": {
 			"speaker": "Inspector",

@@ -5,7 +5,7 @@ extends "res://tests/test_runner.gd"
 
 
 ## Parts can run side by side: city (the rules), evening, pell, favour
-## night, funeral, visit, brother, lair, chair and cough (played).
+## night, funeral, visit, brother, lair, chair, cough and desk (played).
 func _part() -> String:
 	var args := OS.get_cmdline_user_args()
 	return args[0] if args.size() > 0 else "city_all"
@@ -34,6 +34,8 @@ func _run(part: String) -> void:
 		await _test_chair_played()
 	if part in ["cough", "city_all"]:
 		await _test_cough_played()
+	if part in ["desk", "city_all"]:
+		await _test_desk_played()
 
 
 func _test_rules() -> void:
@@ -51,6 +53,7 @@ func _test_rules() -> void:
 	_test_lair()
 	_test_chair()
 	_test_respect()
+	_test_inspector()
 	_test_reminders()
 	_test_profiles()
 	_test_questions()
@@ -2072,5 +2075,157 @@ func _test_cough_played() -> void:
 	check(DialogueManager.current_id() == "motel_after_car", "a receipt")
 	await _talk_through()
 	await _until(func(): return GameState.can_move(), 3.0)
-	await _sleep("")
+	SaveManager.delete_save()
+
+
+## Plays a conversation and lists every line it went through.
+func _walk(id: String, picks: Array) -> Array:
+	var seen: Array = []
+	var left := picks.duplicate()
+	GameState.mode = GameState.Mode.EXPLORE
+	DialogueManager.start(id)
+	while DialogueManager.is_active():
+		seen.append(DialogueManager.get_current_node_id())
+		var choices: Array = DialogueManager.get_visible_choices()
+		if choices.is_empty():
+			DialogueManager.advance()
+			continue
+		var at := -1
+		for c in choices:
+			if not left.is_empty() and str(c.text).begins_with(left[0]) and c.enabled:
+				at = c.index
+		if at < 0:
+			DialogueManager.stop()
+			return []
+		left.pop_front()
+		DialogueManager.choose(at)
+	return seen if left.is_empty() else []
+
+
+func _before_the_inspector() -> void:
+	_before_the_car()
+	_say("tallow_osk", [])
+	_say("cough_car", ["What does it pay", "You'll get"])
+	_say("motel_after_car", [])
+	_say("weeks_1", [])
+	_say("weeks_2", ["The elder"])
+	_say("weeks_3", ["Keep"])
+	_say("motel_wake_weeks", [])
+
+
+func _test_inspector() -> void:
+	print("The Inspector's appointment")
+	_before_the_car()
+	var had := GameState.money
+	check(_say("weeks_2", ["The younger"]) and _say("weeks_3", ["Send it"]) and GameState.money == had + 180 and GameState.get_flag("coat_new") == true, "two weeks' pay, less a coat")
+	_before_the_inspector()
+	check(_opens_at("motel_bed") == "desk" and _opens_at("pell") == "rk_vera" and _profile("Sallow").back.contains("In front of my desk"), "where next: the desk")
+	check(_say("pell", ["Not yet"]) and GameState.get_flag("desk_sit") != true and _say("pell", ["Yes"]) and GameState.get_flag("desk_sit") == true, "when he's ready")
+	for case in [["rook_signed", "signed"], ["vera_truth", "truth"], ["vera_gloves", "gloves"], ["", "pell"]]:
+		_before_the_inspector()
+		for f in ["rook_signed", "vera_truth", "vera_gloves"]:
+			GameState.set_flag(f, f == case[0])
+		var seen: Array = []
+		GameState.mode = GameState.Mode.EXPLORE
+		DialogueManager.start("desk_vera")
+		while DialogueManager.is_active() and DialogueManager.get_visible_choices().is_empty():
+			seen.append(DialogueManager.get_current_node_id())
+			DialogueManager.advance()
+		DialogueManager.stop()
+		check(case[1] in seen, "she remembers: " + case[1])
+	# whoever rang the bell can't have fired: there has to be a man, and a reason he was left out
+	for case in [["vera_truth", "h_truth"], ["alibi_steps", "h_steps"], ["", "h_man"]]:
+		_before_the_inspector()
+		for f in ["rook_signed", "vera_truth", "vera_gloves", "alibi_steps"]:
+			GameState.set_flag(f, f == case[0])
+		var walked := _walk("desk_vera", ["It was Tomas", "I'd swear"])
+		check("how" in walked and "h_man" in walked and case[1] in walked, "who fired it: " + case[1])
+		check(("h_truth" in walked or "h_steps" in walked) == (case[0] != ""), "and only then does he explain himself")
+	for by_odile in [true, false]:
+		for name in [["It was Tomas", "took_tomas", "bar_odile", "Tomas"], ["It was Odile", "took_odile", "bar_tomas", "Odile"]]:
+			for swear in ["I'd swear", "I'd hate"]:
+				_before_the_inspector()
+				GameState.set_flag("bell_by_odile", by_odile)
+				check(_say("desk_vera", [name[0], swear]) and GameState.get_flag(name[1]) == true, "given up: " + name[3])
+				check((GameState.get_flag("took_wrong") == true) == (by_odile != (name[3] == "Odile")), "and whether it was even them")
+				check(_say("desk_rook", ["Yes" if swear == "I'd swear" else "I'll do"]) and GameState.get_flag("desk_done") == true and _opens_at("pell") == "rk_ruled", "the line")
+				check(_opens_at(name[2]) == "af" and _say(name[2], ["They'll only" if by_odile else ("Be careful" if name[3] == "Tomas" else "Then you'll")]) and _opens_at(name[2]) == "af2", "the one who's left")
+				check(str(_profile(name[3]).facts).contains("Taken") and not _profile(name[3]).back.contains("Loose ends"), "the page on " + name[3])
+				_say("motel_wake_line", [])
+				check(_opens_at("pell") == "rk_friday" and _opens_at("tallow_bar_window") == "ribbon" and _opens_at("tallow_vera") == "af" and GameState.get_flag("vera_waiting") == false, "a ribbon on the Bell")
+				check(_say("tallow_vera", []) and not _opens_at("tallow_vera") in ["af", "sec"], "the Inspector, once")
+	check(_question("What does the Inspector know?").text.contains("isn't mine"), "what she knows")
+	GameState.reset()
+
+
+func _test_desk_played() -> void:
+	print("Two weeks and the Inspector, played")
+	_take_over_current_scene()
+	await get_tree().process_frame
+	_before_the_car()
+	_say("tallow_osk", [])
+	_say("cough_car", ["What does it pay", "You'll get"])
+	for f in ["motel_entered", "prep_started", "prep_done", "app_seen", "city_arrived", "tallow_seen", "lead_walk", "bar_seen", "steps_seen", "funeral_thoughts", "brother_thoughts", "lair_thoughts", "chair_thoughts", "car_thoughts", "rook_secretary", "overheard_stair", "respect_seen", "night_one_done", "tomas_sec", "odile_sec"]:
+		GameState.set_flag(f)
+	GameState.set_flag("vera_waiting", false)
+	var night := GameState.night
+	await _go(ScenePaths.MOTEL_ROOM)
+	var old_coat: Texture2D = get_tree().current_scene.player.sheet
+	await _use(Vector2(70, 104), Vector2.LEFT)
+	await _to_choice()
+	_press(KEY_SPACE)    # sleep
+	for words in ["weeks_1", "weeks_2", "weeks_3"]:
+		await _until(func(): return DialogueManager.current_id() == words, 5.0)
+		check(DialogueManager.current_id() == words, "a page: " + words)
+		await _to_choice()
+		_press(KEY_SPACE)
+		await _seconds(0.1)
+		await _talk_through()
+	await _until(func(): return DialogueManager.current_id() == "motel_wake_weeks", 8.0)
+	check(GameState.night == night + 14 and get_tree().current_scene.player.sheet != old_coat, "fourteen nights and a coat")
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	await _go(ScenePaths.TALLOW_STREET)
+	check(not get_tree().current_scene.has_node("World/Vera"), "she isn't in the street")
+	await _go(ScenePaths.APPOINTMENTS)
+	check(get_tree().current_scene.has_node("World/Vera"), "she's early")
+	await _use(Vector2(206, 108), Vector2.UP)
+	await _to_choice()
+	_press(KEY_SPACE)    # send her in
+	await _until(func(): return DialogueManager.current_id() == "desk_vera", 8.0)
+	await _to_choice()
+	_press(KEY_S)
+	_press(KEY_SPACE)    # Odile
+	await _seconds(0.1)
+	await _to_choice()
+	_press(KEY_SPACE)
+	await _seconds(0.1)
+	await _talk_through()
+	await _until(func(): return DialogueManager.current_id() == "desk_rook", 8.0)
+	await _to_choice()
+	_press(KEY_SPACE)
+	await _seconds(0.1)
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	SaveManager.load_game()
+	check(GameState.get_flag("took_odile") == true and GameState.get_flag("desk_done") == true and GameState.get_flag("desk_sit") != true, "saved")
+	GameState.player_position = Vector2.ZERO
+	await _go(ScenePaths.APPOINTMENTS)
+	check(not get_tree().current_scene.has_node("World/Vera"), "she's gone to fetch her")
+	await _go(ScenePaths.BAR)
+	var bar := get_tree().current_scene
+	check(not bar.has_node("World/Odile") and bar.has_node("World/Tomas") and bar.has_node("Interactables/EmptyChair"), "an empty table")
+	await _use(Vector2(252, 144), Vector2.UP)
+	check(_used and _used.name == "EmptyChair" and DialogueManager.current_id() == "bar_empty_chair", "her pencil")
+	await _talk_through()
+	GameState.player_position = Vector2.ZERO
+	GameState.spawn_point = "door"
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _until(func(): return DialogueManager.current_id() == "motel_after_desk", 6.0)
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	await _sleep("Dark. I let Rook")
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	check(GameState.get_flag("line_done") == true and Investigation.knows("h_wrong_sum"), "Friday")
 	SaveManager.delete_save()

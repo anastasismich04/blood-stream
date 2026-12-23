@@ -126,11 +126,21 @@
 			"next": "list_3"
 		},
 		"list_3": {
-			"speaker": "Derrick",
-			"text": "......",
+			"speaker": "Miss Halloran",
+			"text": "I'll hang on to it for now, if it's all the same to you.",
 			"next": "list_4"
 		},
 		"list_4": {
+			"speaker": "Derrick",
+			"text": "She takes it back, and holds it against her coat.",
+			"next": "list_5"
+		},
+		"list_5": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "list_6"
+		},
+		"list_6": {
 			"speaker": "Derrick",
 			"text": "That's a pity. I liked her.",
 			"effects": {

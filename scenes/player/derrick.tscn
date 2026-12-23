@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/derrick_sheet.png" id="2_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/derrick_coat_sheet.png" id="3_coat"]
 [ext_resource type="Script" path="res://scripts/player/interactor.gd" id="3_reach"]
 
 [node name="Derrick" type="CharacterBody2D"]
 script = ExtResource("1_player")
 sheet = ExtResource("2_sheet")
+better_sheet = ExtResource("3_coat")
 
 [node name="Interactor" type="Area2D" parent="."]
 script = ExtResource("3_reach")

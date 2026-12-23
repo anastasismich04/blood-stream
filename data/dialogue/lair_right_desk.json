@@ -14,15 +14,20 @@
 		},
 		"l0_2": {
 			"speaker": "Derrick",
-			"text": "Brown ink.",
+			"text": "The one at the bottom's gone yellow. It says \"Dear Miss\", and then it stops.",
 			"next": "l0_3"
 		},
 		"l0_3": {
 			"speaker": "Derrick",
-			"text": "......",
+			"text": "Brown ink.",
 			"next": "l0_4"
 		},
 		"l0_4": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_5"
+		},
+		"l0_5": {
 			"speaker": "Derrick",
 			"text": "I know that brown. It's at the bottom of my contract.",
 			"effects": {

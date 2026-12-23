@@ -19,6 +19,8 @@
 		"coat": { "amount": 20, "label": "Found in a coat" },
 		"vail": { "amount": 40, "label": "From Mr. Vail" },
 		"cough_down": { "amount": 50, "label": "On account" },
+		"weeks_30": { "amount": 90, "label": "Two weeks, less a coat" },
+		"weeks_60": { "amount": 180, "label": "Two weeks, less a coat" },
 		"chair_30": { "amount": 30, "label": "A night in the chair" },
 		"chair_60": { "amount": 60, "label": "A night in the chair" }
 	},

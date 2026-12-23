@@ -1,0 +1,67 @@
+{
+	"id": "desk_rook",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"took_tomas": true
+					},
+					"next": "tomas"
+				}
+			],
+			"next": "odile"
+		},
+		"tomas": {
+			"speaker": "Rook",
+			"text": "Tomas? But he let me have eleven bottles. He never wrote it down where I could see.",
+			"next": "l0"
+		},
+		"odile": {
+			"speaker": "Rook",
+			"text": "Mrs. Crane? She taught me to rule a line. When I was new.",
+			"next": "l0"
+		},
+		"l0": {
+			"speaker": "Rook",
+			"text": "There's nobody to try it, you see. The City's never had a murder. There's only the diary.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Rook",
+			"text": "Shall I put it in for tomorrow?",
+			"choices": [
+				{
+					"text": "Yes. Thank you, Rook.",
+					"next": "rook"
+				},
+				{
+					"text": "I'll do it.",
+					"next": "self"
+				}
+			]
+		},
+		"rook": {
+			"speaker": "Derrick",
+			"text": "He rules the line. He's very neat. He'll have forgotten by the time it's dry.",
+			"set_flags": {
+				"desk_done": true,
+				"line_rook": true
+			}
+		},
+		"self": {
+			"speaker": "Derrick",
+			"text": "I owe them that much, I tell him. I've no idea what I mean by it.",
+			"next": "self_1"
+		},
+		"self_1": {
+			"speaker": "Derrick",
+			"text": "It's a lovely clear hand.",
+			"set_flags": {
+				"desk_done": true,
+				"line_self": true
+			}
+		}
+	}
+}

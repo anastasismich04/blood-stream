@@ -1,0 +1,24 @@
+{
+	"id": "motel_wake_weeks",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Dark. Fourteen nights, and eight names. I haven't been late once.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "There's a mirror inside the wardrobe door. Good coat. I hardly know the fellow.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "There's a slip on the nightstand, in Rook's writing. \"Inspector Sallow has asked for an appointment. With you.\"",
+			"set_flags": {
+				"weeks_woke": true,
+				"vera_waiting": true
+			}
+		}
+	}
+}

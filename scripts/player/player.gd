@@ -11,6 +11,8 @@ signal arrived
 const ROWS := ["down", "left", "right", "up"]
 
 @export var sheet: Texture2D
+## The same sheet in the coat he buys later (flag "coat_new").
+@export var better_sheet: Texture2D
 @export var frame_size := Vector2i(16, 32)
 @export var speed := 58.0
 @export var walk_fps := 7.0
@@ -22,6 +24,8 @@ var _target = null  # Vector2 while walking a script path
 
 func _ready() -> void:
 	add_to_group("player")
+	if better_sheet and GameState.get_flag("coat_new") == true:
+		sheet = better_sheet
 	_sprite = AnimatedSprite2D.new()
 	_sprite.sprite_frames = _build_frames()
 	_sprite.centered = false

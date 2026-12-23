@@ -1,0 +1,310 @@
+{
+	"id": "desk_vera",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Inspector",
+			"text": "Thank you for seeing me, Secretary. That's a nice coat.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "She doesn't sit down. Everybody sits down.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Inspector",
+			"text": "I've finished counting. Sixty-one ribbons. Thirty-four of them had an appointment first.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "People will sit in draughts.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Inspector",
+			"text": "I can't get through that door behind you. I've been asking for eleven years.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Derrick",
+			"text": "She isn't looking at me. She's looking at the oak door.",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Inspector",
+			"text": "So I went back to the one death I can do something about.",
+			"next": "case"
+		},
+		"case": {
+			"branches": [
+				{
+					"requires": {
+						"rook_signed": true
+					},
+					"next": "signed"
+				},
+				{
+					"requires": {
+						"vera_truth": true
+					},
+					"next": "truth"
+				},
+				{
+					"requires": {
+						"vera_gloves": true
+					},
+					"next": "gloves"
+				}
+			],
+			"next": "pell"
+		},
+		"signed": {
+			"speaker": "Inspector",
+			"text": "I've read Mr. Rook's confession eleven times. He'd have signed for the weather.",
+			"next": "bell"
+		},
+		"truth": {
+			"speaker": "Inspector",
+			"text": "You told me Mr. Pell came back out. I've thought about that every night since.",
+			"next": "bell"
+		},
+		"gloves": {
+			"speaker": "Inspector",
+			"text": "I went looking for your tall man in gloves. I believe in him. I don't believe he was the one with the gun.",
+			"next": "bell"
+		},
+		"pell": {
+			"speaker": "Inspector",
+			"text": "Mr. Pell. I think I'm the only one who still says his name.",
+			"next": "bell"
+		},
+		"bell": {
+			"speaker": "Inspector",
+			"text": "The bell rang, and there was another noise under it. I'm from outside, Mr. Marrow. I know what that noise is.",
+			"next": "bell_1"
+		},
+		"bell_1": {
+			"speaker": "Inspector",
+			"text": "Bells don't ring on their own. Somebody in that bar did it as a favour to somebody. Tomas, or Mrs. Crane. I'm going to ask them tonight, and I'm going to ask properly.",
+			"next": "bell_2"
+		},
+		"bell_2": {
+			"speaker": "Derrick",
+			"text": "Either of them could finish me in one sentence.",
+			"next": "bell_3"
+		},
+		"bell_3": {
+			"speaker": "Derrick",
+			"text": "Unless she's got a name before she gets there.",
+			"choices": [
+				{
+					"text": "It was Tomas.",
+					"next": "tomas"
+				},
+				{
+					"text": "It was Odile Crane.",
+					"next": "odile"
+				}
+			]
+		},
+		"tomas": {
+			"speaker": "Inspector",
+			"text": "Tomas.",
+			"next": "tomas_1"
+		},
+		"tomas_1": {
+			"speaker": "Derrick",
+			"text": "He lost his licence over Pell. He had the bell over his head and the whole evening to think about it.",
+			"next": "t_r"
+		},
+		"t_r": {
+			"branches": [
+				{
+					"requires": {
+						"bell_by_odile": true
+					},
+					"next": "t_no"
+				}
+			],
+			"next": "t_yes"
+		},
+		"t_no": {
+			"speaker": "Derrick",
+			"text": "He never touched that bell. He looked the other way, because I'd asked him to.",
+			"next": "how",
+			"set_flags": {
+				"took_tomas": true,
+				"took_wrong": true
+			}
+		},
+		"t_yes": {
+			"speaker": "Derrick",
+			"text": "He did ring it. That's the best kind. There's something true in the middle.",
+			"next": "how",
+			"set_flags": {
+				"took_tomas": true
+			}
+		},
+		"odile": {
+			"speaker": "Inspector",
+			"text": "Mrs. Crane.",
+			"next": "odile_1"
+		},
+		"odile_1": {
+			"speaker": "Derrick",
+			"text": "She sat outside that door for years, and Pell took her pencils away. She's kept notes on him ever since.",
+			"next": "o_r"
+		},
+		"o_r": {
+			"branches": [
+				{
+					"requires": {
+						"bell_by_odile": true
+					},
+					"next": "o_yes"
+				}
+			],
+			"next": "o_no"
+		},
+		"o_no": {
+			"speaker": "Derrick",
+			"text": "She never left her table. She'll have that in writing. Nobody's going to read it.",
+			"next": "how",
+			"set_flags": {
+				"took_odile": true,
+				"took_wrong": true
+			}
+		},
+		"o_yes": {
+			"speaker": "Derrick",
+			"text": "She did ring it. She looked thirty years younger. That's the best kind. There's something true in the middle.",
+			"next": "how",
+			"set_flags": {
+				"took_odile": true
+			}
+		},
+		"how": {
+			"speaker": "Inspector",
+			"text": "They were both in the Bell when it rang. So who fired it?",
+			"next": "how_1"
+		},
+		"how_1": {
+			"speaker": "Derrick",
+			"text": "A man from outside, I say. Hired. The bell was there to cover him.",
+			"next": "h_r"
+		},
+		"h_r": {
+			"branches": [
+				{
+					"requires": {
+						"vera_truth": true
+					},
+					"next": "h_truth"
+				},
+				{
+					"requires": {
+						"alibi_steps": true
+					},
+					"next": "h_steps"
+				}
+			],
+			"next": "h_man"
+		},
+		"h_truth": {
+			"speaker": "Inspector",
+			"text": "You were there. You told me you saw Mr. Pell come back out.",
+			"next": "h_truth_1"
+		},
+		"h_truth_1": {
+			"speaker": "Derrick",
+			"text": "I was, I say. So was he. I was frightened, and I left him out.",
+			"next": "h_man"
+		},
+		"h_steps": {
+			"speaker": "Inspector",
+			"text": "You told me you were stood outside that door.",
+			"next": "h_steps_1"
+		},
+		"h_steps_1": {
+			"speaker": "Derrick",
+			"text": "He walked right past me, I say. I was frightened, and I left him out.",
+			"next": "h_man"
+		},
+		"h_man": {
+			"speaker": "Inspector",
+			"text": "What was he like?",
+			"next": "h_man_1"
+		},
+		"h_man_1": {
+			"speaker": "Derrick",
+			"text": "Good boots. Talks too much. Takes the money and goes.",
+			"next": "h_man_2"
+		},
+		"h_man_2": {
+			"speaker": "Derrick",
+			"text": "She writes it all down. It's only when she shuts the notebook that I see who I've given her.",
+			"next": "swear"
+		},
+		"swear": {
+			"speaker": "Inspector",
+			"text": "I'll be told it was you who asked for the bell.",
+			"next": "swear_1"
+		},
+		"swear_1": {
+			"speaker": "Derrick",
+			"text": "I expect so. It generally is.",
+			"next": "swear_2"
+		},
+		"swear_2": {
+			"speaker": "Inspector",
+			"text": "And you'd swear to it?",
+			"choices": [
+				{
+					"text": "I'd swear to it.",
+					"next": "yes"
+				},
+				{
+					"text": "I'd hate to be right.",
+					"next": "sorry"
+				}
+			]
+		},
+		"yes": {
+			"speaker": "Derrick",
+			"text": "It comes out so easily that I look round to see who said it.",
+			"next": "end",
+			"set_flags": {
+				"swore": true
+			}
+		},
+		"sorry": {
+			"speaker": "Derrick",
+			"text": "I even look sorry. I've had two weeks of practice.",
+			"next": "end",
+			"set_flags": {
+				"looked_sorry": true
+			}
+		},
+		"end": {
+			"speaker": "Inspector",
+			"text": "I said there were two of them, and you didn't stop to think. Most people would've stopped.",
+			"next": "end_1"
+		},
+		"end_1": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "end_2"
+		},
+		"end_2": {
+			"speaker": "Inspector",
+			"text": "If it's a lie, I'll come back. And I shan't ask for an appointment.",
+			"effects": {
+				"learn": [
+					"c_murder"
+				]
+			}
+		}
+	}
+}

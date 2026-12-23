@@ -1,6 +1,6 @@
 extends "res://tests/capture_world.gd"
 ## Dev tool: screenshots of the first evening (desk, Tallow Street, bar).
-##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral | visit | brother | lair | lair2 | chair | cough | questions]  (no part = all; run them side by side)
+##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral | visit | brother | lair | lair2 | chair | cough | desk2 | questions]  (no part = all; run them side by side)
 
 
 const SEEN := ["odile_met", "had_drink", "rook_met", "rook_gave", "rook_kind", "pell_met", "pell_card", "halloran_met", "osk_met", "pim_met", "ilse_met", "overheard_stair"]
@@ -24,6 +24,8 @@ func _shots() -> void:
 		await _brother_shots()
 	if part in ["", "questions"]:
 		await _question_shots()
+	if part in ["", "desk2"]:
+		await _inspector_shots()
 	if part in ["", "cough"]:
 		await _cough_shots()
 	if part in ["", "chair"]:
@@ -527,3 +529,45 @@ func _cough_shots() -> void:
 	GameUI.prep_screen.open_section("questions")
 	await _wait(0.2)
 	await _shot("d_6_question")
+
+
+func _inspector_shots() -> void:
+	for f in SEEN + ["pell_dead", "rook_secretary", "vera_visited", "brother_told", "lair_done", "chair_card", "chair_one", "name_lisle", "chair_woke", "car_met", "pay_60", "motel_entered", "app_seen", "bar_seen"]:
+		GameState.set_flag(f)
+	await _load(ScenePaths.MOTEL_ROOM)
+	get_tree().current_scene._weeks()
+	for i in 3:
+		await _wait(0.6)
+		await _until_talk()
+		await _wait(1.2)
+		await _shot("e_%d_page" % (i + 1))
+		if i > 0:
+			await _to_choices("e_%d_page" % (i + 1))
+			DialogueManager.choose(1)
+		_skip_talk()
+	for f in ["weeks_done", "weeks_woke", "vera_waiting"]:
+		GameState.set_flag(f)
+	GameState.spawn_point = "desk"
+	await _load(ScenePaths.APPOINTMENTS)
+	await _until_talk()
+	await _to_choices("e_4_two_names")
+	DialogueManager.choose(1)
+	await _to_choices("e_5_swear")
+	DialogueManager.choose(0)
+	_skip_talk()
+	await _wait(1.0)
+	await _until_talk()
+	await _to_choices("e_6_rook")
+	DialogueManager.choose(0)
+	_skip_talk()
+	await _wait(0.5)
+	GameState.spawn_point = "door"
+	await _load(ScenePaths.BAR)
+	await _wait(2.0)
+	get_tree().current_scene.player.global_position = Vector2(222, 128)
+	await _wait(0.4)
+	await _shot("e_7_bar")
+	GameUI.open_prep()
+	GameUI.prep_screen.open_section("people")
+	await _wait(0.2)
+	await _shot("e_8_profile")

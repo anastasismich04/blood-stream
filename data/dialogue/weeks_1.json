@@ -1,0 +1,15 @@
+{
+	"id": "weeks_1",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Monday. A man who mended umbrellas. I asked him about the weather, so we'd have something to say.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "I couldn't eat, after. It's for the contract, I told myself. I said it out loud, in the car."
+		}
+	}
+}

@@ -30,6 +30,24 @@
 				},
 				{
 					"requires": {
+						"line_done": true
+					},
+					"next": "rk_friday"
+				},
+				{
+					"requires": {
+						"desk_done": true
+					},
+					"next": "rk_ruled"
+				},
+				{
+					"requires": {
+						"weeks_woke": true
+					},
+					"next": "rk_vera"
+				},
+				{
+					"requires": {
 						"chair_one": true
 					},
 					"next": "rk_chair"
@@ -551,15 +569,20 @@
 		},
 		"g_all_3": {
 			"speaker": "Pell",
-			"text": "Then I'd go in, of course. I'd go in at once.",
+			"text": "I thought it was, once. It was only a clerk's mistake. I did ask.",
 			"next": "g_all_4"
 		},
 		"g_all_4": {
-			"speaker": "Derrick",
-			"text": "He looks round at the oak door. I've seen men look at a drink like that.",
+			"speaker": "Pell",
+			"text": "If it were really there, I'd go in, of course. I'd go in at once.",
 			"next": "g_all_5"
 		},
 		"g_all_5": {
+			"speaker": "Derrick",
+			"text": "He looks round at the oak door. I've seen men look at a drink like that.",
+			"next": "g_all_6"
+		},
+		"g_all_6": {
 			"speaker": "Derrick",
 			"text": "There it is. The part that moves.",
 			"effects": {
@@ -642,6 +665,21 @@
 		"rk_11": {
 			"speaker": "Derrick",
 			"text": "I hadn't met him yet. I hadn't met anybody.",
+			"next": "rk_12"
+		},
+		"rk_12": {
+			"speaker": "Rook",
+			"text": "He found that one himself, you know. He asked me if it was a mistake.",
+			"next": "rk_13"
+		},
+		"rk_13": {
+			"speaker": "Rook",
+			"text": "I said it must be. He thanked me.",
+			"next": "rk_14"
+		},
+		"rk_14": {
+			"speaker": "Derrick",
+			"text": "He'd been called, and he didn't like to make a fuss.",
 			"choices": [
 				{
 					"text": "Whose name is under it?",
@@ -1071,6 +1109,41 @@
 					"next": "",
 					"set_flags": {
 						"chair_sit": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"rk_friday": {
+			"speaker": "Rook",
+			"text": "It went ever so quietly. They said thank you, on the stairs. Wasn't that nice?",
+			"next": "rk_friday_1"
+		},
+		"rk_friday_1": {
+			"speaker": "Rook",
+			"text": "He'll be up himself on Friday. The gentleman from downstairs. I've been told to dust."
+		},
+		"rk_ruled": {
+			"speaker": "Rook",
+			"text": "It's all ruled, for tomorrow. You go home, Mr. Marrow. I'll hold the door."
+		},
+		"rk_vera": {
+			"speaker": "Rook",
+			"text": "The Inspector's been here an hour. She won't sit down. She keeps looking at the carpet.",
+			"next": "rk_vera_1"
+		},
+		"rk_vera_1": {
+			"speaker": "Rook",
+			"text": "Shall I show her over?",
+			"choices": [
+				{
+					"text": "Yes. Send her in.",
+					"next": "",
+					"set_flags": {
+						"desk_sit": true
 					}
 				},
 				{

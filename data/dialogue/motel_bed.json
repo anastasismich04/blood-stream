@@ -26,6 +26,13 @@
 				},
 				{
 					"requires": {
+						"weeks_woke": true,
+						"desk_done": false
+					},
+					"next": "desk"
+				},
+				{
+					"requires": {
 						"chair_card": true,
 						"chair_one": false
 					},
@@ -151,6 +158,23 @@
 		"lair_1": {
 			"speaker": "Derrick",
 			"text": "Rook's got the key to that oak door, on a string. The main doors.",
+			"choices": [
+				{
+					"text": "Sleep.",
+					"next": "",
+					"set_flags": {
+						"sleep_now": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"desk": {
+			"speaker": "Derrick",
+			"text": "The Inspector's got an appointment with me. She'll have been early.",
 			"choices": [
 				{
 					"text": "Sleep.",

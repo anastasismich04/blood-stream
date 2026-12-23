@@ -250,7 +250,7 @@
 		"h_began": {
 			"subject": "harlequin",
 			"title": "How it began",
-			"text": "A damp patch in a cellar, and two clerks. Somebody went down to look, and it stopped for a year. \"It was decided,\" he says. He does not say who by.",
+			"text": "A damp patch in a cellar, and two clerks. A woman went down with a bucket, and it stopped for a year. \"It was decided,\" he says. He does not say who by.",
 			"slot": "routine"
 		},
 		"h_why": {
@@ -280,12 +280,23 @@
 		"p_rook_room": {
 			"subject": "people",
 			"title": "Room six was his",
-			"text": "Rook had my room, the winter Elspeth was called in. He knows how the chain comes off. They send him up with the notes, and he does not remember."
+			"text": "Rook had my room, after Elspeth was called in. He could not face the house. He knows how the chain comes off. They send him up with the notes, and he does not remember."
 		},
 		"c_ledger": {
 			"subject": "city",
 			"title": "The Inspector counts",
 			"text": "Sallow is putting names to the ribbons, and looking for the ones who had an appointment first. A couple of weeks, she thinks."
+		},
+		"c_murder": {
+			"subject": "city",
+			"title": "The noise under the bell",
+			"text": "Sallow knows what a gunshot sounds like. I gave her somebody from the Bell, and a hired man from outside to go with them."
+		},
+		"h_wrong_sum": {
+			"subject": "harlequin",
+			"title": "Wrong by one",
+			"text": "The one with the cough has made the sum come out wrong. The other one is coming up the stairs on Friday, to look.",
+			"slot": "whereabouts"
 		},
 		"h_him_first": {
 			"subject": "harlequin",

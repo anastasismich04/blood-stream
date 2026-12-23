@@ -1,0 +1,39 @@
+{
+	"id": "motel_wake_line",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Dark. I let Rook hold the door last night. I said I had a cold.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "There's a ribbon on the Mute Bell. You can see it from the window, if you stand on the chair.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "I stood on the chair.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "There's a scrap under my cup. Brown ink. \"The sum is wrong by one. He's coming up to look, on Friday.\"",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "One of them's always early.",
+			"effects": {
+				"learn": [
+					"h_wrong_sum"
+				]
+			},
+			"set_flags": {
+				"line_done": true,
+				"vera_waiting": false
+			}
+		}
+	}
+}

@@ -97,6 +97,7 @@ script = ExtResource("10")
 sheet = ExtResource("11")
 dialogue_id = "bar_tomas"
 prompt = "Talk"
+gone_flag = "took_tomas"
 
 [node name="Odile" type="StaticBody2D" parent="World"]
 position = Vector2(252, 117)
@@ -104,6 +105,7 @@ script = ExtResource("10")
 sheet = ExtResource("12")
 dialogue_id = "bar_odile"
 prompt = "Talk"
+gone_flag = "took_odile"
 
 [node name="PatronA" type="StaticBody2D" parent="World"]
 position = Vector2(46, 136)
@@ -147,6 +149,14 @@ script = ExtResource("15")
 prompt = "Look up"
 dialogue_id = "bar_bell"
 size = Vector2(24, 8)
+
+[node name="EmptyChair" type="Area2D" parent="Interactables"]
+position = Vector2(252, 122)
+script = ExtResource("15")
+prompt = "Look"
+dialogue_id = "bar_empty_chair"
+size = Vector2(24, 14)
+here_flag = "took_odile"
 
 [node name="Coat" type="Area2D" parent="Interactables"]
 position = Vector2(250, 58)

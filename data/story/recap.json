@@ -265,6 +265,27 @@
 			"requires": {
 				"car_met": true
 			}
+		},
+		{
+			"last": "Two weeks in the chair. The Inspector's asked to see me.",
+			"next": "the main doors. Rook will show her over.",
+			"requires": {
+				"weeks_woke": true
+			}
+		},
+		{
+			"last": "I gave the Inspector a name for Pell. It wasn't mine.",
+			"next": "the Bell, if I can face it. Then sleep.",
+			"requires": {
+				"desk_done": true
+			}
+		},
+		{
+			"last": "There's a ribbon on the Bell. The one with gloves is coming up on Friday.",
+			"next": "wait for Friday.",
+			"requires": {
+				"line_done": true
+			}
 		}
 	]
 }

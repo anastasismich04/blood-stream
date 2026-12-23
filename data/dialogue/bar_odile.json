@@ -6,6 +6,19 @@
 			"branches": [
 				{
 					"requires": {
+						"took_tomas": true,
+						"desk_after": false
+					},
+					"next": "af"
+				},
+				{
+					"requires": {
+						"took_tomas": true
+					},
+					"next": "af2"
+				},
+				{
+					"requires": {
 						"chair_woke": true,
 						"odile_sec": false,
 						"gave_odile": true
@@ -160,6 +173,76 @@
 				}
 			],
 			"next": "first"
+		},
+		"af": {
+			"speaker": "Odile",
+			"text": "They came for him at the start of the evening. He asked them to wait while he finished the glasses.",
+			"next": "af_1"
+		},
+		"af_1": {
+			"speaker": "Odile",
+			"text": "He looked at me, on his way out. He thought it was something I'd said.",
+			"next": "af_r"
+		},
+		"af_r": {
+			"branches": [
+				{
+					"requires": {
+						"bell_by_odile": true
+					},
+					"next": "af_me"
+				}
+			],
+			"next": "af_him"
+		},
+		"af_me": {
+			"speaker": "Odile",
+			"text": "I rang that bell, Mr. Marrow. You know I did. And they've taken him.",
+			"next": "af_c"
+		},
+		"af_him": {
+			"speaker": "Odile",
+			"text": "He rang that bell because you asked him to.",
+			"next": "af_c"
+		},
+		"af_c": {
+			"speaker": "Derrick",
+			"text": "She's picked the pencil up again.",
+			"choices": [
+				{
+					"text": "They'll only ask him some questions.",
+					"next": "af_q"
+				},
+				{
+					"text": "Be careful what you write.",
+					"next": "af_k"
+				}
+			]
+		},
+		"af_q": {
+			"speaker": "Odile",
+			"text": "I took the minutes for thirty years. I know what they call it.",
+			"set_flags": {
+				"desk_after": true,
+				"after_lied": true
+			}
+		},
+		"af_k": {
+			"speaker": "Odile",
+			"text": "I was careful for thirty years. Look where it's put everybody.",
+			"effects": {
+				"suspicion": {
+					"odile": 1
+				}
+			},
+			"set_flags": {
+				"desk_after": true,
+				"after_threat": true
+			}
+		},
+		"af2": {
+			"speaker": "Derrick",
+			"text": "She's writing. When I lean over to see, she turns the page."
 		},
 		"sec_np": {
 			"speaker": "Derrick",

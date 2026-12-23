@@ -201,6 +201,12 @@ Secretary: one-time `sec` nodes in each person's dialogue. Osk passes on a note
 `car_inside.png` (`Location.closeup()`). Anything important he doesn't ask about is
 volunteered before the end.
 
+### Two weeks, and the Inspector's appointment
+Sleeping after the car plays `_weeks()` in `motel_room.gd`: three diary pages
+(`closeups/diary_*.png`) with `weeks_1` to `weeks_3`, then `coat_new` swaps Derrick's
+sheet for `derrick_coat_sheet.png`. The next evening is `_inspector()` in
+`appointments.gd`. It sets `took_tomas` or `took_odile`, and that person leaves the Bell.
+
 ## Questions and "Where was I?"
 The desk's QUESTIONS tab (`Questions`, `data/story/questions.json`) gathers what
 the player should know under plain questions: his conclusion on the front, clues on

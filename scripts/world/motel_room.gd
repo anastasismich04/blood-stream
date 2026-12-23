@@ -8,6 +8,13 @@ const ENTRY_TO := Vector2(274, 86)
 const VISITOR_PATH := [Vector2(274, 64), Vector2(262, 104), Vector2(112, 114)]
 
 const GRIP := preload("res://assets/ui/closeups/revolver_grip.png")
+## Two weeks as Secretary: a page of the diary, and what he says over it.
+const WEEKS := {
+	"weeks_1": preload("res://assets/ui/closeups/diary_1.png"),
+	"weeks_2": preload("res://assets/ui/closeups/diary_2.png"),
+	"weeks_3": preload("res://assets/ui/closeups/diary_3.png"),
+}
+const WEEKS_NIGHTS := 14
 
 @onready var door_open: Sprite2D = $DoorOpen
 @onready var door: Interactable = $Interactables/Door
@@ -77,6 +84,10 @@ func _walk_in() -> void:
 		if not await pause(0.4):
 			return
 		await talk("motel_after_funeral")
+	elif GameState.get_flag("desk_done") and not GameState.get_flag("desk_thoughts"):
+		if not await pause(0.4):
+			return
+		await talk("motel_after_desk")
 	elif GameState.get_flag("car_met") and not GameState.get_flag("car_thoughts"):
 		if not await pause(0.4):
 			return
@@ -119,6 +130,10 @@ func _use_bed() -> void:
 		await _sleepless()
 		if not is_inside_tree():
 			return
+	if GameState.get_flag("car_met") and not GameState.get_flag("weeks_done"):
+		await _weeks()
+		if not is_inside_tree():
+			return
 	Wallet.new_night()
 	if GameState.get_flag("lair_open") and not GameState.get_flag("lair_done"):
 		GameState.set_flag("office_empty", false)  # he waited, and didn't go in
@@ -134,6 +149,18 @@ func _sleepless() -> void:
 	closeup(GRIP)
 	if await pause(1.0):
 		await talk("revolver_clean")
+
+
+## The nights he'd rather not go through one by one.
+func _weeks() -> void:
+	GameState.mode = GameState.Mode.CUTSCENE
+	for words in WEEKS:
+		closeup(WEEKS[words], 0.6)
+		AudioManager.sfx("paper")
+		if not await pause(1.0):
+			return
+		await talk(words)
+	GameState.night += WEEKS_NIGHTS - 1
 
 
 ## What the City has left for him while he slept.
@@ -162,6 +189,10 @@ func _wake_dialogue() -> String:
 		return "motel_wake_chair"
 	elif GameState.get_flag("chair_one") and not GameState.get_flag("chair_woke"):
 		return "motel_wake_respect"
+	elif GameState.get_flag("weeks_done") and not GameState.get_flag("weeks_woke"):
+		return "motel_wake_weeks"
+	elif GameState.get_flag("desk_done") and not GameState.get_flag("line_done"):
+		return "motel_wake_line"
 	return "motel_wake_owing" if GameState.rent_owed > 0 else "motel_wake"
 
 

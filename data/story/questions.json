@@ -304,7 +304,7 @@
 			},
 			"answers": [
 				{
-					"text": "A damp patch, and two clerks. Somebody went down to look at it, and it stopped for a year. One of them picked who."
+					"text": "A damp patch, and two clerks. They sent a woman down with a bucket, and it stopped for a year. One of them picked her."
 				}
 			],
 			"clues": [
@@ -486,7 +486,7 @@
 					}
 				},
 				{
-					"text": "The chain lifts off the wall. Rook found that out, the winter Elspeth was called in.",
+					"text": "The chain lifts off the wall. Rook found that out, after Elspeth was called in.",
 					"needs": {
 						"intel": "p_rook_room"
 					}
@@ -519,6 +519,57 @@
 					"text": "\"People had begun to count how long their wives had been gone.\"",
 					"needs": {
 						"intel": "h_clocks"
+					}
+				}
+			]
+		},
+		{
+			"title": "What does the Inspector know?",
+			"show": {
+				"requires": {
+					"vera_visited": true
+				}
+			},
+			"answers": [
+				{
+					"text": "That I'm living, that I lie, and that a bell rang. She can't prove any of it yet."
+				},
+				{
+					"text": "She knows what an appointment is, and she knows it was a gun. She's got a name for it now. It isn't mine.",
+					"needs": {
+						"intel": "c_murder"
+					}
+				}
+			],
+			"clues": [
+				{
+					"text": "She's been matching ribbons to appointments.",
+					"needs": {
+						"intel": "c_ledger"
+					}
+				},
+				{
+					"text": "She's from outside. She knew what the noise under the bell was.",
+					"needs": {
+						"intel": "c_murder"
+					}
+				},
+				{
+					"text": "I gave her Tomas.",
+					"requires": {
+						"took_tomas": true
+					}
+				},
+				{
+					"text": "I gave her Odile.",
+					"requires": {
+						"took_odile": true
+					}
+				},
+				{
+					"text": "\"I'm not finished, Mr. Marrow.\"",
+					"requires": {
+						"vera_after": true
 					}
 				}
 			]

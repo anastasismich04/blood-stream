@@ -1,0 +1,525 @@
+{
+	"id": "vera_visit",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Inspector",
+			"text": "Two coffees. It's real. I know a man at the gate.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "I haven't smelled coffee since I crossed the bridge. My hands want it before I do.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "Vampires don't drink coffee. She's holding it out, and she's looking at my face.",
+			"choices": [
+				{
+					"text": "Take it. Drink it.",
+					"next": "drink",
+					"set_flags": {
+						"drank_coffee": true
+					},
+					"effects": {
+						"trust": {
+							"vera": 1
+						}
+					}
+				},
+				{
+					"text": "Put it down, and let it go cold.",
+					"next": "cold",
+					"set_flags": {
+						"left_coffee": true
+					}
+				}
+			]
+		},
+		"drink": {
+			"speaker": "Derrick",
+			"text": "It's hot, and it's terrible, and I finish it.",
+			"next": "drink_1"
+		},
+		"drink_1": {
+			"speaker": "Inspector",
+			"text": "There you are.",
+			"next": "drink_2"
+		},
+		"drink_2": {
+			"speaker": "Derrick",
+			"text": "That's all she says. She's known since the steps. She could have me walked out tonight, and she's brought me a coffee.",
+			"next": "alibi"
+		},
+		"cold": {
+			"speaker": "Inspector",
+			"text": "Suit yourself. I'd miss it, if it was me.",
+			"next": "cold_1"
+		},
+		"cold_1": {
+			"speaker": "Derrick",
+			"text": "It sits there steaming. It's the hardest thing I've done all week.",
+			"next": "alibi"
+		},
+		"alibi": {
+			"branches": [
+				{
+					"requires": {
+						"alibi_bed": true
+					},
+					"next": "v_bed"
+				},
+				{
+					"requires": {
+						"alibi_steps": true
+					},
+					"next": "v_steps"
+				},
+				{
+					"requires": {
+						"alibi_tomas": true,
+						"alibi_ok": true
+					},
+					"next": "v_tomas"
+				},
+				{
+					"requires": {
+						"alibi_odile": true,
+						"alibi_ok": true
+					},
+					"next": "v_odile"
+				},
+				{
+					"requires": {
+						"alibi_rook": true,
+						"alibi_ok": true
+					},
+					"next": "v_rook"
+				},
+				{
+					"requires": {
+						"alibi_tomas": true
+					},
+					"next": "v_tomas_no"
+				},
+				{
+					"requires": {
+						"alibi_odile": true
+					},
+					"next": "v_odile_no"
+				}
+			],
+			"next": "v_rook_no"
+		},
+		"v_bed": {
+			"speaker": "Inspector",
+			"text": "You said you were in here, asleep. I asked downstairs.",
+			"next": "v_bed_1"
+		},
+		"v_bed_1": {
+			"speaker": "Inspector",
+			"text": "Nobody saw you go out that night. But somebody heard you come in.",
+			"next": "gun",
+			"effects": {
+				"suspicion": {
+					"vera": 1
+				}
+			}
+		},
+		"v_steps": {
+			"speaker": "Inspector",
+			"text": "I went and stood outside his office, where you said you stood.",
+			"next": "v_steps_1"
+		},
+		"v_steps_1": {
+			"speaker": "Inspector",
+			"text": "It's a long time to look at a shut door. I managed about a minute.",
+			"next": "gun"
+		},
+		"v_tomas": {
+			"speaker": "Inspector",
+			"text": "Tomas says you were on the end stool, with the red. He told me before I'd asked.",
+			"next": "v_tomas_1"
+		},
+		"v_tomas_1": {
+			"speaker": "Inspector",
+			"text": "People do that when they like someone.",
+			"next": "gun"
+		},
+		"v_odile": {
+			"speaker": "Inspector",
+			"text": "Mrs. Crane says you were present. She said it twice, and she looked thrilled.",
+			"next": "v_odile_1"
+		},
+		"v_odile_1": {
+			"speaker": "Inspector",
+			"text": "I've never seen anyone enjoy a lie so much. I hadn't the heart.",
+			"next": "gun"
+		},
+		"v_rook": {
+			"speaker": "Inspector",
+			"text": "Mr. Rook read it to me off a slip of paper. \"Mr. Marrow was not in the building.\"",
+			"next": "v_rook_1"
+		},
+		"v_rook_1": {
+			"speaker": "Inspector",
+			"text": "I asked who wrote the slip. He had to look.",
+			"next": "gun"
+		},
+		"v_tomas_no": {
+			"speaker": "Inspector",
+			"text": "Tomas doesn't remember you being there. He was very sorry about it. He polished a glass at me.",
+			"next": "gun",
+			"effects": {
+				"suspicion": {
+					"vera": 1
+				}
+			}
+		},
+		"v_odile_no": {
+			"speaker": "Inspector",
+			"text": "Mrs. Crane doesn't have you down. She turned her hands over, to show me.",
+			"next": "gun",
+			"effects": {
+				"suspicion": {
+					"vera": 1
+				}
+			}
+		},
+		"v_rook_no": {
+			"speaker": "Inspector",
+			"text": "I asked Mr. Rook if you were in the building. He said he'd been wondering that himself.",
+			"next": "gun",
+			"effects": {
+				"suspicion": {
+					"vera": 1
+				}
+			}
+		},
+		"gun": {
+			"branches": [
+				{
+					"requires": {
+						"gun_board": true
+					},
+					"next": "g_board"
+				},
+				{
+					"requires": {
+						"gun_bed": true
+					},
+					"next": "g_bed"
+				}
+			],
+			"next": "g_coat"
+		},
+		"g_board": {
+			"speaker": "Derrick",
+			"text": "She walks the room while she talks. One board gives under her heel. She stops. Then she goes on walking.",
+			"next": "rook"
+		},
+		"g_bed": {
+			"speaker": "Derrick",
+			"text": "She sits down on the end of the bed. Then she shifts along a bit, like you would for a stone.",
+			"next": "g_bed_1"
+		},
+		"g_bed_1": {
+			"speaker": "Inspector",
+			"text": "You want to get them to change this mattress.",
+			"next": "rook",
+			"effects": {
+				"suspicion": {
+					"vera": 1
+				}
+			}
+		},
+		"g_coat": {
+			"speaker": "Inspector",
+			"text": "That's a good heavy coat.",
+			"next": "g_coat_1"
+		},
+		"g_coat_1": {
+			"speaker": "Derrick",
+			"text": "She doesn't touch it. She just lets me know that she isn't touching it.",
+			"next": "rook"
+		},
+		"rook": {
+			"speaker": "Inspector",
+			"text": "Ansel Rook came to see me last night. He'd put a tie on for it.",
+			"next": "rook_1"
+		},
+		"rook_1": {
+			"speaker": "Inspector",
+			"text": "He says he killed Mr. Pell. It's his handwriting in the book. He says he can't remember doing it, and that's how he knows.",
+			"next": "rook_2"
+		},
+		"rook_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "rook_3"
+		},
+		"rook_3": {
+			"speaker": "Inspector",
+			"text": "I've met plenty who did it and swore they didn't. I don't often get one the other way round.",
+			"next": "rook_4"
+		},
+		"rook_4": {
+			"speaker": "Inspector",
+			"text": "He'd sign tonight. He only wants somebody to tell him he's right.",
+			"next": "rook_5"
+		},
+		"rook_5": {
+			"speaker": "Derrick",
+			"text": "All I have to do is nod. She'd go home. He'd thank me for it.",
+			"choices": [
+				{
+					"text": "Then you've got your man.",
+					"next": "nod"
+				},
+				{
+					"text": "It wasn't Rook.",
+					"next": "not"
+				}
+			]
+		},
+		"nod": {
+			"speaker": "Inspector",
+			"text": "......",
+			"next": "nod_1"
+		},
+		"nod_1": {
+			"speaker": "Inspector",
+			"text": "He told me you're the only one who ever asks how he is.",
+			"next": "nod_2"
+		},
+		"nod_2": {
+			"speaker": "Derrick",
+			"text": "I say it's a terrible thing.",
+			"next": "nod_3"
+		},
+		"nod_3": {
+			"speaker": "Inspector",
+			"text": "Yes. I'll let him write it out. He asked if he could stay at his desk while he does it.",
+			"next": "list",
+			"effects": {
+				"suspicion": {
+					"vera": 1
+				}
+			},
+			"set_flags": {
+				"blamed_rook": true
+			}
+		},
+		"not": {
+			"speaker": "Inspector",
+			"text": "You sound sure.",
+			"next": "not_1"
+		},
+		"not_1": {
+			"speaker": "Derrick",
+			"text": "I am sure.",
+			"next": "not_2"
+		},
+		"not_2": {
+			"speaker": "Inspector",
+			"text": "How?",
+			"next": "not_3"
+		},
+		"not_3": {
+			"speaker": "Derrick",
+			"text": "And there it is. Only one man in this city could be sure. I knew that before I opened my mouth, and I opened it.",
+			"choices": [
+				{
+					"text": "I saw a man leaving. Tall. Gloves.",
+					"next": "gloves",
+					"set_flags": {
+						"vera_gloves": true
+					}
+				},
+				{
+					"text": "Ask about a man called Dorsey.",
+					"next": "dead",
+					"requires": {
+						"overheard_stair": true
+					},
+					"effects": {
+						"suspicion": {
+							"vera": 1
+						}
+					},
+					"set_flags": {
+						"blamed_dead": true
+					}
+				},
+				{
+					"text": "Because Pell came back out.",
+					"next": "truth",
+					"effects": {
+						"trust": {
+							"vera": 2
+						}
+					},
+					"set_flags": {
+						"vera_truth": true
+					}
+				}
+			],
+			"set_flags": {
+				"cleared_rook": true
+			}
+		},
+		"gloves": {
+			"speaker": "Derrick",
+			"text": "I got him off two drunks at the Bell. He'll do.",
+			"next": "gloves_1"
+		},
+		"gloves_1": {
+			"speaker": "Inspector",
+			"text": "......",
+			"next": "gloves_2"
+		},
+		"gloves_2": {
+			"speaker": "Inspector",
+			"text": "Say that again.",
+			"next": "gloves_3"
+		},
+		"gloves_3": {
+			"speaker": "Inspector",
+			"text": "Mr. Pell told me once that he got two kinds of note from behind that door. Two different hands. One of them never took its gloves off.",
+			"next": "gloves_4"
+		},
+		"gloves_4": {
+			"speaker": "Inspector",
+			"text": "I never told that to anybody.",
+			"next": "gloves_5"
+		},
+		"gloves_5": {
+			"speaker": "Derrick",
+			"text": "I made him up. I'm nearly certain I made him up.",
+			"next": "gloves_6"
+		},
+		"gloves_6": {
+			"speaker": "Inspector",
+			"text": "If I go looking for your man, and I stop coming by... you'll know why.",
+			"next": "list",
+			"effects": {
+				"learn": [
+					"h_two_hands"
+				]
+			}
+		},
+		"dead": {
+			"speaker": "Inspector",
+			"text": "Mr. Dorsey's ribbon went up before the bell rang. I hung it myself.",
+			"next": "dead_1"
+		},
+		"dead_1": {
+			"speaker": "Inspector",
+			"text": "You'd sooner blame a dead man than a sad one. That's something. It isn't an answer.",
+			"next": "list"
+		},
+		"truth": {
+			"speaker": "Inspector",
+			"text": "Nobody comes back out.",
+			"next": "truth_1"
+		},
+		"truth_1": {
+			"speaker": "Derrick",
+			"text": "He did. His tie was undone. He had his hand out.",
+			"next": "truth_2"
+		},
+		"truth_2": {
+			"speaker": "Derrick",
+			"text": "I hadn't planned on saying that part.",
+			"next": "truth_3"
+		},
+		"truth_3": {
+			"speaker": "Inspector",
+			"text": "And then?",
+			"next": "truth_4"
+		},
+		"truth_4": {
+			"speaker": "Derrick",
+			"text": "Then the bell rang.",
+			"next": "truth_5"
+		},
+		"truth_5": {
+			"speaker": "Inspector",
+			"text": "......",
+			"next": "truth_6"
+		},
+		"truth_6": {
+			"speaker": "Derrick",
+			"text": "It's true. Every word of it's true. It's never felt less like it.",
+			"next": "truth_7"
+		},
+		"truth_7": {
+			"speaker": "Inspector",
+			"text": "All right. That's as far as you go tonight. I've sat with men who took years.",
+			"next": "list"
+		},
+		"list": {
+			"speaker": "Inspector",
+			"text": "Here. I don't show people this.",
+			"next": "list_1"
+		},
+		"list_1": {
+			"speaker": "Derrick",
+			"text": "A notebook. Doors, dates, names. Eleven years of ribbons, all in the same small hand.",
+			"next": "list_2"
+		},
+		"list_2": {
+			"speaker": "Inspector",
+			"text": "When I started, it was one a year. Last week it was four.",
+			"next": "list_3"
+		},
+		"list_3": {
+			"speaker": "Inspector",
+			"text": "Look where they lived. Cellars first. Then the ground floors. This month it's started on the stairs.",
+			"next": "list_4"
+		},
+		"list_4": {
+			"speaker": "Derrick",
+			"text": "Damp, probably.",
+			"next": "list_5"
+		},
+		"list_5": {
+			"speaker": "Inspector",
+			"text": "That's what the Registry said.",
+			"next": "end",
+			"effects": {
+				"learn": [
+					"c_low"
+				]
+			}
+		},
+		"end": {
+			"speaker": "Inspector",
+			"text": "I'm on Tallow Street most nights, by the paper box. If you remember anything else.",
+			"next": "end_1"
+		},
+		"end_1": {
+			"speaker": "Derrick",
+			"text": "She stops at the door. She looks at the chain. Then at the nightstand.",
+			"next": "end_2"
+		},
+		"end_2": {
+			"speaker": "Inspector",
+			"text": "Who else comes in here, Mr. Marrow?",
+			"next": "end_3"
+		},
+		"end_3": {
+			"speaker": "Derrick",
+			"text": "I tell her I'd like to know that, too.",
+			"effects": {
+				"learn": [
+					"p_vera_visit"
+				]
+			},
+			"set_flags": {
+				"vera_visited": true
+			}
+		}
+	}
+}

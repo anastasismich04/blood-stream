@@ -1,0 +1,51 @@
+{
+	"id": "motel_wake_conscience",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"blamed_rook": true
+					},
+					"next": "slept"
+				}
+			],
+			"next": "awake"
+		},
+		"slept": {
+			"speaker": "Derrick",
+			"text": "Dark again. I slept straight through. I always do, after.",
+			"next": "slept_1"
+		},
+		"slept_1": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "slept_2"
+		},
+		"slept_2": {
+			"speaker": "Derrick",
+			"text": "I used to be proud of that.",
+			"set_flags": {
+				"visit_slept": true
+			}
+		},
+		"awake": {
+			"speaker": "Derrick",
+			"text": "Dark again. I don't think I slept.",
+			"next": "awake_1"
+		},
+		"awake_1": {
+			"speaker": "Derrick",
+			"text": "Eleven steps to the door. He had his hand out. Eleven steps to the door.",
+			"next": "awake_2"
+		},
+		"awake_2": {
+			"speaker": "Derrick",
+			"text": "Two million marks. I say it out loud. It usually helps.",
+			"set_flags": {
+				"visit_slept": true
+			}
+		}
+	}
+}

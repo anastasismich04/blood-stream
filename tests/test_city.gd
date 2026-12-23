@@ -5,7 +5,7 @@ extends "res://tests/test_runner.gd"
 
 
 ## Parts can run side by side: city (the rules), evening, pell, favour
-## night and funeral (played).
+## night, funeral and visit (played).
 func _part() -> String:
 	var args := OS.get_cmdline_user_args()
 	return args[0] if args.size() > 0 else "city_all"
@@ -24,6 +24,8 @@ func _run(part: String) -> void:
 		await _test_night_played()
 	if part in ["funeral", "city_all"]:
 		await _test_funeral_played()
+	if part in ["visit", "city_all"]:
+		await _test_visit_played()
 
 
 func _test_rules() -> void:
@@ -36,6 +38,7 @@ func _test_rules() -> void:
 	_test_favour()
 	_test_licence()
 	_test_funeral()
+	_test_visit()
 	_test_reminders()
 	_test_profiles()
 
@@ -528,13 +531,23 @@ func _test_favour() -> void:
 	GameState.reset()
 
 
-## Every line of a conversation without choices, by node id.
-func _follow(dialogue: String) -> Array:
+## Every line up to the first question, by node id. With `answer`, up to
+## the second one.
+func _follow(dialogue: String, answer := "") -> Array:
 	GameState.mode = GameState.Mode.EXPLORE
 	var ids: Array = []
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/dialogue/%s.json" % dialogue))
 	DialogueManager.start(dialogue)
-	while DialogueManager.is_active() and DialogueManager.get_visible_choices().is_empty() and ids.size() < 60:
+	while DialogueManager.is_active() and ids.size() < 60:
+		var choices := DialogueManager.get_visible_choices()
+		if not choices.is_empty():
+			if answer == "":
+				break
+			for c in choices:
+				if c.text.begins_with(answer):
+					DialogueManager.choose(c.index)
+			answer = ""
+			continue
 		var line := GameUI.dialogue_box.current_text().replace("\n", " ").strip_edges()  # long lines show a page at a time
 		for key in d.nodes:
 			if line != "" and str(d.nodes[key].get("text", "")).begins_with(line):
@@ -653,6 +666,60 @@ func _test_funeral() -> void:
 	check(_opens_at("tallow_pim") == "asked" and _say("tallow_pim", []) and _opens_at("tallow_pim") == "safe", "Pim, once")
 	check(_opens_at("pell") == "rk_fun" and _say("pell", []) and _opens_at("pell") == "rk_again", "Rook, once")
 	check(_opens_at("motel_bed") != "funeral" and _opens_at("city_front_doors") == "rook_in", "the City goes back to normal")
+	GameState.reset()
+
+
+# --- the Inspector's visit ---------------------------------------------------
+
+## The night she knocks, as if played. answer: where he said he was.
+func _knock(answer: String, squared := true) -> void:
+	_black_card()
+	GameState.set_flag("had_drink")
+	GameState.set_flag("board_lifted")
+	_say("vera_first", [answer])
+	if squared:
+		_say("bar_tomas", [])
+		_say("bar_odile", [])
+		_say("pell", ["No, Ansel"] if answer == "Ask Rook" else [])
+
+
+func _test_visit() -> void:
+	print("The Inspector's visit")
+	for way in [["At the Mute", "al_tomas", "v_tomas"], ["With Odile", "al_odile", "v_odile"], ["Ask Rook", "al_rook", "v_rook"], ["Asleep", "", "v_bed"], ["Outside", "", "v_steps"]]:
+		_knock(way[0], false)
+		if way[1] != "":
+			check(_opens_at("motel_bed") == way[1], "the bed: " + way[1])
+			check(way[2] + "_no" in _follow("vera_visit", "Take it"), "not squared with them: " + way[2] + "_no")
+			_knock(way[0])
+			check(_opens_at("motel_bed") != way[1], "squared: nothing to repeat")
+		check(way[2] in _follow("vera_visit", "Take it"), "what she's heard: " + way[2])
+
+	for hide in [["Under the loose", "gun_board", 0], ["Under the mattress", "gun_bed", 1], ["In my coat", "gun_coat", 0]]:
+		_knock("At the Mute")
+		check(_say("motel_wake_visit", [hide[0]]) and GameState.get_flag(hide[1]) == true, "hides it: " + hide[1])
+		var was := Investigation.suspicion("vera")
+		_say("vera_visit", ["Take it", "It wasn't", "Because Pell"])
+		check(Investigation.suspicion("vera") == was + hide[2], "and what she makes of that")
+
+	_knock("At the Mute")
+	GameState.set_flag("overheard_stair", false)
+	check(not _say("vera_visit", ["Put it down", "It wasn't", "Ask about"]), "can't use a name he hasn't heard (expected miss)")
+	for end in [["Then you've", "", "blamed_rook", "blamed"], ["It wasn't", "I saw a man", "vera_gloves", "gloves"], ["It wasn't", "Ask about", "blamed_dead", "dead"], ["It wasn't", "Because Pell", "vera_truth", "truth"]]:
+		_knock("At the Mute")
+		GameState.set_flag("overheard_stair")
+		check(_say("vera_visit", ["Take it", end[0]] + ([end[1]] if end[1] != "" else [])) and GameState.get_flag(end[2]) == true, "Rook, or: " + end[2])
+		check(GameState.get_flag("vera_visited") == true and Investigation.knows("c_low") and Investigation.knows("h_two_hands") == (end[2] == "vera_gloves"), "her list")
+		check((GameState.get_flag("cleared_rook") == true) == (end[2] != "blamed_rook"), "and whether Rook is out of it")
+		check(_profile("Vera").back.contains("Tallow Street") and _profile("Rook").back.contains("see how he is"), "in his files")
+		check(_opens_at("tallow_vera") == end[3] and _say("tallow_vera", []) and _opens_at("tallow_vera") == "again", "on Tallow Street: " + end[3])
+		check(_opens_at("motel_wake_conscience") == ("slept" if end[2] == "blamed_rook" else "awake"), "how he sleeps")
+		if end[2] != "blamed_rook":
+			check(_opens_at("pell") == "rk_cleared" and _say("pell", []) and Investigation.knows("h_damp"), "Rook wonders")
+	for second in [["Don't sign", "rook_unsigned", "torn"], ["It's for", "rook_signed", "blamed"]]:
+		_knock("At the Mute")
+		_say("vera_visit", ["Take it", "Then you've"])
+		check(_opens_at("pell") == "rk_blamed" and _say("pell", [second[0]]) and GameState.get_flag(second[1]) == true and Investigation.knows("h_damp"), "a second chance: " + second[1])
+		check(_opens_at("tallow_vera") == second[2] and _opens_at("pell") != "rk_blamed", "and she hears of it")
 	GameState.reset()
 
 
@@ -1336,4 +1403,62 @@ func _test_funeral_played() -> void:
 	Wallet.new_night()
 	await _go(ScenePaths.ASSEMBLY)
 	check(get_tree().current_scene.get_node_or_null("World/Coffin") == null and get_tree().current_scene.get_node_or_null("Interactables/Chair") == null, "cleared away the next night")
+	SaveManager.delete_save()
+
+
+func _test_visit_played() -> void:
+	print("The visit, played")
+	_take_over_current_scene()
+	await get_tree().process_frame
+	_knock("At the Mute")
+	for f in ["motel_entered", "prep_started", "prep_done", "app_seen", "city_arrived", "tallow_seen", "lead_walk", "overheard_stair", "bar_seen", "steps_seen", "funeral_thoughts"]:
+		GameState.set_flag(f)
+	GameState.money = 60
+	await _go(ScenePaths.MOTEL_ROOM)
+	var room: Location = get_tree().current_scene
+	check(room.vera != null and not room.vera.visible, "not here yet")
+	await _use(Vector2(262, 100), Vector2.RIGHT)
+	check(_used == null or _used.get_parent() != room.vera, "and nobody invisible to bump into or talk to")
+	await _sleep("Dark again")
+	check(DialogueManager.current_id() == "motel_wake_visit", "a knock")
+	await _to_choice()
+	_press(KEY_SPACE)
+	await _seconds(0.1)
+	await _talk_through()
+	await _until(func(): return DialogueManager.is_active(), 10.0)
+	room = get_tree().current_scene
+	check(DialogueManager.current_id() == "vera_visit" and room.vera.visible and room.vera.global_position.distance_to(room.player.global_position) < 60.0, "she's in the room")
+	await _to_choice()
+	_press(KEY_SPACE)    # the coffee
+	await _seconds(0.1)
+	await _to_choice()
+	_press(KEY_S)        # it wasn't Rook
+	_press(KEY_SPACE)
+	await _seconds(0.1)
+	await _to_choice()
+	_press(KEY_SPACE)    # gloves
+	await _seconds(0.1)
+	await _talk_through()
+	await _until(func(): return DialogueManager.is_active(), 10.0)
+	check(DialogueManager.current_id() == "vera_visit_after" and not room.door_open.visible, "gone, and he thinks about it")
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	check(GameState.get_flag("vera_gloves") == true and GameState.get_flag("gun_board") == true and GameState.can_move(), "answers given with real keys")
+	SaveManager.load_game()
+	await _go(ScenePaths.MOTEL_ROOM)
+	check(GameState.get_flag("vera_visited") == true and get_tree().current_scene.vera == null and GameState.can_move(), "Continue: it doesn't play twice")
+	await _go(ScenePaths.TALLOW_STREET)
+	var vera: NPC = get_tree().current_scene.get_node("World/Vera")
+	await _use(vera.global_position + Vector2(0, 14), Vector2.UP)
+	check(_used == vera.interactable, "on Tallow Street")
+	await _talk_through()
+	await _into_the_office()
+	await _until(func(): return GameState.can_move(), 5.0)
+	await _use(Vector2(160, 118), Vector2.UP)
+	await _talk_through()
+	check(GameState.get_flag("rook_visit") == true, "Rook, and the damp patch")
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _sleep("Dark again. I don't")
+	await _talk_through()
+	check(GameState.get_flag("visit_slept") == true and GameState.can_move(), "a bad night")
 	SaveManager.delete_save()

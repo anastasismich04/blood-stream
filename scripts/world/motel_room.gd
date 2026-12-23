@@ -4,11 +4,14 @@ extends Location
 
 const ENTRY_FROM := Vector2(274, 61)
 const ENTRY_TO := Vector2(274, 86)
+## The Inspector, from the door to the end of the bed.
+const VISITOR_PATH := [Vector2(274, 64), Vector2(262, 104), Vector2(112, 114)]
 
 @onready var door_open: Sprite2D = $DoorOpen
 @onready var door: Interactable = $Interactables/Door
 @onready var bed: Interactable = $Interactables/Bed
 @onready var desk: Interactable = $Interactables/Desk
+@onready var vera: NPC = $World/Vera
 
 
 func _ready() -> void:
@@ -16,6 +19,11 @@ func _ready() -> void:
 	desk.interacted.connect(func(_by): _use_desk())
 	$Interactables/LooseBoard.enabled = GameState.get_flag("rook_gave") == true
 	bed.interacted.connect(func(_by): _use_bed())
+	if vera.is_here():  # out in the corridor until she knocks
+		vera.collision_layer = 0
+		vera.interactable.enabled = false
+	else:
+		vera = null
 	super()
 
 
@@ -111,6 +119,10 @@ func _wake_dialogue() -> String:
 		return "motel_wake_secretary"
 	elif GameState.get_flag("rook_desk") and not GameState.get_flag("funeral_card"):
 		return "motel_wake_funeral"
+	elif GameState.get_flag("funeral_done") and not GameState.get_flag("vera_visited"):
+		return "motel_wake_visit"
+	elif GameState.get_flag("vera_visited") and not GameState.get_flag("visit_slept"):
+		return "motel_wake_conscience"
 	return "motel_wake_owing" if GameState.rent_owed > 0 else "motel_wake"
 
 
@@ -119,9 +131,52 @@ func _wake() -> void:
 	player.face(Vector2.DOWN)
 	if not await pause(1.6):
 		return
-	await talk(_wake_dialogue())
-	GameState.mode = GameState.Mode.EXPLORE
-	SaveManager.save_game()
+	var words := _wake_dialogue()
+	if words == "motel_wake_visit":
+		AudioManager.sfx("knock")
+		if not await pause(1.0):
+			return
+	await talk(words)
+	if words == "motel_wake_visit" and is_inside_tree():
+		await _visit()
+	if is_inside_tree():
+		GameState.mode = GameState.Mode.EXPLORE
+		SaveManager.save_game()
+
+
+## The Inspector's visit: in, two coffees, and out again.
+func _visit() -> void:
+	player.face(Vector2.RIGHT)
+	_door(true)
+	vera.visible = true
+	await _walk_vera(VISITOR_PATH)
+	_door(false)
+	if not await pause(0.4):
+		return
+	await talk("vera_visit")
+	if not is_inside_tree():
+		return
+	var back := VISITOR_PATH.duplicate()
+	back.reverse()
+	_door(true)
+	await _walk_vera(back)
+	vera.queue_free()
+	_door(false)
+	if await pause(1.2):
+		await talk("vera_visit_after")
+
+
+func _door(open: bool) -> void:
+	door_open.visible = open
+	AudioManager.sfx("door")
+
+
+func _walk_vera(path: Array) -> void:
+	for i in range(1, path.size()):
+		var tw := create_tween()
+		var step := func(at: Vector2): vera.global_position = at.round()
+		tw.tween_method(step, path[i - 1], path[i], path[i - 1].distance_to(path[i]) / 55.0)
+		await tw.finished
 
 
 ## First visit: bag down, contract out, and how little it says.

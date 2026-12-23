@@ -150,7 +150,8 @@
 					"requires": {
 						"funeral_done": true,
 						"alibi_odile": true,
-						"alibi_told": false
+						"alibi_told": false,
+						"vera_visited": false
 					}
 				}
 			],
@@ -305,7 +306,8 @@
 					"requires": {
 						"funeral_done": true,
 						"alibi_tomas": true,
-						"alibi_told": false
+						"alibi_told": false,
+						"vera_visited": false
 					}
 				}
 			]
@@ -376,6 +378,25 @@
 					"requires": {
 						"rook_fun": true
 					}
+				},
+				{
+					"text": "He thinks he killed Pell. I told him not to sign anything.",
+					"requires": {
+						"rook_unsigned": true
+					}
+				},
+				{
+					"text": "He signed for Pell's death. He thanked me.",
+					"requires": {
+						"rook_signed": true
+					}
+				},
+				{
+					"text": "He's wondering who could be so sure it wasn't him.",
+					"requires": {
+						"cleared_rook": true,
+						"rook_visit": true
+					}
 				}
 			],
 			"loose": [
@@ -436,7 +457,15 @@
 					"requires": {
 						"funeral_done": true,
 						"alibi_rook": true,
-						"alibi_told": false
+						"alibi_told": false,
+						"vera_visited": false
+					}
+				},
+				{
+					"text": "Go and see how he is. The main doors.",
+					"requires": {
+						"vera_visited": true,
+						"rook_visit": false
 					}
 				}
 			],
@@ -663,37 +692,82 @@
 				{
 					"text": "I told her I was asleep in room six.",
 					"requires": {
-						"alibi_bed": true
+						"alibi_bed": true,
+						"vera_visited": false
 					}
 				},
 				{
 					"text": "I told her I was at the Bell, with Tomas.",
 					"requires": {
-						"alibi_tomas": true
+						"alibi_tomas": true,
+						"vera_visited": false
 					}
 				},
 				{
 					"text": "I told her I was at Odile's table.",
 					"requires": {
-						"alibi_odile": true
+						"alibi_odile": true,
+						"vera_visited": false
 					}
 				},
 				{
 					"text": "I sent her to ask Rook who was in the building.",
 					"requires": {
-						"alibi_rook": true
+						"alibi_rook": true,
+						"vera_visited": false
 					}
 				},
 				{
 					"text": "I told her I was outside Pell's door. It's nearly true.",
 					"requires": {
-						"alibi_steps": true
+						"alibi_steps": true,
+						"vera_visited": false
 					}
 				},
 				{
 					"text": "Nobody is backing up my story.",
 					"requires": {
-						"alibi_bad": true
+						"alibi_bad": true,
+						"vera_visited": false
+					}
+				},
+				{
+					"intel": "p_vera_visit"
+				},
+				{
+					"text": "She offered me a coffee, and I drank it. So she knows what I am. She hasn't told anyone.",
+					"requires": {
+						"drank_coffee": true
+					}
+				},
+				{
+					"text": "She offered me a coffee. I let it go cold. I don't think it fooled her.",
+					"requires": {
+						"left_coffee": true
+					}
+				},
+				{
+					"text": "I let her have Rook.",
+					"requires": {
+						"blamed_rook": true
+					}
+				},
+				{
+					"text": "I told her about a man in gloves. She believed me. That worries me more.",
+					"requires": {
+						"vera_gloves": true
+					}
+				},
+				{
+					"text": "I gave her a dead man's name. She'd hung his ribbon herself.",
+					"requires": {
+						"blamed_dead": true
+					}
+				},
+				{
+					"text": "I told her Pell came back out. She hasn't written it down.",
+					"requires": {
+						"vera_truth": true
 					}
 				}
 			],
@@ -704,14 +778,39 @@
 						"vera_met": true,
 						"alibi_told": false,
 						"alibi_bed": false,
-						"alibi_steps": false
+						"alibi_steps": false,
+						"vera_visited": false
 					}
 				},
 				{
 					"text": "She'll come to room six when she's ready. Nothing to do but be boring.",
 					"requires": {
+						"funeral_done": true,
+						"vera_visited": false,
 						"alibi_told": true
 					}
+				},
+				{
+					"text": "She'll come to room six when she's ready. Nothing to do but be boring.",
+					"requires": {
+						"alibi_bed": true,
+						"vera_visited": false
+					}
+				},
+				{
+					"text": "She'll come to room six when she's ready. Nothing to do but be boring.",
+					"requires": {
+						"alibi_steps": true,
+						"vera_visited": false
+					}
+				}
+			],
+			"changes": [
+				{
+					"requires": {
+						"vera_visited": true
+					},
+					"where": "Tallow Street, by the paper box"
 				}
 			]
 		},

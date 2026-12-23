@@ -178,6 +178,28 @@
 			"title": "The other noise",
 			"text": "She was two streets off when the bell rang, and heard something under it. She knows what a shot sounds like."
 		},
+		"c_low": {
+			"subject": "city",
+			"title": "From the bottom up",
+			"text": "The Inspector keeps count. One ribbon a year, then four a week. Cellars first, then ground floors, now the stairs. Damp, probably."
+		},
+		"h_two_hands": {
+			"subject": "harlequin",
+			"title": "Two hands",
+			"text": "Pell told Vera he got two kinds of note from behind the oak door, in two different hands. I thought I had made the gloves up.",
+			"slot": "habits"
+		},
+		"h_damp": {
+			"subject": "harlequin",
+			"title": "The damp patch",
+			"text": "Something is coming up by the sill of the oak door. Rook put a cloth on it. He has the key now, on a string.",
+			"slot": "whereabouts"
+		},
+		"p_vera_visit": {
+			"subject": "people",
+			"title": "Two coffees",
+			"text": "She came to room six and knocked. Rook wants to confess to killing Pell. She did not believe him, and she wanted to see if I would."
+		},
 		"c_cover": {
 			"subject": "city",
 			"title": "My way in",

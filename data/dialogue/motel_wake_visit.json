@@ -1,0 +1,70 @@
+{
+	"id": "motel_wake_visit",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Dark again.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Somebody's knocking. On the door. Nobody in this city knocks.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Inspector",
+			"text": "\"Mr. Marrow? Vera Sallow. I've brought coffee.\"",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "The revolver's on the nightstand. I've got about as long as it takes a man to find his shoes.",
+			"choices": [
+				{
+					"text": "Under the loose board.",
+					"next": "board",
+					"requires": {
+						"board_lifted": true
+					},
+					"set_flags": {
+						"gun_board": true
+					}
+				},
+				{
+					"text": "Under the mattress.",
+					"next": "bed",
+					"set_flags": {
+						"gun_bed": true
+					}
+				},
+				{
+					"text": "In my coat. Where it always is.",
+					"next": "coat",
+					"set_flags": {
+						"gun_coat": true
+					}
+				}
+			]
+		},
+		"board": {
+			"speaker": "Derrick",
+			"text": "It fits. It fits very well, for a hole I didn't make.",
+			"next": "open"
+		},
+		"bed": {
+			"speaker": "Derrick",
+			"text": "Every fool hides it under the mattress. I hope she's never met a fool.",
+			"next": "open"
+		},
+		"coat": {
+			"speaker": "Derrick",
+			"text": "If I look at the coat, she'll look at the coat. So I don't look at the coat.",
+			"next": "open"
+		},
+		"open": {
+			"speaker": "Derrick",
+			"text": "I take the chain off. First time I've been the one to do it."
+		}
+	}
+}

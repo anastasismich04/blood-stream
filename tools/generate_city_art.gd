@@ -673,10 +673,10 @@ func _assembly() -> void:
 		_r(im2, 5, 17 + b, 6, 6, Color("e4dccb"))      # the letter
 		_r(im2, 6, 19 + b, 4, 1, Color("8a7e6a"))
 		_r(im2, 6, 21 + b, 3, 1, Color("8a7e6a")))
-	_sheet("npc_vera", Color("5c5a58"), Color("2e2420"), Color("242226"), true, func(im2, b):
-		_r(im2, 4, 4 + b, 1, 4, Color("2e2420"))       # short hair, going grey
-		_r(im2, 11, 4 + b, 1, 4, Color("2e2420"))
-		_p(im2, 6, 2 + b, Color("8a8480"))
+	_sheet("npc_vera", Color("5c5a58"), Color("6a5244"), Color("242226"), true, func(im2, b):
+		_r(im2, 4, 4 + b, 1, 4, Color("6a5244"))       # short hair, going grey
+		_r(im2, 11, 4 + b, 1, 4, Color("6a5244"))
+		_p(im2, 6, 2 + b, Color("a8a09a"))
 		_r(im2, 3, 19, 10, 9, Color("5c5a58"))         # long coat
 		_r(im2, 7, 14 + b, 1, 14, Color("403e3e"))
 		_r(im2, 9, 14 + b, 3, 3, Color("d8b030"))      # tag

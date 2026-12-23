@@ -160,6 +160,15 @@ is one of `alibi_bed` / `_tomas` / `_odile` / `_rook` / `_steps`; whoever he nam
 can be asked to back it up (`alibi_told`, then `alibi_ok` or `alibi_bad`).
 While `at_funeral` is set, the mourners are away from the street and the bar is shut.
 
+### The Inspector's visit
+The next sleep she knocks (`motel_wake_visit`; the scene is `_visit()` in
+`motel_room.gd`). Before opening he hides the revolver (`gun_board` / `_bed` /
+`_coat`), and anyone he named but never spoke to can't back him up. Rook wants to
+confess: let him (`blamed_rook`), or say it wasn't him (`cleared_rook`) and give a
+reason (`vera_gloves`, `blamed_dead`, `vera_truth`). If he let him, he can still
+talk Rook out of signing (`rook_unsigned` / `rook_signed`). From then on she
+stands on Tallow Street, by the paper box.
+
 What he wakes up to is chosen in `motel_room.gd`, `_wake_dialogue()`.
 A one-door room like the office or the bar needs no script of its own: use
 `interior.gd` and fill in its exports.

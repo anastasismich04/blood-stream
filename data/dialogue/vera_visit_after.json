@@ -1,0 +1,80 @@
+{
+	"id": "vera_visit_after",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"blamed_rook": true
+					},
+					"next": "blamed"
+				},
+				{
+					"requires": {
+						"vera_truth": true
+					},
+					"next": "truth"
+				}
+			],
+			"next": "lied"
+		},
+		"blamed": {
+			"speaker": "Derrick",
+			"text": "One nod. Nobody bled. It's the cheapest way out of anything I've ever been offered.",
+			"next": "blamed_1"
+		},
+		"blamed_1": {
+			"speaker": "Derrick",
+			"text": "And he'll be glad. That's the part I can't put anywhere.",
+			"next": "blamed_2"
+		},
+		"blamed_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "blamed_3"
+		},
+		"blamed_3": {
+			"speaker": "Derrick",
+			"text": "I ought to go and see him. To check it's holding. That's all."
+		},
+		"truth": {
+			"speaker": "Derrick",
+			"text": "First rule of the trade. Never tell them where you were standing.",
+			"next": "truth_1"
+		},
+		"truth_1": {
+			"speaker": "Derrick",
+			"text": "It came out like a cough.",
+			"next": "truth_2"
+		},
+		"truth_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "truth_3"
+		},
+		"truth_3": {
+			"speaker": "Derrick",
+			"text": "I keep waiting to be sorry I said it."
+		},
+		"lied": {
+			"speaker": "Derrick",
+			"text": "I had him wrapped up with a bow on. Rook signs, she goes home, I get on with the job.",
+			"next": "lied_1"
+		},
+		"lied_1": {
+			"speaker": "Derrick",
+			"text": "That was the professional thing. I know what it looks like. I've done it before.",
+			"next": "lied_2"
+		},
+		"lied_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "lied_3"
+		},
+		"lied_3": {
+			"speaker": "Derrick",
+			"text": "I couldn't have told you why I didn't."
+		}
+	}
+}

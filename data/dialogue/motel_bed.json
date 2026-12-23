@@ -12,6 +12,33 @@
 				},
 				{
 					"requires": {
+						"funeral_done": true,
+						"alibi_tomas": true,
+						"alibi_told": false,
+						"vera_visited": false
+					},
+					"next": "al_tomas"
+				},
+				{
+					"requires": {
+						"funeral_done": true,
+						"alibi_odile": true,
+						"alibi_told": false,
+						"vera_visited": false
+					},
+					"next": "al_odile"
+				},
+				{
+					"requires": {
+						"funeral_done": true,
+						"alibi_rook": true,
+						"alibi_told": false,
+						"vera_visited": false
+					},
+					"next": "al_rook"
+				},
+				{
+					"requires": {
 						"pell_night": true,
 						"pell_dead": false
 					},
@@ -80,6 +107,57 @@
 				}
 			],
 			"next": "l0"
+		},
+		"al_tomas": {
+			"speaker": "Derrick",
+			"text": "I still haven't told Tomas where I was that night. If I sleep, she gets to him first.",
+			"choices": [
+				{
+					"text": "Sleep.",
+					"next": "",
+					"set_flags": {
+						"sleep_now": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"al_odile": {
+			"speaker": "Derrick",
+			"text": "I still haven't told Odile I was at her table. If I sleep, the Inspector gets to her first.",
+			"choices": [
+				{
+					"text": "Sleep.",
+					"next": "",
+					"set_flags": {
+						"sleep_now": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"al_rook": {
+			"speaker": "Derrick",
+			"text": "I ought to see what Rook's going to tell the Inspector. The main doors. Before she asks him.",
+			"choices": [
+				{
+					"text": "Sleep.",
+					"next": "",
+					"set_flags": {
+						"sleep_now": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
 		},
 		"funeral": {
 			"speaker": "Derrick",

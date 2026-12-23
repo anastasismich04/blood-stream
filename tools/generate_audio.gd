@@ -317,6 +317,11 @@ func _effects() -> void:
 	k.noise(0.0, 0.7, 5.0, 0.85, 0.002)
 	k.thump(0.0, 0.9, 58.0, 9.0)
 	_sfx("shot", k, 0.8)
+	k = Track.new(0.9, 1.0)  # three knuckles on a cheap door
+	for i in 3:
+		k.thump(i * 0.24, 0.8, 190.0 - i * 6.0, 34.0)
+		k.noise(i * 0.24, 0.3, 90.0, 0.6)
+	_sfx("knock", k, 0.6)
 
 
 # --- files ----------------------------------------------------------------

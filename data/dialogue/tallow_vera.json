@@ -1,0 +1,110 @@
+{
+	"id": "tallow_vera",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"nightly_vera": true
+					},
+					"next": "again"
+				},
+				{
+					"requires": {
+						"rook_unsigned": true
+					},
+					"next": "torn"
+				},
+				{
+					"requires": {
+						"blamed_rook": true
+					},
+					"next": "blamed"
+				},
+				{
+					"requires": {
+						"vera_truth": true
+					},
+					"next": "truth"
+				},
+				{
+					"requires": {
+						"vera_gloves": true
+					},
+					"next": "gloves"
+				}
+			],
+			"next": "dead"
+		},
+		"torn": {
+			"speaker": "Inspector",
+			"text": "Mr. Rook's torn up his confession. He says you told him to.",
+			"next": "torn_1"
+		},
+		"torn_1": {
+			"speaker": "Inspector",
+			"text": "So you were sure it was him, and now you're sure it wasn't.",
+			"next": "torn_2"
+		},
+		"torn_2": {
+			"speaker": "Inspector",
+			"text": "That was either very kind or very stupid. I'm still deciding.",
+			"set_flags": {
+				"nightly_vera": true
+			}
+		},
+		"blamed": {
+			"speaker": "Inspector",
+			"text": "He's writing it out again. He didn't like the spacing.",
+			"next": "blamed_1"
+		},
+		"blamed_1": {
+			"speaker": "Inspector",
+			"text": "I've a confession, no body, and a man who's glad to be asked. I've never wanted to close a case less.",
+			"set_flags": {
+				"nightly_vera": true
+			}
+		},
+		"truth": {
+			"speaker": "Inspector",
+			"text": "I haven't written it down, what you said. I thought you'd want to know that.",
+			"next": "truth_1"
+		},
+		"truth_1": {
+			"speaker": "Inspector",
+			"text": "I've been stood here trying to think what would make a man like that undo his tie.",
+			"set_flags": {
+				"nightly_vera": true
+			}
+		},
+		"gloves": {
+			"speaker": "Inspector",
+			"text": "No gloves yet. I look at people's hands until they put them in their pockets.",
+			"next": "gloves_1"
+		},
+		"gloves_1": {
+			"speaker": "Inspector",
+			"text": "I walked round the back of that office, too. There's no back to it. Just the alley.",
+			"set_flags": {
+				"nightly_vera": true
+			}
+		},
+		"dead": {
+			"speaker": "Inspector",
+			"text": "I've left poor Mr. Dorsey out of it. He's had enough done to him.",
+			"next": "dead_1"
+		},
+		"dead_1": {
+			"speaker": "Inspector",
+			"text": "You think about who else it might have been. I'll be here.",
+			"set_flags": {
+				"nightly_vera": true
+			}
+		},
+		"again": {
+			"speaker": "Inspector",
+			"text": "Still here. Still breathing. Go and see how Mr. Rook is, if you've a minute. He'd like that."
+		}
+	}
+}

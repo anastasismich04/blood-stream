@@ -1,6 +1,6 @@
 extends "res://tests/capture_world.gd"
 ## Dev tool: screenshots of the first evening (desk, Tallow Street, bar).
-##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral]  (no part = all; run them side by side)
+##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral | visit]  (no part = all; run them side by side)
 
 
 const SEEN := ["odile_met", "had_drink", "rook_met", "rook_gave", "rook_kind", "pell_met", "pell_card", "halloran_met", "osk_met", "pim_met", "ilse_met", "overheard_stair"]
@@ -18,6 +18,8 @@ func _shots() -> void:
 		await _night_shots()
 	if part in ["", "funeral"]:
 		await _funeral_shots()
+	if part in ["", "visit"]:
+		await _visit_shots()
 
 
 func _desk_shots() -> void:
@@ -272,6 +274,43 @@ func _funeral_shots() -> void:
 	GameUI.prep_screen.flip()
 	await _shot("89_vera_back")
 	GameUI.close_all()
+
+
+func _visit_shots() -> void:
+	for f in SEEN + ["app_seen", "pell_reach", "pell_second", "pell_card_2", "favour_done", "favour_landed", "pim_note", "pell_night", "pell_dead", "rook_secretary", "rook_desk", "funeral_card", "funeral_done", "vera_met", "alibi_tomas", "alibi_ok", "alibi_told", "board_lifted", "motel_entered"]:
+		GameState.set_flag(f)
+	GameState.spawn_point = "bed"
+	await _load(ScenePaths.MOTEL_ROOM)
+	await _until_talk()
+	await _to_choices("90_knock")
+	DialogueManager.choose(0)
+	_skip_talk()
+	await _wait(0.5)
+	await _until_talk()
+	await _to_choices("91_coffee")
+	DialogueManager.choose(0)
+	await _to_choices("92_rook")
+	DialogueManager.choose(1)
+	await _to_choices("93_how")
+	DialogueManager.choose(1)
+	_skip_talk()
+	await _wait(6.0)
+	await _until_talk()
+	await _shot("93_after")
+	_skip_talk()
+	await _wait(0.4)
+	GameUI.open_prep()
+	GameUI.prep_screen.open_section("people")
+	for i in 4:
+		GameUI.prep_screen._turn(1)
+	GameUI.prep_screen.flip()
+	await _wait(0.2)
+	await _shot("94_vera_back")
+	GameUI.close_all()
+	await _load(ScenePaths.TALLOW_STREET)
+	get_tree().current_scene.player.global_position = Vector2(516, 104)
+	await _wait(0.4)
+	await _shot("95_tallow")
 
 
 func _until_talk() -> void:

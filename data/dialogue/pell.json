@@ -8,9 +8,25 @@
 					"requires": {
 						"funeral_done": true,
 						"alibi_rook": true,
-						"alibi_told": false
+						"alibi_told": false,
+						"vera_visited": false
 					},
 					"next": "rk_al"
+				},
+				{
+					"requires": {
+						"vera_visited": true,
+						"blamed_rook": true,
+						"rook_visit": false
+					},
+					"next": "rk_blamed"
+				},
+				{
+					"requires": {
+						"vera_visited": true,
+						"rook_visit": false
+					},
+					"next": "rk_cleared"
 				},
 				{
 					"requires": {
@@ -683,6 +699,136 @@
 			"set_flags": {
 				"alibi_told": true,
 				"alibi_ok": true
+			}
+		},
+		"rk_blamed": {
+			"speaker": "Rook",
+			"text": "Mr. Marrow. She told me what you said. That it was me.",
+			"next": "rk_blamed_1"
+		},
+		"rk_blamed_1": {
+			"speaker": "Rook",
+			"text": "I wanted to thank you. Everybody else just tells me I'm tired.",
+			"next": "rk_blamed_2"
+		},
+		"rk_blamed_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "rk_blamed_3"
+		},
+		"rk_blamed_3": {
+			"speaker": "Rook",
+			"text": "I've written it out. It's my best hand. It only wants signing.",
+			"choices": [
+				{
+					"text": "Don't sign it, Ansel.",
+					"next": "rk_dont",
+					"effects": {
+						"trust": {
+							"rook": 1
+						},
+						"suspicion": {
+							"vera": 1
+						}
+					},
+					"set_flags": {
+						"rook_unsigned": true
+					}
+				},
+				{
+					"text": "It's for the best.",
+					"next": "rk_best",
+					"set_flags": {
+						"rook_signed": true
+					}
+				}
+			]
+		},
+		"rk_dont": {
+			"speaker": "Rook",
+			"text": "But you said.",
+			"next": "rk_dont_1"
+		},
+		"rk_dont_1": {
+			"speaker": "Derrick",
+			"text": "I was wrong. I'm wrong quite often. I don't usually mention it.",
+			"next": "rk_dont_2"
+		},
+		"rk_dont_2": {
+			"speaker": "Rook",
+			"text": "Oh.",
+			"next": "rk_dont_3"
+		},
+		"rk_dont_3": {
+			"speaker": "Rook",
+			"text": "Then who was it?",
+			"next": "rk_dont_4"
+		},
+		"rk_dont_4": {
+			"speaker": "Derrick",
+			"text": "He asks it so nicely. He really does think I might know.",
+			"next": "rk_damp"
+		},
+		"rk_best": {
+			"speaker": "Rook",
+			"text": "Yes. That's what Elspeth says.",
+			"next": "rk_best_1"
+		},
+		"rk_best_1": {
+			"speaker": "Derrick",
+			"text": "He signs it. He blots it. He looks ten years younger, and I have to look at something else.",
+			"next": "rk_damp"
+		},
+		"rk_cleared": {
+			"speaker": "Rook",
+			"text": "The Inspector says somebody was sure it wasn't me. She wouldn't tell me who.",
+			"next": "rk_cleared_1"
+		},
+		"rk_cleared_1": {
+			"speaker": "Rook",
+			"text": "I've been trying to think who could be sure of a thing like that.",
+			"next": "rk_cleared_2"
+		},
+		"rk_cleared_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "rk_cleared_3"
+		},
+		"rk_cleared_3": {
+			"speaker": "Derrick",
+			"text": "He looks at me, and I watch him decide not to finish the thought.",
+			"next": "rk_damp",
+			"effects": {
+				"trust": {
+					"rook": 1
+				}
+			}
+		},
+		"rk_damp": {
+			"speaker": "Rook",
+			"text": "I do the hinges now. Every evening. Mr. Pell left a note about it. I've the key on a string.",
+			"next": "rk_damp_1"
+		},
+		"rk_damp_1": {
+			"speaker": "Rook",
+			"text": "There's a damp patch come up by the sill. I put a cloth down. It's a funny colour.",
+			"next": "rk_damp_2"
+		},
+		"rk_damp_2": {
+			"speaker": "Derrick",
+			"text": "I look at the oak door. Then at the carpet in front of it. He's moved the rug.",
+			"next": "rk_damp_3"
+		},
+		"rk_damp_3": {
+			"speaker": "Derrick",
+			"text": "Damp. That's twice in two nights.",
+			"effects": {
+				"learn": [
+					"h_damp"
+				]
+			},
+			"set_flags": {
+				"rook_visit": true
 			}
 		},
 		"rk_fun": {

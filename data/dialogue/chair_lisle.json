@@ -1,0 +1,71 @@
+{
+	"id": "chair_lisle",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Lisle",
+			"text": "Lisle, sir. I've been here since Tuesday. I was sat next to the lady in the hat.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Lisle",
+			"text": "My wife was called in, last winter. I'd like to go in and ask how she got on.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "He's brought her scarf with him, in case she's cold.",
+			"choices": [
+				{
+					"text": "What if she isn't there?",
+					"next": "there"
+				},
+				{
+					"text": "Go home, Mr. Lisle.",
+					"next": "home"
+				},
+				{
+					"text": "I'll see what I can do.",
+					"next": "see"
+				}
+			]
+		},
+		"there": {
+			"speaker": "Lisle",
+			"text": "Then somebody'll know where she went. They write everything down, don't they?",
+			"next": "there_1"
+		},
+		"there_1": {
+			"speaker": "Derrick",
+			"text": "They do. That's the awful thing about them.",
+			"next": "end"
+		},
+		"home": {
+			"speaker": "Lisle",
+			"text": "There's nobody at home, sir. That's why I'm here.",
+			"next": "home_1"
+		},
+		"home_1": {
+			"speaker": "Derrick",
+			"text": "It's hard to do a man a favour when he keeps making sense.",
+			"next": "end"
+		},
+		"see": {
+			"speaker": "Lisle",
+			"text": "Thank you, sir. That's all anybody can ask.",
+			"next": "see_1"
+		},
+		"see_1": {
+			"speaker": "Derrick",
+			"text": "It's what I used to tell my landlord.",
+			"next": "end"
+		},
+		"end": {
+			"speaker": "Derrick",
+			"text": "He goes back to his chair, and folds the scarf in half, and then in half again.",
+			"set_flags": {
+				"lisle_heard": true
+			}
+		}
+	}
+}

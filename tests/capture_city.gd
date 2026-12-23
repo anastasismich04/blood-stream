@@ -1,6 +1,6 @@
 extends "res://tests/capture_world.gd"
 ## Dev tool: screenshots of the first evening (desk, Tallow Street, bar).
-##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral | visit | brother | lair | lair2 | questions]  (no part = all; run them side by side)
+##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral | visit | brother | lair | lair2 | chair | questions]  (no part = all; run them side by side)
 
 
 const SEEN := ["odile_met", "had_drink", "rook_met", "rook_gave", "rook_kind", "pell_met", "pell_card", "halloran_met", "osk_met", "pim_met", "ilse_met", "overheard_stair"]
@@ -24,6 +24,8 @@ func _shots() -> void:
 		await _brother_shots()
 	if part in ["", "questions"]:
 		await _question_shots()
+	if part in ["", "chair"]:
+		await _chair_shots()
 	if part in ["", "lair"]:
 		await _lair_shots("hid_left")
 	if part in ["", "lair2"]:
@@ -449,3 +451,39 @@ func _question_shots() -> void:
 	GameUI.prep_screen._turn(-1)
 	await _wait(0.2)
 	await _shot("q_4_tobias")
+
+
+func _chair_shots() -> void:
+	for f in SEEN + ["pell_dead", "rook_secretary", "rook_desk", "app_seen", "vera_visited", "brother_told", "lair_done", "woman_gone", "pay_60", "chair_card", "chair_sit"]:
+		GameState.set_flag(f)
+	GameState.spawn_point = "chair"
+	await _load(ScenePaths.APPOINTMENTS)
+	await _until_talk()
+	await _wait(0.5)
+	await _shot("c_1_start")
+	_skip_talk()
+	for i in 3:
+		await _wait(0.5)
+		await _until_talk()
+		await _to_choices("c_%d_caller" % (i + 2))
+		DialogueManager.choose(0)
+		_skip_talk()
+	await _wait(0.5)
+	await _until_talk()
+	await _to_choices("c_5_name")
+	DialogueManager.choose(1)
+	_skip_talk()
+	await _wait(0.5)
+	await _until_talk()
+	_skip_talk()
+	await _wait(2.6)
+	await _shot("c_6_goes_in")
+	await _until_talk()
+	await _wait(0.6)
+	await _shot("c_7_gloves")
+	_skip_talk()
+	await _wait(0.5)
+	await _until_talk()
+	_skip_talk()
+	await _wait(0.6)
+	await _shot("c_8_after")

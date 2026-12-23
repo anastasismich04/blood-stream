@@ -1,0 +1,78 @@
+{
+	"id": "chair_vail",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "The next one doesn't wait to be asked. Fur collar. He looks at my desk as if he's thinking of buying it.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Vail",
+			"text": "Ormond Vail. Vespertine. You'll have seen the billboard.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "What is it you sell?",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Vail",
+			"text": "Evenings.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Vail",
+			"text": "My name's near the top of your list. I'd like it to be near the bottom. Mr. Pell had scruples. I've brought forty marks, in case you haven't.",
+			"choices": [
+				{
+					"text": "Take the forty marks.",
+					"next": "take"
+				},
+				{
+					"text": "Keep it.",
+					"next": "keep"
+				}
+			]
+		},
+		"take": {
+			"speaker": "Derrick",
+			"text": "I put it in the drawer. It doesn't make a sound.",
+			"next": "take_1"
+		},
+		"take_1": {
+			"speaker": "Vail",
+			"text": "I said to my wife, this one will be a grown-up about it.",
+			"next": "end",
+			"effects": {
+				"earn": "vail"
+			},
+			"set_flags": {
+				"vail_paid": true
+			}
+		},
+		"keep": {
+			"speaker": "Vail",
+			"text": "More, then.",
+			"next": "keep_1"
+		},
+		"keep_1": {
+			"speaker": "Derrick",
+			"text": "No. I wanted to see what your face did.",
+			"next": "keep_2"
+		},
+		"keep_2": {
+			"speaker": "Derrick",
+			"text": "It did what they all do.",
+			"next": "end",
+			"set_flags": {
+				"vail_refused": true
+			}
+		},
+		"end": {
+			"speaker": "Vail",
+			"text": "I'll sit and wait until it's written. You understand."
+		}
+	}
+}

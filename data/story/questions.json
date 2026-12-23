@@ -178,6 +178,12 @@
 					"needs": {
 						"intel": "h_worth"
 					}
+				},
+				{
+					"text": "There's one line a night, and now I'm the one who fills it in.",
+					"requires": {
+						"chair_one": true
+					}
 				}
 			]
 		},
@@ -267,6 +273,12 @@
 					"text": "A line of blood, coming up between the boards.",
 					"needs": {
 						"intel": "h_line"
+					}
+				},
+				{
+					"text": "I left the line empty once. It took two instead.",
+					"needs": {
+						"intel": "c_two"
 					}
 				}
 			]
@@ -420,6 +432,36 @@
 						"needs": {
 							"intel": "p_rook_odd"
 						}
+					}
+				}
+			]
+		},
+		{
+			"title": "Why do the clocks have no hands?",
+			"show": {
+				"requires": {
+					"app_seen": true
+				}
+			},
+			"answers": [
+				{
+					"text": "I've no idea. Everybody looks at them anyway."
+				},
+				{
+					"text": "The one with gloves had them taken off. People were counting how long somebody had been gone.",
+					"needs": {
+						"intel": "h_clocks"
+					}
+				}
+			],
+			"clues": [
+				{
+					"text": "There's one in the street and one in Pell's office. Neither of them tells the time."
+				},
+				{
+					"text": "\"People had begun to count how long their wives had been gone.\"",
+					"needs": {
+						"intel": "h_clocks"
 					}
 				}
 			]

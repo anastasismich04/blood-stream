@@ -1,0 +1,92 @@
+{
+	"id": "chair_gloves",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "The oak door opens again. Only a crack. One white glove, and a lot of dark.",
+			"next": "r"
+		},
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"name_none": true
+					},
+					"next": "none"
+				},
+				{
+					"requires": {
+						"name_halloran": true
+					},
+					"next": "hal"
+				}
+			],
+			"next": "one"
+		},
+		"none": {
+			"speaker": "Gloves",
+			"text": "You left it empty.",
+			"next": "none_1"
+		},
+		"none_1": {
+			"speaker": "Derrick",
+			"text": "I wanted to see.",
+			"next": "none_2"
+		},
+		"none_2": {
+			"speaker": "Gloves",
+			"text": "Then it will choose for itself. It isn't as careful as we are.",
+			"next": "none_3"
+		},
+		"none_3": {
+			"speaker": "Gloves",
+			"text": "It generally takes two.",
+			"next": "sum"
+		},
+		"hal": {
+			"speaker": "Gloves",
+			"text": "One board. Thank you.",
+			"next": "hal_1"
+		},
+		"hal_1": {
+			"speaker": "Gloves",
+			"text": "We'd been wondering what to do about that ledger.",
+			"next": "sum"
+		},
+		"one": {
+			"speaker": "Gloves",
+			"text": "One board. Thank you.",
+			"next": "one_1"
+		},
+		"one_1": {
+			"speaker": "Gloves",
+			"text": "You were quicker than we expected.",
+			"next": "sum"
+		},
+		"sum": {
+			"speaker": "Gloves",
+			"text": "Four a week, or everybody, in time. That's all it is. I've done the sum every night for thirty years, and I'd be delighted to be wrong.",
+			"next": "sum_1"
+		},
+		"sum_1": {
+			"speaker": "Derrick",
+			"text": "What time do I finish?",
+			"next": "sum_2"
+		},
+		"sum_2": {
+			"speaker": "Gloves",
+			"text": "When it's done. We had the hands taken off the clocks. People had begun to count how long their wives had been gone.",
+			"next": "sum_3"
+		},
+		"sum_3": {
+			"speaker": "Derrick",
+			"text": "He says it the way you'd say you'd had the gutters cleared.",
+			"effects": {
+				"learn": [
+					"h_clocks"
+				]
+			}
+		}
+	}
+}

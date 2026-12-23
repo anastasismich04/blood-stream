@@ -1,0 +1,147 @@
+{
+	"id": "chair_halloran",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"halloran_met": true
+					},
+					"next": "met"
+				}
+			],
+			"next": "l0"
+		},
+		"met": {
+			"speaker": "Miss Halloran",
+			"text": "Oh. It's you.",
+			"next": "met_1"
+		},
+		"met_1": {
+			"speaker": "Miss Halloran",
+			"text": "I came to ask the Secretary for something. I didn't know he carried crates.",
+			"next": "ask"
+		},
+		"l0": {
+			"speaker": "Miss Halloran",
+			"text": "Halloran. Halloran and Daughters, Tallow Street. You'll have walked past.",
+			"next": "ask"
+		},
+		"ask": {
+			"speaker": "Miss Halloran",
+			"text": "I want a pass. One night, outside. I've cousins on the living side. They write every Wednesday, and they've stopped.",
+			"next": "ask_1"
+		},
+		"ask_1": {
+			"speaker": "Derrick",
+			"text": "Halloran. And there it is.",
+			"next": "ask_2"
+		},
+		"ask_2": {
+			"speaker": "Derrick",
+			"text": "The couple on my street. Both of them, in their sleep, on a Tuesday. The neighbours wouldn't shut up about it.",
+			"choices": [
+				{
+					"text": "They're dead, Miss Halloran.",
+					"next": "told"
+				},
+				{
+					"text": "It'll only be the post.",
+					"next": "lied"
+				},
+				{
+					"text": "I can't give out passes.",
+					"next": "cant"
+				}
+			]
+		},
+		"told": {
+			"speaker": "Miss Halloran",
+			"text": "......",
+			"next": "told_1"
+		},
+		"told_1": {
+			"speaker": "Miss Halloran",
+			"text": "Both?",
+			"next": "told_2"
+		},
+		"told_2": {
+			"speaker": "Derrick",
+			"text": "In their sleep. It was quiet, I say. I've no idea if it was quiet.",
+			"next": "told_3"
+		},
+		"told_3": {
+			"speaker": "Miss Halloran",
+			"text": "How long have you known?",
+			"next": "told_4"
+		},
+		"told_4": {
+			"speaker": "Derrick",
+			"text": "About a minute. It's the truth. It sounds terrible.",
+			"next": "list",
+			"set_flags": {
+				"hal_told": true
+			}
+		},
+		"lied": {
+			"speaker": "Miss Halloran",
+			"text": "That's what I told my sister.",
+			"next": "lied_1"
+		},
+		"lied_1": {
+			"speaker": "Derrick",
+			"text": "She wants it to be the post. That's most of the work done for me.",
+			"next": "list",
+			"set_flags": {
+				"hal_lied": true
+			}
+		},
+		"cant": {
+			"speaker": "Miss Halloran",
+			"text": "Can't, or won't?",
+			"next": "cant_1"
+		},
+		"cant_1": {
+			"speaker": "Derrick",
+			"text": "She's good at this.",
+			"next": "list",
+			"set_flags": {
+				"hal_refused": true
+			}
+		},
+		"list": {
+			"speaker": "Derrick",
+			"text": "Then she puts a shop ledger on my desk, on top of the diary.",
+			"next": "list_1"
+		},
+		"list_1": {
+			"speaker": "Miss Halloran",
+			"text": "Twenty-two ribbons, between my door and the Bell. I deliver to all of them, so I wrote them down. Names. Dates.",
+			"next": "list_2"
+		},
+		"list_2": {
+			"speaker": "Miss Halloran",
+			"text": "Half of them had an appointment first. Somebody ought to look into that. I thought I'd start with you, and then try the Inspector.",
+			"next": "list_3"
+		},
+		"list_3": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "list_4"
+		},
+		"list_4": {
+			"speaker": "Derrick",
+			"text": "That's a pity. I liked her.",
+			"effects": {
+				"learn": [
+					"c_list"
+				]
+			},
+			"set_flags": {
+				"halloran_met": true,
+				"halloran_cousins": true
+			}
+		}
+	}
+}

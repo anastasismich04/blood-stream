@@ -30,6 +30,12 @@
 				},
 				{
 					"requires": {
+						"chair_one": true
+					},
+					"next": "rk_chair"
+				},
+				{
+					"requires": {
 						"chair_card": true,
 						"key_warned": true
 					},
@@ -1058,7 +1064,29 @@
 		},
 		"rk_after_1": {
 			"speaker": "Derrick",
-			"text": "He shows me which one's the good one. He worked it out in the end."
+			"text": "He shows me which one's the good one. He worked it out in the end.",
+			"choices": [
+				{
+					"text": "Sit down.",
+					"next": "",
+					"set_flags": {
+						"chair_sit": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"rk_chair": {
+			"speaker": "Rook",
+			"text": "That's the line done for tonight. They're letting me stay on, to see to the pens.",
+			"next": "rk_chair_1"
+		},
+		"rk_chair_1": {
+			"speaker": "Rook",
+			"text": "You ought to sleep, Mr. Marrow. Though I must say it suits you."
 		},
 		"rk_again": {
 			"speaker": "Rook",

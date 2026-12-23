@@ -1,0 +1,10 @@
+{
+	"id": "office_chair",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "My chair. They've put it up an inch. I can see over everybody."
+		}
+	}
+}

@@ -1,0 +1,63 @@
+{
+	"id": "chair_end",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"name_none": true
+					},
+					"next": "none"
+				}
+			],
+			"next": "one"
+		},
+		"one": {
+			"speaker": "Rook",
+			"text": "I've ticked it for you. Attended.",
+			"next": "one_1"
+		},
+		"one_1": {
+			"speaker": "Rook",
+			"text": "You've a lovely clear hand, Mr. Marrow. Mr. Pell always pressed too hard.",
+			"next": "pay"
+		},
+		"none": {
+			"speaker": "Rook",
+			"text": "There's nothing to tick. I've put a line through the line. I hope that's right.",
+			"next": "pay"
+		},
+		"pay": {
+			"branches": [
+				{
+					"requires": {
+						"pay_60": true
+					},
+					"next": "sixty"
+				}
+			],
+			"next": "thirty"
+		},
+		"thirty": {
+			"speaker": "Derrick",
+			"text": "There's an envelope under the blotter. Thirty marks. I never even stood up.",
+			"effects": {
+				"earn": "chair_30"
+			},
+			"set_flags": {
+				"chair_one": true
+			}
+		},
+		"sixty": {
+			"speaker": "Derrick",
+			"text": "There's an envelope under the blotter. Sixty marks. I never even stood up.",
+			"effects": {
+				"earn": "chair_60"
+			},
+			"set_flags": {
+				"chair_one": true
+			}
+		}
+	}
+}

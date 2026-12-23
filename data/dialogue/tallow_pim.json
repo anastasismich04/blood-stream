@@ -6,6 +6,15 @@
 			"branches": [
 				{
 					"requires": {
+						"hal_gone": true,
+						"chair_woke": true,
+						"pim_met": true,
+						"pim_vouched": false
+					},
+					"next": "vouch"
+				},
+				{
+					"requires": {
 						"funeral_done": true,
 						"pim_asked": false
 					},
@@ -56,6 +65,33 @@
 				}
 			],
 			"next": "l0"
+		},
+		"vouch": {
+			"speaker": "Pim",
+			"text": "They've shut the shop, sir. It was her that vouched for me.",
+			"next": "vouch_1"
+		},
+		"vouch_1": {
+			"speaker": "Derrick",
+			"text": "I'm the Secretary now. I'll vouch for you.",
+			"next": "vouch_2"
+		},
+		"vouch_2": {
+			"speaker": "Pim",
+			"text": "......",
+			"next": "vouch_3"
+		},
+		"vouch_3": {
+			"speaker": "Pim",
+			"text": "Yes, sir. Thank you, sir.",
+			"next": "vouch_4"
+		},
+		"vouch_4": {
+			"speaker": "Derrick",
+			"text": "She takes a moment too long over it.",
+			"set_flags": {
+				"pim_vouched": true
+			}
 		},
 		"tag_new": {
 			"speaker": "Derrick",

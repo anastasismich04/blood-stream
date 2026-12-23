@@ -6,12 +6,27 @@
 			"branches": [
 				{
 					"requires": {
+						"chair_one": true
+					},
+					"next": "still"
+				},
+				{
+					"requires": {
 						"woman_gone": true
 					},
 					"next": "gone"
 				}
 			],
 			"next": "l0"
+		},
+		"still": {
+			"speaker": "Lisle",
+			"text": "Perhaps next time, sir.",
+			"next": "still_1"
+		},
+		"still_1": {
+			"speaker": "Derrick",
+			"text": "Perhaps, I say."
 		},
 		"gone": {
 			"speaker": "Petitioner",

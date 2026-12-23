@@ -187,6 +187,13 @@ What he wakes up to is chosen in `motel_room.gd`, `_wake_dialogue()`.
 A one-door room like the office or the bar needs no script of its own: use
 `interior.gd` and fill in its exports.
 
+### The first night in the chair
+The evening after the lair, Rook offers him the chair ("Sit down." sets the one-shot
+flag `chair_sit`) and `appointments.gd` runs `_chair_night()`: three callers
+(`chair_lisle`, `chair_vail`, `chair_halloran`), one empty line (`chair_name`), and what
+follows. The answer is one of `name_lisle`, `name_vail`, `name_halloran`, `name_none`,
+and Tallow Street reads those flags from the next evening on.
+
 ## Questions and "Where was I?"
 The desk's QUESTIONS tab (`Questions`, `data/story/questions.json`) gathers what
 the player should know under plain questions: his conclusion on the front, clues on

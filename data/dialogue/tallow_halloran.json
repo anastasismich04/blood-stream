@@ -6,6 +6,42 @@
 			"branches": [
 				{
 					"requires": {
+						"hal_gone": true,
+						"chair_woke": true
+					},
+					"next": "ribbon"
+				},
+				{
+					"requires": {
+						"hal_gone": true
+					},
+					"next": "shut"
+				},
+				{
+					"requires": {
+						"chair_one": true,
+						"hal_after": false,
+						"hal_told": true
+					},
+					"next": "af_told"
+				},
+				{
+					"requires": {
+						"chair_one": true,
+						"hal_after": false,
+						"hal_lied": true
+					},
+					"next": "af_lied"
+				},
+				{
+					"requires": {
+						"chair_one": true,
+						"hal_after": false
+					},
+					"next": "af_cant"
+				},
+				{
+					"requires": {
 						"nightly_crate_paid": true,
 						"halloran_cousins": false
 					},
@@ -206,6 +242,70 @@
 			"text": "It'll come to me.",
 			"set_flags": {
 				"halloran_cousins": true
+			}
+		},
+		"shut": {
+			"speaker": "Voice",
+			"text": "We're closed. My sister's at an appointment.",
+			"next": "shut_1"
+		},
+		"shut_1": {
+			"speaker": "Voice",
+			"text": "She'd left the shop open. It isn't like her."
+		},
+		"ribbon": {
+			"speaker": "Derrick",
+			"text": "There's a ribbon on the shop door. Somebody's ironed it.",
+			"next": "ribbon_1"
+		},
+		"ribbon_1": {
+			"speaker": "Voice",
+			"text": "She only went about a pass."
+		},
+		"af_told": {
+			"speaker": "Miss Halloran",
+			"text": "I told my sister. She's taken it badly.",
+			"next": "af_told_1"
+		},
+		"af_told_1": {
+			"speaker": "Miss Halloran",
+			"text": "You were straight with me. I shan't forget that.",
+			"next": "af_told_2"
+		},
+		"af_told_2": {
+			"speaker": "Derrick",
+			"text": "No. That's what worries me.",
+			"set_flags": {
+				"hal_after": true
+			}
+		},
+		"af_lied": {
+			"speaker": "Miss Halloran",
+			"text": "Nothing in the post again. But it'll be the post. You said.",
+			"set_flags": {
+				"hal_after": true
+			}
+		},
+		"af_cant": {
+			"speaker": "Miss Halloran",
+			"text": "Secretary. I suppose you're too grand for crates now.",
+			"next": "af_cant_1"
+		},
+		"af_cant_1": {
+			"speaker": "Derrick",
+			"text": "Is it still ten marks?",
+			"next": "af_cant_2"
+		},
+		"af_cant_2": {
+			"speaker": "Miss Halloran",
+			"text": "It is.",
+			"next": "af_cant_3"
+		},
+		"af_cant_3": {
+			"speaker": "Derrick",
+			"text": "Then I'm not that grand.",
+			"set_flags": {
+				"hal_after": true
 			}
 		},
 		"done": {

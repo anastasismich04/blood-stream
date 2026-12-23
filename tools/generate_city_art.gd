@@ -28,6 +28,7 @@ func _init() -> void:
 	_assembly()
 	_revolver_grip()
 	_lair()
+	_callers()
 	print("city art written")
 	quit()
 
@@ -918,3 +919,19 @@ func _lair() -> void:
 		_r(im2, 2, 13 + b, 12, 13, Color("6a343a"))
 		for y in range(15, 26, 4):
 			_r(im2, 2, y + b, 12, 1, Color("94805a")))
+
+
+## Two of the three who come to see the new Secretary.
+func _callers() -> void:
+	_sheet("npc_halloran", Color("4a5a48"), Color("7e3a24"), Color("2a2a22"), false, func(im2, b):
+		_r(im2, 4, 1 + b, 8, 3, Color("8e4228"))
+		_r(im2, 11, 4 + b, 1, 6, Color("7e3a24"))
+		_r(im2, 5, 17 + b, 6, 10, Color("c8c0a8"))        # apron
+		_r(im2, 5, 17 + b, 6, 1, Color("e0d8c0"))
+		_r(im2, 2, 19 + b, 3, 5, Color("6a3020")))        # the ledger
+	_sheet("npc_vail", Color("2c2238"), Color("c0b8a8"), Color("1a1622"), false, func(im2, b):
+		_r(im2, 3, 12 + b, 10, 3, Color("8a7660"))        # fur collar
+		for x in range(3, 13, 2):
+			_p(im2, x, 14 + b, Color("a8947a"))
+		_p(im2, 11, 22 + b, Color("e0c060"))
+		_r(im2, 7, 16 + b, 1, 7, Color("c8a860")))

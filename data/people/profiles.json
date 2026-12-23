@@ -507,6 +507,13 @@
 						"lair_open": true,
 						"lair_done": false
 					}
+				},
+				{
+					"text": "My first night in the chair. He's got the pens ready. The main doors.",
+					"requires": {
+						"chair_card": true,
+						"chair_one": false
+					}
 				}
 			],
 			"known_by": [
@@ -526,6 +533,13 @@
 						"chair_card": true
 					},
 					"role": "Back to under-clerk, from tomorrow"
+				},
+				{
+					"requires": {
+						"chair_one": true
+					},
+					"role": "Keeps the pens",
+					"where": "Beside my desk, through the main doors"
 				}
 			]
 		},
@@ -912,6 +926,27 @@
 						"crate_before": true,
 						"pell_reach": true
 					}
+				},
+				{
+					"intel": "c_list"
+				},
+				{
+					"text": "I told her about her cousins. She said I was straight with her.",
+					"requires": {
+						"hal_told": true
+					}
+				},
+				{
+					"text": "I told her it was only the post.",
+					"requires": {
+						"hal_lied": true
+					}
+				},
+				{
+					"text": "I wrote her name down. She thought it was about the pass.",
+					"requires": {
+						"name_halloran": true
+					}
 				}
 			],
 			"loose": [
@@ -919,27 +954,43 @@
 					"text": "Her crate goes to the first stoop on the street. Then back to her for the money.",
 					"needs": {
 						"item": "halloran_crate"
+					},
+					"requires": {
+						"hal_gone": false
 					}
 				},
 				{
 					"text": "The crate's delivered. Go and get paid.",
 					"requires": {
 						"nightly_crate_done": true,
-						"nightly_crate_paid": false
+						"nightly_crate_paid": false,
+						"hal_gone": false
 					}
 				},
 				{
 					"text": "She'd stopped to say something, and I'd left. Talk to her again.",
 					"requires": {
 						"nightly_crate_paid": true,
-						"halloran_cousins": false
+						"halloran_cousins": false,
+						"hal_gone": false
 					}
 				},
 				{
 					"text": "There's a crate to carry most nights. Honest marks.",
 					"requires": {
-						"nightly_crate_taken": false
+						"nightly_crate_taken": false,
+						"hal_gone": false
 					}
+				}
+			],
+			"changes": [
+				{
+					"requires": {
+						"hal_gone": true
+					},
+					"role": "Attended",
+					"where": "There's a ribbon on the shop",
+					"read": "I liked her. It's in my handwriting."
 				}
 			]
 		},
@@ -1139,6 +1190,9 @@
 					"requires": {
 						"pay_60": true
 					}
+				},
+				{
+					"intel": "h_clocks"
 				}
 			],
 			"loose": []

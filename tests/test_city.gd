@@ -5,7 +5,7 @@ extends "res://tests/test_runner.gd"
 
 
 ## Parts can run side by side: city (the rules), evening, pell, favour
-## night, funeral, visit, brother and lair (played).
+## night, funeral, visit, brother, lair and chair (played).
 func _part() -> String:
 	var args := OS.get_cmdline_user_args()
 	return args[0] if args.size() > 0 else "city_all"
@@ -30,6 +30,8 @@ func _run(part: String) -> void:
 		await _test_brother_played()
 	if part in ["lair", "city_all"]:
 		await _test_lair_played()
+	if part in ["chair", "city_all"]:
+		await _test_chair_played()
 
 
 func _test_rules() -> void:
@@ -45,6 +47,7 @@ func _test_rules() -> void:
 	_test_visit()
 	_test_brother()
 	_test_lair()
+	_test_chair()
 	_test_reminders()
 	_test_profiles()
 	_test_questions()
@@ -1835,4 +1838,134 @@ func _test_lair_played() -> void:
 	lair = get_tree().current_scene
 	check(DialogueManager.current_id() == "lair_argue" and lair.get_node("World/Cough").visible and not lair.get_node("World/Gloves").visible, "or the other one")
 	DialogueManager.stop() if DialogueManager.has_method("stop") else await _talk_through()
+	SaveManager.delete_save()
+
+
+func _before_the_chair(pay := "Sixty") -> void:
+	_before_the_key()
+	_say("pell", ["I could ask", "None", "Another"])
+	_say("lair_woman", ["Put a"])
+	_say("lair_offer", ["What do you want", pay])
+	_say("rook_news", ["Nobody"])
+	_say("motel_wake_chair", [])
+
+
+func _test_chair() -> void:
+	print("The first night in the chair")
+	_before_the_chair()
+	check(_opens_at("motel_bed") == "chair" and _profile("Rook").back.contains("pens ready"), "where next: the chair")
+	check(_say("pell", ["Not yet"]) and GameState.get_flag("chair_sit") != true, "not yet")
+	check(_say("pell", ["Sit down"]) and GameState.get_flag("chair_sit") == true, "sit down")
+	for money in [["Take the", 40, "vail_paid"], ["Keep it", 0, "vail_refused"]]:
+		for end in [["Lisle", "name_lisle", "lisle"], ["Vail", "name_vail", "vail"], ["Miss Halloran", "name_halloran", "hal"], ["Leave it", "name_none", "none"]]:
+			_before_the_chair()
+			var had := GameState.money
+			check(_say("chair_lisle", ["What if"]) and _say("chair_vail", [money[0]]) and GameState.money == had + money[1] and GameState.get_flag(money[2]) == true, "Vail: " + money[2])
+			check(_say("chair_halloran", ["They're dead"]) and Investigation.knows("c_list"), "the ledger")
+			var answers: Array = [end[0], end[0]] if end[1] == "name_none" else [end[0]]
+			check(_say("chair_name", answers) and GameState.get_flag(end[1]) == true, "written: " + end[1])
+			var names := 0
+			for f in ["name_lisle", "name_vail", "name_halloran", "name_none"]:
+				names += 1 if GameState.get_flag(f) else 0
+			check(names == 1 and _opens_at("chair_called").begins_with(end[2]) and _opens_at("motel_after_chair").begins_with(end[2]), "one line, one name")
+			_say("chair_gloves", [])
+			had = GameState.money
+			check(_say("chair_end", []) and GameState.money == had + 60 and GameState.get_flag("chair_one") == true, "sixty, as agreed")
+			GameState.set_flag("app_seen")
+			check(_opens_at("pell") == "rk_chair" and _question("Why do the clocks have no hands?").text.contains("counting"), "Rook, and the clocks")
+			check(_opens_at("tallow_halloran") == ("shut" if end[2] == "hal" else "af_told"), "the shop, that night")
+			_say("motel_wake_respect", [])
+			check(Investigation.knows("c_two") == (end[2] == "none") and _opens_at("tallow_first_door") == ("l0_r" if end[2] == "none" else "l0"), "the ribbons")
+			if end[2] == "hal":
+				check(_opens_at("tallow_halloran") == "ribbon" and _profile("Halloran").text.contains("handwriting") and not _profile("Halloran").back.contains("Loose ends"), "nothing left to do for her")
+				GameState.set_flag("pim_met")
+				check(_say("tallow_pim", []) and GameState.get_flag("pim_vouched") == true and _opens_at("tallow_pim") != "vouch", "Pim, once")
+			else:
+				_say("tallow_halloran", [])
+				check(_opens_at("tallow_halloran") in ["ask", "again", "again_late"], "she still has crates")
+	for said in [["It'll only", "hal_lied", "af_lied"], ["I can't", "hal_refused", "af_cant"]]:
+		_before_the_chair("Done")
+		check(_say("chair_halloran", [said[0]]) and GameState.get_flag(said[1]) == true, "her cousins: " + said[1])
+		_say("chair_name", ["Lisle"])
+		var had := GameState.money
+		_say("chair_end", [])
+		check(GameState.money == had + 30 and _opens_at("tallow_halloran") == said[2], "thirty, and she remembers: " + said[2])
+	# a crate still in his arms when the ribbon went up
+	_before_the_chair()
+	_say("chair_name", ["Leave it", "Leave it"])
+	_say("chair_end", [])
+	_say("motel_wake_respect", [])
+	Inventory.add("halloran_crate")
+	check(_opens_at("tallow_first_door") == "drop_r" and _say("tallow_first_door", []) and not Inventory.has("halloran_crate"), "the crate can still be left")
+	GameState.reset()
+
+
+## From Rook's pens to the basket outside the door.
+func _test_chair_played() -> void:
+	print("The first night in the chair, played")
+	_take_over_current_scene()
+	await get_tree().process_frame
+	_before_the_chair()
+	for f in ["motel_entered", "prep_started", "prep_done", "app_seen", "city_arrived", "tallow_seen", "lead_walk", "bar_seen", "steps_seen", "funeral_thoughts", "brother_thoughts", "lair_thoughts", "rook_secretary"]:
+		GameState.set_flag(f)
+	GameState.money = 20
+	await _go(ScenePaths.APPOINTMENTS)
+	check(not get_tree().current_scene.has_node("World/Vail") and not get_tree().current_scene.has_node("World/Gloves"), "nobody new yet")
+	await _use(Vector2(160, 118), Vector2.UP)
+	await _to_choice()
+	_press(KEY_SPACE)    # sit down
+	await _until(func(): return DialogueManager.current_id() == "chair_start", 8.0)
+	var office: Location = get_tree().current_scene
+	check(DialogueManager.current_id() == "chair_start" and office.player.global_position.distance_to(Vector2(160, 88)) < 2.0 and GameState.get_flag("chair_sit") != true, "behind the desk")
+	await _talk_through()
+	for who in [["chair_lisle", "PetitionerA", 2], ["chair_vail", "Vail", 0], ["chair_halloran", "Halloran", 1]]:
+		await _until(func(): return DialogueManager.current_id() == who[0], 8.0)
+		check(DialogueManager.current_id() == who[0] and office.get_node("World/" + who[1]).visible, "a caller: " + who[1])
+		await _to_choice()
+		for i in who[2]:
+			_press(KEY_S)
+		_press(KEY_SPACE)
+		await _seconds(0.1)
+		await _talk_through()
+	await _until(func(): return DialogueManager.current_id() == "chair_name", 6.0)
+	await _to_choice()
+	_press(KEY_S)
+	_press(KEY_S)
+	_press(KEY_SPACE)    # Miss Halloran
+	await _seconds(0.1)
+	await _talk_through()
+	check(GameState.get_flag("name_halloran") == true and GameState.get_flag("hal_lied") == true, "her name")
+	await _until(func(): return DialogueManager.current_id() == "chair_called", 4.0)
+	await _talk_through()
+	await _until(func(): return DialogueManager.current_id() == "chair_gloves", 12.0)
+	check(DialogueManager.current_id() == "chair_gloves" and not office.has_node("World/Halloran") and office.has_node("World/PetitionerA") and office.oak_open.visible, "she went in, and somebody looks out")
+	await _talk_through()
+	await _until(func(): return DialogueManager.current_id() == "chair_end", 6.0)
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	check(GameState.money == 120 and GameState.can_move(), "forty and sixty")
+	SaveManager.load_game()
+	check(GameState.get_flag("chair_one") == true and GameState.get_flag("chair_sit") != true, "saved, once")
+	GameState.player_position = Vector2.ZERO
+	await _go(ScenePaths.APPOINTMENTS)
+	check(not get_tree().current_scene.has_node("World/Vail") and GameState.can_move(), "and not again")
+	await _use(Vector2(160, 118), Vector2.UP)
+	check(DialogueManager.current_id() == "office_chair", "my chair")
+	await _talk_through()
+	await _use(Vector2(206, 108), Vector2.UP)
+	check(DialogueManager.current_id() == "pell", "Rook, beside it")
+	await _talk_through()
+	GameState.player_position = Vector2.ZERO
+	GameState.spawn_point = "door"
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _until(func(): return DialogueManager.current_id() == "motel_after_chair", 6.0)
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	await _sleep("There's a basket")
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	await _go(ScenePaths.TALLOW_STREET)
+	await _use(Vector2(117, 90), Vector2.UP)
+	check(_used and _used.name == "ShopDoor" and DialogueManager.get_current_node_id() == "ribbon", "a ribbon on the shop")
+	await _talk_through()
 	SaveManager.delete_save()

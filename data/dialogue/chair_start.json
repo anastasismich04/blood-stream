@@ -1,0 +1,40 @@
+{
+	"id": "chair_start",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Rook",
+			"text": "There. You look as if you've always sat there.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "The seat's still the shape of Pell.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Rook",
+			"text": "It used to be that a card came up the stairs, with the name on it. There's no card tonight. There's only the line.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "He turns the diary round. A page of ticks, and at the bottom, one line with nothing on it.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Rook",
+			"text": "They'd like it filled in by sunrise. There are three people who want a word with you first.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Rook",
+			"text": "I told Elspeth you'd got it. She's ever so pleased.",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Derrick",
+			"text": "Send the first one over."
+		}
+	}
+}

@@ -231,6 +231,22 @@
 			"text": "They knew I was there. They have offered me the chair upstairs, and what people pay to be moved down the list.",
 			"slot": "security"
 		},
+		"h_clocks": {
+			"subject": "harlequin",
+			"title": "No hands",
+			"text": "He had the hands taken off the clocks. People had begun to count how long their wives had been gone.",
+			"slot": "routine"
+		},
+		"c_list": {
+			"subject": "city",
+			"title": "A shop ledger",
+			"text": "Miss Halloran has written down every ribbon between her door and the Bell. Twenty-two. Half of them had an appointment first."
+		},
+		"c_two": {
+			"subject": "city",
+			"title": "Two for one",
+			"text": "I left the line empty, so nobody went down. By the next evening there were two ribbons on one step."
+		},
 		"h_him_first": {
 			"subject": "harlequin",
 			"title": "Him first",

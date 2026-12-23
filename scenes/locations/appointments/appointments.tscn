@@ -16,10 +16,13 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_guard.png" id="14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_petitioner_a.png" id="15"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_petitioner_b.png" id="16"]
-[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="17"]
-[ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="18"]
-[ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="19"]
-[ext_resource type="Script" path="res://scripts/audio/ambience.gd" id="20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_vail.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_halloran.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_gloves.png" id="19"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="20"]
+[ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="21"]
+[ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="22"]
+[ext_resource type="Script" path="res://scripts/audio/ambience.gd" id="23"]
 
 [sub_resource type="Gradient" id="light_grad"]
 offsets = PackedFloat32Array(0, 1)
@@ -143,10 +146,40 @@ dialogue_id = "app_petitioner_b"
 prompt = "Talk"
 gone_flag = "office_empty"
 
+[node name="Vail" type="StaticBody2D" parent="World"]
+position = Vector2(38, 62)
+script = ExtResource("11")
+sheet = ExtResource("17")
+dialogue_id = ""
+prompt = "Talk"
+here_flag = "chair_sit"
+visible = false
+
+[node name="Halloran" type="StaticBody2D" parent="World"]
+position = Vector2(38, 62)
+script = ExtResource("11")
+sheet = ExtResource("18")
+dialogue_id = ""
+prompt = "Talk"
+here_flag = "chair_sit"
+visible = false
+
+[node name="Gloves" type="StaticBody2D" parent="World"]
+position = Vector2(38, 62)
+script = ExtResource("11")
+sheet = ExtResource("19")
+dialogue_id = ""
+prompt = "Talk"
+here_flag = "chair_sit"
+visible = false
+
 [node name="Spawns" type="Node2D" parent="."]
 
 [node name="door" type="Marker2D" parent="Spawns"]
 position = Vector2(38, 61)
+
+[node name="chair" type="Marker2D" parent="Spawns"]
+position = Vector2(160, 88)
 
 [node name="oak" type="Marker2D" parent="Spawns"]
 position = Vector2(130, 74)
@@ -158,14 +191,14 @@ position = Vector2(104, 124)
 
 [node name="Door" type="Area2D" parent="Interactables"]
 position = Vector2(38, 54)
-script = ExtResource("17")
+script = ExtResource("20")
 prompt = "Leave"
 dialogue_id = ""
 size = Vector2(24, 12)
 
 [node name="Desk" type="Area2D" parent="Interactables"]
 position = Vector2(160, 104)
-script = ExtResource("17")
+script = ExtResource("20")
 prompt = "Talk"
 dialogue_id = "pell"
 size = Vector2(40, 8)
@@ -173,21 +206,21 @@ prompt_offset = Vector2(0, -48)
 
 [node name="Oak" type="Area2D" parent="Interactables"]
 position = Vector2(130, 60)
-script = ExtResource("17")
+script = ExtResource("20")
 prompt = "Examine"
 dialogue_id = "app_door"
 size = Vector2(12, 8)
 
 [node name="Clock" type="Area2D" parent="Interactables"]
 position = Vector2(212, 58)
-script = ExtResource("17")
+script = ExtResource("20")
 prompt = "Look up"
 dialogue_id = "app_clock"
 size = Vector2(16, 8)
 
 [node name="Diary" type="Area2D" parent="Interactables"]
 position = Vector2(258, 92)
-script = ExtResource("17")
+script = ExtResource("20")
 prompt = "Look"
 dialogue_id = "app_diary"
 size = Vector2(14, 8)
@@ -213,18 +246,18 @@ energy = 0.3
 texture = SubResource("light_tex")
 texture_scale = 1.2
 
-[node name="Derrick" parent="World" instance=ExtResource("18")]
+[node name="Derrick" parent="World" instance=ExtResource("21")]
 position = Vector2(38, 88)
 
 [node name="Bounds" type="StaticBody2D" parent="."]
-script = ExtResource("19")
+script = ExtResource("22")
 walk_rect = Rect2(8, 60, 304, 112)
 
 [node name="Gloom" type="CanvasModulate" parent="."]
 color = Color(0.55, 0.53, 0.55, 1)
 
 [node name="Ambience" type="AudioStreamPlayer" parent="."]
-script = ExtResource("20")
+script = ExtResource("23")
 wind = 0.0
 drone = 0.3
 drone_hz = 41.0

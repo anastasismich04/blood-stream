@@ -1,0 +1,141 @@
+{
+	"id": "chair_name",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Rook",
+			"text": "That's everybody.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Three people on three chairs, all being polite to each other.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "One of them wants to go. One of them can pay. One of them can count.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "It's a very good pen.",
+			"choices": [
+				{
+					"text": "Lisle.",
+					"next": "lisle"
+				},
+				{
+					"text": "Vail.",
+					"next": "vail_p",
+					"requires": {
+						"vail_paid": true
+					}
+				},
+				{
+					"text": "Vail.",
+					"next": "vail_r",
+					"requires": {
+						"vail_paid": false
+					}
+				},
+				{
+					"text": "Miss Halloran.",
+					"next": "hal"
+				},
+				{
+					"text": "Leave it empty.",
+					"next": "empty"
+				}
+			]
+		},
+		"lisle": {
+			"speaker": "Derrick",
+			"text": "Lisle. He asked. He said please.",
+			"set_flags": {
+				"name_lisle": true
+			}
+		},
+		"vail_p": {
+			"speaker": "Derrick",
+			"text": "Vail. His forty marks are still in my drawer. They bought him about ten minutes.",
+			"set_flags": {
+				"name_vail": true
+			}
+		},
+		"vail_r": {
+			"speaker": "Derrick",
+			"text": "Vail. He shouldn't have looked at the desk like that.",
+			"set_flags": {
+				"name_vail": true
+			}
+		},
+		"hal": {
+			"speaker": "Derrick",
+			"text": "Halloran. It's a long name for such a short line.",
+			"next": "hal_1"
+		},
+		"hal_1": {
+			"speaker": "Derrick",
+			"text": "She'd have gone to the Inspector. It's only sense.",
+			"set_flags": {
+				"name_halloran": true,
+				"hal_gone": true
+			}
+		},
+		"empty": {
+			"speaker": "Rook",
+			"text": "It can't be empty, Mr. Marrow. It's a line.",
+			"next": "empty_1"
+		},
+		"empty_1": {
+			"speaker": "Derrick",
+			"text": "And if I don't write anything?",
+			"next": "empty_2"
+		},
+		"empty_2": {
+			"speaker": "Rook",
+			"text": "I don't know. Nobody's ever not.",
+			"choices": [
+				{
+					"text": "Lisle.",
+					"next": "lisle"
+				},
+				{
+					"text": "Vail.",
+					"next": "vail_p",
+					"requires": {
+						"vail_paid": true
+					}
+				},
+				{
+					"text": "Vail.",
+					"next": "vail_r",
+					"requires": {
+						"vail_paid": false
+					}
+				},
+				{
+					"text": "Miss Halloran.",
+					"next": "hal"
+				},
+				{
+					"text": "Leave it.",
+					"next": "none"
+				}
+			]
+		},
+		"none": {
+			"speaker": "Derrick",
+			"text": "I put the cap back on the pen.",
+			"next": "none_1"
+		},
+		"none_1": {
+			"speaker": "Derrick",
+			"text": "It isn't kindness. I want to know what happens.",
+			"set_flags": {
+				"name_none": true
+			}
+		}
+	}
+}

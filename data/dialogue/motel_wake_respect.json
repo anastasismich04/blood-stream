@@ -1,0 +1,49 @@
+{
+	"id": "motel_wake_respect",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"name_none": true
+					},
+					"next": "two"
+				}
+			],
+			"next": "l0"
+		},
+		"two": {
+			"speaker": "Derrick",
+			"text": "Dark again. There's a notice under the door. Two ribbons on Tallow Street, both on the same step. To be registered in one night.",
+			"next": "two_1"
+		},
+		"two_1": {
+			"speaker": "Derrick",
+			"text": "It generally takes two, he said.",
+			"next": "two_2"
+		},
+		"two_2": {
+			"speaker": "Derrick",
+			"text": "Well. Now I know.",
+			"next": "l0",
+			"effects": {
+				"learn": [
+					"c_two"
+				]
+			}
+		},
+		"l0": {
+			"speaker": "Derrick",
+			"text": "There's a basket outside my door. Bread, and a bottle, and a card. \"With respect.\" No name on it.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Last week, all anybody wanted to give me was the bill.",
+			"set_flags": {
+				"chair_woke": true
+			}
+		}
+	}
+}

@@ -1,11 +1,21 @@
 class_name AppointmentsOffice
 extends Interior
-## The Appointments Office. An ordinary Interior on every visit but one:
-## the last hour (flag "pell_night", until "pell_dead"), which is a scene.
-## The words are in data/dialogue/pell_called, _inside, _back and _shot.
+## The Appointments Office. An ordinary Interior on every visit but two:
+##  - the last hour (flag "pell_night", until "pell_dead")
+##    words: data/dialogue/pell_called, _inside, _back, _shot
+##  - Derrick's first night in the chair (spawn "chair", until "chair_one")
+##    words: data/dialogue/chair_*
 
 const STAND := Vector2(160, 128)     # Derrick, in front of the desk
 const AT_DOOR := Vector2(160, 62)    # Pell, on the threshold
+const ROOK_ASIDE := Vector2(206, 94)
+const CALLER := Vector2(112, 112)    # whoever is talking to the Secretary
+const ROUND_DESK := Vector2(116, 76)
+const WAY_OUT := Vector2(38, 64)
+## Where the three callers sit, by node name.
+const SEATS := {"PetitionerA": Vector2(46, 134), "Vail": Vector2(70, 134), "Halloran": Vector2(96, 134)}
+const CALLERS := {"PetitionerA": "chair_lisle", "Vail": "chair_vail", "Halloran": "chair_halloran"}
+const NAMES := {"name_lisle": "PetitionerA", "name_vail": "Vail", "name_halloran": "Halloran"}
 
 @onready var pell: NPC = get_node_or_null("World/Pell")
 @onready var oak_open: Sprite2D = $OakOpen
@@ -19,12 +29,20 @@ func _ready() -> void:
 		$World/SecretaryRook.queue_free()  # gone home, without his key
 	if GameState.get_flag("woman_gone") and has_node("World/PetitionerB"):
 		$World/PetitionerB.queue_free()
+	if GameState.get_flag("name_lisle"):
+		$World/PetitionerA.queue_free()
+	if GameState.get_flag("chair_one") or GameState.spawn_point == "chair":
+		$World/SecretaryRook.position = ROOK_ASIDE
+		$Interactables/Desk.dialogue_id = "office_chair"
+		$Interactables/Desk.prompt = "Look"
 	super()
 
 
 func _arrive(from_save: bool, spawn: String) -> void:
 	if GameState.get_flag("pell_night") and not GameState.get_flag("pell_dead"):
 		_last_hour()
+	elif spawn == "chair":
+		_chair_night()
 	elif spawn == "waited" or spawn == "oak":
 		GameState.mode = GameState.Mode.CUTSCENE
 		player.face(Vector2.DOWN if spawn == "waited" else Vector2.RIGHT)
@@ -38,8 +56,9 @@ func _arrive(from_save: bool, spawn: String) -> void:
 		super(from_save, spawn)
 
 
+## What a conversation started goes before super(), which saves: these
+## flags are one-shot and must never end up in the save file.
 func _on_talk_ended(id: String) -> void:
-	super(id)
 	if GameState.get_flag("lair_wait"):     # sits until everybody has gone
 		GameState.flags.erase("lair_wait")
 		GameState.set_flag("nightly_key")
@@ -48,6 +67,10 @@ func _on_talk_ended(id: String) -> void:
 	elif GameState.get_flag("go_down"):
 		GameState.flags.erase("go_down")
 		_go_down()
+	elif GameState.get_flag("chair_sit") and GameState.mode == GameState.Mode.EXPLORE:
+		leave_to(ScenePaths.APPOINTMENTS, "chair", 1.2)
+	else:
+		super(id)
 
 
 func _go_down() -> void:
@@ -77,10 +100,10 @@ func _last_hour() -> void:
 		return
 
 	_oak(true)
-	await _move_pell(AT_DOOR, 2.6)
+	await _move(pell, AT_DOOR, 2.6)
 	if not is_inside_tree():
 		return
-	await _fade_pell(0.0, 0.8)
+	await _fade(pell, 0.0, 0.8)
 	_oak(false, false)
 	if not await pause(1.4):
 		return
@@ -89,7 +112,7 @@ func _last_hour() -> void:
 		return
 
 	_oak(true)
-	await _fade_pell(1.0, 0.5)
+	await _fade(pell, 1.0, 0.5)
 	await talk("pell_back")
 	if not is_inside_tree():
 		return
@@ -129,13 +152,95 @@ func _oak(open: bool, sound := true) -> void:
 		AudioManager.sfx("door")
 
 
-func _move_pell(to: Vector2, seconds: float) -> void:
+## Three callers, one line in the diary, and a visitor.
+func _chair_night() -> void:
+	GameState.mode = GameState.Mode.CUTSCENE
+	GameState.flags.erase("chair_sit")
+	player.face(Vector2.DOWN)
+	for who in SEATS:
+		get_node("World/" + who).collision_layer = 0
+	if not await pause(1.4):
+		return
+	await talk("chair_start")
+	for who in CALLERS:
+		var caller: NPC = get_node("World/" + who)
+		if not caller.visible:  # not one of those already sitting here
+			AudioManager.sfx("door")
+			await _appear(caller)
+		await _move(caller, CALLER, 1.6)
+		if not await pause(0.3):
+			return
+		await talk(CALLERS[who])
+		await _move(caller, SEATS[who], 1.3)
+	if not await pause(0.6):
+		return
+	await talk("chair_name")
+	if not await pause(0.9):
+		return
+	await talk("chair_called")
+	await _send_in()
+	if not await pause(1.8):
+		return
+
+	var visitor: NPC = $World/Gloves
+	visitor.collision_layer = 0
+	visitor.global_position = AT_DOOR
+	_oak(true)
+	await _appear(visitor)
+	player.face(Vector2.UP)
+	await talk("chair_gloves")
+	await _fade(visitor, 0.0, 0.6)
+	visitor.queue_free()
+	_oak(false)
+	if not await pause(1.0):
+		return
+	player.face(Vector2.DOWN)
+	await talk("chair_end")
+	if is_inside_tree():
+		GameState.mode = GameState.Mode.EXPLORE
+		SaveManager.save_game()
+
+
+## Whoever was written down goes through the oak door. The rest go home,
+## except Lisle, who has nowhere to go.
+func _send_in() -> void:
+	var called := ""
+	for flag in NAMES:
+		if GameState.get_flag(flag):
+			called = NAMES[flag]
+	for who in ["Vail", "Halloran"]:
+		if who != called:
+			_see_out(get_node("World/" + who))
+	if called == "":
+		await pause(1.6)
+		return
+	var guest: NPC = get_node("World/" + called)
+	await _move(guest, ROUND_DESK, 2.0)
+	_oak(true)
+	await _move(guest, AT_DOOR, 1.4)
+	await _fade(guest, 0.0, 0.8)
+	guest.queue_free()
+	_oak(false)
+
+
+func _see_out(who: NPC) -> void:
+	await _move(who, WAY_OUT, 1.6)
+	who.depart()
+
+
+func _appear(who: NPC) -> void:
+	who.modulate.a = 0.0
+	who.visible = true
+	await _fade(who, 1.0, 0.4)
+
+
+func _move(who: Node2D, to: Vector2, seconds: float) -> void:
 	var tw := create_tween()
-	tw.tween_method(func(at: Vector2): pell.global_position = at.round(), pell.global_position, to, seconds)
+	tw.tween_method(func(at: Vector2): who.global_position = at.round(), who.global_position, to, seconds)
 	await tw.finished
 
 
-func _fade_pell(alpha: float, seconds: float) -> void:
+func _fade(who: Node2D, alpha: float, seconds: float) -> void:
 	var tw := create_tween()
-	tw.tween_property(pell, "modulate:a", alpha, seconds)
+	tw.tween_property(who, "modulate:a", alpha, seconds)
 	await tw.finished

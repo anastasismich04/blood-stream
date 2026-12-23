@@ -1,0 +1,121 @@
+{
+	"id": "chair_called",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"name_lisle": true
+					},
+					"next": "lisle"
+				},
+				{
+					"requires": {
+						"name_vail": true,
+						"vail_paid": true
+					},
+					"next": "vail_p"
+				},
+				{
+					"requires": {
+						"name_vail": true
+					},
+					"next": "vail_r"
+				},
+				{
+					"requires": {
+						"name_halloran": true
+					},
+					"next": "hal"
+				}
+			],
+			"next": "none"
+		},
+		"lisle": {
+			"speaker": "Rook",
+			"text": "Mr. Lisle? They'll see you now.",
+			"next": "lisle_1"
+		},
+		"lisle_1": {
+			"speaker": "Lisle",
+			"text": "Oh. Do I look all right?",
+			"next": "lisle_2"
+		},
+		"lisle_2": {
+			"speaker": "Derrick",
+			"text": "I tell him he looks fine. He's put the scarf over his arm, so it won't crease."
+		},
+		"vail_p": {
+			"speaker": "Rook",
+			"text": "Mr. Vail? They'll see you now.",
+			"next": "vail_p_1"
+		},
+		"vail_p_1": {
+			"speaker": "Vail",
+			"text": "There's been a mistake. I've an arrangement. With him.",
+			"next": "vail_p_2"
+		},
+		"vail_p_2": {
+			"speaker": "Derrick",
+			"text": "I look at the clock. It hasn't got any hands. It's very restful.",
+			"next": "vail_p_3"
+		},
+		"vail_p_3": {
+			"speaker": "Derrick",
+			"text": "He does up his collar. There are people watching, and nobody in this town makes a scene."
+		},
+		"vail_r": {
+			"speaker": "Rook",
+			"text": "Mr. Vail? They'll see you now.",
+			"next": "vail_r_1"
+		},
+		"vail_r_1": {
+			"speaker": "Vail",
+			"text": "I see. How much would it have been?",
+			"next": "vail_r_2"
+		},
+		"vail_r_2": {
+			"speaker": "Derrick",
+			"text": "I tell him I'm new. I hadn't got a price yet.",
+			"next": "vail_r_3"
+		},
+		"vail_r_3": {
+			"speaker": "Derrick",
+			"text": "He does up his collar. There are people watching, and nobody in this town makes a scene."
+		},
+		"hal": {
+			"speaker": "Rook",
+			"text": "Miss Halloran? They'll see you now.",
+			"next": "hal_1"
+		},
+		"hal_1": {
+			"speaker": "Miss Halloran",
+			"text": "Is it about the pass?",
+			"next": "hal_2"
+		},
+		"hal_2": {
+			"speaker": "Derrick",
+			"text": "Yes, I say.",
+			"next": "hal_3"
+		},
+		"hal_3": {
+			"speaker": "Miss Halloran",
+			"text": "I've left the shop open.",
+			"next": "hal_4"
+		},
+		"hal_4": {
+			"speaker": "Derrick",
+			"text": "I'll see to it."
+		},
+		"none": {
+			"speaker": "Rook",
+			"text": "I'm so sorry. That's all for tonight. Do come back.",
+			"next": "none_1"
+		},
+		"none_1": {
+			"speaker": "Derrick",
+			"text": "They go out one behind the other. Nobody thanks me. They've no idea there's anything to thank me for."
+		}
+	}
+}

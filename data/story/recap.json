@@ -233,9 +233,23 @@
 		},
 		{
 			"last": "I'm Secretary from tomorrow. And the one with the cough wants me to kill the other one.",
-			"next": "Rook's got my desk ready.",
+			"next": "the main doors. Rook's got my desk ready.",
 			"requires": {
 				"chair_card": true
+			}
+		},
+		{
+			"last": "My first night in Pell's chair. One empty line, and it was up to me.",
+			"next": "room six, and sleep.",
+			"requires": {
+				"chair_one": true
+			}
+		},
+		{
+			"last": "I'm the Secretary. People leave bread outside my door.",
+			"next": "Tallow Street. See what I did to it.",
+			"requires": {
+				"chair_woke": true
 			}
 		}
 	]

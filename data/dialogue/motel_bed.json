@@ -26,6 +26,13 @@
 				},
 				{
 					"requires": {
+						"chair_card": true,
+						"chair_one": false
+					},
+					"next": "chair"
+				},
+				{
+					"requires": {
 						"funeral_done": true,
 						"alibi_tomas": true,
 						"alibi_told": false,
@@ -130,6 +137,28 @@
 		"lair_1": {
 			"speaker": "Derrick",
 			"text": "Rook's got the key to that oak door, on a string. The main doors.",
+			"choices": [
+				{
+					"text": "Sleep.",
+					"next": "",
+					"set_flags": {
+						"sleep_now": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"chair": {
+			"speaker": "Derrick",
+			"text": "They've put a chair up an inch for me. It'd be rude to lie here.",
+			"next": "chair_1"
+		},
+		"chair_1": {
+			"speaker": "Derrick",
+			"text": "The main doors. Rook's expecting me.",
 			"choices": [
 				{
 					"text": "Sleep.",

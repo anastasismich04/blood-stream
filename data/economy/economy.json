@@ -16,7 +16,10 @@
 		"crate_late": { "amount": 10, "label": "Crate, Halloran's" },
 		"crate_first": { "amount": 12, "label": "Crate, Halloran's" },
 		"pell_thanks": { "amount": 15, "label": "With thanks" },
-		"coat": { "amount": 20, "label": "Found in a coat" }
+		"coat": { "amount": 20, "label": "Found in a coat" },
+		"vail": { "amount": 40, "label": "From Mr. Vail" },
+		"chair_30": { "amount": 30, "label": "A night in the chair" },
+		"chair_60": { "amount": 60, "label": "A night in the chair" }
 	},
 	"fines": {
 		"search_fee": { "amount": 8, "label": "For the search" },

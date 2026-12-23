@@ -1,0 +1,93 @@
+{
+	"id": "motel_after_chair",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"name_lisle": true
+					},
+					"next": "lisle"
+				},
+				{
+					"requires": {
+						"name_vail": true,
+						"vail_paid": true
+					},
+					"next": "vail_p"
+				},
+				{
+					"requires": {
+						"name_vail": true
+					},
+					"next": "vail_r"
+				},
+				{
+					"requires": {
+						"name_halloran": true
+					},
+					"next": "hal"
+				}
+			],
+			"next": "none"
+		},
+		"lisle": {
+			"speaker": "Derrick",
+			"text": "He wanted to go. All I did was hold the door.",
+			"next": "lisle_1"
+		},
+		"lisle_1": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "lisle_2"
+		},
+		"lisle_2": {
+			"speaker": "Derrick",
+			"text": "I didn't tell him what it was the door to.",
+			"next": "sum"
+		},
+		"vail_p": {
+			"speaker": "Derrick",
+			"text": "Forty marks not to write his name, and then I wrote his name.",
+			"next": "vail_p_1"
+		},
+		"vail_p_1": {
+			"speaker": "Derrick",
+			"text": "I never gave him a receipt.",
+			"next": "sum"
+		},
+		"vail_r": {
+			"speaker": "Derrick",
+			"text": "He was rich, and he was rude. There's a sort of justice in that. I'm sure there is, if I keep looking.",
+			"next": "sum"
+		},
+		"hal": {
+			"speaker": "Derrick",
+			"text": "She'd have got somebody hurt with that ledger. Me, for one.",
+			"next": "hal_1"
+		},
+		"hal_1": {
+			"speaker": "Derrick",
+			"text": "Twenty-two names. She had very neat handwriting. I've put it under the mattress.",
+			"next": "sum"
+		},
+		"none": {
+			"speaker": "Derrick",
+			"text": "Nobody went down there tonight, because of me. I ought to feel something about that.",
+			"next": "none_1"
+		},
+		"none_1": {
+			"speaker": "Derrick",
+			"text": "I feel curious.",
+			"next": "sum"
+		},
+		"sum": {
+			"speaker": "Derrick",
+			"text": "Pell couldn't do it in all those years. It took me about as long as a cup of coffee.",
+			"set_flags": {
+				"chair_thoughts": true
+			}
+		}
+	}
+}

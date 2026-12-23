@@ -5,6 +5,23 @@
 		"r": {
 			"branches": [
 				{
+					"requires": {
+						"name_none": true,
+						"chair_woke": true
+					},
+					"needs": {
+						"item": "halloran_crate"
+					},
+					"next": "drop_r"
+				},
+				{
+					"requires": {
+						"name_none": true,
+						"chair_woke": true
+					},
+					"next": "l0_r"
+				},
+				{
 					"needs": {
 						"item": "halloran_crate"
 					},
@@ -12,6 +29,27 @@
 				}
 			],
 			"next": "l0"
+		},
+		"drop_r": {
+			"speaker": "Derrick",
+			"text": "Two ribbons on this one now. I leave the crate underneath.",
+			"effects": {
+				"take": [
+					"halloran_crate"
+				]
+			},
+			"set_flags": {
+				"nightly_crate_done": true
+			}
+		},
+		"l0_r": {
+			"speaker": "Derrick",
+			"text": "Two ribbons. One for whoever was behind the door, and one for whoever she was living with.",
+			"next": "l0_r_1"
+		},
+		"l0_r_1": {
+			"speaker": "Derrick",
+			"text": "She'd asked me not to tell her."
 		},
 		"drop": {
 			"speaker": "Voice",

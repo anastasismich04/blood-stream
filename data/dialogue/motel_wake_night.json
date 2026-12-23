@@ -1,0 +1,29 @@
+{
+	"id": "motel_wake_night",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Dark again.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "No card. No slip. Nothing on the nightstand at all.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "I clean the revolver. It doesn't need it.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "The last hour. The main doors.",
+			"set_flags": {
+				"pell_night": true,
+				"office_empty": true
+			}
+		}
+	}
+}

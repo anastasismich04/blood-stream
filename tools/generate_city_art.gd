@@ -455,6 +455,27 @@ func _appointments() -> void:
 	_r(stand, 8, 11, 4, 16, Color("3a2214"))
 	_r(stand, 4, 27, 12, 3, Color("3a2214"))
 	_save(stand, PROPS + "diary_stand.png")
+	for y in 5:          # without the book
+		for x in 20:
+			stand.set_pixel(x, 1 + y, Color.TRANSPARENT)
+	_r(stand, 1, 6, 18, 5, Color("5e3a22"))
+	_r(stand, 1, 6, 18, 1, Color("8a5c38"))
+	_save(stand, PROPS + "diary_stand_bare.png")
+
+	# the oak door standing open, and the only prints that come back
+	var oak := _img(44, 58)
+	_r(oak, 0, 0, 44, 58, Color("060406"))
+	_r(oak, 0, 0, 5, 58, Color("3a2214"))
+	_r(oak, 39, 0, 5, 58, Color("3a2214"))
+	_r(oak, 5, 0, 1, 58, Color("724a2c"))
+	_r(oak, 38, 0, 1, 58, Color("724a2c"))
+	_r(oak, 14, 54, 16, 4, Color("241014"))
+	_save(oak, PROPS + "oak_open.png")
+	var tracks := _img(20, 22)
+	for i in 4:
+		_r(tracks, 7 + (i % 2) * 6, i * 5, 3, 4, Color("2a080c"))
+		_p(tracks, 8 + (i % 2) * 6, i * 5 + 4, Color("2a080c"))
+	_save(tracks, PROPS + "tracks_out.png")
 
 	var chairs := _img(60, 18)
 	for i in 3:

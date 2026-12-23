@@ -1,0 +1,33 @@
+{
+	"id": "motel_plan",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "He can't be bought, and he can't be scared. But he can be invited.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Rook writes the diary. If Rook writes \"Pell\", Pell gets up and walks to that door by himself.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "Then I need one shot, and something louder than one shot.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "There's a bell over Tomas's counter the size of my car.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "This is for the contract. He's the lock, that's all. The girl's a coincidence.",
+			"set_flags": {
+				"plan_thoughts": true
+			}
+		}
+	}
+}

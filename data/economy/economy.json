@@ -7,7 +7,8 @@
 		"wine": { "amount": 5, "label": "Red wine" },
 		"bottle": { "amount": 12, "label": "Bottle of red" },
 		"odile_tab": { "amount": 20, "label": "Odile's tab" },
-		"odile_price": { "amount": 25, "label": "Odile's price" }
+		"odile_price": { "amount": 25, "label": "Odile's price" },
+		"bell_favour": { "amount": 15, "label": "Tomas, for a noise" }
 	},
 	"wages": {
 		"cups": { "amount": 6, "label": "Cups, for Osk" },

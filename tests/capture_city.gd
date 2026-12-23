@@ -1,6 +1,6 @@
 extends "res://tests/capture_world.gd"
 ## Dev tool: screenshots of the first evening (desk, Tallow Street, bar).
-##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour]  (no part = all; run them side by side)
+##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night]  (no part = all; run them side by side)
 
 
 const SEEN := ["odile_met", "had_drink", "rook_met", "rook_gave", "rook_kind", "pell_met", "pell_card", "halloran_met", "osk_met", "pim_met", "ilse_met", "overheard_stair"]
@@ -14,6 +14,8 @@ func _shots() -> void:
 		await _city_shots()
 	if part in ["", "favour"]:
 		await _favour_shots()
+	if part in ["", "night"]:
+		await _night_shots()
 
 
 func _desk_shots() -> void:
@@ -178,3 +180,44 @@ func _to_choices(shot: String) -> void:
 	GameUI.dialogue_box._finish_typing()
 	await _wait(0.2)
 	await _shot(shot)
+
+
+func _night_shots() -> void:
+	for f in SEEN + ["app_seen", "pell_reach", "pell_second", "favour_done", "favour_landed", "pim_note", "pim_told", "plan_idea", "pell_written", "bell_set", "pell_night", "office_empty"]:
+		GameState.set_flag(f)
+	Inventory.add("golden_revolver")
+	GameState.spawn_point = "door"
+	await _load(ScenePaths.APPOINTMENTS)
+	await _until_talk()
+	await _to_choices("70_called")
+	DialogueManager.choose(0)
+	_skip_talk()
+	await _wait(3.0)
+	await _shot("71_walks_in")
+	await _until_talk()
+	_skip_talk()
+	await _wait(1.0)
+	await _until_talk()
+	for i in 4:
+		DialogueManager.advance()
+	GameUI.dialogue_box._finish_typing()
+	await _wait(0.2)
+	await _shot("72_comes_back")
+	_skip_talk()
+	await _until_talk()
+	await _shot("73_after")
+	_skip_talk()
+	await _wait(0.4)
+	GameState.set_flag("rook_secretary")
+	GameState.set_flag("office_empty", false)
+	await _load(ScenePaths.APPOINTMENTS)
+	get_tree().current_scene.player.global_position = Vector2(160, 122)
+	await _wait(0.3)
+	await _shot("74_new_secretary")
+
+
+func _until_talk() -> void:
+	for i in 1500:
+		if DialogueManager.is_active():
+			return
+		await get_tree().process_frame

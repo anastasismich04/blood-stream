@@ -6,12 +6,175 @@
 			"branches": [
 				{
 					"requires": {
+						"pim_safe": true
+					},
+					"next": "safe"
+				},
+				{
+					"requires": {
+						"rook_secretary": true
+					},
+					"next": "new_tag"
+				},
+				{
+					"requires": {
+						"pell_dead": true
+					},
+					"next": "heard"
+				},
+				{
+					"requires": {
+						"pim_told": true
+					},
+					"next": "tag_wait"
+				},
+				{
+					"requires": {
+						"pim_note": true,
+						"pim_met": true
+					},
+					"next": "tag"
+				},
+				{
+					"requires": {
+						"pim_note": true
+					},
+					"next": "tag_new"
+				},
+				{
+					"requires": {
 						"pim_met": true
 					},
 					"next": "again"
 				}
 			],
 			"next": "l0"
+		},
+		"tag_new": {
+			"speaker": "Derrick",
+			"text": "I've never said a word to her. She's noticed me anyway.",
+			"next": "tag"
+		},
+		"tag": {
+			"speaker": "Pim",
+			"text": "You got my note, sir. I didn't put your name on it.",
+			"next": "tag_1"
+		},
+		"tag_1": {
+			"speaker": "Pim",
+			"text": "They've cancelled my tag. \"It has been noted that your sponsor is irregular.\" With regret.",
+			"next": "tag_2"
+		},
+		"tag_2": {
+			"speaker": "Pim",
+			"text": "End of the week, and then I get walked out.",
+			"next": "tag_3"
+		},
+		"tag_3": {
+			"speaker": "Derrick",
+			"text": "Out's not so bad. I've lived there.",
+			"next": "tag_4"
+		},
+		"tag_4": {
+			"speaker": "Pim",
+			"text": "The other girls said they'd write, sir. The ones who got walked out.",
+			"next": "tag_5"
+		},
+		"tag_5": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "tag_6"
+		},
+		"tag_6": {
+			"speaker": "Pim",
+			"text": "They sit you down first and ask who you've noticed. I'm no good at lying, sir. I go red.",
+			"next": "tag_7"
+		},
+		"tag_7": {
+			"speaker": "Derrick",
+			"text": "She isn't threatening me. I'd know what to do with a threat.",
+			"choices": [
+				{
+					"text": "Have you told anyone about me?",
+					"next": "tag_told"
+				},
+				{
+					"text": "Who signed it?",
+					"next": "tag_who"
+				}
+			]
+		},
+		"tag_told": {
+			"speaker": "Pim",
+			"text": "No, sir. It's your breath.",
+			"next": "tag_end"
+		},
+		"tag_who": {
+			"speaker": "Pim",
+			"text": "Mr. Pell, sir. It's lovely handwriting.",
+			"next": "tag_end"
+		},
+		"tag_end": {
+			"speaker": "Derrick",
+			"text": "If they sit her down, I'm finished. So I'll go and see Pell.",
+			"next": "tag_end_1"
+		},
+		"tag_end_1": {
+			"speaker": "Derrick",
+			"text": "That's the only reason.",
+			"effects": {
+				"learn": [
+					"p_pim"
+				]
+			},
+			"set_flags": {
+				"pim_told": true,
+				"pim_met": true
+			}
+		},
+		"tag_wait": {
+			"speaker": "Pim",
+			"text": "Still here, sir. End of the week, they said. It's Mr. Pell you'd want. The main doors."
+		},
+		"heard": {
+			"speaker": "Pim",
+			"text": "Did you hear the bell, sir? I've never heard it before. I don't think anybody has.",
+			"next": "heard_1"
+		},
+		"heard_1": {
+			"speaker": "Pim",
+			"text": "You're breathing very carefully tonight."
+		},
+		"new_tag": {
+			"speaker": "Pim",
+			"text": "New tag, sir. Signed and everything. Same broom.",
+			"next": "new_tag_1"
+		},
+		"new_tag_1": {
+			"speaker": "Pim",
+			"text": "I don't know who to say thank you to.",
+			"next": "new_tag_2"
+		},
+		"new_tag_2": {
+			"speaker": "Derrick",
+			"text": "Nobody. It was a clerical error.",
+			"next": "new_tag_3"
+		},
+		"new_tag_3": {
+			"speaker": "Pim",
+			"text": "Yes, sir.",
+			"next": "new_tag_4"
+		},
+		"new_tag_4": {
+			"speaker": "Pim",
+			"text": "You've got something on your cuff, sir. I'd use cold water.",
+			"set_flags": {
+				"pim_safe": true
+			}
+		},
+		"safe": {
+			"speaker": "Pim",
+			"text": "Evening, sir. Mind the wet bit."
 		},
 		"l0": {
 			"speaker": "Pim",

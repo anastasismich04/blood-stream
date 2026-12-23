@@ -28,6 +28,27 @@
 				},
 				{
 					"requires": {
+						"pell_dead": true,
+						"odile_rung": false
+					},
+					"next": "rung"
+				},
+				{
+					"requires": {
+						"plan_idea": true,
+						"bell_set": false
+					},
+					"next": "bell"
+				},
+				{
+					"requires": {
+						"bell_by_odile": true,
+						"pell_dead": false
+					},
+					"next": "bell_wait"
+				},
+				{
+					"requires": {
 						"gave_odile": true,
 						"favour_landed": true
 					},
@@ -159,6 +180,83 @@
 			},
 			"set_flags": {
 				"seen_odile": true
+			}
+		},
+		"bell": {
+			"speaker": "Odile",
+			"text": "You're standing there like a man holding his hat. You don't own a hat.",
+			"choices": [
+				{
+					"text": "I need that bell to ring.",
+					"next": "bell_yes"
+				},
+				{
+					"text": "Good evening, Odile.",
+					"next": "bell_no"
+				}
+			]
+		},
+		"bell_no": {
+			"speaker": "Odile",
+			"text": "Is it. I'll take your word for it."
+		},
+		"bell_yes": {
+			"speaker": "Odile",
+			"text": "Somebody proposed that once, at the Assembly. Nobody would second it.",
+			"next": "bell_yes_1"
+		},
+		"bell_yes_1": {
+			"speaker": "Derrick",
+			"text": "The last hour, the night after I next sleep. Once.",
+			"next": "bell_yes_2"
+		},
+		"bell_yes_2": {
+			"speaker": "Odile",
+			"text": "......",
+			"next": "bell_yes_3"
+		},
+		"bell_yes_3": {
+			"speaker": "Odile",
+			"text": "Seconded.",
+			"next": "bell_yes_4"
+		},
+		"bell_yes_4": {
+			"speaker": "Derrick",
+			"text": "She looks thirty years younger. On her that's still a great many.",
+			"set_flags": {
+				"bell_set": true,
+				"bell_by_odile": true
+			}
+		},
+		"bell_wait": {
+			"speaker": "Odile",
+			"text": "The last hour. Once. I shall use the poker."
+		},
+		"rung": {
+			"speaker": "Odile",
+			"text": "\"The bell was rung. Mr. Pell attended.\"",
+			"next": "rung_1"
+		},
+		"rung_1": {
+			"speaker": "Odile",
+			"text": "I'm leaving a blank line between the two.",
+			"next": "rung_2"
+		},
+		"rung_2": {
+			"speaker": "Odile",
+			"text": "I expect somebody will tell me what goes in it.",
+			"next": "rung_3"
+		},
+		"rung_3": {
+			"speaker": "Derrick",
+			"text": "I ask her if she wants a drink.",
+			"next": "rung_4"
+		},
+		"rung_4": {
+			"speaker": "Odile",
+			"text": "Yes. I rather thought you might.",
+			"set_flags": {
+				"odile_rung": true
 			}
 		},
 		"ask": {

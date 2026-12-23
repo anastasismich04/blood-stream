@@ -1,0 +1,33 @@
+{
+	"id": "motel_wake_pim",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Dark again. Good morning.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Something's been pushed under the door. Under it. Like a normal person would.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "\"Sir. It is about your breathing. I am on Tallow Street with the broom. P.\"",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "Well. I'm awake now.",
+			"set_flags": {
+				"pim_note": true
+			}
+		}
+	}
+}

@@ -56,6 +56,12 @@
 					"requires": {
 						"odile_offered": true
 					}
+				},
+				{
+					"text": "She's left a blank line between the bell and Pell. She's waiting for me to fill it in.",
+					"requires": {
+						"odile_rung": true
+					}
 				}
 			],
 			"loose": [
@@ -123,6 +129,13 @@
 						"pell_third": true,
 						"favour_done": false,
 						"odile_offered": false
+					}
+				},
+				{
+					"text": "If Tomas won't ring that bell, she might.",
+					"requires": {
+						"plan_idea": true,
+						"bell_set": false
 					}
 				}
 			],
@@ -197,6 +210,12 @@
 					"requires": {
 						"tomas_told": true
 					}
+				},
+				{
+					"text": "Rung twice, now. He hasn't asked me why.",
+					"requires": {
+						"tomas_rung": true
+					}
 				}
 			],
 			"loose": [
@@ -251,6 +270,13 @@
 						"favour_done": false,
 						"tomas_told": false
 					}
+				},
+				{
+					"text": "Ask him if that bell still rings.",
+					"requires": {
+						"plan_idea": true,
+						"bell_set": false
+					}
 				}
 			]
 		},
@@ -302,6 +328,18 @@
 					"requires": {
 						"rook_vname": true
 					}
+				},
+				{
+					"text": "He wrote Pell in because I asked him to. He called me kind.",
+					"requires": {
+						"pell_written": true
+					}
+				},
+				{
+					"text": "I told him he had forgotten to. He believed me straight away.",
+					"requires": {
+						"rook_fooled": true
+					}
 				}
 			],
 			"loose": [
@@ -343,11 +381,27 @@
 						"rook_gave": true,
 						"rook_v2": false
 					}
+				},
+				{
+					"text": "He has Pell's desk now, and he'd be glad to see me. The main doors.",
+					"requires": {
+						"rook_secretary": true,
+						"rook_desk": false
+					}
 				}
 			],
 			"known_by": [
 				"p_rook",
 				"p_rook_name"
+			],
+			"changes": [
+				{
+					"requires": {
+						"rook_secretary": true
+					},
+					"role": "The new Secretary",
+					"where": "Pell's old desk, through the main doors"
+				}
 			]
 		},
 		{
@@ -410,6 +464,12 @@
 						"gave_nothing": true,
 						"favour_done": true
 					}
+				},
+				{
+					"intel": "p_plan"
+				},
+				{
+					"intel": "p_pell_dated"
 				}
 			],
 			"loose": [
@@ -447,7 +507,8 @@
 					"text": "Take a proper look at that oak door while I'm in there.",
 					"requires": {
 						"pell_met": true,
-						"pell_second": false
+						"pell_second": false,
+						"pell_dead": false
 					},
 					"needs": {
 						"no_intel": "h_carpet"
@@ -480,11 +541,57 @@
 						"favour_landed": true,
 						"tomas_fav": false
 					}
+				},
+				{
+					"text": "Pim's tag. Go and see him about it. The main doors.",
+					"requires": {
+						"pim_told": true,
+						"plan_idea": false
+					}
+				},
+				{
+					"text": "A name in the diary. Rook, when he comes out by the columns.",
+					"requires": {
+						"plan_idea": true,
+						"pell_written": false
+					}
+				},
+				{
+					"text": "Something loud. The bell over the bar, and somebody to ring it.",
+					"requires": {
+						"plan_idea": true,
+						"bell_set": false
+					}
+				},
+				{
+					"text": "It's all set. Sleep, then the main doors at the last hour.",
+					"requires": {
+						"pell_written": true,
+						"bell_set": true,
+						"pell_night": false
+					}
+				},
+				{
+					"text": "Tonight. The main doors, the last hour.",
+					"requires": {
+						"pell_night": true,
+						"pell_dead": false
+					}
 				}
 			],
 			"known_by": [
 				"p_pell",
 				"p_pell_booked"
+			],
+			"changes": [
+				{
+					"requires": {
+						"pell_dead": true
+					},
+					"role": "Was the Secretary",
+					"where": "Through the oak door",
+					"read": "He'd put on a fresh collar. He only ever wanted to be asked in."
+				}
 			]
 		},
 		{
@@ -596,7 +703,8 @@
 			"role": "Day-staff. Living.",
 			"where": "Sweeping, Tallow Street",
 			"met": [
-				"pim_met"
+				"pim_met",
+				"pim_told"
 			],
 			"read": "Polite, sharp, careful. Sees far more than she says. Be decent to her. It costs nothing.",
 			"notes": [
@@ -605,9 +713,40 @@
 				},
 				{
 					"text": "She saw my breath in the cold, and told me to watch it. So she knows. She hasn't told anyone."
+				},
+				{
+					"intel": "p_pim"
+				},
+				{
+					"text": "She has her tag back. Told me to use cold water on my cuff.",
+					"requires": {
+						"pim_safe": true
+					}
 				}
 			],
-			"loose": []
+			"loose": [
+				{
+					"text": "She left a note about my breathing. Go and talk to her.",
+					"requires": {
+						"pim_note": true,
+						"pim_told": false
+					}
+				},
+				{
+					"text": "She's got until the end of the week. It's Pell I need to see.",
+					"requires": {
+						"pim_told": true,
+						"plan_idea": false
+					}
+				},
+				{
+					"text": "See if she got her tag back.",
+					"requires": {
+						"rook_secretary": true,
+						"pim_safe": false
+					}
+				}
+			]
 		},
 		{
 			"id": "ilse",

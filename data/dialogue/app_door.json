@@ -1,7 +1,27 @@
 {
 	"id": "app_door",
-	"start": "l0",
+	"start": "r",
 	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"pell_dead": true
+					},
+					"next": "after"
+				}
+			],
+			"next": "l0"
+		},
+		"after": {
+			"speaker": "Derrick",
+			"text": "Locked.",
+			"next": "after_1"
+		},
+		"after_1": {
+			"speaker": "Derrick",
+			"text": "There's one set of footprints coming out, now. Four steps. Then they stop."
+		},
 		"l0": {
 			"speaker": "Derrick",
 			"text": "Oak. Brass hinges, freshly oiled.",

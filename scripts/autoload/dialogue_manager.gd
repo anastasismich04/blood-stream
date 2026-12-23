@@ -105,6 +105,11 @@ func get_visible_choices() -> Array:
 	return out
 
 
+## Id of the conversation in progress ("" = none).
+func current_id() -> String:
+	return str(_data.get("id", "")) if is_active() else ""
+
+
 func get_current_node_id() -> String:
 	return _node_id
 

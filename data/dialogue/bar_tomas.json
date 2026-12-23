@@ -28,6 +28,35 @@
 				},
 				{
 					"requires": {
+						"pell_dead": true,
+						"tomas_rung": false
+					},
+					"next": "rung"
+				},
+				{
+					"requires": {
+						"plan_idea": true,
+						"bell_set": false
+					},
+					"next": "bell"
+				},
+				{
+					"requires": {
+						"bell_set": true,
+						"bell_by_odile": true,
+						"pell_dead": false
+					},
+					"next": "poker"
+				},
+				{
+					"requires": {
+						"bell_set": true,
+						"pell_dead": false
+					},
+					"next": "bell_wait"
+				},
+				{
+					"requires": {
 						"gave_tomas": true,
 						"favour_landed": true
 					},
@@ -78,6 +107,253 @@
 				}
 			],
 			"next": "order"
+		},
+		"bell": {
+			"speaker": "Tomas",
+			"text": "You keep looking up at it.",
+			"choices": [
+				{
+					"text": "Does it still ring?",
+					"next": "bell_ask"
+				},
+				{
+					"text": "Just thirsty.",
+					"next": "hub"
+				}
+			]
+		},
+		"bell_ask": {
+			"speaker": "Tomas",
+			"text": "It's rung once. That's what the plate's for.",
+			"next": "bell_ask_1"
+		},
+		"bell_ask_1": {
+			"speaker": "Tomas",
+			"text": "No rope. No clapper. You'd want a hammer and a grudge.",
+			"next": "bell_r"
+		},
+		"bell_r": {
+			"branches": [
+				{
+					"needs": {
+						"suspicion": {
+							"tomas": 1
+						}
+					},
+					"next": "bell_price"
+				}
+			],
+			"next": "bell_yes"
+		},
+		"bell_yes": {
+			"speaker": "Tomas",
+			"text": "I've got a hammer. And I've had Pell's letters.",
+			"next": "bell_yes_1"
+		},
+		"bell_yes_1": {
+			"speaker": "Derrick",
+			"text": "Once. The last hour, the night after I next sleep.",
+			"next": "bell_yes_2"
+		},
+		"bell_yes_2": {
+			"speaker": "Tomas",
+			"text": "You're not going to tell me why.",
+			"next": "bell_yes_3"
+		},
+		"bell_yes_3": {
+			"speaker": "Derrick",
+			"text": "No.",
+			"next": "bell_yes_4"
+		},
+		"bell_yes_4": {
+			"speaker": "Tomas",
+			"text": "Good.",
+			"set_flags": {
+				"bell_set": true
+			}
+		},
+		"bell_price": {
+			"speaker": "Tomas",
+			"text": "And why would I do a thing for you?",
+			"choices": [
+				{
+					"text": "Money.",
+					"next": "bell_paid",
+					"cost": "bell_favour"
+				},
+				{
+					"text": "It would really annoy Pell.",
+					"next": "bell_yes",
+					"requires": {
+						"gave_tomas": false
+					}
+				},
+				{
+					"text": "Forget it.",
+					"next": "bell_no"
+				}
+			]
+		},
+		"bell_paid": {
+			"speaker": "Tomas",
+			"text": "It isn't friendship, then. Fine. I know what to do with money.",
+			"next": "bell_paid_1"
+		},
+		"bell_paid_1": {
+			"speaker": "Derrick",
+			"text": "Once. The last hour, the night after I next sleep.",
+			"next": "bell_paid_2"
+		},
+		"bell_paid_2": {
+			"speaker": "Tomas",
+			"text": "Once. I can count.",
+			"set_flags": {
+				"bell_set": true
+			}
+		},
+		"bell_no": {
+			"speaker": "Tomas",
+			"text": "Then ask somebody who likes you. Try the old lady."
+		},
+		"bell_wait": {
+			"speaker": "Tomas",
+			"text": "The last hour. Once. I can count.",
+			"choices": [
+				{
+					"text": "Who's the lady writing it all down?",
+					"next": "who",
+					"requires": {
+						"asked_who": false
+					},
+					"set_flags": {
+						"asked_who": true
+					}
+				},
+				{
+					"text": "Quiet night?",
+					"next": "quiet",
+					"requires": {
+						"asked_quiet": false
+					},
+					"set_flags": {
+						"asked_quiet": true
+					}
+				},
+				{
+					"text": "I've come for Odile's notebook.",
+					"next": "book",
+					"requires": {
+						"odile_favour": true,
+						"notebook_got": false
+					}
+				},
+				{
+					"text": "Anyone else here worth knowing?",
+					"next": "rook",
+					"requires": {
+						"odile_closed": true,
+						"lead_rook": false
+					}
+				},
+				{
+					"text": "A bottle of red, to take away.",
+					"next": "bottle",
+					"cost": "bottle",
+					"requires": {
+						"rook_met": true,
+						"rook_gave": false,
+						"asked_who": true
+					},
+					"needs": {
+						"no_item": "red_bottle"
+					}
+				},
+				{
+					"text": "That's all.",
+					"next": ""
+				}
+			]
+		},
+		"poker": {
+			"speaker": "Tomas",
+			"text": "Odile's borrowed my poker. I haven't asked. I'm telling you I haven't asked.",
+			"choices": [
+				{
+					"text": "Who's the lady writing it all down?",
+					"next": "who",
+					"requires": {
+						"asked_who": false
+					},
+					"set_flags": {
+						"asked_who": true
+					}
+				},
+				{
+					"text": "Quiet night?",
+					"next": "quiet",
+					"requires": {
+						"asked_quiet": false
+					},
+					"set_flags": {
+						"asked_quiet": true
+					}
+				},
+				{
+					"text": "I've come for Odile's notebook.",
+					"next": "book",
+					"requires": {
+						"odile_favour": true,
+						"notebook_got": false
+					}
+				},
+				{
+					"text": "Anyone else here worth knowing?",
+					"next": "rook",
+					"requires": {
+						"odile_closed": true,
+						"lead_rook": false
+					}
+				},
+				{
+					"text": "A bottle of red, to take away.",
+					"next": "bottle",
+					"cost": "bottle",
+					"requires": {
+						"rook_met": true,
+						"rook_gave": false,
+						"asked_who": true
+					},
+					"needs": {
+						"no_item": "red_bottle"
+					}
+				},
+				{
+					"text": "That's all.",
+					"next": ""
+				}
+			]
+		},
+		"rung": {
+			"speaker": "Tomas",
+			"text": "Rung twice, then. I'll have to see about that plate.",
+			"next": "rung_1"
+		},
+		"rung_1": {
+			"speaker": "Tomas",
+			"text": "Every glass in the place went over. Nobody asked who did it.",
+			"next": "rung_2"
+		},
+		"rung_2": {
+			"speaker": "Tomas",
+			"text": "They say the Secretary finally got called in.",
+			"next": "rung_3"
+		},
+		"rung_3": {
+			"speaker": "Derrick",
+			"text": "He puts a drink in front of me. He's very careful not to look at my coat.",
+			"set_flags": {
+				"tomas_rung": true
+			}
 		},
 		"ask": {
 			"speaker": "Tomas",

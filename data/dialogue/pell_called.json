@@ -1,0 +1,77 @@
+{
+	"id": "pell_called",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "No guards. Nobody waiting. The book's gone upstairs, and everyone's gone with it.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Just him. He's put on a fresh collar.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Pell",
+			"text": "Mr. Marrow. You find me rather... I've been called.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "He says it the way other people tell you they've had a baby.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Pell",
+			"text": "Is my tie straight?",
+			"choices": [
+				{
+					"text": "It's perfect.",
+					"next": "perfect"
+				},
+				{
+					"text": "A little to the left.",
+					"next": "left",
+					"set_flags": {
+						"tie_left": true
+					}
+				}
+			]
+		},
+		"perfect": {
+			"speaker": "Pell",
+			"text": "You're very kind.",
+			"next": "rest"
+		},
+		"left": {
+			"speaker": "Pell",
+			"text": "Is it? Thank you. Thank you.",
+			"next": "left_1"
+		},
+		"left_1": {
+			"speaker": "Derrick",
+			"text": "It was perfect. I wanted to see him do it.",
+			"next": "rest"
+		},
+		"rest": {
+			"speaker": "Pell",
+			"text": "I've been thinking about your sweeper. I shall give her the tag back in the morning. I'm in a mood to be generous.",
+			"next": "rest_1"
+		},
+		"rest_1": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "rest_2"
+		},
+		"rest_2": {
+			"speaker": "Derrick",
+			"text": "So that's that. She's safe. I could turn round and walk out.",
+			"next": "rest_3"
+		},
+		"rest_3": {
+			"speaker": "Pell",
+			"text": "Eleven steps. I always wondered if I'd count them."
+		}
+	}
+}

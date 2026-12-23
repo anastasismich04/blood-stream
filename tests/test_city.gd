@@ -4,8 +4,8 @@ extends "res://tests/test_runner.gd"
 ## doesn't depend on the earlier story.
 
 
-## Parts can run side by side: city (the rules), evening, pell and favour
-## (played).
+## Parts can run side by side: city (the rules), evening, pell, favour
+## and night (played).
 func _part() -> String:
 	var args := OS.get_cmdline_user_args()
 	return args[0] if args.size() > 0 else "city_all"
@@ -20,6 +20,8 @@ func _run(part: String) -> void:
 		await _test_pell_played()
 	if part in ["favour", "city_all"]:
 		await _test_favour_played()
+	if part in ["night", "city_all"]:
+		await _test_night_played()
 
 
 func _test_rules() -> void:
@@ -30,6 +32,7 @@ func _test_rules() -> void:
 	_test_ways_with_rook()
 	_test_pell()
 	_test_favour()
+	_test_licence()
 	_test_reminders()
 	_test_profiles()
 
@@ -536,6 +539,69 @@ func _follow(dialogue: String) -> Array:
 		DialogueManager.advance()
 	DialogueManager.stop()
 	return ids
+
+
+# --- the licence, the plan --------------------------------------------------
+
+## Everything up to the note under the door, as if played.
+func _note_under_door() -> void:
+	_second_card()
+	for f in ["pell_third", "favour_done", "gave_nothing", "favour_landed", "tomas_fav", "odile_fav", "pell_thoughts", "pell_thoughts_2", "pell_thoughts_3", "rook_thoughts", "rook_v1", "rook_v2", "rook_vcard", "rook_vpell", "rook_vreach", "rook_vname"]:
+		GameState.set_flag(f)
+	_say("motel_wake_pim", [])
+
+
+func _test_licence() -> void:
+	print("The licence")
+	_note_under_door()
+	check(_opens_at("tallow_pim") == "tag_new" and _opens_at("city_front_doors") == "pim_first" and _opens_at("motel_bed") == "pim", "Pim first, met or not")
+	GameState.set_flag("pim_met")
+	check(_opens_at("tallow_pim") == "tag" and _say("tallow_pim", ["Have you told"]) and Investigation.knows("p_pim"), "what they've done to her")
+	check(_opens_at("tallow_pim") == "tag_wait" and _opens_at("city_front_doors") == "girl", "she repeats it, and the doors are open")
+	check(_say("pell", ["What would it cost"]) and GameState.get_flag("plan_idea") == true and Investigation.knows("p_plan"), "Pell says what he'd do")
+	check(_opens_at("pell") == "bye4" and _opens_at("city_front_doors") == "plan_not" and _opens_at("motel_bed") == "plan_both", "both jobs repeated")
+
+	for way in [["Then somebody", false], ["He'd never ask", false], ["Didn't you forget", true]]:
+		GameState.set_flag("pell_written", false)
+		GameState.set_flag("nightly_rook_talked", false)
+		check(_opens_at("rook") == "plan" and _say("rook", [way[0]]) and GameState.get_flag("pell_written") == true, "Rook writes it: " + way[0])
+		check((GameState.get_flag("rook_fooled") == true) == way[1], "and what it took")
+	check(_opens_at("rook") == "n_written" and _opens_at("motel_bed") == "plan_bell", "now the noise")
+
+	# Who rings it. Named Tomas: he wants paying, or it has to be Odile.
+	for way in [
+		["bar_tomas", ["Does it", ], false, 30, 30], ["bar_tomas", ["Does it", "It would really"], false, 30, 30, 1],
+		["bar_tomas", ["Does it", "Money"], true, 30, 15, 1], ["bar_odile", ["I need that bell"], true, 0, 0, 1],
+	]:
+		GameState.set_flag("bell_set", false)
+		GameState.set_flag("bell_by_odile", false)
+		GameState.set_flag("gave_tomas", way[2])
+		GameState.people.erase("tomas")
+		if way.size() > 5:
+			Investigation.apply({ "suspicion": { "tomas": way[5] } })
+		GameState.money = way[3]
+		check(_say(way[0], way[1]) and GameState.get_flag("bell_set") == true and GameState.money == way[4], "the bell: %s, %s" % [way[0], way[1]])
+	check(_opens_at("bar_odile") == "bell_wait" and _opens_at("bar_tomas") == "poker", "they both know")
+	check(_opens_at("motel_bed") == "ready" and _opens_at("city_front_doors") == "plan_ready", "all set: sleep")
+	GameState.set_flag("bell_set", false)
+	GameState.set_flag("gave_tomas", true)
+	check(not _say("bar_tomas", ["Does it", "Money"]), "can't pay him with nothing (expected miss)")
+	check(_say("bar_tomas", ["Does it", "Forget it"]) and _opens_at("bar_odile") == "bell", "broke and disliked: still not stuck")
+
+	GameState.set_flag("bell_set")
+	_say("motel_wake_night", [])
+	check(_opens_at("city_front_doors") == "night" and _opens_at("motel_bed") == "tonight" and _opens_at("city_columns") == "upstairs", "everything points at the last hour")
+	check(_say("pell_called", ["A little to"]), "his tie")
+	_say("pell_shot", [])
+	check(_opens_at("city_front_doors") == "dead" and _opens_at("tallow_pim") == "heard" and _opens_at("pell") == "empty" and _opens_at("app_door") == "after", "afterwards")
+	for who in ["bar_tomas", "bar_odile"]:
+		check(_opens_at(who) == "rung" and _say(who, []) and _opens_at(who) != "rung", who + " says it once")
+	_say("motel_wake_secretary", [])
+	check(_opens_at("city_front_doors") == "rook_in" and _opens_at("city_columns") == "moved" and GameState.get_flag("office_empty") == false, "a new Secretary")
+	check(_opens_at("tallow_pim") == "new_tag" and _say("tallow_pim", []) and _opens_at("tallow_pim") == "safe", "Pim has her tag")
+	check(_opens_at("pell") == "rk" and _say("pell", ["Whose name"]) and Investigation.knows("p_pell_dated") and _opens_at("pell") == "rk_again", "the diary")
+	check(_profile("Pell").facts[0] == "Was the Secretary" and _profile("Rook").facts[0] == "The new Secretary", "Derrick updates his files")
+	GameState.reset()
 
 
 # --- reminders --------------------------------------------------------------
@@ -1074,4 +1140,56 @@ func _test_favour_played() -> void:
 	GameState.set_flag("gave_odile")
 	await _go(ScenePaths.BAR)
 	check(get_tree().current_scene.get_node("World/OdileTable").texture != paper, "Odile's table is bare if he named her")
+	SaveManager.delete_save()
+
+
+func _test_night_played() -> void:
+	print("The last hour, played")
+	_take_over_current_scene()
+	await get_tree().process_frame
+	_note_under_door()
+	Inventory.add("golden_revolver")
+	for f in ["pim_met", "pim_told", "plan_idea", "plan_thoughts", "pell_written", "bell_set", "motel_entered", "prep_started", "prep_done", "app_seen", "city_arrived", "tallow_seen", "bar_seen"]:
+		GameState.set_flag(f)
+	GameState.money = 60
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _sleep("Dark again")
+	await _talk_through()
+	check(GameState.get_flag("pell_night") == true, "tonight")
+	await _into_the_office()
+	var office: AppointmentsOffice = get_tree().current_scene
+	check(office.get_node_or_null("World/Guard1") == null and office.get_node_or_null("World/PetitionerA") == null and office.get_node_or_null("World/SecretaryRook") == null, "nobody else there")
+	await _until(func(): return DialogueManager.is_active(), 12.0)
+	check(DialogueManager.current_id() == "pell_called", "he's been called")
+	await _to_choice()
+	_press(KEY_SPACE)
+	await _seconds(0.1)
+	await _talk_through()
+	for part in ["pell_inside", "pell_back", "pell_shot"]:
+		await _until(func(): return DialogueManager.is_active(), 12.0)
+		check(DialogueManager.current_id() == part, part)
+		check(office.oak_open.visible == (part == "pell_back"), "the oak door")
+		await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	check(GameState.get_flag("pell_dead") == true and office.tracks.visible and not office.flash.visible and GameState.can_move(), "over")
+	SaveManager.load_game()
+	check(GameState.get_flag("pell_dead") == true and Inventory.has("golden_revolver"), "saved")
+	await _go(ScenePaths.APPOINTMENTS)
+	check(GameState.can_move() and get_tree().current_scene.get_node_or_null("World/Pell") == null, "Continue: it doesn't play twice")
+	GameState.spawn_point = "door"
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _until(func(): return DialogueManager.is_active(), 4.0)
+	check(GameUI.dialogue_box.current_text().begins_with("One shot"), "what he tells himself")
+	await _talk_through()
+	await _sleep("Dark again")
+	await _talk_through()
+	await _into_the_office()
+	await _until(func(): return GameState.can_move(), 5.0)
+	check(get_tree().current_scene.get_node_or_null("World/Guard1") != null, "the guards are back")
+	await _use(Vector2(160, 118), Vector2.UP)
+	await _to_choice()
+	_press(KEY_SPACE)
+	await _seconds(0.1)
+	await _talk_through()
+	check(GameState.get_flag("rook_desk") == true and GameState.can_move(), "Rook, across Pell's desk")
 	SaveManager.delete_save()

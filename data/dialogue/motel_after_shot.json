@@ -1,0 +1,28 @@
+{
+	"id": "motel_after_shot",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "One shot, one bell. Nobody saw. It's the cleanest work I've done in years.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "The girl keeps her broom. I keep my cover. It had to be done.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "He'd already said he'd fix the tag.",
+			"set_flags": {
+				"shot_thoughts": true
+			}
+		}
+	}
+}

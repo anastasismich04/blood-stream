@@ -1,0 +1,35 @@
+{
+	"id": "pell_back",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "It opens.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "It's never opened from that side.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Pell",
+			"text": "Mr. Marrow.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "His tie's come undone. He hasn't noticed.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Pell",
+			"text": "He was so polite. He only wanted to know one thing.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Pell",
+			"text": "He asked me who"
+		}
+	}
+}

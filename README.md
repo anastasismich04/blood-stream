@@ -133,6 +133,15 @@ from the Bell. Derrick can talk it over with Tomas and Odile first
 them. Fines are `"effects": { "fine": "id" }`; what he can't pay goes on the slate.
 Props can change with the story: `changed_texture` + `changed_by` on `Prop`.
 
+### The licence and the last hour
+Next sleep: a note from Pim (`pim_note`) -> Pim -> Pell (`plan_idea`) -> two
+errands in any order: Rook (`pell_written`) and the bell, rung by Tomas or Odile
+(`bell_set`) -> sleep (`pell_night`) -> the main doors. That visit is a scene,
+played by `scripts/world/appointments.gd`; every other visit is a normal room.
+Afterwards: `pell_dead`, and `rook_secretary` from the next sleep.
+`office_empty` hides the guards and petitioners for the night.
+A profile can change with the story: `changes` in `profiles.json`.
+
 What he wakes up to is chosen in `motel_room.gd`, `_wake_dialogue()`.
 A one-door room like the office or the bar needs no script of its own: use
 `interior.gd` and fill in its exports.

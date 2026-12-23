@@ -63,6 +63,18 @@ func _walk_in() -> void:
 		if not await pause(0.4):
 			return
 		await talk("motel_after_favour")
+	elif GameState.get_flag("rook_desk") and not GameState.get_flag("book_thoughts"):
+		if not await pause(0.4):
+			return
+		await talk("motel_after_book")
+	elif GameState.get_flag("pell_dead") and not GameState.get_flag("shot_thoughts"):
+		if not await pause(0.4):
+			return
+		await talk("motel_after_shot")
+	elif GameState.get_flag("plan_idea") and not GameState.get_flag("plan_thoughts"):
+		if not await pause(0.4):
+			return
+		await talk("motel_plan")
 	GameState.mode = GameState.Mode.EXPLORE
 	SaveManager.save_game()
 
@@ -87,6 +99,12 @@ func _wake_dialogue() -> String:
 		return "motel_wake_favour"
 	elif GameState.get_flag("favour_done") and not GameState.get_flag("favour_landed"):
 		return "motel_wake_landed"
+	elif GameState.get_flag("favour_landed") and not GameState.get_flag("pim_note"):
+		return "motel_wake_pim"
+	elif GameState.get_flag("pell_written") and GameState.get_flag("bell_set") and not GameState.get_flag("pell_night"):
+		return "motel_wake_night"
+	elif GameState.get_flag("pell_dead") and not GameState.get_flag("rook_secretary"):
+		return "motel_wake_secretary"
 	return "motel_wake_owing" if GameState.rent_owed > 0 else "motel_wake"
 
 

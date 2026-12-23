@@ -1,0 +1,38 @@
+{
+	"id": "pell_shot",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "The bell's still going. It takes a long time to stop.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "He fell back through the door, and it closed after him. I didn't touch it.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "He was going to shout. He'd opened his mouth to shout.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Derrick",
+			"text": "He had his hand out. The way you would to help somebody up.",
+			"set_flags": {
+				"pell_dead": true
+			}
+		}
+	}
+}

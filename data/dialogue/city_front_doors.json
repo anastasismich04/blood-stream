@@ -6,6 +6,42 @@
 			"branches": [
 				{
 					"requires": {
+						"rook_secretary": true
+					},
+					"next": "rook_in"
+				},
+				{
+					"requires": {
+						"pell_dead": true
+					},
+					"next": "dead"
+				},
+				{
+					"requires": {
+						"pell_night": true
+					},
+					"next": "night"
+				},
+				{
+					"requires": {
+						"plan_idea": true
+					},
+					"next": "plan"
+				},
+				{
+					"requires": {
+						"pim_told": true
+					},
+					"next": "girl"
+				},
+				{
+					"requires": {
+						"pim_note": true
+					},
+					"next": "pim_first"
+				},
+				{
+					"requires": {
 						"favour_done": true
 					},
 					"next": "done"
@@ -108,6 +144,90 @@
 		"reach_1": {
 			"speaker": "Derrick",
 			"text": "The Bell first."
+		},
+		"rook_in": {
+			"speaker": "Derrick",
+			"text": "A white ribbon on the main doors. Fresh. \"PELL. Registered.\"",
+			"next": "rook_in_1"
+		},
+		"rook_in_1": {
+			"speaker": "Derrick",
+			"text": "They're open. They look like they've been told to be.",
+			"choices": [
+				{
+					"text": "Go in.",
+					"next": "",
+					"set_flags": {
+						"enter_office": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"dead": {
+			"speaker": "Derrick",
+			"text": "Shut. I'd be happy if they stayed that way."
+		},
+		"night": {
+			"speaker": "Derrick",
+			"text": "The last hour. Nobody on the steps, and nobody behind the doors. They aren't even shut.",
+			"choices": [
+				{
+					"text": "Go in.",
+					"next": "",
+					"set_flags": {
+						"enter_office": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"plan": {
+			"branches": [
+				{
+					"requires": {
+						"pell_written": true,
+						"bell_set": true
+					},
+					"next": "plan_ready"
+				}
+			],
+			"next": "plan_not"
+		},
+		"plan_ready": {
+			"speaker": "Derrick",
+			"text": "Tomorrow. The name's in the book and the Bell's been told. I should get some sleep."
+		},
+		"plan_not": {
+			"speaker": "Derrick",
+			"text": "Not yet. A name in the diary, and something loud. Rook, and the Bell. Then this door."
+		},
+		"girl": {
+			"speaker": "Derrick",
+			"text": "Open. He'll have heard I was asking about the girl. He probably heard before I asked.",
+			"choices": [
+				{
+					"text": "Go in.",
+					"next": "",
+					"set_flags": {
+						"enter_office": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"pim_first": {
+			"speaker": "Derrick",
+			"text": "Pim first. Tallow Street. I'd like to know what she knows before I start on him."
 		},
 		"card2": {
 			"speaker": "Derrick",

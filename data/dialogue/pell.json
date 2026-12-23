@@ -6,6 +6,36 @@
 			"branches": [
 				{
 					"requires": {
+						"rook_desk": true
+					},
+					"next": "rk_again"
+				},
+				{
+					"requires": {
+						"rook_secretary": true
+					},
+					"next": "rk"
+				},
+				{
+					"requires": {
+						"pell_dead": true
+					},
+					"next": "empty"
+				},
+				{
+					"requires": {
+						"plan_idea": true
+					},
+					"next": "bye4"
+				},
+				{
+					"requires": {
+						"pim_told": true
+					},
+					"next": "girl"
+				},
+				{
+					"requires": {
 						"favour_done": true
 					},
 					"next": "bye3"
@@ -383,6 +413,216 @@
 			"set_flags": {
 				"pell_second": true
 			}
+		},
+		"girl": {
+			"speaker": "Pell",
+			"text": "Mr. Marrow. You've come about the sweeper. How good of you.",
+			"next": "girl_1"
+		},
+		"girl_1": {
+			"speaker": "Pell",
+			"text": "It's nothing she did. She breathes, you see. It makes people thoughtful.",
+			"next": "girl_2"
+		},
+		"girl_2": {
+			"speaker": "Pell",
+			"text": "You'd be surprised what one notices, sitting down all day.",
+			"next": "girl_3"
+		},
+		"girl_3": {
+			"speaker": "Derrick",
+			"text": "He's watching the front of my coat. He's waiting for it to move.",
+			"next": "girl_4"
+		},
+		"girl_4": {
+			"speaker": "Derrick",
+			"text": "I don't let it.",
+			"choices": [
+				{
+					"text": "What would it cost?",
+					"next": "g_cost"
+				},
+				{
+					"text": "She's one girl with a broom.",
+					"next": "g_girl"
+				},
+				{
+					"text": "What if I asked as a friend?",
+					"next": "g_friend",
+					"requires": {
+						"gave_name": true
+					}
+				}
+			]
+		},
+		"g_cost": {
+			"speaker": "Pell",
+			"text": "Oh, it isn't for sale. It's written down.",
+			"next": "g_all"
+		},
+		"g_girl": {
+			"speaker": "Pell",
+			"text": "Yes. That's why it was such a short letter.",
+			"next": "g_all"
+		},
+		"g_friend": {
+			"speaker": "Pell",
+			"text": "Then I'd say no as a friend. It's so much nicer.",
+			"next": "g_all"
+		},
+		"g_all": {
+			"speaker": "Pell",
+			"text": "If it's written down, it happens. I couldn't stop it if I wanted to. I find that a great comfort.",
+			"next": "g_all_1"
+		},
+		"g_all_1": {
+			"speaker": "Derrick",
+			"text": "And if it was your name written down?",
+			"next": "g_all_2"
+		},
+		"g_all_2": {
+			"speaker": "Pell",
+			"text": "......",
+			"next": "g_all_3"
+		},
+		"g_all_3": {
+			"speaker": "Pell",
+			"text": "Then I'd go in, of course. I'd go in at once.",
+			"next": "g_all_4"
+		},
+		"g_all_4": {
+			"speaker": "Derrick",
+			"text": "He looks round at the oak door. I've seen men look at a drink like that.",
+			"next": "g_all_5"
+		},
+		"g_all_5": {
+			"speaker": "Derrick",
+			"text": "There it is. The part that moves.",
+			"effects": {
+				"learn": [
+					"p_plan"
+				]
+			},
+			"set_flags": {
+				"plan_idea": true
+			}
+		},
+		"bye4": {
+			"speaker": "Pell",
+			"text": "It's written down, Mr. Marrow. I'm so sorry. Do mind the step."
+		},
+		"empty": {
+			"speaker": "Derrick",
+			"text": "A tidy desk. One pen, with its cap on.",
+			"next": "empty_1"
+		},
+		"empty_1": {
+			"speaker": "Derrick",
+			"text": "There's a letter to Halloran's, about the girl's tag. It gives it back. It only needed signing."
+		},
+		"rk": {
+			"speaker": "Rook",
+			"text": "Mr. Marrow. Oh, thank goodness. Do sit. I don't know which is the good chair.",
+			"next": "rk_1"
+		},
+		"rk_1": {
+			"speaker": "Rook",
+			"text": "They gave it to me. It was in the book when I came down. My name, and next to it, \"Secretary\".",
+			"next": "rk_2"
+		},
+		"rk_2": {
+			"speaker": "Derrick",
+			"text": "Who wrote it?",
+			"next": "rk_3"
+		},
+		"rk_3": {
+			"speaker": "Rook",
+			"text": "It's my handwriting.",
+			"next": "rk_4"
+		},
+		"rk_4": {
+			"speaker": "Rook",
+			"text": "I did the girl's tag first. He'd left the letter out. It only wanted signing.",
+			"next": "rk_5"
+		},
+		"rk_5": {
+			"speaker": "Rook",
+			"text": "Elspeth's so proud.",
+			"next": "rk_6"
+		},
+		"rk_6": {
+			"speaker": "Rook",
+			"text": "There's one thing. Would you look? I don't like to ask the guards.",
+			"next": "rk_7"
+		},
+		"rk_7": {
+			"speaker": "Derrick",
+			"text": "He turns the diary round. Pell, at the bottom of the page, where I watched him write it. Ticked. Attended.",
+			"next": "rk_8"
+		},
+		"rk_8": {
+			"speaker": "Rook",
+			"text": "That one's mine. From the step. But then there's this.",
+			"next": "rk_9"
+		},
+		"rk_9": {
+			"speaker": "Derrick",
+			"text": "He turns back. A long way back. Pell. The same hand. The ink's gone brown.",
+			"next": "rk_10"
+		},
+		"rk_10": {
+			"speaker": "Derrick",
+			"text": "The date at the top is the night before I drove here.",
+			"next": "rk_11"
+		},
+		"rk_11": {
+			"speaker": "Derrick",
+			"text": "I hadn't met him yet. I hadn't met anybody.",
+			"choices": [
+				{
+					"text": "Whose name is under it?",
+					"next": "rk_under"
+				},
+				{
+					"text": "You were tired, Ansel. Close the book.",
+					"next": "rk_close",
+					"effects": {
+						"trust": {
+							"rook": 1
+						}
+					}
+				}
+			],
+			"effects": {
+				"learn": [
+					"p_pell_dated"
+				]
+			},
+			"set_flags": {
+				"rook_desk": true
+			}
+		},
+		"rk_under": {
+			"speaker": "Rook",
+			"text": "I didn't look.",
+			"next": "rk_under_1"
+		},
+		"rk_under_1": {
+			"speaker": "Rook",
+			"text": "I don't think you should, either."
+		},
+		"rk_close": {
+			"speaker": "Rook",
+			"text": "Yes. That'll be it. I do get tired.",
+			"next": "rk_close_1"
+		},
+		"rk_close_1": {
+			"speaker": "Derrick",
+			"text": "He closes it very gently, the way you would on somebody sleeping."
+		},
+		"rk_again": {
+			"speaker": "Rook",
+			"text": "Come and see me whenever you like, Mr. Marrow. The diary's still full. But I could look."
 		},
 		"third": {
 			"speaker": "Pell",

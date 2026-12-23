@@ -1,0 +1,28 @@
+{
+	"id": "motel_after_book",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "His name was in that book before I'd unpacked.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "So he was always going to be called. So I didn't kill him. That's one way to read it.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "The other way is that somebody knew I would.",
+			"set_flags": {
+				"book_thoughts": true
+			}
+		}
+	}
+}

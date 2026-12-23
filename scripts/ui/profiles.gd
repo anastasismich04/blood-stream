@@ -9,6 +9,8 @@ extends RefCounted
 ##   loose      things still worth asking or doing
 ## Notes and loose ends may have "requires" / "needs", as in dialogue, so
 ## a loose end disappears once it's done or too late.
+##   changes    { "requires", then any of role / where / read } replaces them
+##              once true, later entries winning
 ## To add someone: an entry there, and assets/ui/photos/<id>.png (44x54).
 
 const PATH := "res://data/people/profiles.json"
@@ -35,7 +37,11 @@ static func cards() -> Array:
 	return out
 
 
-static func _card(p: Dictionary, met: bool) -> Dictionary:
+static func _card(person: Dictionary, met: bool) -> Dictionary:
+	var p := person.duplicate()
+	for change in p.get("changes", []):
+		if DialogueManager.allowed(change):
+			p.merge(change, true)
 	var facts: Array = [p.role]
 	if met:
 		facts.append(mood(p.id))

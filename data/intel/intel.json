@@ -124,6 +124,21 @@
 			"title": "One name",
 			"text": "Pell wants to know who talks at the Bell. Just one name, and he says he only means to write to them."
 		},
+		"p_pim": {
+			"subject": "people",
+			"title": "The tag",
+			"text": "Pell has cancelled the tag that lets Pim stay. They ask questions before they walk you out, and she knows I breathe."
+		},
+		"p_plan": {
+			"subject": "people",
+			"title": "What he wants",
+			"text": "If a name is in the diary, that person goes in. Pell would go in at once. Rook writes the diary. I would need something loud."
+		},
+		"p_pell_dated": {
+			"subject": "people",
+			"title": "The brown ink",
+			"text": "Pell was in the diary twice. The first time is dated the night before I drove here, in the same handwriting."
+		},
 		"h_chair": {
 			"subject": "harlequin",
 			"title": "A blank line",

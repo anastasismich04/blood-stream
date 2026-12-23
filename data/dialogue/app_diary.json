@@ -1,10 +1,25 @@
 {
 	"id": "app_diary",
-	"start": "l0",
+	"start": "r",
 	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"office_empty": true
+					},
+					"next": "gone"
+				}
+			],
+			"next": "l0"
+		},
 		"l0": {
 			"speaker": "Derrick",
 			"text": "The diary. As big as a paving slab. Two guards, and not one of them watching the door."
+		},
+		"gone": {
+			"speaker": "Derrick",
+			"text": "An empty stand. The book's gone upstairs for the night."
 		}
 	}
 }

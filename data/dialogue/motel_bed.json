@@ -6,6 +6,35 @@
 			"branches": [
 				{
 					"requires": {
+						"pell_night": true,
+						"pell_dead": false
+					},
+					"next": "tonight"
+				},
+				{
+					"requires": {
+						"pell_written": true,
+						"bell_set": true,
+						"pell_dead": false
+					},
+					"next": "ready"
+				},
+				{
+					"requires": {
+						"plan_idea": true,
+						"pell_dead": false
+					},
+					"next": "plan"
+				},
+				{
+					"requires": {
+						"pim_note": true,
+						"plan_idea": false
+					},
+					"next": "pim"
+				},
+				{
+					"requires": {
 						"pell_card_2": true,
 						"favour_done": false
 					},
@@ -45,6 +74,127 @@
 				}
 			],
 			"next": "l0"
+		},
+		"tonight": {
+			"speaker": "Derrick",
+			"text": "Not tonight. The last hour, the main doors. He's only going to be called once."
+		},
+		"ready": {
+			"speaker": "Derrick",
+			"text": "It's all set for tomorrow. All that's left to do is sleep.",
+			"next": "ready_1"
+		},
+		"ready_1": {
+			"speaker": "Derrick",
+			"text": "I sleep very well, as it happens.",
+			"choices": [
+				{
+					"text": "Sleep.",
+					"next": "",
+					"set_flags": {
+						"sleep_now": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"plan": {
+			"branches": [
+				{
+					"requires": {
+						"pell_written": true
+					},
+					"next": "plan_bell"
+				},
+				{
+					"requires": {
+						"bell_set": true
+					},
+					"next": "plan_name"
+				}
+			],
+			"next": "plan_both"
+		},
+		"plan_both": {
+			"speaker": "Derrick",
+			"text": "A name in the diary, and something loud. Rook, by the columns. Then the Bell.",
+			"next": "plan_both_1"
+		},
+		"plan_both_1": {
+			"speaker": "Derrick",
+			"text": "Or sleep on it.",
+			"choices": [
+				{
+					"text": "Sleep.",
+					"next": "",
+					"set_flags": {
+						"sleep_now": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"plan_bell": {
+			"speaker": "Derrick",
+			"text": "The name's in the diary. I still need something loud. The Bell.",
+			"choices": [
+				{
+					"text": "Sleep.",
+					"next": "",
+					"set_flags": {
+						"sleep_now": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"plan_name": {
+			"speaker": "Derrick",
+			"text": "The noise is arranged. I still need the name in the diary. Rook, by the columns.",
+			"choices": [
+				{
+					"text": "Sleep.",
+					"next": "",
+					"set_flags": {
+						"sleep_now": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"pim": {
+			"speaker": "Derrick",
+			"text": "Pim's got until the end of the week. She's on Tallow Street, and Pell's behind the main doors.",
+			"next": "pim_1"
+		},
+		"pim_1": {
+			"speaker": "Derrick",
+			"text": "It'll keep one more day. Probably.",
+			"choices": [
+				{
+					"text": "Sleep.",
+					"next": "",
+					"set_flags": {
+						"sleep_now": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
 		},
 		"card2": {
 			"speaker": "Derrick",

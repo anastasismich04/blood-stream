@@ -1,0 +1,25 @@
+{
+	"id": "pell_inside",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "The door shuts behind him. It doesn't make a sound.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "He was supposed to stay on this side until the bell.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "Nobody comes back out of there. So that's my job done for me.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "I keep my hand on the gun anyway. I count to eleven. Then I count to eleven again."
+		}
+	}
+}

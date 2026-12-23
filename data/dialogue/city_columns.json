@@ -6,6 +6,18 @@
 			"branches": [
 				{
 					"requires": {
+						"rook_secretary": true
+					},
+					"next": "moved"
+				},
+				{
+					"requires": {
+						"pell_night": true
+					},
+					"next": "upstairs"
+				},
+				{
+					"requires": {
 						"nightly_rook_gone": true
 					},
 					"next": "gone"
@@ -43,6 +55,14 @@
 				}
 			],
 			"next": "l0"
+		},
+		"moved": {
+			"speaker": "Derrick",
+			"text": "No light at the side door. He uses the front ones now."
+		},
+		"upstairs": {
+			"speaker": "Derrick",
+			"text": "No light at the side door. Rook's upstairs with the book. It's the main doors tonight."
 		},
 		"gone": {
 			"speaker": "Derrick",

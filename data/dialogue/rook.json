@@ -6,6 +6,20 @@
 			"branches": [
 				{
 					"requires": {
+						"plan_idea": true,
+						"pell_written": false
+					},
+					"next": "plan"
+				},
+				{
+					"requires": {
+						"nightly_rook_talked": true,
+						"pell_written": true
+					},
+					"next": "n_written"
+				},
+				{
+					"requires": {
 						"nightly_rook_talked": true,
 						"favour_done": true
 					},
@@ -733,6 +747,122 @@
 			"set_flags": {
 				"nightly_rook_talked": true
 			}
+		},
+		"plan": {
+			"speaker": "Rook",
+			"text": "You're quiet tonight, Mr. Marrow.",
+			"next": "plan_1"
+		},
+		"plan_1": {
+			"speaker": "Derrick",
+			"text": "I was thinking about Mr. Pell.",
+			"next": "plan_2"
+		},
+		"plan_2": {
+			"speaker": "Rook",
+			"text": "Oh. Yes. All those years at that door. He's the only one of us who's never been called.",
+			"choices": [
+				{
+					"text": "Then somebody ought to call him.",
+					"next": "p_kind"
+				},
+				{
+					"text": "He'd never ask. He told me he'd like it.",
+					"next": "p_lie"
+				},
+				{
+					"text": "Didn't you forget to write one in, Ansel?",
+					"next": "p_forget",
+					"requires": {
+						"rook_v2": true
+					},
+					"effects": {
+						"suspicion": {
+							"rook": 1
+						}
+					},
+					"set_flags": {
+						"rook_fooled": true
+					}
+				}
+			]
+		},
+		"p_kind": {
+			"speaker": "Rook",
+			"text": "Nobody's ever thought of it.",
+			"next": "p_kind_1"
+		},
+		"p_kind_1": {
+			"speaker": "Rook",
+			"text": "He'd be so pleased.",
+			"next": "write"
+		},
+		"p_lie": {
+			"speaker": "Rook",
+			"text": "He straightens his tie, doesn't he. When he thinks he's on his own.",
+			"next": "p_lie_1"
+		},
+		"p_lie_1": {
+			"speaker": "Derrick",
+			"text": "That's right, I say. That's how I knew.",
+			"next": "write"
+		},
+		"p_forget": {
+			"speaker": "Rook",
+			"text": "......",
+			"next": "p_forget_1"
+		},
+		"p_forget_1": {
+			"speaker": "Rook",
+			"text": "Did I?",
+			"next": "p_forget_2"
+		},
+		"p_forget_2": {
+			"speaker": "Derrick",
+			"text": "He's already reaching for the case. He believes me before he's even looked.",
+			"next": "write"
+		},
+		"write": {
+			"speaker": "Derrick",
+			"text": "He finds the page. He reads down it twice, as if something bothers him.",
+			"next": "write_1"
+		},
+		"write_1": {
+			"speaker": "Rook",
+			"text": "There's room at the bottom. There's always just enough room.",
+			"next": "write_2"
+		},
+		"write_2": {
+			"speaker": "Derrick",
+			"text": "Pell. Two Ls. The pen doesn't shake at all.",
+			"next": "write_3"
+		},
+		"write_3": {
+			"speaker": "Rook",
+			"text": "Tomorrow, then. The last hour. The book goes upstairs, and the guards go with it.",
+			"next": "write_4"
+		},
+		"write_4": {
+			"speaker": "Rook",
+			"text": "He'll have the room to himself. He'll like that.",
+			"next": "write_5"
+		},
+		"write_5": {
+			"speaker": "Rook",
+			"text": "You're a kind man, Mr. Marrow.",
+			"next": "write_6"
+		},
+		"write_6": {
+			"speaker": "Derrick",
+			"text": "I've been called worse by people I was using. It never bothered me.",
+			"set_flags": {
+				"pell_written": true,
+				"nightly_rook_talked": true
+			}
+		},
+		"n_written": {
+			"speaker": "Rook",
+			"text": "It's in the book, Mr. Marrow. The last hour. I haven't told him. I thought it should be a surprise."
 		},
 		"v_name": {
 			"speaker": "Rook",

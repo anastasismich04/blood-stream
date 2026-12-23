@@ -6,6 +6,42 @@
 			"branches": [
 				{
 					"requires": {
+						"vera_gone": true,
+						"bottle_empty": true,
+						"pim_book": false
+					},
+					"next": "late"
+				},
+				{
+					"requires": {
+						"pim_book": true
+					},
+					"next": "late_still"
+				},
+				{
+					"requires": {
+						"vera_gone": true,
+						"bottle_empty": false
+					},
+					"next": "nearly"
+				},
+				{
+					"requires": {
+						"vera_asked": true,
+						"vera_gone": false
+					},
+					"next": "mind"
+				},
+				{
+					"requires": {
+						"vera_knows": true,
+						"bottle_empty": true,
+						"pim_coffee": false
+					},
+					"next": "coffee"
+				},
+				{
+					"requires": {
 						"hal_gone": true,
 						"chair_woke": true,
 						"pim_met": true,
@@ -65,6 +101,120 @@
 				}
 			],
 			"next": "l0"
+		},
+		"mind": {
+			"speaker": "Pim",
+			"text": "The Inspector's given me her book to mind, sir. In case she's late.",
+			"next": "mind_1"
+		},
+		"mind_1": {
+			"speaker": "Derrick",
+			"text": "It's inside her coat. She's got both arms round it."
+		},
+		"nearly": {
+			"speaker": "Pim",
+			"text": "Is she nearly done, sir?",
+			"next": "nearly_1"
+		},
+		"nearly_1": {
+			"speaker": "Derrick",
+			"text": "Nearly, I say."
+		},
+		"late": {
+			"speaker": "Pim",
+			"text": "She's late, sir. The Inspector.",
+			"choices": [
+				{
+					"text": "I'll look after her notebook.",
+					"next": "l_ask"
+				},
+				{
+					"text": "She's gone home. Over the bridge.",
+					"next": "l_home"
+				}
+			]
+		},
+		"l_ask": {
+			"speaker": "Pim",
+			"text": "She said you'd ask, sir.",
+			"next": "l_ask_1"
+		},
+		"l_ask_1": {
+			"speaker": "Pim",
+			"text": "If it was you that asked, I was to say I'd lost it.",
+			"next": "l_ask_2"
+		},
+		"l_ask_2": {
+			"speaker": "Pim",
+			"text": "......",
+			"next": "l_ask_3"
+		},
+		"l_ask_3": {
+			"speaker": "Pim",
+			"text": "I've lost it, sir.",
+			"next": "l_ask_4"
+		},
+		"l_ask_4": {
+			"speaker": "Derrick",
+			"text": "She's gone red.",
+			"next": "wet",
+			"set_flags": {
+				"pim_book": true
+			}
+		},
+		"l_home": {
+			"speaker": "Pim",
+			"text": "She'd have said goodbye, sir.",
+			"next": "l_home_1"
+		},
+		"l_home_1": {
+			"speaker": "Derrick",
+			"text": "She isn't arguing. She says it the way you'd tell somebody the time. If there was any.",
+			"next": "wet",
+			"set_flags": {
+				"pim_book": true
+			}
+		},
+		"late_still": {
+			"speaker": "Pim",
+			"text": "She's still late, sir."
+		},
+		"coffee": {
+			"speaker": "Pim",
+			"text": "The Inspector bought me a coffee, sir. A real one. She laughed at my face.",
+			"next": "coffee_1"
+		},
+		"coffee_1": {
+			"speaker": "Pim",
+			"text": "I didn't know she could.",
+			"next": "coffee_2"
+		},
+		"coffee_2": {
+			"speaker": "Derrick",
+			"text": "No, I say. Nor did I.",
+			"next": "wet",
+			"set_flags": {
+				"pim_coffee": true
+			}
+		},
+		"wet": {
+			"speaker": "Pim",
+			"text": "Mind the wet bit, sir.",
+			"next": "wet_1"
+		},
+		"wet_1": {
+			"speaker": "Derrick",
+			"text": "I look down. The step's dark, all the way along.",
+			"next": "wet_2"
+		},
+		"wet_2": {
+			"speaker": "Derrick",
+			"text": "She's only got a broom.",
+			"effects": {
+				"learn": [
+					"c_step"
+				]
+			}
 		},
 		"vouch": {
 			"speaker": "Pim",

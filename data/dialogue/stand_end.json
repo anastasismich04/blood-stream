@@ -1,0 +1,56 @@
+{
+	"id": "stand_end",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Inspector",
+			"text": "If I write your name down, you go down those stairs. I've had enough of people going down those stairs.",
+			"next": "r"
+		},
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"vera_confessed": true
+					},
+					"next": "said"
+				}
+			],
+			"next": "unsaid"
+		},
+		"said": {
+			"speaker": "Inspector",
+			"text": "You've told me, because it was free. I want you to tell somebody when it costs you.",
+			"next": "said_1"
+		},
+		"said_1": {
+			"speaker": "Inspector",
+			"text": "I'll wait. I'm good at it.",
+			"next": "end"
+		},
+		"unsaid": {
+			"speaker": "Inspector",
+			"text": "So I'm not going to write it. I'm going to wait until you come and tell me.",
+			"next": "unsaid_1"
+		},
+		"unsaid_1": {
+			"speaker": "Inspector",
+			"text": "I'm good at waiting.",
+			"next": "end"
+		},
+		"end": {
+			"speaker": "Inspector",
+			"text": "I'm keeping the bullet.",
+			"effects": {
+				"learn": [
+					"p_vera_knows"
+				]
+			},
+			"set_flags": {
+				"vera_knows": true,
+				"vera_on_steps": false,
+				"vera_waiting": false
+			}
+		}
+	}
+}

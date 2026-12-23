@@ -298,6 +298,12 @@
 					"needs": {
 						"intel": "c_two"
 					}
+				},
+				{
+					"text": "There's a wet step on Tallow Street now. It wasn't Pim.",
+					"needs": {
+						"intel": "c_step"
+					}
 				}
 			]
 		},
@@ -330,6 +336,12 @@
 					"text": "\"Dear Miss Sallow.\" He never got to the end of it.",
 					"needs": {
 						"intel": "h_first"
+					}
+				},
+				{
+					"text": "\"Somebody ought to shut the lid, before it got out.\" So he shut it.",
+					"needs": {
+						"intel": "h_lid"
 					}
 				}
 			]
@@ -392,6 +404,12 @@
 					"requires": {
 						"lair_open": true
 					}
+				},
+				{
+					"text": "Something's got through to him. I'd like to know what he's remembered before anybody else does.",
+					"requires": {
+						"rook_lamp": true
+					}
 				}
 			],
 			"clues": [
@@ -420,6 +438,24 @@
 					"text": "He told me she had an appointment, once.",
 					"requires": {
 						"lair_open": true
+					}
+				},
+				{
+					"text": "An empty bottle outside my door. I've never once seen him drink.",
+					"requires": {
+						"bottle_empty": true
+					}
+				},
+				{
+					"text": "No ribbon on his door, and no lamp in the window.",
+					"needs": {
+						"intel": "p_rook_door"
+					},
+					"hint": {
+						"text": "He isn't at his desk. I haven't tried his house.",
+						"requires": {
+							"bottle_empty": true
+						}
 					}
 				}
 			]
@@ -569,6 +605,18 @@
 					"requires": {
 						"letter_given": true
 					}
+				},
+				{
+					"text": "All of it. It doesn't matter now. But she wrote it down, and Pim's got the notebook.",
+					"requires": {
+						"vera_gone": true
+					}
+				},
+				{
+					"text": "That it was me. She's got the bullet. She won't write my name down, because she's seen what that does.",
+					"requires": {
+						"vera_knows": true
+					}
 				}
 			],
 			"clues": [
@@ -606,6 +654,18 @@
 					"text": "Her mother was the first one to go down there. That's what she came here to find out.",
 					"needs": {
 						"intel": "p_vera_mother"
+					}
+				},
+				{
+					"text": "She left her notebook with Pim, in case she was late.",
+					"requires": {
+						"vera_asked": true
+					}
+				},
+				{
+					"text": "\"Where's your hand?\" It was inside my coat. I hadn't told it to go there.",
+					"requires": {
+						"vera_knows": true
 					}
 				}
 			]

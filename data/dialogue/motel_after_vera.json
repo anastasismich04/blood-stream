@@ -1,0 +1,99 @@
+{
+	"id": "motel_after_vera",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"vera_knows": true
+					},
+					"next": "knows"
+				},
+				{
+					"requires": {
+						"told_truth": true
+					},
+					"next": "truth"
+				},
+				{
+					"requires": {
+						"told_lie": true
+					},
+					"next": "lie"
+				}
+			],
+			"next": "nothing"
+		},
+		"knows": {
+			"speaker": "Derrick",
+			"text": "I gave her that letter for nothing. This is what nothing costs.",
+			"next": "knows_1"
+		},
+		"knows_1": {
+			"speaker": "Derrick",
+			"text": "She isn't going to write it down. She's going to stand under a lamp, and wait for me to be sorry.",
+			"next": "knows_2"
+		},
+		"knows_2": {
+			"speaker": "Derrick",
+			"text": "She'll want a thicker coat.",
+			"set_flags": {
+				"vera_thoughts": true
+			}
+		},
+		"truth": {
+			"speaker": "Derrick",
+			"text": "I told her the truth. I'd like that written down somewhere.",
+			"next": "truth_1"
+		},
+		"truth_1": {
+			"speaker": "Derrick",
+			"text": "She's the one who'd have written it down.",
+			"next": "told"
+		},
+		"lie": {
+			"speaker": "Derrick",
+			"text": "Grey hair, I said. I made her up, and I can still see her.",
+			"next": "told"
+		},
+		"nothing": {
+			"speaker": "Derrick",
+			"text": "Ten minutes. I only had to say one word to her, and I said I'd count.",
+			"next": "told"
+		},
+		"told": {
+			"speaker": "Derrick",
+			"text": "\"If somebody just told me, I think I could stop.\" I had it in my hand. It was only last night.",
+			"next": "k"
+		},
+		"k": {
+			"branches": [
+				{
+					"requires": {
+						"letter_have": true
+					},
+					"next": "kept"
+				}
+			],
+			"next": "quiet"
+		},
+		"kept": {
+			"speaker": "Derrick",
+			"text": "It's still in my coat. I take it out, and then I put it back. You never know.",
+			"next": "quiet"
+		},
+		"quiet": {
+			"speaker": "Derrick",
+			"text": "So nobody's looking for me. It's very quiet.",
+			"next": "quiet_1"
+		},
+		"quiet_1": {
+			"speaker": "Derrick",
+			"text": "I keep thinking somebody's about to ask me something.",
+			"set_flags": {
+				"vera_thoughts": true
+			}
+		}
+	}
+}

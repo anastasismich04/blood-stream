@@ -1,0 +1,163 @@
+{
+	"id": "down_bucket",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Inspector",
+			"text": "That's hers.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "There's a tin bucket, behind the armchair. Red letters, painted on by hand.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Inspector",
+			"text": "She put her letters on it, so nobody would walk off with it.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "The blanket coughs.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Inspector",
+			"text": "You came to our house. You had that cough then, too.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Cough",
+			"text": "You'd a cardigan on. It was buttoned wrong.",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Derrick",
+			"text": "He hasn't opened his eyes.",
+			"next": "r"
+		},
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"letter_traded": true
+					},
+					"next": "sold"
+				},
+				{
+					"requires": {
+						"letter_cough": true
+					},
+					"next": "burned"
+				},
+				{
+					"requires": {
+						"letter_gloves": true
+					},
+					"next": "gloves"
+				}
+			],
+			"next": "kept"
+		},
+		"sold": {
+			"speaker": "Inspector",
+			"text": "I've read your letter. \"Somebody ought to.\" Ought to what?",
+			"next": "lid"
+		},
+		"burned": {
+			"speaker": "Cough",
+			"text": "I did write to you.",
+			"next": "burned_1"
+		},
+		"burned_1": {
+			"speaker": "Inspector",
+			"text": "I never had it.",
+			"next": "burned_2"
+		},
+		"burned_2": {
+			"speaker": "Derrick",
+			"text": "He doesn't say where it went. He's too well brought up.",
+			"next": "burned_3"
+		},
+		"burned_3": {
+			"speaker": "Inspector",
+			"text": "What did she say, when she was down there?",
+			"next": "lid"
+		},
+		"gloves": {
+			"speaker": "Cough",
+			"text": "I wrote it all down for you. I can't think where it's gone.",
+			"next": "gloves_1"
+		},
+		"gloves_1": {
+			"speaker": "Derrick",
+			"text": "A hundred and twenty marks. That's where it's gone.",
+			"next": "gloves_2"
+		},
+		"gloves_2": {
+			"speaker": "Inspector",
+			"text": "What did she say, when she was down there?",
+			"next": "lid"
+		},
+		"kept": {
+			"speaker": "Cough",
+			"text": "There was a letter. I expect you've had it by now.",
+			"next": "kept_1"
+		},
+		"kept_1": {
+			"speaker": "Derrick",
+			"text": "She looks at me. I look at the bucket.",
+			"next": "kept_2"
+		},
+		"kept_2": {
+			"speaker": "Inspector",
+			"text": "We'll have that out on the way up, Mr. Marrow.",
+			"next": "kept_3"
+		},
+		"kept_3": {
+			"speaker": "Inspector",
+			"text": "What did she say, when she was down there?",
+			"next": "lid"
+		},
+		"lid": {
+			"speaker": "Cough",
+			"text": "That it was quite warm.",
+			"next": "lid_1"
+		},
+		"lid_1": {
+			"speaker": "Cough",
+			"text": "And that somebody ought to shut the lid, before it got out.",
+			"next": "lid_2"
+		},
+		"lid_2": {
+			"speaker": "Inspector",
+			"text": "......",
+			"next": "lid_3"
+		},
+		"lid_3": {
+			"speaker": "Inspector",
+			"text": "And did you?",
+			"next": "lid_4"
+		},
+		"lid_4": {
+			"speaker": "Cough",
+			"text": "Yes.",
+			"next": "lid_5"
+		},
+		"lid_5": {
+			"speaker": "Inspector",
+			"text": "She'd have done it herself, if she could've reached.",
+			"next": "lid_6"
+		},
+		"lid_6": {
+			"speaker": "Derrick",
+			"text": "She picks up the bucket.",
+			"effects": {
+				"learn": [
+					"h_lid"
+				]
+			}
+		}
+	}
+}

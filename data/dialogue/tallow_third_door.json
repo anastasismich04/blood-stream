@@ -6,6 +6,19 @@
 			"branches": [
 				{
 					"requires": {
+						"bottle_empty": true,
+						"rook_lamp": false
+					},
+					"next": "gone"
+				},
+				{
+					"requires": {
+						"rook_lamp": true
+					},
+					"next": "dark"
+				},
+				{
+					"requires": {
 						"rook_ribbon": true,
 						"rook_met": true,
 						"rook_ribbon_met": false
@@ -111,6 +124,32 @@
 			"set_flags": {
 				"rook_ribbon_met": true
 			}
+		},
+		"gone": {
+			"speaker": "Derrick",
+			"text": "The ribbon's gone. There's a pale stripe down the door, where it used to be.",
+			"next": "gone_1"
+		},
+		"gone_1": {
+			"speaker": "Derrick",
+			"text": "The lamp's out. It's never been out.",
+			"next": "gone_2"
+		},
+		"gone_2": {
+			"speaker": "Derrick",
+			"text": "I knock. I can hear somebody in there, not answering.",
+			"effects": {
+				"learn": [
+					"p_rook_door"
+				]
+			},
+			"set_flags": {
+				"rook_lamp": true
+			}
+		},
+		"dark": {
+			"speaker": "Derrick",
+			"text": "No ribbon. No lamp. He'll come out when he's ready. He always comes to me."
 		},
 		"again": {
 			"speaker": "Derrick",

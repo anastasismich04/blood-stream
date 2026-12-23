@@ -7,7 +7,7 @@
 				{
 					"requires": {
 						"friday_woke": true,
-						"vera_fri": false,
+						"vera_set": false,
 						"letter_given": true
 					},
 					"next": "gv"
@@ -15,9 +15,15 @@
 				{
 					"requires": {
 						"friday_woke": true,
-						"vera_fri": false
+						"vera_set": false
 					},
 					"next": "want"
+				},
+				{
+					"requires": {
+						"vera_knows": true
+					},
+					"next": "waits"
 				},
 				{
 					"requires": {
@@ -88,28 +94,325 @@
 		"gv_2": {
 			"speaker": "Derrick",
 			"text": "......",
-			"next": "gv_3"
+			"next": "gv_ask"
 		},
-		"gv_3": {
+		"gv_ask": {
 			"speaker": "Inspector",
 			"text": "Where were you standing, Mr. Marrow?",
+			"next": "gv_ask_1"
+		},
+		"gv_ask_1": {
+			"speaker": "Inspector",
+			"text": "Mr. Pell's office, when the bell rang. I'd like you to show me. Tonight, in the last hour, when they've all gone home.",
+			"next": "gv_ask_2"
+		},
+		"gv_ask_2": {
+			"speaker": "Derrick",
+			"text": "People with something to hide say no. People with nothing to hide ask why.",
+			"next": "gv_ask_3"
+		},
+		"gv_ask_3": {
+			"speaker": "Derrick",
+			"text": "I say yes. It's only when she's gone that I wonder which of those that is.",
 			"set_flags": {
-				"vera_fri": true,
-				"nightly_vera": true
+				"vera_set": true,
+				"vera_on_steps": true,
+				"vera_waiting": true,
+				"office_empty": true,
+				"vera_stand": true
 			}
 		},
 		"want": {
 			"speaker": "Inspector",
-			"text": "I've a favour to ask you. I'm still working out how.",
+			"text": "I've a favour to ask you. I've been up all day working out how.",
 			"next": "want_1"
 		},
 		"want_1": {
 			"speaker": "Derrick",
-			"text": "She's looking over my shoulder, this time. There's nothing there but the road back to the columns.",
+			"text": "She isn't looking at me. She's looking at the road back to the columns.",
+			"next": "want_r"
+		},
+		"want_r": {
+			"branches": [
+				{
+					"requires": {
+						"letter_have": true
+					},
+					"next": "w_has"
+				},
+				{
+					"requires": {
+						"letter_traded": true
+					},
+					"next": "w_sold"
+				}
+			],
+			"next": "w_ask"
+		},
+		"w_ask": {
+			"speaker": "Inspector",
+			"text": "I want to see where my mother went.",
+			"next": "w_ask_1"
+		},
+		"w_ask_1": {
+			"speaker": "Inspector",
+			"text": "You've got that door behind your chair, and you don't frighten easily. Take me down there, and I never heard anything under that bell.",
+			"next": "w_ask_2"
+		},
+		"w_ask_2": {
+			"speaker": "Derrick",
+			"text": "That's the only problem I've got left. She's solved it before I've finished listening.",
+			"next": "deal"
+		},
+		"w_sold": {
+			"speaker": "Inspector",
+			"text": "I've read it eleven times. It stops in the middle.",
+			"next": "w_sold_1"
+		},
+		"w_sold_1": {
+			"speaker": "Inspector",
+			"text": "I want to see where she went. I've already never heard anything, so I've nothing left to pay you with. I'm only asking.",
+			"next": "w_sold_2"
+		},
+		"w_sold_2": {
+			"speaker": "Derrick",
+			"text": "I could say no. But people who never heard a thing can always remember it later.",
+			"next": "w_sold_3"
+		},
+		"w_sold_3": {
+			"speaker": "Derrick",
+			"text": "Not from down there.",
+			"next": "deal"
+		},
+		"w_has": {
+			"speaker": "Inspector",
+			"text": "I want to see where my mother went.",
+			"next": "w_has_1"
+		},
+		"w_has_1": {
+			"speaker": "Inspector",
+			"text": "You've been down there. Did you ever see anything with my name on it?",
+			"next": "w_has_2"
+		},
+		"w_has_2": {
+			"speaker": "Derrick",
+			"text": "It's in my inside pocket.",
+			"choices": [
+				{
+					"text": "This is yours.",
+					"next": "late"
+				},
+				{
+					"text": "No.",
+					"next": "w_no"
+				}
+			]
+		},
+		"w_no": {
+			"speaker": "Derrick",
+			"text": "No, I say. It's a very easy word.",
+			"next": "w_no_1"
+		},
+		"w_no_1": {
+			"speaker": "Inspector",
+			"text": "Then I'd have to look for myself. Take me down there, and I never heard anything under that bell.",
+			"next": "deal"
+		},
+		"late": {
+			"speaker": "Inspector",
+			"text": "......",
+			"next": "late_1"
+		},
+		"late_1": {
+			"speaker": "Derrick",
+			"text": "She reads it under the lamp. It isn't long. She reads it again.",
+			"next": "late_2"
+		},
+		"late_2": {
+			"speaker": "Inspector",
+			"text": "How long have you had this?",
+			"next": "late_3"
+		},
+		"late_3": {
+			"speaker": "Derrick",
+			"text": "Since last night, I say. I've no idea why I say it.",
+			"next": "late_4"
+		},
+		"late_4": {
+			"speaker": "Derrick",
+			"text": "So I tell her the rest. The stairs, the hatch, the line on the floor. One person, one board. Hers held it for a whole year.",
+			"next": "late_5"
+		},
+		"late_5": {
+			"speaker": "Inspector",
+			"text": "A year.",
+			"next": "late_6"
+		},
+		"late_6": {
+			"speaker": "Inspector",
+			"text": "I was going to ask you to take me down there. You'd have let me ask.",
+			"next": "late_7"
+		},
+		"late_7": {
+			"speaker": "Derrick",
+			"text": "I say I was waiting for the right moment. It's the worst lie I've told her, and she lets it go by.",
+			"next": "late_8"
+		},
+		"late_8": {
+			"speaker": "Inspector",
+			"text": "So that's my mother. That only leaves Mr. Pell.",
+			"next": "gv_ask",
+			"effects": {
+				"take": [
+					"sallow_letter"
+				],
+				"trust": {
+					"vera": 1
+				}
+			},
 			"set_flags": {
-				"vera_fri": true,
-				"nightly_vera": true
+				"letter_have": false,
+				"letter_kept": false,
+				"letter_given": true,
+				"letter_late": true
 			}
+		},
+		"deal": {
+			"speaker": "Inspector",
+			"text": "What's down there?",
+			"choices": [
+				{
+					"text": "It won't let you back up.",
+					"next": "d_truth"
+				},
+				{
+					"text": "It's easier if you see it.",
+					"next": "d_nothing"
+				},
+				{
+					"text": "She is. I've seen her.",
+					"next": "d_lie"
+				}
+			]
+		},
+		"d_truth": {
+			"speaker": "Inspector",
+			"text": "Has anybody tried?",
+			"next": "d_truth_1"
+		},
+		"d_truth_1": {
+			"speaker": "Derrick",
+			"text": "Everybody, I say.",
+			"next": "d_truth_2"
+		},
+		"d_truth_2": {
+			"speaker": "Inspector",
+			"text": "......",
+			"next": "d_truth_3"
+		},
+		"d_truth_3": {
+			"speaker": "Inspector",
+			"text": "Did somebody tell her that, before she went?",
+			"next": "d_truth_4"
+		},
+		"d_truth_4": {
+			"speaker": "Derrick",
+			"text": "No.",
+			"next": "d_truth_5"
+		},
+		"d_truth_5": {
+			"speaker": "Inspector",
+			"text": "Well, then. That's one thing I'll have that she didn't.",
+			"next": "d_truth_6"
+		},
+		"d_truth_6": {
+			"speaker": "Derrick",
+			"text": "I told her the truth, and it's still going to happen. I'd always thought it would be good for something.",
+			"next": "when",
+			"set_flags": {
+				"told_truth": true
+			}
+		},
+		"d_nothing": {
+			"speaker": "Inspector",
+			"text": "You're not going to tell me, are you?",
+			"next": "d_nothing_1"
+		},
+		"d_nothing_1": {
+			"speaker": "Inspector",
+			"text": "Ten minutes, then. I'll have a look round, and I'll come up, and I'll write it down.",
+			"next": "d_nothing_2"
+		},
+		"d_nothing_2": {
+			"speaker": "Derrick",
+			"text": "I nod. I nod all the way through \"come up\".",
+			"next": "when",
+			"set_flags": {
+				"told_nothing": true
+			}
+		},
+		"d_lie": {
+			"speaker": "Inspector",
+			"text": "What did you say?",
+			"next": "d_lie_1"
+		},
+		"d_lie_1": {
+			"speaker": "Derrick",
+			"text": "A woman with a bucket, I say. Grey hair, now. She asked me who I was.",
+			"next": "d_lie_2"
+		},
+		"d_lie_2": {
+			"speaker": "Inspector",
+			"text": "She'd be seventy-one.",
+			"next": "d_lie_3"
+		},
+		"d_lie_3": {
+			"speaker": "Derrick",
+			"text": "I've never seen anybody's face do that. I have a look at the paper box, until it's finished.",
+			"next": "when",
+			"set_flags": {
+				"told_lie": true
+			}
+		},
+		"when": {
+			"speaker": "Inspector",
+			"text": "The last hour. I'll be on the steps.",
+			"next": "when_1"
+		},
+		"when_1": {
+			"speaker": "Inspector",
+			"text": "I've left my notebook with that girl with the broom. In case I'm late.",
+			"next": "when_2"
+		},
+		"when_2": {
+			"speaker": "Derrick",
+			"text": "I'd been counting on that notebook.",
+			"effects": {
+				"learn": [
+					"c_notebook"
+				]
+			},
+			"set_flags": {
+				"vera_set": true,
+				"vera_on_steps": true,
+				"vera_waiting": true,
+				"office_empty": true,
+				"vera_asked": true
+			}
+		},
+		"waits": {
+			"speaker": "Inspector",
+			"text": "Evening, Mr. Marrow. Anything to tell me?",
+			"next": "waits_1"
+		},
+		"waits_1": {
+			"speaker": "Derrick",
+			"text": "Not tonight, I say.",
+			"next": "waits_2"
+		},
+		"waits_2": {
+			"speaker": "Inspector",
+			"text": "No. Well, I'll be here."
 		},
 		"af": {
 			"speaker": "Inspector",

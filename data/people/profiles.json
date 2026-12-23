@@ -510,6 +510,12 @@
 					"requires": {
 						"line_rook": true
 					}
+				},
+				{
+					"intel": "p_rook_bottle"
+				},
+				{
+					"intel": "p_rook_door"
 				}
 			],
 			"loose": [
@@ -601,6 +607,13 @@
 						"chair_card": true,
 						"chair_one": false
 					}
+				},
+				{
+					"text": "He isn't at his desk. There's a door with a yellow ribbon on it, on Tallow Street.",
+					"requires": {
+						"bottle_empty": true,
+						"rook_lamp": false
+					}
 				}
 			],
 			"known_by": [
@@ -627,6 +640,18 @@
 					},
 					"role": "Keeps the pens",
 					"where": "Beside my desk, through the main doors"
+				},
+				{
+					"requires": {
+						"bottle_empty": true
+					},
+					"where": "Not at his desk"
+				},
+				{
+					"requires": {
+						"rook_lamp": true
+					},
+					"where": "At home, with the lamp out"
 				}
 			]
 		},
@@ -949,6 +974,12 @@
 					"requires": {
 						"letter_traded": true
 					}
+				},
+				{
+					"intel": "p_vera_down"
+				},
+				{
+					"intel": "p_vera_knows"
 				}
 			],
 			"loose": [
@@ -1008,7 +1039,15 @@
 					"text": "She's left a note under my door.",
 					"requires": {
 						"friday_woke": true,
-						"vera_fri": false
+						"vera_set": false
+					}
+				},
+				{
+					"text": "She's on the steps, waiting for me. The last hour.",
+					"requires": {
+						"vera_set": true,
+						"vera_gone": false,
+						"vera_knows": false
 					}
 				}
 			],
@@ -1030,6 +1069,21 @@
 						"vera_on_steps": true
 					},
 					"where": "On the steps, by the main doors"
+				},
+				{
+					"requires": {
+						"vera_gone": true
+					},
+					"role": "Went to see for herself",
+					"where": "Under the oak door",
+					"mood": "Thanked me",
+					"read": "She had a good grip. She counted stairs, the same as I do. There was nobody else here who did."
+				},
+				{
+					"requires": {
+						"vera_knows": true
+					},
+					"read": "She knows. She isn't going to do anything about it, and she's going to stand where I can see her not doing it."
 				}
 			]
 		},
@@ -1212,6 +1266,15 @@
 					"requires": {
 						"pim_asked": true
 					}
+				},
+				{
+					"intel": "c_notebook"
+				},
+				{
+					"text": "She says she's lost it. She was told to say that, if it was me that asked.",
+					"requires": {
+						"pim_book": true
+					}
 				}
 			],
 			"loose": [
@@ -1234,6 +1297,13 @@
 					"requires": {
 						"rook_secretary": true,
 						"pim_safe": false
+					}
+				},
+				{
+					"text": "She's got the Inspector's notebook.",
+					"requires": {
+						"vera_gone": true,
+						"pim_book": false
 					}
 				}
 			],

@@ -3,7 +3,8 @@ extends Location
 ## gets out, takes it in, and can walk the block before going inside.
 ## Later, somebody is waiting for him in that car (cough_car).
 ## From the second night on, Ansel Rook can be waited for by the columns.
-## On Friday the Inspector is on the steps, and the doors lead to her first.
+## On Friday the Inspector is on the steps, and the doors lead to her first;
+## the evening after, they lead nowhere without her.
 
 const PARK := Vector2(214, 150)       # the car's resting place
 const CAR_DOOR := Vector2(200, 120)   # where Derrick stands when he gets out
@@ -20,9 +21,15 @@ func _ready() -> void:
 	DialogueManager.dialogue_ended.connect(_on_talked)
 	if rook.is_here():
 		$World/Resident.queue_free()  # nobody else walks this stretch now
-	if GameState.get_flag("vera_on_steps") and not GameState.get_flag("vera_friday"):
+	if _she_comes_first():
 		front_doors.dialogue_id = "vera_steps"
 	super()
+
+
+func _she_comes_first() -> bool:
+	if not GameState.get_flag("vera_on_steps"):
+		return false
+	return not GameState.get_flag("vera_friday") or GameState.get_flag("vera_set") == true
 
 
 func _arrive(_from_save: bool, spawn: String) -> void:
@@ -47,7 +54,13 @@ func _on_talked(id: String) -> void:
 	elif id == "city_front_doors" and GameState.get_flag("enter_office") == true:
 		GameState.flags.erase("enter_office")
 		leave_to(ScenePaths.APPOINTMENTS, "door")
-	elif id == "vera_steps":
+	elif id == "vera_steps" and GameState.get_flag("vera_go") == true:
+		GameState.flags.erase("vera_go")
+		if GameState.get_flag("vera_stand"):
+			leave_to(ScenePaths.APPOINTMENTS, "stand", 1.2)
+		else:
+			leave_to(ScenePaths.LAIR, "", 1.4)
+	elif id == "vera_steps" and not _she_comes_first():
 		front_doors.dialogue_id = "city_front_doors"
 	elif id == "city_car" and GameState.get_flag("car_get_in") == true:
 		GameState.flags.erase("car_get_in")

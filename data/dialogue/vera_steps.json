@@ -6,6 +6,19 @@
 			"branches": [
 				{
 					"requires": {
+						"vera_set": true,
+						"vera_stand": true
+					},
+					"next": "stand"
+				},
+				{
+					"requires": {
+						"vera_set": true
+					},
+					"next": "down"
+				},
+				{
+					"requires": {
 						"vera_friday": false
 					},
 					"next": "l0"
@@ -102,6 +115,45 @@
 		"wait": {
 			"speaker": "Inspector",
 			"text": "Go on in. I'll be out here until it gets light."
+		},
+		"down": {
+			"speaker": "Inspector",
+			"text": "Eleven years of last Fridays. I've never once been past the desk.",
+			"next": "down_1"
+		},
+		"down_1": {
+			"speaker": "Derrick",
+			"text": "The oak door isn't locked. It hasn't been, since Friday. I don't tell her that.",
+			"choices": [
+				{
+					"text": "Shall we?",
+					"next": "",
+					"set_flags": {
+						"vera_go": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"stand": {
+			"speaker": "Inspector",
+			"text": "It's only so I can see it. Humour me.",
+			"choices": [
+				{
+					"text": "After you.",
+					"next": "",
+					"set_flags": {
+						"vera_go": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
 		},
 		"have": {
 			"speaker": "Inspector",

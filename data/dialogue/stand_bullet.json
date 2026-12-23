@@ -1,0 +1,74 @@
+{
+	"id": "stand_bullet",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Inspector",
+			"text": "I dug that out of the panelling, the week he died. Nobody here had ever seen one. They thought it was a button.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "It looks like a coin that somebody's stood on. I'd know it anywhere.",
+			"next": "r"
+		},
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"took_tomas": true
+					},
+					"next": "tomas"
+				}
+			],
+			"next": "odile"
+		},
+		"tomas": {
+			"speaker": "Inspector",
+			"text": "You gave me Tomas. I walked him up to your door myself. He asked me if he ought to lock up first.",
+			"next": "half"
+		},
+		"odile": {
+			"speaker": "Inspector",
+			"text": "You gave me Mrs. Crane. I walked her up to your door myself. She asked me how to spell \"accessory\".",
+			"next": "half"
+		},
+		"half": {
+			"speaker": "Inspector",
+			"text": "I've got to carry that. I'd like you to have your half.",
+			"choices": [
+				{
+					"text": "What do you want for it?",
+					"next": "much"
+				},
+				{
+					"text": "......",
+					"next": "quiet"
+				}
+			]
+		},
+		"much": {
+			"speaker": "Derrick",
+			"text": "I mean the bullet. It's out before I've heard it.",
+			"next": "much_1"
+		},
+		"much_1": {
+			"speaker": "Inspector",
+			"text": "......",
+			"next": "much_2"
+		},
+		"much_2": {
+			"speaker": "Inspector",
+			"text": "You really can't tell, can you?"
+		},
+		"quiet": {
+			"speaker": "Derrick",
+			"text": "I look for something to say. What comes is a price. I keep it to myself.",
+			"next": "quiet_1"
+		},
+		"quiet_1": {
+			"speaker": "Inspector",
+			"text": "It's all right. I can see you adding up."
+		}
+	}
+}

@@ -1,0 +1,60 @@
+{
+	"id": "down_after",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"told_truth": true
+					},
+					"next": "truth"
+				},
+				{
+					"requires": {
+						"told_lie": true
+					},
+					"next": "lie"
+				}
+			],
+			"next": "nothing"
+		},
+		"truth": {
+			"speaker": "Derrick",
+			"text": "I listen. She doesn't call up. I'd told her how it was, so she isn't wasting her breath.",
+			"next": "truth_1"
+		},
+		"truth_1": {
+			"speaker": "Derrick",
+			"text": "I shut the lid."
+		},
+		"lie": {
+			"speaker": "Derrick",
+			"text": "She says it again, further down.",
+			"next": "lie_1"
+		},
+		"lie_1": {
+			"speaker": "Derrick",
+			"text": "Then she says, \"There you are.\"",
+			"next": "lie_2"
+		},
+		"lie_2": {
+			"speaker": "Derrick",
+			"text": "I shut the lid. I do it quicker than I meant to."
+		},
+		"nothing": {
+			"speaker": "Derrick",
+			"text": "I count ten minutes. I'd said I would.",
+			"next": "nothing_1"
+		},
+		"nothing_1": {
+			"speaker": "Derrick",
+			"text": "I count it quite fast.",
+			"next": "nothing_2"
+		},
+		"nothing_2": {
+			"speaker": "Derrick",
+			"text": "I shut the lid."
+		}
+	}
+}

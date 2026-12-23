@@ -1,0 +1,15 @@
+{
+	"id": "stand_pell",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Inspector",
+			"text": "The door opens, and out he comes. Four steps. They're still in the carpet.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Inspector",
+			"text": "And I think he'd have put his hand out. He always did. He shook mine every month for eleven years, and told me no."
+		}
+	}
+}

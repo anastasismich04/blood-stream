@@ -12,7 +12,19 @@ func _ready() -> void:
 		overhear.queue_free()  # the two he'd overhear are on the steps
 	else:
 		overhear.triggered.connect(func(): DialogueManager.start("tallow_overheard"))
+	DialogueManager.dialogue_ended.connect(_on_talked)
 	super()
+
+
+func _exit_tree() -> void:
+	DialogueManager.dialogue_ended.disconnect(_on_talked)
+	super()
+
+
+## The Inspector goes on ahead, to the steps.
+func _on_talked(id: String) -> void:
+	if id == "tallow_vera" and GameState.get_flag("vera_waiting"):
+		$World/Vera.depart()
 
 
 func _arrive(_from_save: bool, _spawn: String) -> void:

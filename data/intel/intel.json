@@ -315,6 +315,42 @@
 			"title": "Her own bucket",
 			"text": "Thirty years ago the Inspector's mother went down to a cellar in there. They told the family it was damp. She has been counting ever since."
 		},
+		"h_lid": {
+			"subject": "harlequin",
+			"title": "Shut the lid",
+			"text": "The last thing the first one said was that somebody ought to shut the lid, before it got out. So he shut it.",
+			"slot": "routine"
+		},
+		"c_notebook": {
+			"subject": "city",
+			"title": "In case she is late",
+			"text": "The Inspector has left her notebook with Pim. Eleven years of ribbons, and whatever she has got on me."
+		},
+		"c_step": {
+			"subject": "city",
+			"title": "The wet bit",
+			"text": "The step on Tallow Street is dark all the way along. Pim says to mind it. She has only got a broom."
+		},
+		"p_vera_down": {
+			"subject": "people",
+			"title": "One board",
+			"text": "I took the Inspector down to see where her mother went. I held out my hand. The line went back by one board."
+		},
+		"p_vera_knows": {
+			"subject": "people",
+			"title": "Where I stood",
+			"text": "She had me stand where I stood. She put her hand out, and mine went to my coat. She has the bullet. She wants me to say it first."
+		},
+		"p_rook_bottle": {
+			"subject": "people",
+			"title": "An empty bottle",
+			"text": "Rook's bottle was outside my door, with nothing in it. I have never once seen him drink."
+		},
+		"p_rook_door": {
+			"subject": "people",
+			"title": "No ribbon",
+			"text": "Rook has taken the ribbon off his own door. The lamp is out. Somebody is in there."
+		},
 		"h_wrong_sum": {
 			"subject": "harlequin",
 			"title": "Wrong by one",

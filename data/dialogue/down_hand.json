@@ -1,0 +1,76 @@
+{
+	"id": "down_hand",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"told_truth": true
+					},
+					"next": "truth"
+				},
+				{
+					"requires": {
+						"told_lie": true
+					},
+					"next": "lie"
+				}
+			],
+			"next": "nothing"
+		},
+		"truth": {
+			"speaker": "Inspector",
+			"text": "It won't let me back up, you said.",
+			"next": "truth_1"
+		},
+		"truth_1": {
+			"speaker": "Derrick",
+			"text": "It hasn't yet. Anybody.",
+			"next": "truth_2"
+		},
+		"truth_2": {
+			"speaker": "Inspector",
+			"text": "Then I'd better have a proper look.",
+			"next": "step"
+		},
+		"lie": {
+			"speaker": "Inspector",
+			"text": "Mum?",
+			"next": "lie_1"
+		},
+		"lie_1": {
+			"speaker": "Derrick",
+			"text": "It's a long way down, for such a short word.",
+			"next": "step"
+		},
+		"nothing": {
+			"speaker": "Inspector",
+			"text": "Ten minutes, Mr. Marrow.",
+			"next": "nothing_1"
+		},
+		"nothing_1": {
+			"speaker": "Derrick",
+			"text": "I'll count, I say.",
+			"next": "step"
+		},
+		"step": {
+			"speaker": "Derrick",
+			"text": "She looks round for a rail. There isn't one.",
+			"choices": [
+				{
+					"text": "Hold out my hand.",
+					"next": ""
+				},
+				{
+					"text": "Wait.",
+					"next": "wait"
+				}
+			]
+		},
+		"wait": {
+			"speaker": "Inspector",
+			"text": "Would you?"
+		}
+	}
+}

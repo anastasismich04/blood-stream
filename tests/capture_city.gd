@@ -1,6 +1,6 @@
 extends "res://tests/capture_world.gd"
 ## Dev tool: screenshots of the first evening (desk, Tallow Street, bar).
-##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral | visit | brother | lair | lair2 | chair | cough | desk2 | friday | questions]  (no part = all; run them side by side)
+##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral | visit | brother | lair | lair2 | chair | cough | desk2 | friday | hour | stand | questions]  (no part = all; run them side by side)
 
 
 const SEEN := ["odile_met", "had_drink", "rook_met", "rook_gave", "rook_kind", "pell_met", "pell_card", "halloran_met", "osk_met", "pim_met", "ilse_met", "overheard_stair"]
@@ -24,6 +24,10 @@ func _shots() -> void:
 		await _brother_shots()
 	if part in ["", "questions"]:
 		await _question_shots()
+	if part in ["", "hour"]:
+		await _hour_shots()
+	if part in ["", "stand"]:
+		await _stand_shots()
 	if part in ["", "friday"]:
 		await _friday_shots()
 	if part in ["", "desk2"]:
@@ -573,6 +577,101 @@ func _inspector_shots() -> void:
 	GameUI.prep_screen.open_section("people")
 	await _wait(0.2)
 	await _shot("e_8_profile")
+
+
+func _hour_shots() -> void:
+	for f in SEEN + ["pell_dead", "rook_secretary", "vera_visited", "brother_told", "lair_seen", "lair_left", "lair_right", "lair_blood", "lair_done", "woman_gone", "chair_card", "chair_one", "name_lisle", "chair_woke", "car_met", "pay_60", "motel_entered", "app_seen", "city_arrived", "coat_new", "desk_done", "line_done", "friday", "vera_friday", "fri_gloves", "fri_cough", "friday_done", "friday_woke", "letter_cough", "respect_seen", "tallow_seen", "lead_walk", "took_odile", "pim_safe", "pim_asked"]:
+		GameState.set_flag(f)
+	await _load(ScenePaths.TALLOW_STREET)
+	get_tree().current_scene.player.global_position = Vector2(480, 106)
+	await _wait(0.4)
+	DialogueManager.start("tallow_vera")
+	await _to_choices("f_1_deal")
+	DialogueManager.choose(0)
+	_skip_talk()
+	GameState.player_position = Vector2.ZERO
+	await _load(ScenePaths.LAIR)
+	await _until_talk()
+	await _wait(0.6)
+	await _shot("f_2_arrive")
+	_skip_talk()
+	await _wait(1.0)
+	await _until_talk()
+	for i in 4:
+		DialogueManager.advance()
+	await _wait(0.8)
+	await _shot("f_3_bucket")
+	_skip_talk()
+	await _wait(1.0)
+	await _until_talk()
+	await _wait(0.4)
+	await _shot("f_4_hatch")
+	_skip_talk()
+	await _wait(1.0)
+	await _until_talk()
+	await _to_choices("f_5_hand")
+	DialogueManager.choose(0)
+	await _until_talk()
+	await _wait(0.9)
+	await _until_talk()
+	await _wait(0.5)
+	await _shot("f_5_hand_b")
+	_skip_talk()
+	await _wait(1.0)
+	await _until_talk()
+	_skip_talk()
+	await _wait(1.0)
+	await _until_talk()
+	await _wait(0.4)
+	await _shot("f_6_board")
+	_skip_talk()
+	await _wait(1.0)
+	await _until_talk()
+	await _wait(0.6)
+	await _shot("f_7_line")
+	_skip_talk()
+
+
+func _stand_shots() -> void:
+	for f in SEEN + ["pell_dead", "rook_secretary", "vera_visited", "brother_told", "lair_done", "woman_gone", "chair_card", "chair_one", "name_lisle", "chair_woke", "car_met", "pay_60", "motel_entered", "app_seen", "city_arrived", "coat_new", "desk_done", "line_done", "friday", "vera_friday", "fri_gloves", "fri_cough", "friday_done", "friday_woke", "letter_given", "vera_set", "vera_stand", "office_empty", "took_odile"]:
+		GameState.set_flag(f)
+	await _load(ScenePaths.APPOINTMENTS)
+	await _until_talk()
+	await _to_choices("f_1_where")
+	DialogueManager.choose(1)
+	_skip_talk()
+	await _wait(1.0)
+	await _until_talk()
+	_skip_talk()
+	await _wait(1.0)
+	await _until_talk()
+	await _wait(0.6)
+	await _shot("f_2_door")
+	_skip_talk()
+	await _wait(0.6)
+	await _until_talk()
+	_skip_talk()
+	while not get_tree().current_scene.get_node("World/PellAgain").visible:
+		await get_tree().process_frame
+	await _shot("f_3_other")
+	await _until_talk()
+	await _wait(0.4)
+	await _shot("f_4_hand")
+	await _to_choices("f_5_choices")
+	DialogueManager.choose(1)
+	_skip_talk()
+	await _wait(1.0)
+	await _until_talk()
+	await _wait(0.6)
+	await _shot("f_6_bullet")
+	await _to_choices("f_7_half")
+	DialogueManager.choose(1)
+	_skip_talk()
+	GameState.set_flag("bottle_empty")
+	GameUI.open_prep()
+	GameUI.prep_screen.open_section("questions")
+	await _wait(0.2)
+	await _shot("f_8_recap")
 
 
 func _friday_shots() -> void:

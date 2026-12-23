@@ -1,7 +1,27 @@
 {
 	"id": "office_chair",
-	"start": "l0",
+	"start": "r",
 	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"bottle_empty": true
+					},
+					"next": "pens"
+				}
+			],
+			"next": "l0"
+		},
+		"pens": {
+			"speaker": "Derrick",
+			"text": "Rook's left the pens out. All of them, with the caps off.",
+			"next": "pens_1"
+		},
+		"pens_1": {
+			"speaker": "Derrick",
+			"text": "He's never left the pens out."
+		},
 		"l0": {
 			"speaker": "Derrick",
 			"text": "My chair. They've put it up an inch. I can see over everybody."

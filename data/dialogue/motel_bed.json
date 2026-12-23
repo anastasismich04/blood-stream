@@ -6,6 +6,28 @@
 			"branches": [
 				{
 					"requires": {
+						"bottle_empty": true,
+						"rook_lamp": false
+					},
+					"next": "bottle"
+				},
+				{
+					"requires": {
+						"vera_set": true,
+						"vera_gone": false,
+						"vera_knows": false
+					},
+					"next": "steps"
+				},
+				{
+					"requires": {
+						"friday_woke": true,
+						"vera_set": false
+					},
+					"next": "word"
+				},
+				{
+					"requires": {
 						"friday": true,
 						"friday_done": false
 					},
@@ -190,6 +212,49 @@
 		"friday": {
 			"speaker": "Derrick",
 			"text": "He's coming up the stairs tonight. The main doors. I'd hate to miss it."
+		},
+		"word": {
+			"speaker": "Derrick",
+			"text": "The Inspector wants a word. The paper box, on Tallow Street.",
+			"choices": [
+				{
+					"text": "Sleep.",
+					"next": "",
+					"set_flags": {
+						"sleep_now": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"steps": {
+			"speaker": "Derrick",
+			"text": "The last hour, I said. She'll be on the steps already. She's always early."
+		},
+		"bottle": {
+			"speaker": "Derrick",
+			"text": "Rook isn't at his desk. He's never not at his desk.",
+			"next": "bottle_1"
+		},
+		"bottle_1": {
+			"speaker": "Derrick",
+			"text": "There's a door with a yellow ribbon on it, on Tallow Street.",
+			"choices": [
+				{
+					"text": "Sleep.",
+					"next": "",
+					"set_flags": {
+						"sleep_now": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
 		},
 		"letter": {
 			"speaker": "Derrick",

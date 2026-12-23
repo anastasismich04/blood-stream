@@ -40,6 +40,10 @@ func _run(part: String) -> void:
 		await _test_desk_played()
 	if part in ["friday", "city_all"]:
 		await _test_friday_played()
+	if part in ["hour", "city_all"]:
+		await _test_hour_played()
+	if part in ["stand", "city_all"]:
+		await _test_stand_played()
 
 
 ## All the rules, or one third of them (city1, city2, city3).
@@ -61,6 +65,8 @@ func _test_rules(third := 0) -> void:
 		_test_respect,
 		_test_inspector,
 		_test_friday,
+		_test_hour,
+		_test_stand,
 		_test_reminders,
 		_test_profiles,
 		_test_questions,
@@ -2297,10 +2303,235 @@ func _test_friday() -> void:
 		check(_opens_at("motel_after_friday") == fate.trim_prefix("letter_") and _say("motel_after_friday", []), "what he makes of it")
 		var told: bool = fate == "letter_given"
 		check(_opens_at("motel_wake_after") == ("given" if told else "word") and _say("motel_wake_after", []) and GameState.get_flag("office_empty") == false, "a page under the door")
-		check(_opens_at("tallow_vera") == ("gv" if told else "want") and _say("tallow_vera", []) and not _opens_at("tallow_vera") in ["gv", "want", "af"], "the Inspector, once")
+		check(_opens_at("tallow_vera") == ("gv" if told else "want") and _opens_at("motel_bed") == "word", "where next: the paper box")
 		check(_opens_at("pell") == ("rk_sat_g" if fate == "letter_gloves" else "rk_sat"), "Rook, tidying")
-		check(_opens_at("motel_bed") != "letter" and _opens_at("motel_bed") != "friday", "and he can sleep")
 	GameState.reset()
+
+
+## The evening after Friday, with the letter gone where `fate` says.
+func _after_friday(fate: String) -> void:
+	_friday_letter("You. Nobody", ["Not tonight", "This one", "Done"] if fate == "letter_cough" else ["Not tonight", "This one", "I'll keep"])
+	_say("friday_down", ["I've something"] if fate == "letter_gloves" else ([] if fate == "letter_cough" else ["Good night"]))
+	match fate:
+		"letter_given": _say("vera_steps", ["This is"])
+		"letter_traded": _say("vera_steps", ["What's it"])
+		"letter_kept": _say("motel_bed", ["Sleep on"])
+	GameState.flags.erase("sleep_now")
+	_say("motel_after_friday", [])
+	_say("motel_wake_after", [])
+
+
+func _test_hour() -> void:
+	print("The Inspector's hour")
+	var tells := {"It won't let": "told_truth", "It's easier": "told_nothing", "She is.": "told_lie"}
+	for fate in ["letter_traded", "letter_cough", "letter_gloves", "letter_kept"]:
+		for tell in tells:
+			_after_friday(fate)
+			var money := GameState.money
+			check(_say("tallow_vera", (["No."] if fate == "letter_kept" else []) + [tell]) and GameState.get_flag(tells[tell]) == true, "what he tells her: %s, %s" % [fate, tells[tell]])
+			check(GameState.get_flag("vera_asked") == true and _opens_at("vera_steps") == "down" and _opens_at("motel_bed") == "steps" and _opens_at("tallow_pim") == "mind" and _profile("Sallow").back.contains("On the steps"), "where next: the steps")
+			check(Questions.recap().next.contains("on the steps"), "and the recap says so")
+			check(_say("vera_steps", ["Not yet"]) and GameState.get_flag("vera_go") != true and _say("vera_steps", ["Shall we"]) and GameState.get_flag("vera_go") == true, "when he's ready")
+			GameState.flags.erase("vera_go")
+			check(_say("down_arrive", []) and _say("down_bucket", []) and Investigation.knows("h_lid") and _question("How did it start?").back.contains("shut the lid"), "the rest of the letter")
+			check(_say("down_hatch", []) and _say("down_hand", ["Wait"]) and _say("down_hand", ["Hold out"]) and _say("down_held", []), "his hand, either way")
+			check(_say("down_after", []) and _say("down_board", []) and GameState.get_flag("vera_gone") == true, "one board")
+			check(_opens_at("vera_line") == ("ruled" if fate == "letter_gloves" else "l0") and _say("vera_line", []) and GameState.money == money, "one line")
+			check(_opens_at("tallow_pim") == "nearly" and _opens_at("app_door") == "listen", "nearly done")
+			check(_say("motel_after_vera", []) and GameState.get_flag("vera_thoughts") == true and Inventory.has("sallow_letter") == (fate == "letter_kept"), "what he makes of it")
+			check(_opens_at("motel_wake_bottle") == ("pencil" if fate == "letter_gloves" else "card") and _say("motel_wake_bottle", []) and GameState.get_flag("office_empty") == false, "a bottle")
+	check(_opens_at("tallow_pim") == "late" and _say("tallow_pim", ["I'll look after"]) and _opens_at("tallow_pim") == "late_still" and Investigation.knows("c_step"), "she's lost it")
+	check(_profile("Sallow").back.contains("Under the oak door") and _profile("Pim").back.contains("lost it"), "both on file")
+	check(_opens_at("motel_bed") == "bottle" and _opens_at("office_chair") == "pens" and _opens_at("tallow_third_door") == "gone" and _profile("Rook").back.contains("Not at his desk"), "where next: Rook")
+	check(_question("What's wrong with Rook?").back.contains("? He isn't at his desk"), "a hint")
+	check(_say("tallow_third_door", []) and _opens_at("tallow_third_door") == "dark" and _opens_at("motel_bed") != "bottle" and Questions.recap().next.contains("come to me"), "nobody answers")
+	_after_friday("letter_cough")
+	_say("tallow_vera", ["She is."])
+	for d in ["down_arrive", "down_bucket", "down_hatch", "down_held", "down_board", "vera_line", "motel_wake_bottle"]:
+		_say(d, [])
+	check(_say("tallow_pim", ["She's gone home"]) and _opens_at("tallow_pim") == "late_still", "she'd have said goodbye")
+	GameState.reset()
+
+
+## She was told, so she comes about the other thing.
+func _test_stand() -> void:
+	print("Where he stood")
+	for late in [false, true]:
+		for answer in {"Take it out": "vera_silent", "It was me": "vera_confessed", "It's cold": "vera_denied"}.values():
+			_after_friday("letter_kept" if late else "letter_given")
+			check(_say("tallow_vera", ["This is yours"] if late else []) and GameState.get_flag("vera_stand") == true and GameState.get_flag("vera_asked") != true, "she asks to be shown")
+			check(GameState.get_flag("letter_given") == true and GameState.get_flag("letter_kept") != true and not Inventory.has("sallow_letter") and (GameState.get_flag("letter_late") == true) == late, "it's never too late to hand it over")
+			check(_opens_at("vera_steps") == "stand" and _opens_at("motel_bed") == "steps" and _say("vera_steps", ["After you"]) and GameState.get_flag("vera_go") == true, "where next: the steps")
+			GameState.flags.erase("vera_go")
+			var words: String = {"vera_silent": "Take it out", "vera_confessed": "It was me", "vera_denied": "It's cold"}[answer]
+			check(_say("stand_where", ["Go straight"]) and _opens_at("stand_there") == "l0" and _say("stand_there", []) and _say("stand_door", []) and _say("stand_pell", []), "she plays Mr. Pell")
+			check(_say("stand_hand", [words]) and GameState.get_flag(answer) == true, "his hand: " + answer)
+			check(_say("stand_bullet", ["What do you"]) and _say("stand_end", []) and _say("stand_after", []) and GameState.get_flag("vera_knows") == true, "she knows")
+			check(_opens_at("tallow_vera") == "waits" and _opens_at("app_door") == "latch" and _profile("Sallow").back.contains("Tallow Street"), "and she waits")
+			check(_opens_at("motel_after_vera") == "knows" and _say("motel_after_vera", []) and _opens_at("motel_wake_bottle") == "knows" and _say("motel_wake_bottle", []), "a bottle, this way too")
+			check(_question("What does the Inspector know?").text.contains("That it was me") and _opens_at("tallow_pim") == "coffee" and _say("tallow_pim", []) and _opens_at("tallow_pim") != "coffee" and Investigation.knows("c_step"), "and somebody's laughing")
+	for case in [["vera_truth", "saw"], ["alibi_steps", "saw"], ["", "height"]]:
+		_after_friday("letter_given")
+		for f in ["vera_truth", "alibi_steps"]:
+			GameState.set_flag(f, f == case[0])
+		GameState.mode = GameState.Mode.EXPLORE
+		DialogueManager.start("stand_where")
+		DialogueManager.advance()
+		check(DialogueManager.get_current_node_id() == case[1], "how she knows: " + case[1])
+		DialogueManager.stop()
+	check(_say("stand_where", ["Go and stand"]) and _opens_at("stand_there") == "wrong" and _say("stand_there", []), "the wrong place")
+	for who in ["took_tomas", "took_odile"]:
+		GameState.set_flag("took_tomas", who == "took_tomas")
+		GameState.set_flag("took_odile", who == "took_odile")
+		check(_say("stand_bullet", ["......"]), "her half: " + who)
+	GameState.reset()
+
+
+## The evening after Friday, ready to be played.
+func _hour_played(fate: String) -> void:
+	_take_over_current_scene()
+	await get_tree().process_frame
+	_after_friday(fate)
+	for f in ["motel_entered", "prep_started", "prep_done", "app_seen", "city_arrived", "tallow_seen", "lead_walk", "bar_seen", "steps_seen", "funeral_thoughts", "brother_thoughts", "lair_thoughts", "chair_thoughts", "car_thoughts", "desk_thoughts", "rook_secretary", "overheard_stair", "respect_seen", "night_one_done", "lair_seen", "lair_left", "lair_right", "lair_blood", "lair_done", "pim_met", "pim_safe", "pim_asked"]:
+		GameState.set_flag(f)
+	GameState.spawn_point = "west"
+	await _go(ScenePaths.TALLOW_STREET)
+	var street: Location = get_tree().current_scene
+	check(street.has_node("World/Vera"), "by the paper box")
+	await _use(Vector2(498, 112), Vector2.UP)
+	check(DialogueManager.current_id() == "tallow_vera", "she wants a word")
+
+
+func _to_the_steps(choice: String) -> void:
+	await _until(func(): return not get_tree().current_scene.has_node("World/Vera"), 4.0)
+	check(not get_tree().current_scene.has_node("World/Vera"), "she goes on ahead")
+	GameState.player_position = Vector2.ZERO
+	await _go(ScenePaths.CITY_MOTEL)
+	SaveManager.save_game()
+	await _use(Vector2(392, 84), Vector2.UP)
+	check(_used and _used.name == "FrontDoors" and DialogueManager.current_id() == "vera_steps", "nobody goes in without her")
+	await _to_choice()
+	check(DialogueManager.get_visible_choices()[0].text == choice, "when he's ready")
+	_press(KEY_S)
+	_press(KEY_SPACE)    # Not yet
+	await _seconds(0.2)
+	check(_scene_name() == "CityMotel" and GameState.can_move(), "not yet")
+	await _use(Vector2(392, 84), Vector2.UP)
+	check(DialogueManager.current_id() == "vera_steps", "she's still waiting")
+	await _to_choice()
+	_press(KEY_SPACE)
+
+
+func _through(id: String, timeout := 9.0) -> void:
+	await _until(func(): return DialogueManager.current_id() == id and DialogueManager.is_active(), timeout)
+	check(DialogueManager.current_id() == id, id)
+	await _talk_through()
+
+
+func _test_hour_played() -> void:
+	print("The Inspector's hour, played")
+	await _hour_played("letter_cough")
+	await _to_choice()
+	_press(KEY_SPACE)    # the truth
+	await _seconds(0.1)
+	await _talk_through()
+	await _to_the_steps("Shall we?")
+	await _until(func(): return DialogueManager.current_id() == "down_arrive", 9.0)
+	var lair: Location = get_tree().current_scene
+	check(lair.name == "Lair" and lair.has_node("World/Pretending") and lair.get_node("World/Bucket").visible and lair.chalk.visible, "somebody pretending to be asleep")
+	await _talk_through()
+	await _through("down_bucket")
+	await _through("down_hatch")
+	check(not lair.get_node("World/Bucket").visible and lair.hatch_open.visible, "her own bucket")
+	await _until(func(): return DialogueManager.current_id() == "down_hand", 9.0)
+	await _to_choice()
+	check(DialogueManager.get_visible_choices().size() == 2, "a hand")
+	_press(KEY_SPACE)
+	await _through("down_held")
+	await _through("down_after")
+	var full: int = lair.line_short.texture.get_width()
+	await _until(func(): return DialogueManager.current_id() == "down_board", 9.0)
+	check(int(lair.line_short.region_rect.size.x) == full - lair.BOARD and not lair.hatch_open.visible and not lair.get_node("World/Vera").visible, "one board shorter")
+	await _talk_through()
+	await _until(func(): return DialogueManager.current_id() == "vera_line", 9.0)
+	var office: Location = get_tree().current_scene
+	check(office.name == "Appointments" and not office.has_node("World/SecretaryRook") and not office.has_node("World/Guard1"), "upstairs, on his own")
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	SaveManager.load_game()
+	check(GameState.get_flag("vera_lined") == true and GameState.get_flag("vera_go") != true and GameState.current_scene == ScenePaths.APPOINTMENTS, "saved, once it's over")
+	GameState.player_position = Vector2.ZERO
+	await _go(ScenePaths.CITY_MOTEL)
+	check(not get_tree().current_scene.has_node("World/Vera") and get_tree().current_scene.front_doors.dialogue_id == "city_front_doors", "nobody on the steps")
+	GameState.player_position = Vector2.ZERO
+	GameState.spawn_point = "door"
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _through("motel_after_vera")
+	await _until(func(): return GameState.can_move(), 3.0)
+	await _sleep("A cream card")
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	GameState.player_position = Vector2.ZERO
+	await _go(ScenePaths.TALLOW_STREET)
+	check(not get_tree().current_scene.has_node("World/Vera"), "nor by the paper box")
+	GameState.player_position = Vector2.ZERO
+	await _go(ScenePaths.APPOINTMENTS)
+	check(not get_tree().current_scene.has_node("World/SecretaryRook") and get_tree().current_scene.has_node("World/Guard1"), "and no Rook")
+	SaveManager.delete_save()
+
+
+func _test_stand_played() -> void:
+	print("Where he stood, played")
+	await _hour_played("letter_given")
+	await _talk_through()
+	await _to_the_steps("After you.")
+	await _until(func(): return DialogueManager.current_id() == "stand_where", 12.0)
+	var office: Location = get_tree().current_scene
+	var vera: NPC = office.get_node("World/VeraStands")
+	check(office.name == "Appointments" and vera.visible and not office.has_node("World/SecretaryRook"), "nobody else here")
+	await _to_choice()
+	_press(KEY_S)
+	_press(KEY_SPACE)    # by the chairs
+	await _seconds(0.1)
+	await _until(func(): return DialogueManager.current_id() == "stand_there", 6.0)
+	check(GameUI.dialogue_box.current_text().begins_with("From there"), "not there")
+	await _talk_through()
+	await _until(func(): return DialogueManager.current_id() == "stand_door", 9.0)
+	check(office.oak_open.visible and office.player.global_position.distance_to(office.STAND) < 3.0, "there")
+	await _talk_through()
+	await _through("stand_pell")
+	await _until(func(): return DialogueManager.current_id() == "stand_hand", 9.0)
+	check(vera.sheet == office.HAND_OUT and vera.visible and not office.get_node("World/PellAgain").visible, "her hand, not his")
+	await _to_choice()
+	_press(KEY_S)
+	_press(KEY_SPACE)    # It was me
+	await _seconds(0.1)
+	await _talk_through()
+	await _until(func(): return DialogueManager.current_id() == "stand_bullet", 6.0)
+	await _to_choice()
+	_press(KEY_SPACE)
+	await _seconds(0.1)
+	await _talk_through()
+	await _through("stand_end")
+	await _through("stand_after")
+	await _until(func(): return GameState.can_move(), 3.0)
+	check(GameState.get_flag("vera_confessed") == true and not office.oak_open.visible, "the door's shut again")
+	SaveManager.load_game()
+	check(GameState.get_flag("vera_knows") == true and GameState.get_flag("vera_go") != true, "saved")
+	GameState.player_position = Vector2.ZERO
+	await _go(ScenePaths.TALLOW_STREET)
+	await _use(Vector2(498, 112), Vector2.UP)
+	check(GameUI.dialogue_box.current_text().contains("Anything to tell me"), "and she waits")
+	await _talk_through()
+	GameState.player_position = Vector2.ZERO
+	GameState.spawn_point = "door"
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _through("motel_after_vera")
+	await _until(func(): return GameState.can_move(), 3.0)
+	await _sleep("I slept the way")
+	await _talk_through()
+	check(GameState.get_flag("bottle_empty") == true, "a bottle")
+	SaveManager.delete_save()
 
 
 func _test_friday_played() -> void:

@@ -33,6 +33,7 @@ func _init() -> void:
 	_better_coat()
 	_diary_pages()
 	_friday()
+	_inspector_hour()
 	print("city art written")
 	quit()
 
@@ -1096,3 +1097,184 @@ func _friday() -> void:
 		_r(marks, 189 + i, 2 + (i * 3) % 4, 2, 1, Color(0.85, 0.83, 0.78, 0.28))
 	_r(marks, 217, 0, 1, 6, Color("f0ece0"))
 	_save(marks, PROPS + "chalk_marks.png")
+
+
+## The Inspector's hour: a bucket, two more poses, two close-ups.
+func _inspector_hour() -> void:
+	var tin := [Color("4c5056"), Color("6e737a"), Color("9a9fa6"), Color("c4c8cc")]
+	var red := Color("a8322c")
+	var b := _img(12, 14)
+	for x in range(2, 10):                                    # handle
+		_p(b, x, 0 if x > 3 and x < 8 else 1, tin[2])
+	_p(b, 1, 2, tin[2])
+	_p(b, 10, 2, tin[2])
+	_r(b, 0, 3, 12, 1, tin[3])
+	for y in range(4, 14):
+		var inset := int((y - 3) / 4.0)
+		_r(b, inset, y, 12 - inset * 2, 1, tin[1])
+		_p(b, inset + 1, y, tin[2])
+		_p(b, 11 - inset, y, tin[0])
+	_r(b, 0, 13, 12, 1, Color(0, 0, 0, 0))
+	_r(b, 3, 13, 6, 1, tin[0])
+	for at in [[2, 6], [2, 7], [2, 8], [2, 9], [3, 7], [4, 8], [5, 7], [6, 6], [6, 7], [6, 8], [6, 9], [8, 6], [9, 6], [8, 7], [9, 8], [8, 9], [9, 9]]:
+		_p(b, at[0], at[1], red)
+	_save(b, PROPS + "bucket.png")
+
+	var coat := func(im2: Image, d: int):
+		_r(im2, 4, 4 + d, 1, 4, Color("6a5244"))
+		_r(im2, 11, 4 + d, 1, 4, Color("6a5244"))
+		_p(im2, 6, 2 + d, Color("a8a09a"))
+		_r(im2, 3, 19, 10, 9, Color("5c5a58"))
+		_r(im2, 7, 14 + d, 1, 14, Color("403e3e"))
+		_r(im2, 9, 14 + d, 3, 3, Color("d8b030"))
+	_sheet("npc_vera_bucket", Color("5c5a58"), Color("6a5244"), Color("242226"), true, func(im2, d):
+		coat.call(im2, d)
+		_r(im2, 0, 21 + d, 6, 1, tin[3])
+		_r(im2, 0, 22 + d, 6, 5, tin[1])
+		_r(im2, 5, 22 + d, 1, 5, tin[0])
+		_p(im2, 2, 24 + d, red)
+		_p(im2, 4, 24 + d, red))
+	_sheet("npc_vera_hand", Color("5c5a58"), Color("6a5244"), Color("242226"), true, func(im2, d):
+		coat.call(im2, d)
+		_r(im2, 2, 15 + d, 4, 4, Color("6e6c6a"))             # the near arm, held out
+		_r(im2, 1, 18 + d, 4, 5, Color("6e6c6a"))
+		_r(im2, 1, 23 + d, 4, 3, SKIN)
+		_p(im2, 0, 24 + d, SKIN))
+	_hatch_hand(tin, red, false)
+	_hatch_hand(tin, red, true)
+	_bullet()
+
+
+## A line of discs: an arm, a cuff, a finger.
+func _limb(im: Image, a: Vector2, b: Vector2, ra: float, rb: float, c: Color, lit: Color) -> void:
+	var steps := int(a.distance_to(b) * 2.0) + 1
+	for i in steps + 1:
+		var t := float(i) / steps
+		var at := a.lerp(b, t)
+		var rad := lerpf(ra, rb, t)
+		for y in range(int(at.y - rad), int(at.y + rad) + 1):
+			var half := sqrt(maxf(0.0, rad * rad - pow(y - at.y, 2.0)))
+			_r(im, int(at.x - half), y, int(half * 2.0) + 1, 1, lit if y < at.y - rad * 0.45 else c)
+
+
+## Looking down: a hatch, somebody on the top step, and a hand; then two.
+func _hatch_hand(tin: Array, red: Color, held: bool) -> void:
+	var im := _img(320, 180)
+	for y in 180:                                             # floor
+		_r(im, 0, y, 320, 1, Color("2e2420") if (y / 18) % 2 else Color("2a201c"))
+	for y in range(0, 180, 18):
+		_r(im, 0, y, 320, 2, Color("140d0b"))
+	for i in 12:
+		_r(im, (i * 83) % 320, i * 18, 2, 18, Color("140d0b"))
+	_r(im, 72, 0, 186, 180, Color("170f0c"))                  # frame
+	_r(im, 76, 0, 178, 180, Color("4a3324"))
+	_r(im, 76, 0, 178, 3, Color("6a4c34"))
+	_r(im, 84, 8, 162, 172, Color("060304"))
+	for i in 9:                                               # steps, going down into it
+		var t := i / 8.0
+		var w := 150.0 - 84.0 * t
+		var top := 142.0 - 116.0 * t
+		var deep := Color("3c2a22").lerp(Color("3a0a0e"), t)
+		_r(im, int(165 - w / 2.0), int(top), int(w), int(14.0 - 7.0 * t), deep)
+		_r(im, int(165 - w / 2.0), int(top), int(w), 1, deep.lightened(0.18))
+	for y in range(8, 44):                                    # and what is at the bottom
+		for x in range(132, 198):
+			var near := 1.0 - Vector2((x - 165) / 33.0, (y - 8) / 36.0).length()
+			_p(im, x, y, im.get_pixel(x, y).lerp(Color("a01418"), clampf(near, 0.0, 1.0) * 0.8))
+	for i in 22:                                              # wet
+		_r(im, 98 + (i * 37) % 132, 146 + (i * 11) % 8, 3 + i % 4, 1, Color("7a2a2c"))
+	# her bucket, on the step
+	for y in range(92, 128):
+		var inset := int((y - 92) / 7.0)
+		_r(im, 202 + inset, y, 36 - inset * 2, 1, tin[1])
+		_r(im, 203 + inset, y, 4, 1, tin[2])
+		_r(im, 234 - inset, y, 4, 1, tin[0])
+	_r(im, 200, 90, 40, 3, tin[3])
+	_r(im, 204, 92, 32, 2, Color("1a1c20"))
+	for at in [[209, 102, 2, 12], [217, 102, 2, 12], [211, 103, 1, 3], [212, 104, 1, 3], [213, 106, 2, 3], [215, 104, 1, 3], [216, 103, 1, 3],
+			[222, 102, 7, 2], [222, 102, 2, 6], [222, 107, 7, 2], [227, 107, 2, 7], [222, 112, 7, 2]]:
+		_r(im, at[0], at[1], at[2], at[3], red)
+	if not held:                                              # hers, with nothing to hold on to
+		_limb(im, Vector2(206, 200), Vector2(176, 112), 27.0, 14.0, Color("5c5a58"), Color("6e6c6a"))
+		_limb(im, Vector2(175, 109), Vector2(169, 95), 9.0, 9.0, SKIN_D, SKIN)
+		_limb(im, Vector2(168, 92), Vector2(162, 80), 11.0, 11.0, SKIN_D, SKIN)
+		for f in 4:
+			var root := Vector2(153 + f * 6, 76 - f)
+			var tip := root + Vector2(-9 + f * 5, -19 + absi(f - 1) * 2)
+			_limb(im, root, tip, 3.6, 3.0, Color("6a4234"), Color("6a4234"))
+			_limb(im, root, tip, 2.8, 2.2, SKIN_D, SKIN)
+		_limb(im, Vector2(158, 88), Vector2(143, 80), 3.8, 3.0, Color("6a4234"), Color("6a4234"))
+		_limb(im, Vector2(158, 87), Vector2(144, 79), 3.0, 2.2, SKIN_D, SKIN)
+		_save(im, "res://assets/ui/closeups/hatch_step.png")
+		return
+	# his arm, from the left: a coat that cost something
+	_limb(im, Vector2(-14, 18), Vector2(96, 58), 24.0, 17.0, Color("1c2238"), Color("2c3452"))
+	_limb(im, Vector2(98, 59), Vector2(110, 63), 14.0, 13.0, Color("d8d0c0"), Color("f0eade"))
+	_p(im, 92, 72, Color("c8a860"))
+	_r(im, 88, 70, 4, 4, Color("c8a860"))
+	# hers, from below: grey, and a bit too short in the sleeve
+	_limb(im, Vector2(206, 200), Vector2(170, 104), 27.0, 14.0, Color("5c5a58"), Color("6e6c6a"))
+	_limb(im, Vector2(169, 101), Vector2(163, 88), 9.0, 9.0, SKIN_D, SKIN)
+	_limb(im, Vector2(162, 86), Vector2(152, 76), 12.0, 11.0, SKIN_D, SKIN)
+	# his hand, over it
+	_limb(im, Vector2(116, 66), Vector2(134, 70), 11.0, 13.0, SKIN_D, SKIN)
+	for f in 4:
+		var from := Vector2(138 + f * 3, 62 + f * 6)
+		_limb(im, from, from + Vector2(24 - f * 2, 8), 3.6, 3.0, Color("6a4234"), Color("6a4234"))
+		_limb(im, from, from + Vector2(23 - f * 2, 7), 2.8, 2.2, SKIN_D, SKIN)
+	_limb(im, Vector2(150, 90), Vector2(136, 84), 3.6, 3.0, Color("6a4234"), Color("6a4234"))   # her thumb
+	_limb(im, Vector2(150, 89), Vector2(137, 83), 2.6, 2.2, SKIN_D, SKIN)
+	_save(im, "res://assets/ui/closeups/hatch_hand.png")
+
+
+## On the desk, next to the diary, under the lamp.
+func _bullet() -> void:
+	var im := _img(320, 180)
+	for y in 180:
+		for x in 320:
+			var d := Vector2(x, y).distance_to(Vector2(166, 66)) / 170.0
+			_p(im, x, y, Color("5a3420").lerp(Color("120906"), clampf(d, 0.0, 1.0)))
+	for y in range(12, 180, 26):
+		for x in 320:
+			_p(im, x, y, im.get_pixel(x, y).darkened(0.45))
+	for y in range(0, 112):                                   # the corner of the diary
+		var w := 104 - int(y * 0.18)
+		_r(im, 0, y, w, 1, Color("cfc4a6") if y < 106 else Color("8a7c60"))
+		_r(im, w, y, 3, 1, Color("3a1418"))
+	for y in range(14, 100, 11):
+		_r(im, 8, y, 74, 1, Color("a89a7a"))
+		_r(im, 10, y - 4, 26 + (y * 7) % 30, 2, Color("5a4230"))
+		_r(im, 72, y - 4, 4, 2, Color("8a2a24"))
+	var gold := [Color("5e3e14"), Color("a87828"), Color("d8a83c"), Color("f4d880")]
+	var edge := func(a: float) -> float:                      # not quite round any more
+		return 1.0 + 0.07 * sin(a * 3.0 + 0.6) + 0.05 * sin(a * 7.0 + 1.9) + 0.03 * sin(a * 13.0)
+	for y in range(30, 104):
+		for x in range(126, 222):
+			var sh := Vector2((x - 179) / 29.0, (y - 74) / 22.0)
+			if sh.length() < edge.call(sh.angle()):
+				_p(im, x, y, im.get_pixel(x, y).darkened(0.7))
+	for y in range(30, 104):
+		for x in range(126, 222):
+			var v := Vector2((x - 170) / 28.0, (y - 66) / 21.0)
+			var out: float = edge.call(v.angle())
+			var d := v.length() / out
+			if d >= 1.0:
+				continue
+			var up := -v.normalized().y                       # lamp from above
+			var c: Color = gold[1]
+			if d > 0.86:                                      # the rim, turned over
+				c = gold[3] if up > 0.35 else gold[2] if up > -0.3 else gold[0]
+			elif d > 0.74:
+				c = gold[0] if up > 0.2 else gold[1]
+			elif v.y < -0.25 - v.x * 0.4:
+				c = gold[2]
+			elif Vector2(v.x - 0.18, v.y - 0.12).length() < 0.26:  # where it was still a bullet
+				c = gold[2] if v.y < 0.05 else gold[0]
+			_p(im, x, y, c)
+	for crack in [[Vector2(146, 58), Vector2(156, 62)], [Vector2(190, 80), Vector2(182, 74)], [Vector2(178, 48), Vector2(174, 56)]]:
+		_limb(im, crack[0], crack[1], 0.8, 0.4, Color("3a260c"), Color("3a260c"))
+	_r(im, 154, 52, 7, 1, Color("fff2c0"))
+	_r(im, 152, 53, 3, 1, Color("fff2c0"))
+	_r(im, 205, 78, 5, 2, Color("8a6a4c"))                    # a splinter of panelling
+	_r(im, 209, 76, 4, 2, Color("a88460"))
+	_save(im, "res://assets/ui/closeups/bullet.png")

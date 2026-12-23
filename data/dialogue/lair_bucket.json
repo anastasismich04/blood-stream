@@ -1,0 +1,35 @@
+{
+	"id": "lair_bucket",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"friday": true
+					},
+					"next": "fri"
+				}
+			],
+			"next": "l0"
+		},
+		"fri": {
+			"speaker": "Derrick",
+			"text": "The bucket. There are two letters painted on it, in red. The second one's an S.",
+			"next": "fri_1"
+		},
+		"fri_1": {
+			"speaker": "Derrick",
+			"text": "He's kept it next to his chair. All this time."
+		},
+		"l0": {
+			"speaker": "Derrick",
+			"text": "A tin bucket, behind the armchair. He coughs in it, I expect.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "There's something painted on the side. I'm not getting any closer."
+		}
+	}
+}

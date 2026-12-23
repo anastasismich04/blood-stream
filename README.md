@@ -213,6 +213,13 @@ is in Derrick's chair (`_gloves_upstairs()` in `appointments.gd`), and the way d
 (`_letter()` in `lair.gd`). The item `sallow_letter` can go to one of three people or stay
 in his coat: `letter_given`, `letter_traded`, `letter_cough`, `letter_gloves` or `letter_kept`.
 
+### The Inspector's hour
+The evening after. `letter_given` decides which of two scenes it is: `_stand()` in
+`appointments.gd` (`stand_*`, ends with `vera_knows`) or `_with_company()` in `lair.gd`
+(`down_*`, ends with `vera_gone`). The letter can still be handed over that evening. Both
+start from the steps (`vera_set`, one-shot `vera_go`) and nothing is saved until the scene
+is over. Both lead to the same waking, `bottle_empty`.
+
 ## Questions and "Where was I?"
 The desk's QUESTIONS tab (`Questions`, `data/story/questions.json`) gathers what
 the player should know under plain questions: his conclusion on the front, clues on

@@ -1,0 +1,35 @@
+{
+	"id": "down_arrive",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Inspector",
+			"text": "Thirty-one.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "She counts, too. Under her breath, the same as me.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Inspector",
+			"text": "Two desks.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "It's a long story, I tell her.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Inspector",
+			"text": "That isn't running down between the boards. It's coming up.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Derrick",
+			"text": "It took me a good deal longer than that."
+		}
+	}
+}

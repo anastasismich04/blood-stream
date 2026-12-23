@@ -1,0 +1,44 @@
+{
+	"id": "down_board",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "The line on the floor goes back between the boards. One board.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "The same as the old woman. I don't know what I'd expected.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "There's a cigarette end by the hatch, put out, and stood up on its end. She always took them with her.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "I put it in my pocket. Tidy. Careful.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Cough",
+			"text": "Is it shut?",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Derrick",
+			"text": "It's shut, I say.",
+			"effects": {
+				"learn": [
+					"p_vera_down"
+				]
+			},
+			"set_flags": {
+				"vera_gone": true,
+				"vera_on_steps": false
+			}
+		}
+	}
+}

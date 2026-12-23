@@ -1,0 +1,20 @@
+{
+	"id": "stand_door",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Inspector",
+			"text": "It isn't locked.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Eleven years, she's asked them to open that. She looks down the stairs for quite a while. Somebody coughs, a long way off.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "Then she turns her back on it. She already knows what's down there. I told her."
+		}
+	}
+}

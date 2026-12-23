@@ -1,6 +1,6 @@
 class_name AppointmentsOffice
 extends Interior
-## The Appointments Office. An ordinary Interior on every visit but four:
+## The Appointments Office. An ordinary Interior on every visit but five:
 ##  - the last hour (flag "pell_night", until "pell_dead")
 ##    words: data/dialogue/pell_called, _inside, _back, _shot
 ##  - Derrick's first night in the chair (spawn "chair", until "chair_one")
@@ -9,6 +9,9 @@ extends Interior
 ##    words: data/dialogue/desk_vera, desk_rook
 ##  - Friday (flag "friday", until "friday_done"): a visitor in his chair
 ##    words: data/dialogue/friday_gloves, _counting, _down
+##  - the Inspector's hour (flag "vera_stand", until "vera_knows"), or what
+##    he does about it afterwards (flag "vera_gone", until "vera_lined")
+##    words: data/dialogue/stand_*, vera_line
 
 const STAND := Vector2(160, 128)     # Derrick, in front of the desk
 const AT_DOOR := Vector2(160, 62)    # Pell, on the threshold
@@ -18,6 +21,8 @@ const ROUND_DESK := Vector2(116, 76)
 const WAY_OUT := Vector2(38, 64)
 ## Where the three callers sit, by node name.
 const SEATS := {"PetitionerA": Vector2(46, 134), "Vail": Vector2(70, 134), "Halloran": Vector2(96, 134)}
+const HAND_OUT := preload("res://assets/sprites/characters/npc_vera_hand.png")
+const BULLET := preload("res://assets/ui/closeups/bullet.png")
 const CALLERS := {"PetitionerA": "chair_lisle", "Vail": "chair_vail", "Halloran": "chair_halloran"}
 const NAMES := {"name_lisle": "PetitionerA", "name_vail": "Vail", "name_halloran": "Halloran"}
 
@@ -37,6 +42,8 @@ func _ready() -> void:
 		$World/PetitionerA.queue_free()
 	if GameState.get_flag("friday") and not GameState.get_flag("friday_woke"):
 		$World/SecretaryRook.queue_free()  # sent home, with everybody else
+	if GameState.get_flag("vera_set"):
+		$World/SecretaryRook.queue_free()  # sent home; and then he isn't here
 	if GameState.get_flag("chair_one") or GameState.spawn_point == "chair":
 		$World/SecretaryRook.position = ROOK_ASIDE
 		$Interactables/Desk.dialogue_id = "office_chair"
@@ -58,6 +65,10 @@ func _arrive(from_save: bool, spawn: String) -> void:
 		_gloves_upstairs()
 	elif GameState.get_flag("fri_cough") and not GameState.get_flag("friday_done"):
 		_gloves_goes_down()
+	elif GameState.get_flag("vera_stand") and not GameState.get_flag("vera_knows"):
+		_stand()
+	elif GameState.get_flag("vera_gone") and not GameState.get_flag("vera_lined"):
+		_one_more_line()
 	elif spawn == "waited" or spawn == "oak":
 		GameState.mode = GameState.Mode.CUTSCENE
 		player.face(Vector2.DOWN if spawn == "waited" else Vector2.RIGHT)
@@ -264,6 +275,119 @@ func _gloves_goes_down() -> void:
 	$Interactables/Desk.prompt = "Look"
 	GameState.mode = GameState.Mode.EXPLORE
 	SaveManager.save_game()
+
+
+## Back up on his own, with the diary open.
+func _one_more_line() -> void:
+	GameState.mode = GameState.Mode.CUTSCENE
+	player.face(Vector2.DOWN)
+	_oak(true, false)
+	if not await pause(0.9):
+		return
+	_oak(false)
+	await walk(Vector2(122, 92), 1.5)
+	player.face(Vector2.RIGHT)
+	if not await pause(0.6):
+		return
+	await talk("vera_line")
+	if is_inside_tree():
+		GameState.mode = GameState.Mode.EXPLORE
+		SaveManager.save_game()
+
+
+## She has him stand where he stood, and plays the other part herself.
+func _stand() -> void:
+	GameState.mode = GameState.Mode.CUTSCENE
+	AudioManager.play_music("", 2.5)
+	GameState.flags.erase("stood_wrong")
+	var vera: NPC = $World/VeraStands
+	vera.collision_layer = 0
+	vera.interactable.enabled = false
+	player.global_position = entry_from
+	player.face(Vector2.DOWN)
+	door_open.visible = true
+	AudioManager.sfx("door")
+	if not await pause(0.4):
+		return
+	await walk(entry_to, 1.5)
+	await walk(Vector2(92, 118), 3.0)
+	player.face(Vector2.LEFT)
+	await _appear(vera)
+	door_open.visible = false
+	await _move(vera, Vector2(62, 104), 1.4)
+	if not await pause(0.4):
+		return
+	await talk("stand_where")
+	if not is_inside_tree():
+		return
+	if GameState.get_flag("stood_wrong"):
+		await walk(Vector2(92, 142), 2.0)
+	else:
+		await walk(STAND, 3.0)
+		player.face(Vector2.UP)
+	if not await pause(0.6):
+		return
+	await talk("stand_there")
+	if GameState.get_flag("stood_wrong"):
+		await walk(STAND, 3.0)
+	if not is_inside_tree():
+		return
+	player.face(Vector2.UP)
+	await _move(vera, ROUND_DESK, 1.8)
+	await _move(vera, AT_DOOR, 1.4)
+	if not is_inside_tree():
+		return
+	_oak(true)
+	if not await pause(1.4):
+		return
+	await talk("stand_door")
+	if not await pause(0.4):
+		return
+	await talk("stand_pell")
+	if not is_inside_tree():
+		return
+	await _move(vera, vera.global_position + Vector2(0, 22), 2.2)
+	vera.sheet = HAND_OUT
+	await _seen_before(vera)
+	if not await pause(0.7):
+		return
+	await talk("stand_hand")
+	if not await pause(0.4):
+		return
+	vera.sheet = preload("res://assets/sprites/characters/npc_vera.png")
+	var picture := closeup(BULLET, 0.6)
+	if not await pause(1.0):
+		return
+	await talk("stand_bullet")
+	if not is_inside_tree():
+		return
+	var tw := create_tween()
+	tw.tween_property(picture.get_child(0), "modulate:a", 0.0, 0.6)
+	await tw.finished
+	picture.queue_free()
+	await talk("stand_end")
+	await _see_out(vera)
+	if not await pause(1.2):
+		return
+	await talk("stand_after")
+	if is_inside_tree():
+		_oak(false)
+		GameState.mode = GameState.Mode.EXPLORE
+		SaveManager.save_game()
+
+
+## For a moment it is somebody else with his hand out.
+func _seen_before(vera: Node2D) -> void:
+	var other: Node2D = $World/PellAgain
+	for seconds in [0.12, 0.3]:
+		vera.visible = false
+		other.visible = true
+		if not await pause(seconds):
+			return
+		vera.visible = true
+		other.visible = false
+		if not await pause(0.16):
+			return
 
 
 func _inspector() -> void:

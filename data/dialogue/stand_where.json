@@ -1,0 +1,58 @@
+{
+	"id": "stand_where",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Inspector",
+			"text": "Stand where he stood. The man with the gun.",
+			"next": "r"
+		},
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"vera_truth": true
+					},
+					"next": "saw"
+				},
+				{
+					"requires": {
+						"alibi_steps": true
+					},
+					"next": "saw"
+				}
+			],
+			"next": "height"
+		},
+		"saw": {
+			"speaker": "Inspector",
+			"text": "You told me you saw him. So you'd know.",
+			"next": "pick"
+		},
+		"height": {
+			"speaker": "Inspector",
+			"text": "You're about the right height.",
+			"next": "pick"
+		},
+		"pick": {
+			"speaker": "Derrick",
+			"text": "It's a carpet, and a desk, and a door. There's only the one place it could be.",
+			"choices": [
+				{
+					"text": "Go straight to it.",
+					"next": "",
+					"set_flags": {
+						"stood_right": true
+					}
+				},
+				{
+					"text": "Go and stand by the chairs.",
+					"next": "",
+					"set_flags": {
+						"stood_wrong": true
+					}
+				}
+			]
+		}
+	}
+}

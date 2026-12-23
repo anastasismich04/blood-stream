@@ -1,0 +1,20 @@
+{
+	"id": "stand_after",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "She left the oak door open. She just didn't need it any more.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "I shut it.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "I think she's known since the coffee. She only wanted to see if I did."
+		}
+	}
+}

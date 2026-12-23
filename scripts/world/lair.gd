@@ -4,6 +4,7 @@ extends Location
 ## desks and the floor (LOOKS) somebody comes, and the rest is a scene.
 ## The words are in data/dialogue/lair_*.
 ## On Friday he comes back alone, for what is on the untidy desk (friday_*).
+## The night after, not alone (_with_company, down_*).
 
 const LOOKS := ["lair_left", "lair_right", "lair_blood"]
 const STAIRS := Vector2(240, 62)
@@ -16,6 +17,11 @@ const LEFT := { "hide": Vector2(176, 88), "who": "Gloves",
 const RIGHT := { "hide": Vector2(446, 88), "who": "Cough",
 	"stop": Vector2(392, 100), "woman": Vector2(424, 104), "out": Vector2(420, 118), "ask": Vector2(350, 118) }
 
+const HATCH_STEP := preload("res://assets/ui/closeups/hatch_step.png")
+const HATCH_HAND := preload("res://assets/ui/closeups/hatch_hand.png")
+const WITH_BUCKET := preload("res://assets/sprites/characters/npc_vera_bucket.png")
+const BOARD := 23  # one board of the line on the floor, in pixels
+
 @onready var stairs: Interactable = $Interactables/Stairs
 @onready var hatch_open: Sprite2D = $HatchOpen
 @onready var line_long: Sprite2D = $BloodLong
@@ -23,10 +29,21 @@ const RIGHT := { "hide": Vector2(446, 88), "who": "Cough",
 @onready var chalk: Sprite2D = $Chalk
 
 
+func _ready() -> void:
+	if GameState.get_flag("vera_gone"):
+		$World/Bucket.queue_free()
+		$Interactables/Bucket.queue_free()
+		_set_line(line_short.texture.get_width() - BOARD)
+	super()
+
+
 func _arrive(from_save: bool, _spawn: String) -> void:
 	if GameState.get_flag("friday"):
 		line_long.visible = false
 		chalk.visible = true
+	if GameState.get_flag("vera_asked") and not GameState.get_flag("vera_gone"):
+		_with_company()
+	elif GameState.get_flag("friday"):
 		_come_in(from_save, "lair_friday", "fri_down")
 	elif _seen_all():  # saved in the middle of it: from the footsteps again
 		_meeting()
@@ -86,6 +103,91 @@ func _letter() -> void:
 	if is_inside_tree():
 		GameState.mode = GameState.Mode.EXPLORE
 		SaveManager.save_game()
+
+
+## Somebody asked to see it. Nothing is saved until they are both done here.
+func _with_company() -> void:
+	GameState.mode = GameState.Mode.CUTSCENE
+	AudioManager.play_music("", 2.5)
+	var guest: NPC = $World/Vera
+	player.global_position = STAIRS
+	player.face(Vector2.DOWN)
+	if not await pause(0.6):
+		return
+	await walk(LANDING, 1.5)
+	await walk(Vector2(212, 98), 2.0)
+	player.face(Vector2.RIGHT)
+	await _come_down(guest, Vector2(258, 98), 34.0)
+	if not is_inside_tree():
+		return
+	await talk("down_arrive")
+	if not is_inside_tree():
+		return
+	_move(guest, Vector2(366, 104), 40.0)
+	await walk(Vector2(318, 116), 5.0)
+	player.face(Vector2.RIGHT)
+	if not await pause(0.8):
+		return
+	await talk("down_bucket")
+	if not is_inside_tree():
+		return
+	$World/Bucket.visible = false
+	guest.sheet = WITH_BUCKET
+	if not await pause(0.5):
+		return
+	_move(guest, Vector2(266, 114), 34.0)
+	await walk(Vector2(214, 114), 5.0)
+	player.face(Vector2.RIGHT)
+	if not await pause(0.4):
+		return
+	await talk("down_hatch")
+	if not is_inside_tree():
+		return
+	hatch_open.visible = true
+	AudioManager.sfx("door")
+	AudioManager.play_music("fall", 2.0)
+	if not await pause(0.8):
+		return
+	var picture := closeup(HATCH_STEP, 1.2)
+	if not await pause(1.6):
+		return
+	await talk("down_hand")
+	if not await pause(0.3):
+		return
+	(picture.get_child(0) as TextureRect).texture = HATCH_HAND
+	if not await pause(0.7):
+		return
+	await talk("down_held")
+	if not is_inside_tree():
+		return
+	guest.visible = false
+	var tw := create_tween()
+	tw.tween_property(picture.get_child(0), "modulate:a", 0.0, 1.6)
+	await tw.finished
+	picture.queue_free()
+	AudioManager.play_music("", 2.5)
+	if not await pause(1.6):
+		return
+	await talk("down_after")
+	if not is_inside_tree():
+		return
+	hatch_open.visible = false
+	AudioManager.sfx("door")
+	if not await pause(2.0):
+		return
+	var full := float(line_short.texture.get_width())
+	var shrink := create_tween()
+	shrink.tween_method(_set_line, full, full - BOARD, 1.6)
+	await shrink.finished
+	await talk("down_board")
+	if is_inside_tree():
+		leave_to(ScenePaths.APPOINTMENTS, "oak", 1.2)
+
+
+## How much of the line is left, from the left.
+func _set_line(width: float) -> void:
+	line_short.region_enabled = true
+	line_short.region_rect = Rect2(0, 0, roundf(width), line_short.texture.get_height())
 
 
 func _meeting() -> void:

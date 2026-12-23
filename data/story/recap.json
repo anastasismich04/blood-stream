@@ -323,10 +323,38 @@
 			}
 		},
 		{
-			"last": "I've seen the Inspector. She isn't finished with me.",
-			"next": "wait for her to ask.",
+			"last": "The Inspector's asked me for an hour of my time. I've said yes.",
+			"next": "the main doors. She's on the steps.",
 			"requires": {
-				"vera_fri": true
+				"vera_set": true
+			}
+		},
+		{
+			"last": "I took the Inspector down to see where her mother went. She hasn't come up.",
+			"next": "room six, and sleep.",
+			"requires": {
+				"vera_gone": true
+			}
+		},
+		{
+			"last": "The Inspector knows it was me. She wants me to be the one who says it.",
+			"next": "room six, and sleep.",
+			"requires": {
+				"vera_knows": true
+			}
+		},
+		{
+			"last": "Rook's bottle was outside my door, empty. I've never seen him drink.",
+			"next": "find him. His desk, then his house on Tallow Street.",
+			"requires": {
+				"bottle_empty": true
+			}
+		},
+		{
+			"last": "Rook's taken the ribbon off his door, and he won't answer it.",
+			"next": "let him come to me.",
+			"requires": {
+				"rook_lamp": true
 			}
 		}
 	]

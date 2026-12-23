@@ -6,6 +6,18 @@
 			"branches": [
 				{
 					"requires": {
+						"vera_gone": true
+					},
+					"next": "listen"
+				},
+				{
+					"requires": {
+						"friday_done": true
+					},
+					"next": "latch"
+				},
+				{
+					"requires": {
 						"fri_gloves": true,
 						"friday_done": false
 					},
@@ -27,6 +39,24 @@
 				}
 			],
 			"next": "l0"
+		},
+		"listen": {
+			"speaker": "Derrick",
+			"text": "On the latch. I stand there for a bit.",
+			"next": "listen_1"
+		},
+		"listen_1": {
+			"speaker": "Derrick",
+			"text": "I don't know what I'm listening for."
+		},
+		"latch": {
+			"speaker": "Derrick",
+			"text": "It isn't locked. He left it on the latch, when he went down.",
+			"next": "latch_1"
+		},
+		"latch_1": {
+			"speaker": "Derrick",
+			"text": "There's nothing down there I need. I pull it to."
 		},
 		"friday": {
 			"speaker": "Derrick",

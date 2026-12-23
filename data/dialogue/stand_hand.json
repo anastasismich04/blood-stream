@@ -1,0 +1,80 @@
+{
+	"id": "stand_hand",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "She puts her hand out.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Inspector",
+			"text": "Mr. Marrow.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Inspector",
+			"text": "Where's your hand?",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "It's inside my coat. It went there by itself.",
+			"choices": [
+				{
+					"text": "Take it out, slowly.",
+					"next": "slow"
+				},
+				{
+					"text": "It was me.",
+					"next": "me"
+				},
+				{
+					"text": "It's cold in here.",
+					"next": "cold"
+				}
+			]
+		},
+		"slow": {
+			"speaker": "Derrick",
+			"text": "I take it out. It's empty. I show her both sides, like a conjuror.",
+			"next": "slow_1"
+		},
+		"slow_1": {
+			"speaker": "Inspector",
+			"text": "I didn't ask what was in it.",
+			"set_flags": {
+				"vera_silent": true
+			}
+		},
+		"me": {
+			"speaker": "Derrick",
+			"text": "It was me, I say. There isn't a court, so I can't see that it makes any difference.",
+			"next": "me_1"
+		},
+		"me_1": {
+			"speaker": "Inspector",
+			"text": "......",
+			"next": "me_2"
+		},
+		"me_2": {
+			"speaker": "Inspector",
+			"text": "No. There's only me.",
+			"set_flags": {
+				"vera_confessed": true
+			}
+		},
+		"cold": {
+			"speaker": "Inspector",
+			"text": "It is. And you went for the inside pocket.",
+			"set_flags": {
+				"vera_denied": true
+			}
+		}
+	}
+}

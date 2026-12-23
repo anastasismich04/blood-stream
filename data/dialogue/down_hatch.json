@@ -1,0 +1,20 @@
+{
+	"id": "down_hatch",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "She carries it as if there's something in it.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Inspector",
+			"text": "This one?",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "I lift the lid. It breathes out, like somebody asleep. The top step's wet."
+		}
+	}
+}

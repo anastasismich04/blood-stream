@@ -1,0 +1,41 @@
+{
+	"id": "stand_there",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"stood_wrong": true
+					},
+					"next": "wrong"
+				}
+			],
+			"next": "l0"
+		},
+		"wrong": {
+			"speaker": "Inspector",
+			"text": "From there you'd have hit the clock.",
+			"next": "wrong_1"
+		},
+		"wrong_1": {
+			"speaker": "Derrick",
+			"text": "She takes me by the sleeve, and walks me to the front of the desk. She stops me on the exact board.",
+			"next": "pell"
+		},
+		"l0": {
+			"speaker": "Inspector",
+			"text": "That was quick.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "I hadn't even looked down.",
+			"next": "pell"
+		},
+		"pell": {
+			"speaker": "Inspector",
+			"text": "Stay there. I'll be Mr. Pell."
+		}
+	}
+}

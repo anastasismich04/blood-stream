@@ -398,9 +398,16 @@
 		},
 		{
 			"last": "A card, from both of them. They want to settle the account.",
-			"next": "wait for tomorrow, in the last hour.",
+			"next": "the main doors, in the last hour. Say good night to anybody first.",
 			"requires": {
 				"rook_woke": true
+			}
+		},
+		{
+			"last": "The office is empty, and the oak door's open. They're both down there.",
+			"next": "the oak door.",
+			"requires": {
+				"last_seen": true
 			}
 		}
 	]

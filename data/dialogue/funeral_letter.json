@@ -5,7 +5,8 @@
 		"l0": {
 			"speaker": "Rook",
 			"text": "\"I am sorry not to stand with you tonight. I am told I am missed, which is kind.\"",
-			"next": "l0_1"
+			"next": "l0_1",
+			"picture": "letter_read"
 		},
 		"l0_1": {
 			"speaker": "Rook",
@@ -34,7 +35,8 @@
 				"learn": [
 					"h_letter"
 				]
-			}
+			},
+			"picture": ""
 		}
 	}
 }

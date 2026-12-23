@@ -5,7 +5,8 @@
 		"l0": {
 			"speaker": "Derrick",
 			"text": "He's in my chair. He's put a clean handkerchief down first.",
-			"next": "l0_1"
+			"next": "l0_1",
+			"picture": "gloves_chair"
 		},
 		"l0_1": {
 			"speaker": "Gloves",
@@ -145,7 +146,8 @@
 		"count": {
 			"speaker": "Gloves",
 			"text": "Now. I'm going to check every tick in this book. It takes me an hour, and I don't care to be talked to.",
-			"next": "count_1"
+			"next": "count_1",
+			"picture": ""
 		},
 		"count_1": {
 			"speaker": "Derrick",

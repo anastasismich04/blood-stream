@@ -10,11 +10,7 @@ extends Location
 
 const PARK := Vector2(214, 150)       # the car's resting place
 const CAR_DOOR := Vector2(200, 120)   # where Derrick stands when he gets out
-const INSIDE_CAR := preload("res://assets/ui/closeups/car_inside.png")
 const BESIDE := Vector2(334, 90)      # next to whoever is on the step
-const PAGE := preload("res://assets/ui/closeups/diary_winter.png")
-const REACH := preload("res://assets/ui/closeups/rook_hand.png")
-const MILL := preload("res://assets/ui/closeups/mill_hand.png")
 const HAND_OUT := preload("res://assets/sprites/characters/npc_rook_hand.png")
 const ON_HIS_FEET := preload("res://assets/sprites/characters/npc_rook_up.png")
 const STILL := preload("res://assets/sprites/characters/npc_rook_still.png")
@@ -103,17 +99,16 @@ func _car_meeting() -> void:
 	GameState.mode = GameState.Mode.CUTSCENE
 	AudioManager.sfx("door")
 	player.visible = false
-	var inside := closeup(INSIDE_CAR)
+	hold_picture("car_inside")
 	if not await pause(1.4):
 		return
 	await talk("cough_car")
 	if not is_inside_tree():
 		return
 	AudioManager.sfx("door")
-	var tw := create_tween()
-	tw.tween_property(inside.get_child(0), "modulate:a", 0.0, 1.0)
-	await tw.finished
-	inside.queue_free()
+	await put_away(1.0)
+	if not is_inside_tree():
+		return
 	player.visible = true
 	GameState.mode = GameState.Mode.EXPLORE
 	SaveManager.save_game()
@@ -173,11 +168,11 @@ func _on_the_step() -> void:
 	if not await pause(0.3):
 		return
 	AudioManager.sfx("paper")
-	var page := closeup(PAGE)
+	hold_picture("diary_winter")
 	if not await pause(1.0):
 		return
 	await talk("step_page")
-	await _put_away(page)
+	await put_away()
 	if not is_inside_tree():
 		return
 	await talk("step_reads")
@@ -187,57 +182,47 @@ func _on_the_step() -> void:
 	if not await pause(1.0):
 		return
 	AudioManager.play_music("fall", 1.0)
-	var hand := closeup(REACH, 1.0)
+	hold_picture("rook_hand", 1.0)
 	if not await pause(1.4):
 		return
-	await _somebody_else(hand)
+	await _somebody_else()
 	if not await pause(0.5):
 		return
 	await talk("step_hand")
 	if not is_inside_tree():
 		return
 	if GameState.get_flag("rook_shot"):
-		await _without_a_bell(hand)
+		await _without_a_bell()
 	else:
-		await _all_of_it(hand)
+		await _all_of_it()
 	if is_inside_tree():
 		GameState.mode = GameState.Mode.EXPLORE
 		SaveManager.save_game()
 
 
 ## The same hand, for a moment, on another day.
-func _somebody_else(picture: CanvasLayer) -> void:
-	var rect: TextureRect = picture.get_child(0)
+func _somebody_else() -> void:
 	for seconds in [0.1, 0.34]:
-		rect.texture = MILL
+		picture("mill_hand", 0.0)
 		if not await pause(seconds):
 			return
-		rect.texture = REACH
+		picture("rook_hand", 0.0)
 		if not await pause(0.18):
 			return
 
 
 ## In the dark, like the last time. He is back on his step when it lifts.
-func _without_a_bell(hand: CanvasLayer) -> void:
+func _without_a_bell() -> void:
 	AudioManager.play_music("", 0.3)
 	AudioManager.sfx("shot")
-	var cover := CanvasLayer.new()
-	cover.layer = 5
-	var dark := ColorRect.new()
-	dark.size = VIEW
-	dark.color = Color("f4e8c8")
-	cover.add_child(dark)
-	add_child(cover)
-	if not await pause(0.07):
-		return
-	dark.color = Color.BLACK
-	hand.queue_free()
+	picture("black", 0.0)
+	GameUI.pictures.flash()
 	waiting.sheet = STILL
 	waiting.frames = 1
 	if not await pause(2.6):
 		return
 	await talk("step_shot")
-	await _put_away(cover, 1.6)
+	await put_away(1.6)
 	if not await pause(1.0):
 		return
 	await talk("step_book")
@@ -247,20 +232,20 @@ func _without_a_bell(hand: CanvasLayer) -> void:
 		waiting.interactable.enabled = true
 
 
-func _all_of_it(hand: CanvasLayer) -> void:
+func _all_of_it() -> void:
 	await talk("step_let_go")
 	if not is_inside_tree():
 		return
 	waiting.sheet = ON_HIS_FEET
-	await _put_away(hand)
+	await put_away()
 	await talk("step_spared")
 	if not is_inside_tree():
 		return
-	var mill := closeup(MILL, 1.2)
+	hold_picture("mill_hand", 1.2)
 	if not await pause(1.4):
 		return
 	await talk("step_mill")
-	await _put_away(mill, 1.4)
+	await put_away(1.4)
 	AudioManager.play_music("", 2.5)
 	if not await pause(0.6):
 		return
@@ -281,10 +266,3 @@ func _carry_lamp(at: Vector2) -> void:
 	waiting.global_position = at.round()
 	step_lamp.global_position = at.round() + Vector2(9, -7)
 	step_light.global_position = at.round() + Vector2(9, -16)
-
-
-func _put_away(picture: CanvasLayer, seconds := 0.7) -> void:
-	var tw := create_tween()
-	tw.tween_property(picture.get_child(0), "modulate:a", 0.0, seconds)
-	await tw.finished
-	picture.queue_free()

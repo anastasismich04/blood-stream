@@ -1,0 +1,153 @@
+{
+	"endings": [
+		{
+			"id": "witness",
+			"title": "The Witness",
+			"requires": {
+				"vera_knows": true,
+				"rook_told_vera": true
+			},
+			"acts": [
+				{
+					"music": "fall"
+				},
+				{
+					"talk": "end_witness"
+				},
+				{
+					"wait": 1.6
+				}
+			]
+		},
+		{
+			"id": "bullet",
+			"title": "Vera's Bullet",
+			"requires": {
+				"vera_knows": true,
+				"rook_shot": true
+			},
+			"acts": [
+				{
+					"talk": "end_bullet"
+				},
+				{
+					"shot": true,
+					"wait": 2.6
+				},
+				{
+					"music": "fall"
+				},
+				{
+					"talk": "end_bullet_after"
+				},
+				{
+					"wait": 1.6
+				}
+			]
+		},
+		{
+			"id": "appointment",
+			"title": "The Last Appointment",
+			"requires": {
+				"vera_gone": true,
+				"rook_knows": true
+			},
+			"acts": [
+				{
+					"music": "fall"
+				},
+				{
+					"talk": "end_appointment"
+				},
+				{
+					"wait": 2.0
+				}
+			]
+		},
+		{
+			"id": "marrow",
+			"title": "Mr. Marrow",
+			"requires": {
+				"rook_forgets": true
+			},
+			"acts": [
+				{
+					"music": "broke"
+				},
+				{
+					"talk": "end_marrow"
+				},
+				{
+					"wait": 1.6
+				}
+			]
+		},
+		{
+			"id": "president",
+			"title": "The President",
+			"requires": {
+				"last_both": true,
+				"last_mask": true
+			},
+			"acts": [
+				{
+					"music": "pell"
+				},
+				{
+					"talk": "end_president"
+				},
+				{
+					"wait": 1.6
+				}
+			],
+			"encore": [
+				{
+					"music": "broke"
+				},
+				{
+					"picture": "next_one",
+					"wait": 1.6
+				},
+				{
+					"talk": "end_bounty"
+				},
+				{
+					"wait": 1.2
+				}
+			]
+		},
+		{
+			"id": "high_water",
+			"title": "High Water",
+			"requires": {
+				"last_both": true
+			},
+			"acts": [
+				{
+					"music": "road"
+				},
+				{
+					"talk": "end_high"
+				},
+				{
+					"wait": 2.4
+				}
+			]
+		},
+		{
+			"id": "paid",
+			"title": "Paid in Full",
+			"acts": [
+				{
+					"music": "broke"
+				},
+				{
+					"talk": "end_paid"
+				},
+				{
+					"wait": 2.0
+				}
+			]
+		}
+	]
+}

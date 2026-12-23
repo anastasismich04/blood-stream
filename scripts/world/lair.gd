@@ -5,6 +5,8 @@ extends Location
 ## The words are in data/dialogue/lair_*.
 ## On Friday he comes back alone, for what is on the untidy desk (friday_*).
 ## The night after, not alone (_with_company, down_*).
+## On the last night the desks have been moved, and there is one question
+## (_account, last_*). What comes of it is the ending scene's business.
 
 const LOOKS := ["lair_left", "lair_right", "lair_blood"]
 const STAIRS := Vector2(240, 62)
@@ -17,10 +19,16 @@ const LEFT := { "hide": Vector2(176, 88), "who": "Gloves",
 const RIGHT := { "hide": Vector2(446, 88), "who": "Cough",
 	"stop": Vector2(392, 100), "woman": Vector2(424, 104), "out": Vector2(420, 118), "ask": Vector2(350, 118) }
 
-const HATCH_STEP := preload("res://assets/ui/closeups/hatch_step.png")
-const HATCH_HAND := preload("res://assets/ui/closeups/hatch_hand.png")
 const WITH_BUCKET := preload("res://assets/sprites/characters/npc_vera_bucket.png")
 const BOARD := 23  # one board of the line on the floor, in pixels
+
+## The last night: where the furniture has been pushed to, and the way round
+## it to the front.
+const PUSHED := { "TidyDesk": Vector2(212, 138), "MessyDesk": Vector2(267, 136),
+	"TidyChair": Vector2(208, 122), "Armchair": Vector2(272, 122) }
+const ROUND: Array[Vector2] = [Vector2(204, 104), Vector2(170, 112), Vector2(170, 152), Vector2(238, 164)]
+const TIP := 28.0  # the view drops this far at the table, so the words don't cover him
+const PICKS := ["last_gloves", "last_cough", "last_both", "last_mask"]
 
 @onready var stairs: Interactable = $Interactables/Stairs
 @onready var hatch_open: Sprite2D = $HatchOpen
@@ -34,6 +42,8 @@ func _ready() -> void:
 		$World/Bucket.queue_free()
 		$Interactables/Bucket.queue_free()
 		_set_line(line_short.texture.get_width() - BOARD)
+	if GameState.get_flag("rook_woke"):
+		_push_together()
 	super()
 
 
@@ -41,7 +51,9 @@ func _arrive(from_save: bool, _spawn: String) -> void:
 	if GameState.get_flag("friday"):
 		line_long.visible = false
 		chalk.visible = true
-	if GameState.get_flag("vera_asked") and not GameState.get_flag("vera_gone"):
+	if GameState.get_flag("rook_woke"):
+		_account()
+	elif GameState.get_flag("vera_asked") and not GameState.get_flag("vera_gone"):
 		_with_company()
 	elif GameState.get_flag("friday"):
 		_come_in(from_save, "lair_friday", "fri_down")
@@ -148,23 +160,20 @@ func _with_company() -> void:
 	AudioManager.play_music("fall", 2.0)
 	if not await pause(0.8):
 		return
-	var picture := closeup(HATCH_STEP, 1.2)
+	hold_picture("hatch_step", 1.2)
 	if not await pause(1.6):
 		return
 	await talk("down_hand")
 	if not await pause(0.3):
 		return
-	(picture.get_child(0) as TextureRect).texture = HATCH_HAND
+	picture("hatch_hand", 0.0)
 	if not await pause(0.7):
 		return
 	await talk("down_held")
 	if not is_inside_tree():
 		return
 	guest.visible = false
-	var tw := create_tween()
-	tw.tween_property(picture.get_child(0), "modulate:a", 0.0, 1.6)
-	await tw.finished
-	picture.queue_free()
+	await put_away(1.6)
 	AudioManager.play_music("", 2.5)
 	if not await pause(1.6):
 		return
@@ -182,6 +191,74 @@ func _with_company() -> void:
 	await talk("down_board")
 	if is_inside_tree():
 		leave_to(ScenePaths.APPOINTMENTS, "oak", 1.2)
+
+
+func _push_together() -> void:
+	for piece in PUSHED:
+		(get_node("World/" + piece) as Node2D).position = PUSHED[piece]
+	$World/TableThings.visible = true
+	$World/WaitChair.visible = true
+	$World/GlovesSits.collision_layer = 0
+	$World/CoughSits.collision_layer = 0
+	$TidyLamp.position = Vector2(206, 100)
+	$MessyLamp.position = Vector2(274, 100)
+
+
+## Nothing in here is saved: Continue is upstairs, before he came down.
+func _account() -> void:
+	GameState.mode = GameState.Mode.CUTSCENE
+	AudioManager.play_music("", 2.5)
+	line_long.visible = true
+	for f in PICKS:
+		GameState.flags.erase(f)
+	player.global_position = STAIRS
+	player.face(Vector2.DOWN)
+	if not await pause(0.6):
+		return
+	await walk(LANDING, 1.5)
+	if not await pause(0.5):
+		return
+	await talk("last_arrive")
+	create_tween().tween_method(func(y: float): camera.offset.y = roundf(y), 0.0, TIP, 2.4) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	for at in ROUND:
+		if not is_inside_tree():
+			return
+		await walk(at, 2.5)
+	if not is_inside_tree():
+		return
+	player.face(Vector2.UP)
+	GameUI.pictures.keep = true  # one picture runs into the next, from here
+	if not await pause(0.5):
+		return
+	for words in ["last_table", "last_glove", "last_who", "last_aim"]:
+		await talk(words)
+		if not await pause(0.5):
+			return
+	if GameState.get_flag("rook_forgets"):
+		await talk("last_stairs")
+	else:
+		await _settle()
+	if is_inside_tree():
+		leave_to(ScenePaths.ENDING, "", 1.4)
+
+
+## In the dark, like the others.
+func _settle() -> void:
+	for i in 2 if GameState.get_flag("last_both") else 1:
+		AudioManager.sfx("shot")
+		picture("black", 0.0)
+		GameUI.pictures.flash()
+		if not await pause(1.2):
+			return
+	if not await pause(1.4):
+		return
+	AudioManager.play_music("fall", 2.0)
+	await talk("last_left")
+	if not await pause(0.6):
+		return
+	if GameState.get_flag("last_both") and GameState.get_flag("vera_gone") and GameState.get_flag("rook_shot"):
+		await talk("last_mask_left")
 
 
 ## How much of the line is left, from the left.

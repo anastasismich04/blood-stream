@@ -1,6 +1,6 @@
 class_name AppointmentsOffice
 extends Interior
-## The Appointments Office. An ordinary Interior on every visit but five:
+## The Appointments Office. An ordinary Interior on every visit but six:
 ##  - the last hour (flag "pell_night", until "pell_dead")
 ##    words: data/dialogue/pell_called, _inside, _back, _shot
 ##  - Derrick's first night in the chair (spawn "chair", until "chair_one")
@@ -12,6 +12,8 @@ extends Interior
 ##  - the Inspector's hour (flag "vera_stand", until "vera_knows"), or what
 ##    he does about it afterwards (flag "vera_gone", until "vera_lined")
 ##    words: data/dialogue/stand_*, vera_line
+##  - the last night (flag "rook_woke"): nobody here, and the oak door open
+##    words: data/dialogue/office_last
 
 const STAND := Vector2(160, 128)     # Derrick, in front of the desk
 const AT_DOOR := Vector2(160, 62)    # Pell, on the threshold
@@ -22,14 +24,12 @@ const WAY_OUT := Vector2(38, 64)
 ## Where the three callers sit, by node name.
 const SEATS := {"PetitionerA": Vector2(46, 134), "Vail": Vector2(70, 134), "Halloran": Vector2(96, 134)}
 const HAND_OUT := preload("res://assets/sprites/characters/npc_vera_hand.png")
-const BULLET := preload("res://assets/ui/closeups/bullet.png")
 const CALLERS := {"PetitionerA": "chair_lisle", "Vail": "chair_vail", "Halloran": "chair_halloran"}
 const NAMES := {"name_lisle": "PetitionerA", "name_vail": "Vail", "name_halloran": "Halloran"}
 
 @onready var pell: NPC = get_node_or_null("World/Pell")
 @onready var oak_open: Sprite2D = $OakOpen
 @onready var tracks: Sprite2D = $Tracks
-@onready var flash: ColorRect = $Overlay/Flash
 
 
 func _ready() -> void:
@@ -51,6 +51,8 @@ func _ready() -> void:
 	if GameState.get_flag("friday") and not GameState.get_flag("friday_done"):
 		$Interactables/Desk.dialogue_id = "friday_counting"
 		$Interactables/Desk.prompt = "Talk"
+	if GameState.get_flag("rook_woke"):
+		_oak(true, false)
 	super()
 
 
@@ -69,6 +71,8 @@ func _arrive(from_save: bool, spawn: String) -> void:
 		_stand()
 	elif GameState.get_flag("vera_gone") and not GameState.get_flag("vera_lined"):
 		_one_more_line()
+	elif GameState.get_flag("rook_woke") and not GameState.get_flag("last_seen"):
+		_last_night()
 	elif spawn == "waited" or spawn == "oak":
 		GameState.mode = GameState.Mode.CUTSCENE
 		player.face(Vector2.DOWN if spawn == "waited" else Vector2.RIGHT)
@@ -104,7 +108,7 @@ func _on_talk_ended(id: String) -> void:
 
 func _go_down() -> void:
 	GameState.mode = GameState.Mode.CUTSCENE
-	_oak(true)
+	_oak(true, not oak_open.visible)
 	await walk(AT_DOOR, 1.5)
 	if is_inside_tree():
 		player.visible = false
@@ -142,37 +146,36 @@ func _last_hour() -> void:
 
 	_oak(true)
 	await _fade(pell, 1.0, 0.5)
+	GameUI.pictures.keep = true  # one picture runs into the next, from here
 	await talk("pell_back")
 	if not is_inside_tree():
 		return
 	await _shot()
 	if not is_inside_tree():
 		return
+	GameUI.pictures.keep = false
 	await talk("pell_shot")
 	GameState.mode = GameState.Mode.EXPLORE
 	SaveManager.save_game()
 
 
-## The bell first, then the shot under it. What happens is left in the dark.
+## Across the City somebody rings the bell; then the shot, under it.
+## What happens is left in the dark.
 func _shot() -> void:
+	picture("bell_odile" if GameState.get_flag("bell_by_odile") else "bell_tomas", 0.0)
 	AudioManager.sfx("bell")
-	if not await pause(0.12):
+	if not await pause(1.2):
+		return
+	picture("pell_gun", 0.0)
+	if not await pause(0.7):
 		return
 	AudioManager.sfx("shot")
-	flash.color = Color("f4e8c8")
-	flash.visible = true
-	if not await pause(0.07):
-		return
-	flash.color = Color.BLACK
+	picture("black", 0.0)
+	GameUI.pictures.flash()
 	pell.queue_free()
 	_oak(false, false)
 	tracks.visible = true
-	if not await pause(2.2):
-		return
-	var tw := create_tween()
-	tw.tween_property(flash, "color:a", 0.0, 1.6)
-	await tw.finished
-	flash.visible = false
+	await pause(2.4)
 
 
 func _oak(open: bool, sound := true) -> void:
@@ -277,6 +280,25 @@ func _gloves_goes_down() -> void:
 	SaveManager.save_game()
 
 
+func _last_night() -> void:
+	GameState.mode = GameState.Mode.CUTSCENE
+	AudioManager.play_music("", 2.5)
+	player.global_position = entry_from
+	player.face(Vector2.DOWN)
+	door_open.visible = true
+	AudioManager.sfx("door")
+	if not await pause(0.4):
+		return
+	await walk(entry_to, 1.5)
+	door_open.visible = false
+	if not await pause(0.8):
+		return
+	await talk("office_last")
+	if is_inside_tree():
+		GameState.mode = GameState.Mode.EXPLORE
+		SaveManager.save_game()
+
+
 ## Back up on his own, with the diary open.
 func _one_more_line() -> void:
 	GameState.mode = GameState.Mode.CUTSCENE
@@ -348,23 +370,18 @@ func _stand() -> void:
 		return
 	await _move(vera, vera.global_position + Vector2(0, 22), 2.2)
 	vera.sheet = HAND_OUT
-	await _seen_before(vera)
-	if not await pause(0.7):
+	if not await pause(0.9):
 		return
 	await talk("stand_hand")
 	if not await pause(0.4):
 		return
 	vera.sheet = preload("res://assets/sprites/characters/npc_vera.png")
-	var picture := closeup(BULLET, 0.6)
+	picture("bullet")
 	if not await pause(1.0):
 		return
 	await talk("stand_bullet")
-	if not is_inside_tree():
+	if not await pause(0.6):
 		return
-	var tw := create_tween()
-	tw.tween_property(picture.get_child(0), "modulate:a", 0.0, 0.6)
-	await tw.finished
-	picture.queue_free()
 	await talk("stand_end")
 	await _see_out(vera)
 	if not await pause(1.2):
@@ -374,20 +391,6 @@ func _stand() -> void:
 		_oak(false)
 		GameState.mode = GameState.Mode.EXPLORE
 		SaveManager.save_game()
-
-
-## For a moment it is somebody else with his hand out.
-func _seen_before(vera: Node2D) -> void:
-	var other: Node2D = $World/PellAgain
-	for seconds in [0.12, 0.3]:
-		vera.visible = false
-		other.visible = true
-		if not await pause(seconds):
-			return
-		vera.visible = true
-		other.visible = false
-		if not await pause(0.16):
-			return
 
 
 func _inspector() -> void:

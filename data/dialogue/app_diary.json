@@ -6,6 +6,12 @@
 			"branches": [
 				{
 					"requires": {
+						"rook_woke": true
+					},
+					"next": "last"
+				},
+				{
+					"requires": {
 						"office_empty": true
 					},
 					"next": "gone"
@@ -20,6 +26,10 @@
 		"gone": {
 			"speaker": "Derrick",
 			"text": "An empty stand. The book's gone upstairs for the night."
+		},
+		"last": {
+			"speaker": "Derrick",
+			"text": "An empty stand."
 		}
 	}
 }

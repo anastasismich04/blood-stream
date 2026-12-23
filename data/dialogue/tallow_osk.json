@@ -30,6 +30,12 @@
 				},
 				{
 					"requires": {
+						"rook_woke": true
+					},
+					"next": "last"
+				},
+				{
+					"requires": {
 						"osk_met": true
 					},
 					"next": "again"
@@ -396,6 +402,15 @@
 		"eaten": {
 			"speaker": "Osk",
 			"text": "Course you have. Mind how you go."
+		},
+		"last": {
+			"speaker": "Osk",
+			"text": "There's been a notice, sir. Everybody in by the last hour, with the shutters to.",
+			"next": "last_1"
+		},
+		"last_1": {
+			"speaker": "Osk",
+			"text": "It says please. They've never said please before."
 		}
 	}
 }

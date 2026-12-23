@@ -1,10 +1,11 @@
 extends CanvasLayer
-## Screen-space UI that lives across scenes: dialogue box, toasts and the
+## Screen-space UI that lives across scenes: cutscene pictures, dialogue box, toasts and the
 ## overlay stack (inventory, documents, desk, pause). Routes keyboard input to
 ## whichever of these is on top, and opens Inventory / Pause during play.
 
 signal document_closed(id: String)
 
+var pictures: PictureLayer
 var dialogue_box: DialogueBox
 var toast: Toast
 var money_tag: MoneyTag
@@ -22,6 +23,8 @@ var _mode_before: int = GameState.Mode.EXPLORE
 func _ready() -> void:
 	layer = 50
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	pictures = PictureLayer.new()  # first, so everything else is on top
+	add_child(pictures)
 	dialogue_box = DialogueBox.new()
 	add_child(dialogue_box)
 	toast = Toast.new()
@@ -96,6 +99,7 @@ func show_toast(text: String) -> void:
 func close_all() -> void:
 	while not _stack.is_empty():
 		_stack.back().close()
+	pictures.clear()
 
 
 func _push(o: Overlay, args: Dictionary = {}) -> void:

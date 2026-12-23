@@ -47,7 +47,8 @@
 					"text": "Leave it empty.",
 					"next": "empty"
 				}
-			]
+			],
+			"picture": "pen_line"
 		},
 		"lisle": {
 			"speaker": "Derrick",

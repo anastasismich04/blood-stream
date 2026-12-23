@@ -21,11 +21,13 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_gloves.png" id="19"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_cough.png" id="20"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_petitioner_b.png" id="21"]
-[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="22"]
-[ext_resource type="Script" path="res://scripts/world/flicker_light.gd" id="23"]
-[ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="24"]
-[ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="25"]
-[ext_resource type="Script" path="res://scripts/audio/ambience.gd" id="26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/city/table_things.png" id="22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/city/waiting_chair_back.png" id="23"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="24"]
+[ext_resource type="Script" path="res://scripts/world/flicker_light.gd" id="25"]
+[ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="26"]
+[ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="27"]
+[ext_resource type="Script" path="res://scripts/audio/ambience.gd" id="28"]
 
 [sub_resource type="Gradient" id="light_grad"]
 offsets = PackedFloat32Array(0, 1)
@@ -175,60 +177,89 @@ near = 0
 modulate = Color(1, 1, 1, 1)
 visible = false
 
+[node name="GlovesSits" type="StaticBody2D" parent="World"]
+position = Vector2(208, 124)
+script = ExtResource("15")
+sheet = ExtResource("19")
+dialogue_id = ""
+prompt = "Talk"
+here_flag = "rook_woke"
+
+[node name="CoughSits" type="StaticBody2D" parent="World"]
+position = Vector2(272, 124)
+script = ExtResource("15")
+sheet = ExtResource("20")
+dialogue_id = ""
+prompt = "Talk"
+here_flag = "rook_woke"
+
+[node name="TableThings" type="Sprite2D" parent="World"]
+visible = false
+position = Vector2(240, 139)
+offset = Vector2(0, -22)
+texture = ExtResource("22")
+
+[node name="WaitChair" type="StaticBody2D" parent="World"]
+position = Vector2(260, 170)
+script = ExtResource("7")
+texture = ExtResource("23")
+footprint = Vector2(0, 0)
+visible = false
+
 [node name="Interactables" type="Node2D" parent="."]
 
 [node name="Stairs" type="Area2D" parent="Interactables"]
 position = Vector2(240, 60)
-script = ExtResource("22")
+script = ExtResource("24")
 prompt = "Go up"
 dialogue_id = "lair_stairs"
 size = Vector2(28, 12)
 
 [node name="LeftDesk" type="Area2D" parent="Interactables"]
 position = Vector2(70, 100)
-script = ExtResource("22")
+script = ExtResource("24")
 prompt = "Examine"
 dialogue_id = "lair_left_desk"
 size = Vector2(44, 10)
 
 [node name="RightDesk" type="Area2D" parent="Interactables"]
 position = Vector2(340, 94)
-script = ExtResource("22")
+script = ExtResource("24")
 prompt = "Examine"
 dialogue_id = "lair_right_desk"
 size = Vector2(44, 10)
 
 [node name="Bucket" type="Area2D" parent="Interactables"]
 position = Vector2(373, 88)
-script = ExtResource("22")
+script = ExtResource("24")
 prompt = "Examine"
 dialogue_id = "lair_bucket"
 size = Vector2(10, 6)
 
 [node name="Blood" type="Area2D" parent="Interactables"]
 position = Vector2(150, 125)
-script = ExtResource("22")
+script = ExtResource("24")
 prompt = "Look down"
 dialogue_id = "lair_blood"
 size = Vector2(60, 8)
 
 [node name="Blood2" type="Area2D" parent="Interactables"]
 position = Vector2(330, 125)
-script = ExtResource("22")
+script = ExtResource("24")
 prompt = "Look down"
 dialogue_id = "lair_blood"
 size = Vector2(60, 8)
 
 [node name="Hatch" type="Area2D" parent="Interactables"]
 position = Vector2(240, 114)
-script = ExtResource("22")
+script = ExtResource("24")
 prompt = "Examine"
 dialogue_id = "lair_hatch"
 size = Vector2(30, 10)
 
 [node name="Coats" type="Area2D" parent="Interactables"]
 position = Vector2(290, 58)
-script = ExtResource("22")
+script = ExtResource("24")
 prompt = "Examine"
 dialogue_id = "lair_coats"
 size = Vector2(28, 10)
@@ -246,7 +277,7 @@ color = Color(1, 0.7, 0.4, 1)
 energy = 0.9
 texture = SubResource("light_tex")
 texture_scale = 1.7
-script = ExtResource("23")
+script = ExtResource("25")
 steady = 0.85
 
 [node name="StairLight" type="PointLight2D" parent="."]
@@ -262,21 +293,21 @@ color = Color(0.9, 0.15, 0.15, 1)
 energy = 0.45
 texture = SubResource("light_tex")
 texture_scale = 1.0
-script = ExtResource("23")
+script = ExtResource("25")
 steady = 0.9
 
-[node name="Derrick" parent="World" instance=ExtResource("24")]
+[node name="Derrick" parent="World" instance=ExtResource("26")]
 position = Vector2(240, 84)
 
 [node name="Bounds" type="StaticBody2D" parent="."]
-script = ExtResource("25")
+script = ExtResource("27")
 walk_rect = Rect2(8, 60, 464, 110)
 
 [node name="Gloom" type="CanvasModulate" parent="."]
 color = Color(0.42, 0.4, 0.45, 1)
 
 [node name="Ambience" type="AudioStreamPlayer" parent="."]
-script = ExtResource("26")
+script = ExtResource("28")
 wind = 0.0
 drone = 0.4
 drone_hz = 36.0

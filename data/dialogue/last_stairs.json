@@ -1,0 +1,35 @@
+{
+	"id": "last_stairs",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Rook",
+			"text": "Mr. Marrow? Are you down there? I've brought the bottle.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "He's on the third stair, or the fourth. He's got a very gentle tread.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "If I fire now, he'll come and see. And then somebody will have to tell him, all over again.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Gloves",
+			"text": "Do go up. We shouldn't like him to catch cold.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Cough",
+			"text": "There's no hurry. We can ask you again tomorrow.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Derrick",
+			"text": "I put it away. Tomorrow, I say."
+		}
+	}
+}

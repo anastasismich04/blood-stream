@@ -22,6 +22,19 @@
 				},
 				{
 					"requires": {
+						"rook_woke": true,
+						"pim_last": false
+					},
+					"next": "last"
+				},
+				{
+					"requires": {
+						"rook_woke": true
+					},
+					"next": "last_again"
+				},
+				{
+					"requires": {
 						"pim_book": true
 					},
 					"next": "late_still"
@@ -496,6 +509,42 @@
 		"again": {
 			"speaker": "Pim",
 			"text": "Through the nose, sir. Slowly. You get used to it."
+		},
+		"last": {
+			"speaker": "Pim",
+			"text": "There's no late edition tonight, sir. There's always a late edition.",
+			"next": "last_1"
+		},
+		"last_1": {
+			"speaker": "Pim",
+			"text": "You're going in there, aren't you?",
+			"next": "last_2"
+		},
+		"last_2": {
+			"speaker": "Pim",
+			"text": "Would you want anybody told? If you didn't come out?",
+			"next": "last_3"
+		},
+		"last_3": {
+			"speaker": "Derrick",
+			"text": "I stand there and try to think of a name.",
+			"next": "last_4"
+		},
+		"last_4": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "last_5"
+		},
+		"last_5": {
+			"speaker": "Pim",
+			"text": "I've got a case under the bed, sir. I always have. It's only so you know.",
+			"set_flags": {
+				"pim_last": true
+			}
+		},
+		"last_again": {
+			"speaker": "Pim",
+			"text": "Mind how you go, sir."
 		}
 	}
 }

@@ -1,0 +1,20 @@
+{
+	"id": "tallow_her_lamp",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "There's nobody under the lamp. It's the first time in two weeks.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "There's a cigarette end, stood up on its end. It's still warm.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "She doesn't leave those behind."
+		}
+	}
+}

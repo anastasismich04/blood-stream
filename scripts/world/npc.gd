@@ -87,7 +87,7 @@ func _rebuild() -> void:
 
 
 func _process(delta: float) -> void:
-	if Engine.is_editor_hint() or sheet == null:
+	if Engine.is_editor_hint() or sheet == null or _sprite == null:
 		return
 	_t += delta
 	var f := int(_t * fps) % maxi(1, frames)

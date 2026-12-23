@@ -1,0 +1,46 @@
+{
+	"id": "end_bounty",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Hunter",
+			"text": "Money.",
+			"next": "l0_1",
+			"picture": "next_one"
+		},
+		"l0_1": {
+			"speaker": "Hunter",
+			"text": "Funny how something so stupid gets to decide practically every part of your existence.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Hunter",
+			"text": "Two million, for one dead President. Somebody must really hate him.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Hunter",
+			"text": "It's signed in brown. The pen's skipped at the end, as if he'd had to stop and cough.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Hunter",
+			"text": "Four people took this job before me. None of them came back.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Hunter",
+			"text": "I'm choosing to believe they were idiots.",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Hunter",
+			"text": "......",
+			"next": "l0_7"
+		},
+		"l0_7": {
+			"speaker": "Hunter",
+			"text": "Well. At least the pay is good."
+		}
+	}
+}

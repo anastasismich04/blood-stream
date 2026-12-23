@@ -1,8 +1,9 @@
 extends "res://tests/capture_world.gd"
 ## Dev tool: screenshots of the first evening (desk, Tallow Street, bar).
-##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral | visit | brother | lair | lair2 | chair | cough | desk2 | friday | hour | stand | step | spare | questions]  (no part = all; run them side by side)
+##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral | visit | brother | lair | lair2 | chair | cough | desk2 | friday | hour | stand | step | spare | last | last2 | ends | ends2 | questions]  (no part = all; run them side by side)
 
 
+const UP_TO_THE_STEP := ["pell_dead", "rook_secretary", "vera_visited", "gun_cleaned", "brother_told", "lair_done", "woman_gone", "chair_card", "chair_one", "name_lisle", "chair_woke", "car_met", "pay_60", "motel_entered", "app_seen", "city_arrived", "coat_new", "desk_done", "line_done", "line_self", "friday", "vera_friday", "fri_gloves", "fri_cough", "friday_done", "friday_woke", "letter_cough", "took_odile", "vera_gone", "vera_lined", "vera_thoughts", "bottle_empty", "rook_lamp"]
 const SEEN := ["odile_met", "had_drink", "rook_met", "rook_gave", "rook_kind", "pell_met", "pell_card", "halloran_met", "osk_met", "pim_met", "ilse_met", "overheard_stair"]
 
 
@@ -32,6 +33,14 @@ func _shots() -> void:
 		await _step_shots()
 	if part in ["", "spare"]:
 		await _spare_shots()
+	if part in ["", "last"]:
+		await _last_shots()
+	if part in ["", "last2"]:
+		await _last_two_shots()
+	if part in ["", "ends"]:
+		await _ends_shots(["witness", "bullet", "appointment", "marrow"])
+	if part in ["", "ends2"]:
+		await _ends_shots(["president", "high_water", "paid"])
 	if part in ["", "friday"]:
 		await _friday_shots()
 	if part in ["", "desk2"]:
@@ -205,9 +214,7 @@ func _to_choices(shot: String) -> void:
 		if not DialogueManager.get_visible_choices().is_empty() or not DialogueManager.is_active():
 			break
 		DialogueManager.advance()
-	GameUI.dialogue_box._finish_typing()
-	await _wait(0.2)
-	await _shot(shot)
+	await _shot_line(shot)
 
 
 func _night_shots() -> void:
@@ -222,26 +229,20 @@ func _night_shots() -> void:
 	_skip_talk()
 	await _wait(3.0)
 	await _shot("71_walks_in")
-	await _until_talk()
-	_skip_talk()
-	await _wait(1.0)
-	await _until_talk()
-	for i in 4:
-		DialogueManager.advance()
-	GameUI.dialogue_box._finish_typing()
-	await _wait(0.2)
-	await _shot("72_comes_back")
-	_skip_talk()
-	await _until_talk()
-	await _shot("73_after")
-	_skip_talk()
+	await _talk_until("pell_inside")
+	await _every_picture("72_inside")
+	await _talk_until("pell_back")
+	await _every_picture("73_back")
+	await _talk_until("pell_shot")
+	await _shot_line("74_dark", 1.6)
+	await _every_picture("74_shot")
 	await _wait(0.4)
 	GameState.set_flag("rook_secretary")
 	GameState.set_flag("office_empty", false)
 	await _load(ScenePaths.APPOINTMENTS)
 	get_tree().current_scene.player.global_position = Vector2(160, 122)
 	await _wait(0.3)
-	await _shot("74_new_secretary")
+	await _shot("75_new_secretary")
 
 
 func _funeral_shots() -> void:
@@ -265,9 +266,7 @@ func _funeral_shots() -> void:
 	await _until_talk()
 	for i in 3:
 		DialogueManager.advance()
-	GameUI.dialogue_box._finish_typing()
-	await _wait(0.2)
-	await _shot("84_letter")
+	await _shot_line("84_letter")
 	_skip_talk()
 	await _wait(0.2)
 	await _until_talk()
@@ -381,7 +380,7 @@ func _brother_shots() -> void:
 	await _wait(0.9)
 	await _until_talk()
 	await _to_choices("99b_pell_asks")
-	_skip_talk()
+	DialogueManager.stop()  # there's a choice in the way
 	GameState.set_flag("brother_woke")
 	await _load(ScenePaths.TALLOW_STREET)
 	get_tree().current_scene.player.global_position = Vector2(516, 104)
@@ -419,13 +418,13 @@ func _lair_shots(hide: String) -> void:
 	await _wait(2.0)
 	await _shot(n + "5_hatch")
 	await _until_talk()
-	await _shot(n + "6_after")
+	await _shot_line(n + "6_after")
 	_skip_talk()
 	await _wait(0.5)
 	await _until_talk()
 	_skip_talk()
 	await _wait(1.0)
-	await _until_talk()
+	await _talk_until("lair_offer")
 	await _to_choices(n + "7_offer")
 	if n == "a_":
 		GameState.set_flag("lair_done")
@@ -655,12 +654,12 @@ func _stand_shots() -> void:
 	await _wait(0.6)
 	await _until_talk()
 	_skip_talk()
-	while not get_tree().current_scene.get_node("World/PellAgain").visible:
-		await get_tree().process_frame
-	await _shot("f_3_other")
 	await _until_talk()
-	await _wait(0.4)
+	await _wait(0.8)
 	await _shot("f_4_hand")
+	DialogueManager.advance()
+	await _wait(0.8)
+	await _shot("f_3_other")
 	await _to_choices("f_5_choices")
 	DialogueManager.choose(1)
 	_skip_talk()
@@ -700,7 +699,7 @@ func _shot_line(name: String, seconds := 1.0) -> void:
 
 
 func _step_scene() -> void:
-	for f in SEEN + ["pell_dead", "rook_secretary", "vera_visited", "gun_cleaned", "brother_told", "lair_done", "woman_gone", "chair_card", "chair_one", "name_lisle", "chair_woke", "car_met", "pay_60", "motel_entered", "app_seen", "city_arrived", "coat_new", "desk_done", "line_done", "line_self", "friday", "vera_friday", "fri_gloves", "fri_cough", "friday_done", "friday_woke", "letter_cough", "took_odile", "vera_gone", "vera_lined", "vera_thoughts", "bottle_empty", "rook_lamp"]:
+	for f in SEEN + UP_TO_THE_STEP:
 		GameState.set_flag(f)
 	await _load(ScenePaths.CITY_MOTEL)
 	for id in ["rook", "pell", "funeral", "brother", "lair", "chair", "car", "desk", "book", "shot", "visit", "friday"]:
@@ -838,3 +837,105 @@ func _friday_shots() -> void:
 	GameUI.prep_screen.open_section("questions")
 	await _wait(0.2)
 	await _shot("f_8_questions")
+
+
+## The empty office, the table, and both of them.
+func _last_shots() -> void:
+	for f in SEEN + UP_TO_THE_STEP + ["step_seen", "rook_scene", "rook_shot", "tobias_told", "rook_woke", "vera_set", "office_empty", "fri_told", "deal_money", "coat_robbed"]:
+		GameState.set_flag(f)
+	await _load(ScenePaths.APPOINTMENTS)
+	await _talk_until("office_last")
+	await _shot_line("f_01_office")
+	_skip_talk()
+	await _to_the_table("f_")
+	DialogueManager.choose(2)
+	await _talk_until("last_aim")
+	while GameUI.pictures.current != "aim_both" and DialogueManager.is_active():
+		DialogueManager.advance()
+	await _shot_line("f_07_both")
+	_skip_talk()
+	await _talk_until("last_left")
+	await _shot_line("f_08_none")
+	_skip_talk()
+	await _talk_until("last_mask_left")
+	await _to_choices("f_09_mask")
+
+
+## A shot for every new picture, to the end of what's being said.
+func _every_picture(name: String) -> void:
+	var last := ""
+	while DialogueManager.is_active():
+		if GameUI.pictures.current not in ["", "black", last]:
+			last = GameUI.pictures.current
+			await _shot_line("%s_%s" % [name, last], 1.2)
+		if not DialogueManager.get_visible_choices().is_empty():
+			DialogueManager.choose(0)
+		DialogueManager.advance()
+		await get_tree().process_frame
+
+
+func _to_the_table(prefix: String) -> void:
+	GameState.set_flag("last_seen")
+	await _load(ScenePaths.LAIR)
+	await _talk_until("last_arrive")
+	await _shot_line(prefix + "02_desks")
+	_skip_talk()
+	await _talk_until("last_table")
+	await _shot_line(prefix + "03_chair")
+	DialogueManager.advance()
+	DialogueManager.advance()
+	await _shot_line(prefix + "04_table")
+	_skip_talk()
+	await _talk_until("last_glove")
+	DialogueManager.advance()
+	await _shot_line(prefix + "05_glove")
+	_skip_talk()
+	await _talk_until("last_who")
+	await _to_choices(prefix + "06_who")
+
+
+## The two other answers, and the lamp nobody is standing under.
+func _last_two_shots() -> void:
+	for f in SEEN + UP_TO_THE_STEP + ["rook_scene", "rook_shot", "rook_woke", "vera_waiting", "vera_heard"]:
+		GameState.set_flag(f)
+	await _load(ScenePaths.TALLOW_STREET)
+	get_tree().current_scene.player.global_position = Vector2(482, 112)
+	await _wait(0.6)
+	DialogueManager.start("tallow_her_lamp")
+	await _shot_line("f_00_lamp")
+	_skip_talk()
+	for pick in [["gloves", 0], ["cough", 1]]:
+		await _to_the_table("x_")
+		DialogueManager.choose(pick[1])
+		await _talk_until("last_aim")
+		await _shot_line("f_1_aim_" + pick[0])
+		_skip_talk()
+		await _talk_until("last_left")
+		await _shot_line("f_2_left_after_" + pick[0])
+		_skip_talk()
+
+
+## One picture for every picture, then the card and the credits.
+func _ends_shots(ids: Array) -> void:
+	var how: Dictionary = preload("res://tests/test_city.gd").ENDS
+	for id in ids:
+		GameState.reset()
+		for f in how[id]:
+			GameState.set_flag(f)
+		await _load(ScenePaths.ENDING)
+		var card: EndCard = get_tree().current_scene.card
+		var last := ""
+		while card.page < 0:
+			if DialogueManager.is_active():
+				if GameUI.pictures.current not in ["", "black", last]:
+					last = GameUI.pictures.current
+					await _shot_line("f_%s_%s" % [id, last], 1.2)
+				DialogueManager.advance()
+			await get_tree().process_frame
+		await _wait(1.2)
+		await _shot("f_%s_z" % id)
+	var credits: EndCard = get_tree().current_scene.card
+	for i in range(1, credits._pages.size()):
+		credits._turn()
+		await _wait(1.4)
+		await _shot("f_zz_credits_%d" % i)

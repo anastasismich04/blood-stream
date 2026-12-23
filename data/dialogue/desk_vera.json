@@ -5,7 +5,8 @@
 		"l0": {
 			"speaker": "Inspector",
 			"text": "Thank you for seeing me, Secretary. That's a nice coat.",
-			"next": "l0_1"
+			"next": "l0_1",
+			"picture": "vera_desk"
 		},
 		"l0_1": {
 			"speaker": "Derrick",
@@ -83,7 +84,8 @@
 		"bell": {
 			"speaker": "Inspector",
 			"text": "The bell rang, and there was another noise under it. I'm from outside, Mr. Marrow. I know what that noise is.",
-			"next": "bell_1"
+			"next": "bell_1",
+			"picture": ""
 		},
 		"bell_1": {
 			"speaker": "Inspector",
@@ -250,7 +252,8 @@
 		"swear": {
 			"speaker": "Inspector",
 			"text": "I'll be told it was you who asked for the bell.",
-			"next": "swear_1"
+			"next": "swear_1",
+			"picture": "vera_desk"
 		},
 		"swear_1": {
 			"speaker": "Derrick",

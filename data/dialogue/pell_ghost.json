@@ -5,7 +5,8 @@
 		"l0": {
 			"speaker": "Pell",
 			"text": "Good evening. Please don't get up.",
-			"next": "l0_1"
+			"next": "l0_1",
+			"picture": "pell_dusk"
 		},
 		"l0_1": {
 			"speaker": "Derrick",
@@ -55,7 +56,8 @@
 					"text": "You're not here.",
 					"next": "denied"
 				}
-			]
+			],
+			"picture": ""
 		},
 		"shout": {
 			"speaker": "Pell",
@@ -208,7 +210,8 @@
 		"hand_1": {
 			"speaker": "Pell",
 			"text": "When he put his hand out...",
-			"next": "hand_2"
+			"next": "hand_2",
+			"picture": "pell_hand"
 		},
 		"hand_2": {
 			"speaker": "Derrick",
@@ -223,7 +226,8 @@
 		"hand_4": {
 			"speaker": "Pell",
 			"text": "Yes. I did it, too.",
-			"next": "hand_5"
+			"next": "hand_5",
+			"picture": ""
 		},
 		"hand_5": {
 			"speaker": "Derrick",
@@ -233,14 +237,16 @@
 		"hand_6": {
 			"speaker": "Pell",
 			"text": "You ought to shut your eyes, Mr. Llaura. That's how it's done.",
-			"next": "hand_7"
+			"next": "hand_7",
+			"picture": "pell_dusk"
 		},
 		"hand_7": {
 			"speaker": "Derrick",
 			"text": "I shut my eyes. I count to eleven.",
 			"set_flags": {
 				"pell_seen": true
-			}
+			},
+			"picture": "black"
 		}
 	}
 }

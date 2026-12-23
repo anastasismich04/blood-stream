@@ -1,0 +1,46 @@
+{
+	"id": "office_last",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Nobody. No guards, and nobody waiting.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "The oak door's open, and they've left a light on for me.",
+			"next": "r"
+		},
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"rook_knows": true
+					},
+					"next": "bare"
+				}
+			],
+			"next": "book"
+		},
+		"bare": {
+			"speaker": "Derrick",
+			"text": "There's a clean square on my desk, where the book goes. Rook's still got it.",
+			"set_flags": {
+				"last_seen": true
+			}
+		},
+		"book": {
+			"speaker": "Derrick",
+			"text": "The book's on my desk. I brought it back myself.",
+			"next": "book_1"
+		},
+		"book_1": {
+			"speaker": "Derrick",
+			"text": "There's a line in it for tonight, and nobody's filled it in.",
+			"set_flags": {
+				"last_seen": true
+			}
+		}
+	}
+}

@@ -10,7 +10,8 @@
 		"l0_1": {
 			"speaker": "Derrick",
 			"text": "Just him. He's put on a fresh collar.",
-			"next": "l0_2"
+			"next": "l0_2",
+			"picture": "pell_tie"
 		},
 		"l0_2": {
 			"speaker": "Pell",
@@ -67,7 +68,8 @@
 		"rest_2": {
 			"speaker": "Derrick",
 			"text": "So that's that. She's safe. I could turn round and walk out.",
-			"next": "rest_3"
+			"next": "rest_3",
+			"picture": ""
 		},
 		"rest_3": {
 			"speaker": "Pell",

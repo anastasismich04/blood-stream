@@ -22,11 +22,14 @@ extends Node
 ## (money, notes, trust...): see Investigation. A choice with "cost": "wine"
 ## (a price id from data/economy/economy.json, see Wallet) is
 ## shown with its price, greyed out when he can't afford it, and paid on pick.
+## A line with "picture": "name" brings up a cutscene picture (PictureLayer).
 
 signal dialogue_started(id: String)
 ## choices: Array of { "text", "index", "enabled" }, only the visible ones.
 signal line_shown(speaker: String, text: String, choices: Array)
 signal dialogue_ended(id: String)
+## Just before the line that belongs to it. "" = back to the room.
+signal picture_changed(id: String)
 
 const DIALOGUE_DIR := "res://data/dialogue/"
 
@@ -136,6 +139,8 @@ func _enter(node_id: String) -> void:
 		return
 	_apply_flags(node.get("set_flags", {}))
 	Investigation.apply(node.get("effects", {}))
+	if node.has("picture"):
+		picture_changed.emit(str(node.picture))
 	line_shown.emit(str(node.get("speaker", "")), str(node.get("text", "")), get_visible_choices())
 
 

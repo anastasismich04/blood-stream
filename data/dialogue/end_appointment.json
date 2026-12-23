@@ -1,0 +1,161 @@
+{
+	"id": "end_appointment",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "I've got one foot on the stairs, and there's a lamp coming down them.",
+			"next": "l0_1",
+			"picture": "black"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "He's got a very gentle tread.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Rook",
+			"text": "Mr. Llaura? There you are.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Rook",
+			"text": "I've put them all in order. I've only just done the last page.",
+			"next": "r"
+		},
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"last_gloves": true
+					},
+					"next": "left_c"
+				},
+				{
+					"requires": {
+						"last_cough": true
+					},
+					"next": "left_g"
+				}
+			],
+			"next": "left_n"
+		},
+		"left_c": {
+			"speaker": "Cough",
+			"text": "Good evening, Mr. Rook.",
+			"next": "left_c_1"
+		},
+		"left_c_1": {
+			"speaker": "Rook",
+			"text": "Good evening, sir. I shan't keep him a moment.",
+			"next": "page"
+		},
+		"left_g": {
+			"speaker": "Gloves",
+			"text": "Good evening, Mr. Rook.",
+			"next": "left_g_1"
+		},
+		"left_g_1": {
+			"speaker": "Rook",
+			"text": "Good evening, sir. I shan't keep him a moment.",
+			"next": "page"
+		},
+		"left_n": {
+			"speaker": "Derrick",
+			"text": "He looks at the two chairs. He puts two small ticks in the margin.",
+			"next": "page"
+		},
+		"page": {
+			"speaker": "Derrick",
+			"text": "He turns the book round, so I can read it.",
+			"next": "page_1",
+			"picture": "last_page"
+		},
+		"page_1": {
+			"speaker": "Derrick",
+			"text": "\"Llaura, D.\" Two Ls, at the front. It's the best handwriting on the page.",
+			"next": "page_2"
+		},
+		"page_2": {
+			"speaker": "Rook",
+			"text": "There isn't anybody else down for tonight.",
+			"next": "page_3"
+		},
+		"page_3": {
+			"speaker": "Derrick",
+			"text": "I go up the page, looking for somebody to send instead. There's always been somebody.",
+			"next": "page_4"
+		},
+		"page_4": {
+			"speaker": "Derrick",
+			"text": "They've all been ticked.",
+			"next": "page_5"
+		},
+		"page_5": {
+			"speaker": "Rook",
+			"text": "You needn't be nervous, Mr. Llaura.",
+			"next": "page_6"
+		},
+		"page_6": {
+			"speaker": "Derrick",
+			"text": "I do my coat up. Is it straight, I say?",
+			"next": "page_7"
+		},
+		"page_7": {
+			"speaker": "Rook",
+			"text": "It's perfect.",
+			"next": "hand"
+		},
+		"hand": {
+			"speaker": "Rook",
+			"text": "Mind how you go. There isn't a rail.",
+			"next": "hand_1",
+			"picture": "last_hand"
+		},
+		"hand_1": {
+			"speaker": "Derrick",
+			"text": "He puts his hand out. I wait for mine to go inside my coat.",
+			"next": "hand_2"
+		},
+		"hand_2": {
+			"speaker": "Derrick",
+			"text": "It doesn't.",
+			"next": "hand_3"
+		},
+		"hand_3": {
+			"speaker": "Derrick",
+			"text": "He's got a good grip. I'm the one who lets go.",
+			"next": "down"
+		},
+		"down": {
+			"speaker": "Derrick",
+			"text": "It's quite warm.",
+			"next": "down_1",
+			"picture": "black"
+		},
+		"down_1": {
+			"speaker": "Derrick",
+			"text": "There's somebody down here already, with his hand out. He's got his sleeves rolled up.",
+			"next": "down_2"
+		},
+		"down_2": {
+			"speaker": "Rook",
+			"text": "......",
+			"next": "down_3"
+		},
+		"down_3": {
+			"speaker": "Rook",
+			"text": "Attended.",
+			"next": "down_4"
+		},
+		"down_4": {
+			"speaker": "Rook",
+			"text": "One board.",
+			"next": "down_5"
+		},
+		"down_5": {
+			"speaker": "Rook",
+			"text": "I thought it might be more."
+		}
+	}
+}

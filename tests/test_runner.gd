@@ -47,6 +47,7 @@ func _ready() -> void:
 	var part := _part()
 	SaveManager.save_path = "user://test_save_%s.json" % part
 	InputManager.settings_path = "user://test_settings_%s.cfg" % part
+	Endings.found_path = "user://test_endings_%s.json" % part
 	MenuIntro.seen = true  # straight to the menu; tested on its own
 	_cleanup()
 	await get_tree().process_frame  # the tree must be ready before scenes change
@@ -65,12 +66,14 @@ func _part() -> String:
 
 func _run(part: String) -> void:
 	if part in ["all", "units"]:
+		await _test_covers()
 		_test_game_state()
 		_test_save_load()
 		_test_keybindings()
 		_test_key_conflicts()
 		_test_dialogue()
 		_test_dialogue_branches()
+		await _test_pictures()
 		_test_inventory()
 		await _test_menu_list()
 		await _test_main_menu()
@@ -335,7 +338,7 @@ func _test_audio() -> void:
 		if not ResourceLoader.exists(scene) or not AudioManager._db.tracks.has(AudioManager._db.scenes[scene]):
 			bad.append(scene)
 	for path in (load("res://scripts/core/scene_paths.gd") as Script).get_script_constant_map().values():
-		if AudioManager.track_for(path) == "":
+		if AudioManager.track_for(path) == "" and path != ScenePaths.ENDING:  # each ending has its own
 			bad.append("no music: " + path)
 	for id in AudioManager._db.tracks:
 		var stream: AudioStream = load(AudioManager._db.tracks[id].file)
@@ -1041,6 +1044,45 @@ func _test_dialogue_branches() -> void:
 	DialogueManager.line_shown.disconnect(on_line)
 
 
+## Cutscene pictures come and go with the lines they belong to.
+func _test_pictures() -> void:
+	print("Cutscene pictures")
+	var layer: PictureLayer = GameUI.pictures
+	var up := func(): return layer.get_children().filter(func(n): return n != layer._flash and not n.is_queued_for_deletion()).size()
+	check(layer.get_index() < GameUI.dialogue_box.get_index() and layer.current == "", "under the text box, and off")
+	for f in DirAccess.get_files_at(PictureLayer.DIR):
+		if f.ends_with(".png"):
+			var t: Texture2D = load(PictureLayer.DIR + f)
+			check(t.get_size() == Vector2(320, 180), "%s fills the screen" % f)
+	GameState.mode = GameState.Mode.EXPLORE
+	DialogueManager.start("step_book")
+	check(layer.current == "", "not before its line")
+	DialogueManager.advance()
+	DialogueManager.advance()
+	check(layer.current == "step_book" and up.call() == 1, "with its line")
+	DialogueManager.advance()
+	check(layer.current == "step_book", "and it stays")
+	DialogueManager.stop()
+	check(layer.current == "", "until they stop talking")
+	await get_tree().create_timer(PictureLayer.FADE + 0.2).timeout
+	check(up.call() == 0, "nothing left behind")
+	layer.keep = true
+	layer.show_picture("pell_gun", 0.0)
+	DialogueManager.start("step_still")
+	DialogueManager.stop()
+	check(layer.current == "pell_gun" and up.call() == 1, "kept between two conversations")
+	layer.show_picture("black", 0.0)
+	check(layer.current == "black" and up.call() == 1, "a cut leaves only one up")
+	GameUI.close_all()
+	check(layer.current == "" and not layer.keep and up.call() == 0, "all off at once")
+	layer.show_picture("pell_gun")
+	layer.show_picture("pell_hand")
+	layer.show_picture("")
+	await get_tree().create_timer(PictureLayer.FADE + 0.2).timeout
+	check(up.call() == 0, "quick changes leave nothing behind")
+	GameState.reset()
+
+
 func _test_inventory() -> void:
 	print("Inventory")
 	GameState.reset()
@@ -1059,5 +1101,22 @@ func _test_inventory() -> void:
 
 func _cleanup() -> void:
 	SaveManager.delete_save()
-	if FileAccess.file_exists(InputManager.settings_path):
-		DirAccess.remove_absolute(InputManager.settings_path)
+	for path in [InputManager.settings_path, Endings.found_path]:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)
+
+
+## A cover without a size draws nothing, and nobody notices without looking.
+func _test_covers() -> void:
+	print("The dark covers everything")
+	var layer: PictureLayer = GameUI.pictures
+	layer.show_picture("black", 0.0)
+	await get_tree().process_frame
+	var whole := Vector2(320, 180)
+	check(layer._shown.get_global_rect() == Rect2(Vector2.ZERO, whole), "the dark %s" % layer._shown.get_global_rect())
+	check(layer._flash.get_global_rect() == Rect2(Vector2.ZERO, whole), "a shot %s" % layer._flash.get_global_rect())
+	layer.show_picture("pell_back", 0.0)
+	await get_tree().process_frame
+	check(layer._shown.get_global_rect() == Rect2(Vector2.ZERO, whole), "a picture %s" % layer._shown.get_global_rect())
+	layer.clear()
+	check(SceneRouter._fade.get_global_rect().size == whole, "going from one place to another %s" % SceneRouter._fade.get_global_rect())

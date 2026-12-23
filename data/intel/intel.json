@@ -390,7 +390,7 @@
 		"h_settle": {
 			"subject": "harlequin",
 			"title": "One card",
-			"text": "\"Tomorrow, in the last hour, we shall settle the account. Both of us.\" Two hands, on the one card.",
+			"text": "\"Tonight, in the last hour, we shall settle the account. Both of us.\" Two hands, on the one card.",
 			"slot": "whereabouts"
 		},
 		"h_wrong_sum": {

@@ -7,14 +7,8 @@ const ENTRY_TO := Vector2(274, 86)
 ## The Inspector, from the door to the end of the bed.
 const VISITOR_PATH := [Vector2(274, 64), Vector2(262, 104), Vector2(112, 114)]
 
-const GRIP := preload("res://assets/ui/closeups/revolver_grip.png")
-const MILL := preload("res://assets/ui/closeups/mill_hand.png")
-## Two weeks as Secretary: a page of the diary, and what he says over it.
-const WEEKS := {
-	"weeks_1": preload("res://assets/ui/closeups/diary_1.png"),
-	"weeks_2": preload("res://assets/ui/closeups/diary_2.png"),
-	"weeks_3": preload("res://assets/ui/closeups/diary_3.png"),
-}
+## Two weeks as Secretary: what he says, and the page of the diary it's over.
+const WEEKS := {"weeks_1": "diary_1", "weeks_2": "diary_2", "weeks_3": "diary_3"}
 const WEEKS_NIGHTS := 14
 
 @onready var door_open: Sprite2D = $DoorOpen
@@ -163,7 +157,7 @@ func _sleepless() -> void:
 	await talk("motel_sleepless")
 	if not is_inside_tree():
 		return
-	closeup(GRIP)
+	hold_picture("revolver_grip")
 	if await pause(1.0):
 		await talk("revolver_clean")
 
@@ -175,14 +169,11 @@ func _get_it_right() -> void:
 	if not await pause(0.4):
 		return
 	AudioManager.play_music("fall", 1.5)
-	var picture := closeup(MILL, 1.2)
+	hold_picture("mill_hand", 1.2)
 	if not await pause(1.6):
 		return
 	await talk("motel_mill")
-	var tw := create_tween()
-	tw.tween_property(picture.get_child(0), "modulate:a", 0.0, 1.4)
-	await tw.finished
-	picture.queue_free()
+	await put_away(1.4)
 	AudioManager.play_music("room", 2.5)
 	await pause(0.8)
 
@@ -191,7 +182,7 @@ func _get_it_right() -> void:
 func _weeks() -> void:
 	GameState.mode = GameState.Mode.CUTSCENE
 	for words in WEEKS:
-		closeup(WEEKS[words], 0.6)
+		hold_picture(WEEKS[words], 0.6)
 		AudioManager.sfx("paper")
 		if not await pause(1.0):
 			return
@@ -267,23 +258,11 @@ func _haunted() -> void:
 	player.face(Vector2.RIGHT)
 	if not await pause(0.5):
 		return
+	GameUI.pictures.keep = true  # it ends with his eyes shut
 	await talk("pell_ghost")
-	if not is_inside_tree():
+	if not await pause(1.4):
 		return
-	var layer := CanvasLayer.new()
-	layer.layer = 5
-	var lids := ColorRect.new()
-	lids.color = Color.BLACK
-	lids.size = Vector2(320, 180)
-	lids.modulate.a = 0.0
-	layer.add_child(lids)
-	add_child(layer)
-	var tw := create_tween()
-	tw.tween_property(lids, "modulate:a", 1.0, 0.3)
-	tw.tween_interval(1.4)
-	tw.tween_property(lids, "modulate:a", 0.0, 0.5)
-	await tw.finished
-	layer.queue_free()
+	await put_away(0.5)
 	if await pause(0.6):
 		await talk("motel_after_ghost")
 

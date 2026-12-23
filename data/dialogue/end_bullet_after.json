@@ -1,0 +1,27 @@
+{
+	"id": "end_bullet_after",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Inspector",
+			"text": "......",
+			"next": "l0_1",
+			"picture": "black"
+		},
+		"l0_1": {
+			"speaker": "Inspector",
+			"text": "He'd come four steps.",
+			"next": "l0_2",
+			"picture": "oak_tracks"
+		},
+		"l0_2": {
+			"speaker": "Inspector",
+			"text": "He had his hand out.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Inspector",
+			"text": "I saw it. I'd like that written down."
+		}
+	}
+}

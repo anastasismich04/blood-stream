@@ -31,36 +31,42 @@ scripts/autoload/   always-loaded systems
   investigation.gd    notes, trust and suspicion; "needs"/"effects" in dialogue
   game_ui.gd          dialogue box, toasts, overlay stack (inventory, documents, desk, pause)
 scenes/menus/       main menu, settings (key rebinding)
-scenes/cinematics/  apple opening, Derrick's monologue, the drive to the City
+scenes/cinematics/  apple opening, Derrick's monologue, the drive to the City,
+                    the ending
 scenes/locations/   playable places: office, street, city_motel,
                     motel_room, tallow_street, bar
 scenes/player/      Derrick
-scripts/core/       scene_paths.gd: every scene path in one place
-scripts/ui/         palette, fonts, heartbeat, menu list, dialogue box, document
-                    viewer, inventory screen, desk (PrepScreen + PrepSection), pause, narration player, skip control
+scripts/core/       scene_paths.gd: every scene path in one place;
+                    endings.gd: which ending, and which have been found
+scripts/ui/         palette, fonts, heartbeat, menu list, dialogue box, cutscene
+                    pictures, document viewer, inventory screen, desk (PrepScreen + PrepSection),
+                    pause, narration player, skip control, end card
 scripts/player/     movement + animation, interaction reach
 scripts/world/      Location (base for every place: save position, spawn points,
                     follow camera), Prop, Interactable, NPC, TriggerZone,
                     RoomBounds, StreetExit, FlickerLight, FogLayer, Walker, NeonSign,
                     one script per place
 scripts/audio/      ambience.gd: synthesised wind/drone/engine/hum per place
-scripts/cinematics/ apple cinematic, blood stream, narration scene
+scripts/cinematics/ apple cinematic, blood stream, narration scene, ending
 tools/              generate_placeholders.gd (office/opening art),
                     generate_world_art.gd (street, car, NPCs, road, City, motel),
-                    generate_city_art.gd (Tallow Street, bar, townspeople, map);
-                    pixel_art.gd holds the helpers they share
+                    generate_city_art.gd (Tallow Street, bar, townspeople, map),
+                    generate_cutscenes.gd (cutscene pictures);
+                    pixel_art.gd and cutscene_art.gd hold the helpers they share,
+                    hand_art.gd draws every hand and arm_art.gd every sleeve
 data/dialogue/      conversations (Derrick's lines, examine text)
 data/narration/     cinematic narration (apple lines + cue times, monologues)
 data/intel/         notes Derrick can collect, and the blanks in Harlequin's file
 data/economy/       every price, wage and the rent, in one file
 data/map/           places on the desk map, and the flag that reveals each
+data/story/         questions, "Where was I?", the endings, the credits
 data/documents/     readable documents (contract, papers, newspaper, letters)
 data/items/         item definitions (name, icon, description, document)
 assets/             sprites, tilesets, backgrounds, ui, fonts, audio
 tests/              headless checks: test_runner.tscn (-- units | story | doors) and
-                    test_city.tscn (-- city | evening | pell); parts can run
-                    at the same time; capture*.tscn
-                    take screenshots
+                    test_city.tscn (-- city | evening | pell ... the full list is
+                    at the top of test_city.gd); parts can run at the same
+                    time; capture*.tscn take screenshots
 ```
 
 ## Pixel spec
@@ -198,7 +204,7 @@ and Tallow Street reads those flags from the next evening on.
 The evening after the chair (`chair_woke`), Tallow Street and the Bell treat him as the
 Secretary: one-time `sec` nodes in each person's dialogue. Osk passes on a note
 (`car_note`), and the parked car then opens `cough_car`, played over the close-up
-`car_inside.png` (`Location.closeup()`). Anything important he doesn't ask about is
+`car_inside.png`. Anything important he doesn't ask about is
 volunteered before the end.
 
 ### Two weeks, and the Inspector's appointment
@@ -222,11 +228,34 @@ is over. Both lead to the same waking, `bottle_empty`.
 
 ### The step
 The same evening, once he has knocked on Tallow Street (`rook_lamp`). `_on_the_step()` in
-`city_motel.gd` plays it through (`step_*`), with close-ups from `Location.closeup()`; the
-choice is in `step_hand`, and nothing is saved until `rook_scene`. Who is on the step or on
-Tallow Street the evening after is set in `motel_wake_step`, and every way ends with
-`rook_woke`, where the story stops for now. A profile's `changes` may also swap the mood
-or the photograph.
+`city_motel.gd` plays it through (`step_*`); the choice is in `step_hand`, and nothing is
+saved until `rook_scene`. Who is on the step or on Tallow Street the evening after is set in
+`motel_wake_step`, and every way ends with `rook_woke`. A profile's `changes` may also swap
+the mood or the photograph.
+
+### The last night
+With `rook_woke` the main doors are open and he can say good evening to anybody first
+(nodes called `last`). `_last_night()` in `appointments.gd` saves once (`last_seen`), and
+nothing is saved again until the ending starts. `_account()` in `lair.gd` plays the rest
+(`last_*`) and leaves for the ending scene. An amount he was paid that is
+said out loud down there must match `economy.json`; a test checks it.
+
+### Endings
+`data/story/endings.json` lists them in order, and the first one whose `requires` hold is
+his; the last has none, so there is always one. `ending.tscn` plays it act by act (the
+format is at the top of `ending.gd`), then its name and the credits (`EndCard`,
+`credits.json`), and goes back to the main menu. It saves as it starts, so the last answer
+stands, and deletes the save when it's over: another ending means another playthrough.
+Which ones have been found is kept in `user://endings.json`, apart from the save. New ending: an entry above the last one, and
+its conversation. `test_city.tscn -- ends` plays every one of them.
+
+## Cutscene pictures
+A line of dialogue can carry `"picture": "name"`. `assets/ui/closeups/name.png` (320x180)
+comes up with that line, stays until another line changes it, and goes when the
+conversation ends. `""` goes back to the room and `"black"` is just the dark. A scene can
+put one up itself with `Location.picture()`, or keep it through several conversations with
+`hold_picture()` and `put_away()`. The tests fail if a line asks for a picture that isn't
+there.
 
 ## Questions and "Where was I?"
 The desk's QUESTIONS tab (`Questions`, `data/story/questions.json`) gathers what
@@ -243,8 +272,8 @@ waking and at the bed. Give every new task a line like that.
 ## Money
 All amounts are in `data/economy/economy.json`. Dialogue refers to them by id:
 `"cost": "wine"` on a choice, `"effects": { "earn": "crate" }` for pay.
-A few lines also say an amount out loud (Halloran, Osk, Tomas, Odile, the bed):
-change those too if you change the number.
+A few lines also say an amount out loud (Halloran, Osk, Tomas, Odile, the bed, the
+last night): change those too if you change the number.
 Balance: the lead is affordable without working; doing both jobs still can't
 buy everything on night one; later nights earn 4 more than the rent. Unpaid
 rent goes on a slate with a late fee. `test_city.tscn` fails if a change to
@@ -262,7 +291,8 @@ The music and effects are placeholders rendered by `tools/generate_audio.gd`
 `assets/audio/music/` and point `music.json` at it; it will loop by itself.
 Effects keep their file names. The title track has a heartbeat every 1.2 s
 (`Heartbeat.PERIOD`), and the screen's pulse is lined up with it.
-A new scene needs a line in `music.json`: a test checks for it.
+A new scene needs a line in `music.json`: a test checks for it. (The endings each
+name their own track in `endings.json`.)
 
 ## Title screen opening
 `MenuIntro` runs once per launch and any key skips it. Its timings are the
@@ -288,6 +318,8 @@ constants at the top of `menu_intro.gd`, counted in heartbeats.
 - `assets/backgrounds/tallow_street.png` 640x180, `bar.png`,
   `appointments.png` and `assembly_steps.png` 320x180;
   `assets/sprites/props/city/*.png`; `assets/ui/city_map.png` 198x64.
+- `assets/ui/closeups/*.png` 320x180: cutscene pictures. The bottom third is under
+  the text box.
 The blood stream, rain, fog, neon signs and city lights are drawn in code.
 The generators in `tools/` OVERWRITE their files: don't run them after real
 art is in.

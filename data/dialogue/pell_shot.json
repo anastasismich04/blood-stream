@@ -5,34 +5,47 @@
 		"l0": {
 			"speaker": "Derrick",
 			"text": "......",
-			"next": "l0_1"
+			"next": "l0_1",
+			"picture": "black"
 		},
 		"l0_1": {
 			"speaker": "Derrick",
-			"text": "The bell's still going. It takes a long time to stop.",
+			"text": "The bell's still going. It takes a long time to stop. That's all anybody will have heard.",
 			"next": "l0_2"
 		},
 		"l0_2": {
 			"speaker": "Derrick",
-			"text": "He fell back through the door, and it closed after him. I didn't touch it.",
+			"text": "I shot him. He was stood in the doorway with his tie undone, and I shot him.",
 			"next": "l0_3"
 		},
 		"l0_3": {
 			"speaker": "Derrick",
-			"text": "He was going to shout. He'd opened his mouth to shout.",
-			"next": "l0_4"
+			"text": "He went back through the door, and it closed after him. I didn't touch it.",
+			"next": "l0_4",
+			"picture": "oak_tracks"
 		},
 		"l0_4": {
 			"speaker": "Derrick",
-			"text": "......",
+			"text": "He'd come four steps. You can see them in the carpet.",
 			"next": "l0_5"
 		},
 		"l0_5": {
 			"speaker": "Derrick",
+			"text": "He was going to shout. He'd opened his mouth to shout.",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_7"
+		},
+		"l0_7": {
+			"speaker": "Derrick",
 			"text": "He had his hand out. The way you would to help somebody up.",
 			"set_flags": {
 				"pell_dead": true
-			}
+			},
+			"picture": "pell_hand"
 		}
 	}
 }

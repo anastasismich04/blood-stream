@@ -1,0 +1,93 @@
+{
+	"id": "end_marrow",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "They ask me every night. Who?",
+			"next": "l0_1",
+			"picture": "black"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Tomorrow, I say. The trick is never to finish. I used to think that was about the money.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "So I write a name down, and the line goes back a board. And at dawn, I come up.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Rook",
+			"text": "Mr. Marrow. There you are. Sit down. It's a dull step on your own.",
+			"next": "l0_4",
+			"picture": "dawn_step"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "He opens the bottle. He never touches his. I drink it for him.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Derrick",
+			"text": "And every morning, I tell him. Elspeth. The Inspector. The mill, and the eggs. My name.",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Derrick",
+			"text": "The first time, it took me until it was light. I've got it down to about ten minutes.",
+			"next": "l0_7"
+		},
+		"l0_7": {
+			"speaker": "Rook",
+			"text": "......",
+			"next": "l0_8"
+		},
+		"l0_8": {
+			"speaker": "Rook",
+			"text": "You must have been carrying that for such a long time.",
+			"next": "l0_9"
+		},
+		"l0_9": {
+			"speaker": "Derrick",
+			"text": "Since yesterday, I say.",
+			"next": "l0_10"
+		},
+		"l0_10": {
+			"speaker": "Rook",
+			"text": "It won't look so bad tomorrow.",
+			"next": "l0_11"
+		},
+		"l0_11": {
+			"speaker": "Derrick",
+			"text": "That's my line. I gave it to him.",
+			"next": "l0_12"
+		},
+		"l0_12": {
+			"speaker": "Derrick",
+			"text": "He means it, though. He forgives me every morning. It's always gone by the evening.",
+			"next": "l0_13"
+		},
+		"l0_13": {
+			"speaker": "Derrick",
+			"text": "I left it out, once. I said I'd had a quiet night. He was so pleased for me that I couldn't finish my drink.",
+			"next": "l0_14"
+		},
+		"l0_14": {
+			"speaker": "Derrick",
+			"text": "He gets up first. He puts his hand out, to help me.",
+			"next": "l0_15",
+			"picture": "rook_hand"
+		},
+		"l0_15": {
+			"speaker": "Derrick",
+			"text": "Every morning, mine goes inside my coat. Every morning, I take it out again.",
+			"next": "l0_16"
+		},
+		"l0_16": {
+			"speaker": "Rook",
+			"text": "Same time tomorrow, Mr. Marrow?"
+		}
+	}
+}

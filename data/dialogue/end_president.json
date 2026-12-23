@@ -1,0 +1,58 @@
+{
+	"id": "end_president",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "It doesn't fit.",
+			"next": "l0_1",
+			"picture": "mask_hand"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Then it does.",
+			"next": "l0_2",
+			"picture": "black"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "I tell them I've been unwell. They send flowers.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "There's a new man in the chair upstairs. He sends the money back. I've had a word with him about it.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "I did mean to stop. I've done the sum every night since. I'd be delighted to be wrong.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Derrick",
+			"text": "The gloves were my idea. The cough came by itself.",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Derrick",
+			"text": "They clap, when I come in. They all start at exactly the same time.",
+			"next": "l0_7",
+			"picture": "president"
+		},
+		"l0_7": {
+			"speaker": "Derrick",
+			"text": "There's a girl at the back, with a broom. She isn't clapping. She's looking at my boots.",
+			"next": "l0_8"
+		},
+		"l0_8": {
+			"speaker": "Derrick",
+			"text": "She always did notice things.",
+			"next": "l0_9"
+		},
+		"l0_9": {
+			"speaker": "Derrick",
+			"text": "I'll put her down for Thursday."
+		}
+	}
+}

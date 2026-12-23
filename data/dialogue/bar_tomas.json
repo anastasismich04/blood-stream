@@ -19,6 +19,12 @@
 				},
 				{
 					"requires": {
+						"rook_woke": true
+					},
+					"next": "last"
+				},
+				{
+					"requires": {
 						"took_odile": true
 					},
 					"next": "af2"
@@ -187,7 +193,7 @@
 		},
 		"af_me": {
 			"speaker": "Tomas",
-			"text": "I rang that bell, Mr. Marrow. With my own poker. You know I did.",
+			"text": "I rang that bell, Mr. Marrow. With my own hammer. You know I did.",
 			"next": "af_c"
 		},
 		"af_c": {
@@ -1604,6 +1610,15 @@
 			"set_flags": {
 				"lead_rook": true
 			}
+		},
+		"last": {
+			"speaker": "Tomas",
+			"text": "There's been a notice. I'm to be shut by the last hour.",
+			"next": "last_1"
+		},
+		"last_1": {
+			"speaker": "Tomas",
+			"text": "I've had the plate done. \"RUNG TWICE.\" I left some room underneath."
 		}
 	}
 }

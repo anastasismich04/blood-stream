@@ -26,7 +26,8 @@
 		"ruled_2": {
 			"speaker": "Derrick",
 			"text": "All I've got to do is tick it.",
-			"next": "end"
+			"next": "end",
+			"picture": "pen_line"
 		},
 		"l0": {
 			"speaker": "Derrick",
@@ -36,7 +37,8 @@
 		"l0_1": {
 			"speaker": "Derrick",
 			"text": "I write hers in. I spell it right, first time.",
-			"next": "end"
+			"next": "end",
+			"picture": "pen_line"
 		},
 		"end": {
 			"speaker": "Derrick",

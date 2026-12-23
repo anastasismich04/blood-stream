@@ -18,13 +18,12 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_petitioner_b.png" id="16"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_vera.png" id="17"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_gloves.png" id="18"]
-[ext_resource type="Script" path="res://scripts/world/apparition.gd" id="19"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_vail.png" id="20"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_halloran.png" id="21"]
-[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="22"]
-[ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="23"]
-[ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="24"]
-[ext_resource type="Script" path="res://scripts/audio/ambience.gd" id="25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_vail.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_halloran.png" id="20"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="21"]
+[ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="22"]
+[ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="23"]
+[ext_resource type="Script" path="res://scripts/audio/ambience.gd" id="24"]
 
 [sub_resource type="Gradient" id="light_grad"]
 offsets = PackedFloat32Array(0, 1)
@@ -76,14 +75,6 @@ position = Vector2(160, 104)
 script = ExtResource("6")
 texture = ExtResource("7")
 footprint = Vector2(70, 14)
-
-[node name="Overlay" type="CanvasLayer" parent="."]
-layer = 3
-
-[node name="Flash" type="ColorRect" parent="Overlay"]
-visible = false
-size = Vector2(320, 180)
-mouse_filter = 2
 
 [node name="Stand" type="StaticBody2D" parent="World"]
 position = Vector2(258, 90)
@@ -176,20 +167,10 @@ here_flag = "vera_stand"
 gone_flag = "vera_knows"
 visible = false
 
-[node name="PellAgain" type="StaticBody2D" parent="World"]
-position = Vector2(160, 84)
-script = ExtResource("19")
-sheet = ExtResource("12")
-here_flag = "vera_stand"
-gone_flag = "vera_knows"
-near = 0
-modulate = Color(1, 1, 1, 1)
-visible = false
-
 [node name="Vail" type="StaticBody2D" parent="World"]
 position = Vector2(38, 62)
 script = ExtResource("11")
-sheet = ExtResource("20")
+sheet = ExtResource("19")
 dialogue_id = ""
 prompt = "Talk"
 here_flag = "chair_sit"
@@ -198,7 +179,7 @@ visible = false
 [node name="Halloran" type="StaticBody2D" parent="World"]
 position = Vector2(38, 62)
 script = ExtResource("11")
-sheet = ExtResource("21")
+sheet = ExtResource("20")
 dialogue_id = ""
 prompt = "Talk"
 here_flag = "chair_sit"
@@ -234,14 +215,14 @@ position = Vector2(104, 124)
 
 [node name="Door" type="Area2D" parent="Interactables"]
 position = Vector2(38, 54)
-script = ExtResource("22")
+script = ExtResource("21")
 prompt = "Leave"
 dialogue_id = ""
 size = Vector2(24, 12)
 
 [node name="Desk" type="Area2D" parent="Interactables"]
 position = Vector2(160, 104)
-script = ExtResource("22")
+script = ExtResource("21")
 prompt = "Talk"
 dialogue_id = "pell"
 size = Vector2(40, 8)
@@ -249,21 +230,21 @@ prompt_offset = Vector2(0, -48)
 
 [node name="Oak" type="Area2D" parent="Interactables"]
 position = Vector2(130, 60)
-script = ExtResource("22")
+script = ExtResource("21")
 prompt = "Examine"
 dialogue_id = "app_door"
 size = Vector2(12, 8)
 
 [node name="Clock" type="Area2D" parent="Interactables"]
 position = Vector2(212, 58)
-script = ExtResource("22")
+script = ExtResource("21")
 prompt = "Look up"
 dialogue_id = "app_clock"
 size = Vector2(16, 8)
 
 [node name="Diary" type="Area2D" parent="Interactables"]
 position = Vector2(258, 92)
-script = ExtResource("22")
+script = ExtResource("21")
 prompt = "Look"
 dialogue_id = "app_diary"
 size = Vector2(14, 8)
@@ -289,18 +270,18 @@ energy = 0.3
 texture = SubResource("light_tex")
 texture_scale = 1.2
 
-[node name="Derrick" parent="World" instance=ExtResource("23")]
+[node name="Derrick" parent="World" instance=ExtResource("22")]
 position = Vector2(38, 88)
 
 [node name="Bounds" type="StaticBody2D" parent="."]
-script = ExtResource("24")
+script = ExtResource("23")
 walk_rect = Rect2(8, 60, 304, 112)
 
 [node name="Gloom" type="CanvasModulate" parent="."]
 color = Color(0.55, 0.53, 0.55, 1)
 
 [node name="Ambience" type="AudioStreamPlayer" parent="."]
-script = ExtResource("25")
+script = ExtResource("24")
 wind = 0.0
 drone = 0.3
 drone_hz = 41.0

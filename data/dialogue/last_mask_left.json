@@ -1,0 +1,29 @@
+{
+	"id": "last_mask_left",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "There's a mask on the table, and nobody in it.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "I don't remember picking it up.",
+			"choices": [
+				{
+					"text": "Put it on.",
+					"next": "",
+					"set_flags": {
+						"last_mask": true
+					}
+				},
+				{
+					"text": "Take the money and go.",
+					"next": ""
+				}
+			],
+			"picture": "mask_hand"
+		}
+	}
+}

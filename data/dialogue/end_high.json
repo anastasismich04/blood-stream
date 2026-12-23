@@ -1,0 +1,79 @@
+{
+	"id": "end_high",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Thirty-one stairs. I only count twenty-nine.",
+			"next": "l0_1",
+			"picture": "black"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "It's got to Tallow Street before me. They're all at their windows, being very good about it.",
+			"next": "l0_2",
+			"picture": "wet_street"
+		},
+		"l0_2": {
+			"speaker": "Voice",
+			"text": "Excuse me, Secretary. Who ought we to speak to?",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "I say I'll look into it.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Derrick",
+			"text": "Two envelopes. I've got them on the dashboard, where I can see them.",
+			"next": "l0_5",
+			"picture": "drive_wet"
+		},
+		"l0_5": {
+			"speaker": "Derrick",
+			"text": "I can see the mirror, too. It isn't hurrying.",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Derrick",
+			"text": "There's a girl on the road, with a broom and a case. She's got her hand out.",
+			"next": "l0_7"
+		},
+		"l0_7": {
+			"speaker": "Derrick",
+			"text": "I don't slow down.",
+			"next": "l0_8"
+		},
+		"l0_8": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_9"
+		},
+		"l0_9": {
+			"speaker": "Derrick",
+			"text": "The petrol runs out by a hill. There's a tree on it, with one apple left.",
+			"next": "l0_10",
+			"picture": "last_tree"
+		},
+		"l0_10": {
+			"speaker": "Derrick",
+			"text": "There's a line in the grass. It's quite narrow, really.",
+			"next": "l0_11"
+		},
+		"l0_11": {
+			"speaker": "Derrick",
+			"text": "It doesn't matter where an apple comes from.",
+			"next": "l0_12"
+		},
+		"l0_12": {
+			"speaker": "Derrick",
+			"text": "No matter how high it grows, how beautiful it looks, or how far it is from the ground...",
+			"next": "l0_13"
+		},
+		"l0_13": {
+			"speaker": "Derrick",
+			"text": "Eventually, it always ends up where everything else does."
+		}
+	}
+}

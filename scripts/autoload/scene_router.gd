@@ -4,6 +4,8 @@ extends CanvasLayer
 
 signal transition_started(path: String)
 signal transition_finished(path: String)
+## The screen is fully dark, and the old scene is about to go.
+signal covered(path: String)
 
 const DEFAULT_FADE := 0.4
 
@@ -41,6 +43,7 @@ func change_scene(path: String, fade_time: float = DEFAULT_FADE) -> void:
 	transition_started.emit(path)
 
 	await _fade_to(1.0, fade_time)
+	covered.emit(path)
 	get_tree().change_scene_to_file(path)
 	_arriving = true  # from the first frame: he can walk before we get back here
 	# Scene swap is deferred; wait until the new scene is in the tree.

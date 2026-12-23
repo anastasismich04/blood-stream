@@ -16,12 +16,14 @@
 		"left": {
 			"speaker": "Derrick",
 			"text": "White gloves. That's all I could swear to. The rest of him's only tall.",
-			"next": "l0"
+			"next": "l0",
+			"picture": "gap_gloves"
 		},
 		"right": {
 			"speaker": "Derrick",
 			"text": "He's got his back to me. A blanket, and a cough with a good many years in it.",
-			"next": "l0"
+			"next": "l0",
+			"picture": "gap_cough"
 		},
 		"l0": {
 			"speaker": "Derrick",

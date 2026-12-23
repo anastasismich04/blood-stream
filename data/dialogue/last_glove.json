@@ -1,0 +1,41 @@
+{
+	"id": "last_glove",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Gloves",
+			"text": "He thinks I don't feel it. I'd like that put right first.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "He takes a glove off. It takes him a while. I don't think he's done it in front of anybody before.",
+			"next": "l0_2",
+			"picture": "glove_off"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "It's red, up to the wrist.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Gloves",
+			"text": "It was the first year. I put my hand in, to see how deep it was. It doesn't wash off.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Cough",
+			"text": "You never said.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Gloves",
+			"text": "You were writing a letter. I didn't like to interrupt.",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Derrick",
+			"text": "It's quite a moment. I look at the envelopes."
+		}
+	}
+}

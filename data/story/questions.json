@@ -149,6 +149,69 @@
 			]
 		},
 		{
+			"title": "What do the two of them want?",
+			"show": {
+				"requires": {
+					"lair_done": true
+				}
+			},
+			"answers": [
+				{
+					"text": "Gloves wants somebody who can write a name down every night. I said I could."
+				},
+				{
+					"text": "Gloves wants it to go on. Cough wants it to stop, and he'd like me to shoot Gloves for him.",
+					"needs": {
+						"intel": "h_deal"
+					}
+				},
+				{
+					"text": "Gloves wants it to go on. Cough wants it to stop. They'd each pay me two million for the other one.",
+					"needs": {
+						"intel": "h_offer"
+					}
+				},
+				{
+					"text": "To settle the account. They've signed something together, and it's got my name on it.",
+					"needs": {
+						"intel": "h_settle"
+					}
+				}
+			],
+			"clues": [
+				{
+					"text": "\"It's only arithmetic.\" A few of them, or all of them.",
+					"requires": {
+						"lair_done": true
+					}
+				},
+				{
+					"text": "\"If there was nobody left to count, we'd have to stop.\"",
+					"needs": {
+						"intel": "h_why"
+					},
+					"hint": {
+						"text": "He told me how it began. I never asked him why he wants the other one dead.",
+						"requires": {
+							"car_met": true
+						}
+					}
+				},
+				{
+					"text": "\"I'd match what he's paying.\"",
+					"needs": {
+						"intel": "h_offer"
+					}
+				},
+				{
+					"text": "Two hands, on the one card.",
+					"needs": {
+						"intel": "h_settle"
+					}
+				}
+			]
+		},
+		{
 			"title": "What is an appointment?",
 			"show": {
 				"requires": {

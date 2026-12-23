@@ -1,0 +1,98 @@
+{
+	"id": "last_aim",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"last_gloves": true
+					},
+					"next": "g"
+				},
+				{
+					"requires": {
+						"last_cough": true
+					},
+					"next": "c"
+				}
+			],
+			"next": "b"
+		},
+		"g": {
+			"speaker": "Gloves",
+			"text": "Me. Yes. I thought it might be.",
+			"next": "g_1",
+			"picture": "aim_gloves"
+		},
+		"g_1": {
+			"speaker": "Derrick",
+			"text": "He takes the glove off again, and squares it up with the edge of the desk.",
+			"next": "g_2"
+		},
+		"g_2": {
+			"speaker": "Gloves",
+			"text": "You'll want to keep the chalk dry.",
+			"next": "g_3"
+		},
+		"g_3": {
+			"speaker": "Cough",
+			"text": "I will."
+		},
+		"c": {
+			"speaker": "Cough",
+			"text": "Oh. Thank you.",
+			"next": "c_1",
+			"picture": "aim_cough"
+		},
+		"c_1": {
+			"speaker": "Derrick",
+			"text": "He's taken his hat off. It's only a face. I don't know what I'd expected.",
+			"next": "c_2"
+		},
+		"c_2": {
+			"speaker": "Cough",
+			"text": "Would you shut the lid, after? Somebody ought to."
+		},
+		"b": {
+			"speaker": "Cough",
+			"text": "Can he do that?",
+			"next": "b_1"
+		},
+		"b_1": {
+			"speaker": "Derrick",
+			"text": "I get the contract out, and we all have a look at it.",
+			"next": "b_2"
+		},
+		"b_2": {
+			"speaker": "Gloves",
+			"text": "It doesn't say he can't.",
+			"next": "b_3"
+		},
+		"b_3": {
+			"speaker": "Gloves",
+			"text": "It will come up the stairs, Mr. Llaura.",
+			"next": "b_4"
+		},
+		"b_4": {
+			"speaker": "Derrick",
+			"text": "I've got a car, I say.",
+			"next": "b_5"
+		},
+		"b_5": {
+			"speaker": "Derrick",
+			"text": "One of them puts his hand across the join. The other one takes it.",
+			"next": "b_6",
+			"picture": "aim_both"
+		},
+		"b_6": {
+			"speaker": "Cough",
+			"text": "You're warm.",
+			"next": "b_7"
+		},
+		"b_7": {
+			"speaker": "Gloves",
+			"text": "It's the lamp."
+		}
+	}
+}

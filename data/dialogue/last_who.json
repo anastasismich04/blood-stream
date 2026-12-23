@@ -1,0 +1,130 @@
+{
+	"id": "last_who",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "He puts it back on, and he's the President again.",
+			"next": "l0_1",
+			"picture": "last_table"
+		},
+		"l0_1": {
+			"speaker": "Gloves",
+			"text": "If he goes, I carry on. Four a week. Five, by the spring. They'll all be asked nicely.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Cough",
+			"text": "If he goes, nobody's ever asked again. And then we'd see.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Gloves",
+			"text": "We'd see it come up the stairs.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Cough",
+			"text": "Yes. I expect so.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Derrick",
+			"text": "I look at the floor. It's at the eleventh board. There are twelve.",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Gloves",
+			"text": "There's two million in each of these. His is for me, and mine's for him.",
+			"next": "l0_7"
+		},
+		"l0_7": {
+			"speaker": "Derrick",
+			"text": "Two million, either way. Or four. I notice that before I notice anything else.",
+			"next": "l0_8"
+		},
+		"l0_8": {
+			"speaker": "Gloves",
+			"text": "So, Mr. Llaura.",
+			"next": "l0_9"
+		},
+		"l0_9": {
+			"speaker": "Cough",
+			"text": "Who?",
+			"next": "l0_10"
+		},
+		"l0_10": {
+			"speaker": "Derrick",
+			"text": "That's what they asked Pell. He came all the way back up those stairs, because he couldn't say.",
+			"next": "l0_11"
+		},
+		"l0_11": {
+			"speaker": "Derrick",
+			"text": "I could have said it for him.",
+			"choices": [
+				{
+					"text": "The one with the gloves.",
+					"next": "",
+					"set_flags": {
+						"last_gloves": true
+					}
+				},
+				{
+					"text": "The one with the cough.",
+					"next": "",
+					"set_flags": {
+						"last_cough": true
+					}
+				},
+				{
+					"text": "Both of you.",
+					"next": "",
+					"set_flags": {
+						"last_both": true
+					}
+				},
+				{
+					"text": "What if I say nobody?",
+					"next": "nobody"
+				}
+			]
+		},
+		"nobody": {
+			"speaker": "Gloves",
+			"text": "Mr. Pell said that.",
+			"next": "nobody_1"
+		},
+		"nobody_1": {
+			"speaker": "Cough",
+			"text": "He said it very nicely.",
+			"next": "nobody_2"
+		},
+		"nobody_2": {
+			"speaker": "Derrick",
+			"text": "They wait. They're very good at it.",
+			"choices": [
+				{
+					"text": "The one with the gloves.",
+					"next": "",
+					"set_flags": {
+						"last_gloves": true
+					}
+				},
+				{
+					"text": "The one with the cough.",
+					"next": "",
+					"set_flags": {
+						"last_cough": true
+					}
+				},
+				{
+					"text": "Both of you.",
+					"next": "",
+					"set_flags": {
+						"last_both": true
+					}
+				}
+			]
+		}
+	}
+}

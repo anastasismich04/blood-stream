@@ -15,7 +15,8 @@
 		"l0_2": {
 			"speaker": "Pell",
 			"text": "Mr. Marrow.",
-			"next": "l0_3"
+			"next": "l0_3",
+			"picture": "pell_back"
 		},
 		"l0_3": {
 			"speaker": "Derrick",

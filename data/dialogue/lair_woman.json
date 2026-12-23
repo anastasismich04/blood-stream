@@ -30,7 +30,8 @@
 		"l0_5": {
 			"speaker": "Derrick",
 			"text": "She holds out her hand.",
-			"next": "l0_6"
+			"next": "l0_6",
+			"picture": "woman_hand"
 		},
 		"l0_6": {
 			"speaker": "Derrick",
@@ -40,7 +41,8 @@
 		"l0_7": {
 			"speaker": "Derrick",
 			"text": "There's a sleeve rolled up to the elbow. It's August.",
-			"next": "l0_8"
+			"next": "l0_8",
+			"picture": "august_hand"
 		},
 		"l0_8": {
 			"speaker": "Derrick",
@@ -58,7 +60,8 @@
 					"text": "Ask them something for me.",
 					"next": "ask"
 				}
-			]
+			],
+			"picture": "woman_hand"
 		},
 		"quiet": {
 			"speaker": "Old Petitioner",
@@ -71,7 +74,8 @@
 			"set_flags": {
 				"woman_gone": true,
 				"woman_quiet": true
-			}
+			},
+			"picture": ""
 		},
 		"calm": {
 			"speaker": "Derrick",
@@ -81,7 +85,8 @@
 		"calm_1": {
 			"speaker": "Derrick",
 			"text": "I walk her across and lift the lid for her. She weighs nothing at all.",
-			"next": "calm_2"
+			"next": "calm_2",
+			"picture": ""
 		},
 		"calm_2": {
 			"speaker": "Old Petitioner",
@@ -107,7 +112,8 @@
 			"set_flags": {
 				"woman_gone": true,
 				"woman_asked": true
-			}
+			},
+			"picture": ""
 		}
 	}
 }

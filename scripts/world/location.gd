@@ -120,18 +120,23 @@ func talk(dialogue_id: String) -> void:
 		await DialogueManager.dialogue_ended
 
 
-## A picture over the whole place, under the text box. Free it when done.
-func closeup(picture: Texture2D, fade := 0.8) -> CanvasLayer:
-	var layer := CanvasLayer.new()
-	layer.layer = 5
-	var rect := TextureRect.new()
-	rect.texture = picture
-	rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	rect.modulate.a = 0.0
-	layer.add_child(rect)
-	add_child(layer)
-	create_tween().tween_property(rect, "modulate:a", 1.0, fade)
-	return layer
+## A cutscene picture without waiting for a line of dialogue (see
+## PictureLayer). It goes away after the next conversation.
+func picture(id: String, fade := PictureLayer.FADE) -> void:
+	GameUI.pictures.show_picture(id, fade)
+
+
+## The same, but it stays, through any number of conversations, until
+## put_away() or the next scene.
+func hold_picture(id: String, fade := PictureLayer.FADE) -> void:
+	GameUI.pictures.keep = true
+	picture(id, fade)
+
+
+func put_away(seconds := PictureLayer.FADE) -> void:
+	GameUI.pictures.keep = false
+	picture("", seconds)
+	await pause(seconds)
 
 
 func _store_position() -> void:

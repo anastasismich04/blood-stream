@@ -9,7 +9,7 @@
 		},
 		"l0_1": {
 			"speaker": "Derrick",
-			"text": "He was supposed to stay on this side until the bell.",
+			"text": "He was supposed to stay on this side until the bell. The bell goes, and I go underneath it. That was the plan.",
 			"next": "l0_2"
 		},
 		"l0_2": {
@@ -19,7 +19,8 @@
 		},
 		"l0_3": {
 			"speaker": "Derrick",
-			"text": "I keep my hand on the gun anyway. I count to eleven. Then I count to eleven again."
+			"text": "I keep my hand on the gun anyway. I count to eleven. Then I count to eleven again.",
+			"picture": "coat_gun"
 		}
 	}
 }

@@ -6,6 +6,12 @@
 			"branches": [
 				{
 					"requires": {
+						"rook_woke": true
+					},
+					"next": "tonight"
+				},
+				{
+					"requires": {
 						"vera_on_steps": true
 					},
 					"next": "friday"
@@ -110,6 +116,29 @@
 					"next": "",
 					"set_flags": {
 						"enter_office": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"tonight": {
+			"speaker": "Derrick",
+			"text": "The last hour. Both doors are open, and there's nobody stood behind them.",
+			"next": "tonight_1"
+		},
+		"tonight_1": {
+			"speaker": "Derrick",
+			"text": "If there's anybody I'd like to say good evening to, it had better be now.",
+			"choices": [
+				{
+					"text": "Go in.",
+					"next": "",
+					"set_flags": {
+						"enter_office": true,
+						"office_empty": true
 					}
 				},
 				{

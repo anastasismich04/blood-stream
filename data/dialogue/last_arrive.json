@@ -1,0 +1,20 @@
+{
+	"id": "last_arrive",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "They've moved the desks.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "One each, pushed up together in the middle of the floor. They aren't the same height.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Gloves",
+			"text": "Do come round, Mr. Llaura. We've found you a chair."
+		}
+	}
+}

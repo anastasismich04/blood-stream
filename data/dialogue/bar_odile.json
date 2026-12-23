@@ -13,6 +13,12 @@
 				},
 				{
 					"requires": {
+						"rook_woke": true
+					},
+					"next": "last"
+				},
+				{
+					"requires": {
 						"took_tomas": true
 					},
 					"next": "af2"
@@ -1416,6 +1422,20 @@
 		"shut": {
 			"speaker": "Odile",
 			"text": "The pencil's down. That means we're finished."
+		},
+		"last": {
+			"speaker": "Odile",
+			"text": "We're all to be in by the last hour. I've minuted it.",
+			"next": "last_1"
+		},
+		"last_1": {
+			"speaker": "Odile",
+			"text": "I've left a blank line for you, Secretary.",
+			"next": "last_2"
+		},
+		"last_2": {
+			"speaker": "Derrick",
+			"text": "She doesn't say what goes in it."
 		}
 	}
 }

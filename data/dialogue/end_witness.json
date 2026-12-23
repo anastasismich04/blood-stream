@@ -1,0 +1,194 @@
+{
+	"id": "end_witness",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Thirty-one stairs. I count them, for something to do.",
+			"next": "l0_1",
+			"picture": "black"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "Halfway up, I can hear somebody reading. He isn't mumbling.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Rook",
+			"text": "Sallow, Mrs. Attended.",
+			"next": "l0_3",
+			"picture": "crowd"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "It's the whole street, stood in my office with their hats off. They were all told to stay in tonight.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Rook",
+			"text": "Rook, Mrs. E. Attended.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Derrick",
+			"text": "He doesn't stop, after that one. He turns the page.",
+			"next": "r_bell"
+		},
+		"r_bell": {
+			"branches": [
+				{
+					"requires": {
+						"took_tomas": true
+					},
+					"next": "tomas"
+				}
+			],
+			"next": "odile"
+		},
+		"tomas": {
+			"speaker": "Rook",
+			"text": "Tomas, at the Bell. He said thank you. Attended.",
+			"next": "r_name"
+		},
+		"odile": {
+			"speaker": "Rook",
+			"text": "Crane, Mrs. O. There isn't an I in it. Attended.",
+			"next": "r_name"
+		},
+		"r_name": {
+			"branches": [
+				{
+					"requires": {
+						"name_lisle": true
+					},
+					"next": "lisle"
+				},
+				{
+					"requires": {
+						"name_vail": true
+					},
+					"next": "vail"
+				},
+				{
+					"requires": {
+						"name_halloran": true
+					},
+					"next": "hal"
+				}
+			],
+			"next": "sit"
+		},
+		"lisle": {
+			"speaker": "Rook",
+			"text": "Lisle, Mr. He'd brought her scarf. Attended.",
+			"next": "sit"
+		},
+		"vail": {
+			"speaker": "Rook",
+			"text": "Vail, Mr. O. Attended.",
+			"next": "sit"
+		},
+		"hal": {
+			"speaker": "Rook",
+			"text": "Halloran, Miss. Attended.",
+			"next": "sit"
+		},
+		"sit": {
+			"speaker": "Derrick",
+			"text": "Every so often, somebody sits down on the floor. Nobody says anything about it.",
+			"next": "r_left"
+		},
+		"r_left": {
+			"branches": [
+				{
+					"requires": {
+						"last_gloves": true
+					},
+					"next": "left_c"
+				},
+				{
+					"requires": {
+						"last_cough": true
+					},
+					"next": "left_g"
+				}
+			],
+			"next": "left_n"
+		},
+		"left_c": {
+			"speaker": "Derrick",
+			"text": "There's a man with a bad chest come up the stairs behind me. Nobody knows who he is. Somebody finds him a chair.",
+			"next": "you"
+		},
+		"left_g": {
+			"speaker": "Derrick",
+			"text": "There's a man in gloves come up the stairs behind me. Nobody knows who he is. Somebody finds him a chair.",
+			"next": "you"
+		},
+		"left_n": {
+			"speaker": "Derrick",
+			"text": "I've an envelope in each pocket. They crackle, when I breathe. Only one other person in here does, and she's looking at me.",
+			"next": "you"
+		},
+		"you": {
+			"speaker": "Inspector",
+			"text": "There you are. We've got as far as you.",
+			"next": "you_1"
+		},
+		"you_1": {
+			"speaker": "Derrick",
+			"text": "She puts a clean sheet on my desk, and a bullet on top of it, to keep it flat.",
+			"next": "you_2"
+		},
+		"you_2": {
+			"speaker": "Derrick",
+			"text": "I look round for somebody I could give them instead. They're all on the list.",
+			"next": "you_3"
+		},
+		"you_3": {
+			"speaker": "Derrick",
+			"text": "I've got a joke ready. I can't find where it starts.",
+			"next": "you_4"
+		},
+		"you_4": {
+			"speaker": "Inspector",
+			"text": "What's your name?",
+			"next": "you_5"
+		},
+		"you_5": {
+			"speaker": "Derrick",
+			"text": "Derrick Llaura, I say. Two Ls, at the front.",
+			"next": "you_6"
+		},
+		"you_6": {
+			"speaker": "Derrick",
+			"text": "Pim writes it down. She's put her broom down to do it.",
+			"next": "r_said"
+		},
+		"r_said": {
+			"branches": [
+				{
+					"requires": {
+						"vera_confessed": true
+					},
+					"next": "said"
+				}
+			],
+			"next": "waited"
+		},
+		"said": {
+			"speaker": "Inspector",
+			"text": "You told me once, when it was free. Go on.",
+			"next": "end"
+		},
+		"waited": {
+			"speaker": "Inspector",
+			"text": "I said I'd wait. Go on.",
+			"next": "end"
+		},
+		"end": {
+			"speaker": "Derrick",
+			"text": "I had a brother, I say."
+		}
+	}
+}

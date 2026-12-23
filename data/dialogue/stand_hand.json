@@ -5,17 +5,20 @@
 		"l0": {
 			"speaker": "Derrick",
 			"text": "She puts her hand out.",
-			"next": "l0_1"
+			"next": "l0_1",
+			"picture": "vera_hand"
 		},
 		"l0_1": {
 			"speaker": "Derrick",
 			"text": "......",
-			"next": "l0_2"
+			"next": "l0_2",
+			"picture": "pell_back"
 		},
 		"l0_2": {
 			"speaker": "Inspector",
 			"text": "Mr. Marrow.",
-			"next": "l0_3"
+			"next": "l0_3",
+			"picture": "vera_hand"
 		},
 		"l0_3": {
 			"speaker": "Inspector",

@@ -10,7 +10,8 @@
 		"l0_1": {
 			"speaker": "Derrick",
 			"text": "He opens a book. Names. Dates. And down the side, in pencil, what people have sent to be moved further down the list.",
-			"next": "l0_2"
+			"next": "l0_2",
+			"picture": "offer_book"
 		},
 		"l0_2": {
 			"speaker": "Derrick",
@@ -136,7 +137,8 @@
 		"job": {
 			"speaker": "Gloves",
 			"text": "There's a chair upstairs with the wrong man in it. You shot the right one.",
-			"next": "job_1"
+			"next": "job_1",
+			"picture": ""
 		},
 		"job_1": {
 			"speaker": "Derrick",
@@ -206,7 +208,8 @@
 		"end": {
 			"speaker": "Gloves",
 			"text": "You may leave your coat, if you like. There's a hook.",
-			"next": "end_1"
+			"next": "end_1",
+			"picture": "four_hooks"
 		},
 		"end_1": {
 			"speaker": "Derrick",
@@ -223,7 +226,8 @@
 			},
 			"set_flags": {
 				"lair_done": true
-			}
+			},
+			"picture": ""
 		}
 	}
 }

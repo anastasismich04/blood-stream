@@ -1,0 +1,99 @@
+{
+	"id": "last_left",
+	"start": "r",
+	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"last_gloves": true
+					},
+					"next": "c"
+				},
+				{
+					"requires": {
+						"last_cough": true
+					},
+					"next": "g"
+				}
+			],
+			"next": "n"
+		},
+		"c": {
+			"speaker": "Derrick",
+			"text": "There's a sum on his blotter. He hadn't finished it.",
+			"next": "c_1",
+			"picture": "left_cough"
+		},
+		"c_1": {
+			"speaker": "Cough",
+			"text": "Oh.",
+			"next": "c_2"
+		},
+		"c_2": {
+			"speaker": "Cough",
+			"text": "It's very quiet, isn't it?",
+			"next": "c_3"
+		},
+		"c_3": {
+			"speaker": "Derrick",
+			"text": "He reaches across for the gloves, and puts them on. They're too big for him.",
+			"next": "c_4"
+		},
+		"c_4": {
+			"speaker": "Cough",
+			"text": "There's somebody down for tomorrow. It would be unkind to put her off, now.",
+			"next": "pay"
+		},
+		"g": {
+			"speaker": "Derrick",
+			"text": "He puts a clean handkerchief over him, and squares up the corners.",
+			"next": "g_1",
+			"picture": "left_gloves"
+		},
+		"g_1": {
+			"speaker": "Gloves",
+			"text": "He never could finish a letter.",
+			"next": "g_2"
+		},
+		"g_2": {
+			"speaker": "Derrick",
+			"text": "He finds the pen, and finishes it for him. \"I am so sorry to have troubled you.\"",
+			"next": "g_3"
+		},
+		"g_3": {
+			"speaker": "Gloves",
+			"text": "There's a name wanted for tomorrow, Mr. Llaura. Whenever you're ready.",
+			"next": "pay"
+		},
+		"pay": {
+			"speaker": "Derrick",
+			"text": "He pushes the envelope across. He's already made out the receipt.",
+			"next": "pay_1"
+		},
+		"pay_1": {
+			"speaker": "Derrick",
+			"text": "I've had one of those before."
+		},
+		"n": {
+			"speaker": "Derrick",
+			"text": "Two chairs. Nobody coughs.",
+			"next": "n_1",
+			"picture": "left_none"
+		},
+		"n_1": {
+			"speaker": "Derrick",
+			"text": "I take both envelopes. Nobody asks me for a receipt.",
+			"next": "n_2"
+		},
+		"n_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "n_3"
+		},
+		"n_3": {
+			"speaker": "Derrick",
+			"text": "The line comes on a board while I'm stood there. Then it comes on another."
+		}
+	}
+}

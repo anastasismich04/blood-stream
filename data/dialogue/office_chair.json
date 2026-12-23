@@ -6,12 +6,38 @@
 			"branches": [
 				{
 					"requires": {
+						"rook_woke": true,
+						"rook_knows": true
+					},
+					"next": "last_bare"
+				},
+				{
+					"requires": {
+						"rook_woke": true
+					},
+					"next": "last_line"
+				},
+				{
+					"requires": {
 						"bottle_empty": true
 					},
 					"next": "pens"
 				}
 			],
 			"next": "l0"
+		},
+		"last_bare": {
+			"speaker": "Derrick",
+			"text": "No book. The pens are back in their box, with the caps on. He must have come in specially."
+		},
+		"last_line": {
+			"speaker": "Derrick",
+			"text": "One line, for tonight. I've got a pen in my top pocket.",
+			"next": "last_line_1"
+		},
+		"last_line_1": {
+			"speaker": "Derrick",
+			"text": "I leave it. I'd like to know what they want first."
 		},
 		"pens": {
 			"speaker": "Derrick",

@@ -42,6 +42,26 @@
 				},
 				{
 					"requires": {
+						"rook_woke": true,
+						"hal_told": true
+					},
+					"next": "last_told"
+				},
+				{
+					"requires": {
+						"rook_woke": true,
+						"hal_lied": true
+					},
+					"next": "last_lied"
+				},
+				{
+					"requires": {
+						"rook_woke": true
+					},
+					"next": "last_cant"
+				},
+				{
+					"requires": {
 						"nightly_crate_paid": true,
 						"halloran_cousins": false
 					},
@@ -311,6 +331,28 @@
 		"done": {
 			"speaker": "Miss Halloran",
 			"text": "Nothing more tonight."
+		},
+		"last_told": {
+			"speaker": "Miss Halloran",
+			"text": "I've shut early. There's been a notice.",
+			"next": "last_told_1"
+		},
+		"last_told_1": {
+			"speaker": "Miss Halloran",
+			"text": "My sister's put a lamp out for the cousins. She wanted one each. I said one would do."
+		},
+		"last_lied": {
+			"speaker": "Miss Halloran",
+			"text": "I've packed, Secretary. Only the small case. It's for when that pass comes through.",
+			"next": "last_lied_1"
+		},
+		"last_lied_1": {
+			"speaker": "Derrick",
+			"text": "It shouldn't be long now, I say."
+		},
+		"last_cant": {
+			"speaker": "Miss Halloran",
+			"text": "You needn't cross the road, Secretary. I've stopped asking."
 		}
 	}
 }

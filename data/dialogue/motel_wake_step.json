@@ -47,7 +47,8 @@
 			"text": "\"I heard that one. V.S.\"",
 			"next": "nobody",
 			"set_flags": {
-				"vera_waiting": true
+				"vera_waiting": true,
+				"vera_heard": true
 			}
 		},
 		"swept": {
@@ -106,7 +107,7 @@
 		},
 		"card": {
 			"speaker": "Derrick",
-			"text": "\"Secretary. Tomorrow, in the last hour, we shall settle the account.\"",
+			"text": "\"Secretary. Tonight, in the last hour, we shall settle the account.\"",
 			"next": "card_1"
 		},
 		"card_1": {

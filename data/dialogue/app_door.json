@@ -6,6 +6,12 @@
 			"branches": [
 				{
 					"requires": {
+						"rook_woke": true
+					},
+					"next": "both"
+				},
+				{
+					"requires": {
 						"vera_gone": true
 					},
 					"next": "listen"
@@ -39,6 +45,28 @@
 				}
 			],
 			"next": "l0"
+		},
+		"both": {
+			"speaker": "Derrick",
+			"text": "There are two people talking, a long way down.",
+			"next": "both_1"
+		},
+		"both_1": {
+			"speaker": "Derrick",
+			"text": "They stop.",
+			"choices": [
+				{
+					"text": "Go down.",
+					"next": "",
+					"set_flags": {
+						"go_down": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
 		},
 		"listen": {
 			"speaker": "Derrick",

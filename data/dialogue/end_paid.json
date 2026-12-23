@@ -1,0 +1,82 @@
+{
+	"id": "end_paid",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Two million marks. I've got it on the dashboard, where I can see it.",
+			"next": "r",
+			"picture": "drive_dry"
+		},
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"last_cough": true
+					},
+					"next": "left_g"
+				}
+			],
+			"next": "left_c"
+		},
+		"left_c": {
+			"speaker": "Derrick",
+			"text": "He saw me to the door, in the other one's gloves. He told me to drive carefully.",
+			"next": "gate"
+		},
+		"left_g": {
+			"speaker": "Derrick",
+			"text": "He saw me to the door. The next one was already sat there, doing her hair.",
+			"next": "gate"
+		},
+		"gate": {
+			"speaker": "Derrick",
+			"text": "Nobody stops me at the gate. I don't think they've ever had anybody leave.",
+			"next": "home"
+		},
+		"home": {
+			"speaker": "Derrick",
+			"text": "I've paid everybody. Some of them didn't know what to do with their faces.",
+			"next": "home_1",
+			"picture": "home_money"
+		},
+		"home_1": {
+			"speaker": "Derrick",
+			"text": "I've bought a bottle with a cork in it, and two glasses. I don't know why I said two.",
+			"next": "home_2"
+		},
+		"home_2": {
+			"speaker": "Derrick",
+			"text": "I've stood the photograph up. He's got his sleeves rolled up.",
+			"next": "home_3",
+			"picture": "home_photo"
+		},
+		"home_3": {
+			"speaker": "Derrick",
+			"text": "So that's that settled.",
+			"next": "home_4"
+		},
+		"home_4": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "home_5",
+			"picture": "home_mark"
+		},
+		"home_5": {
+			"speaker": "Derrick",
+			"text": "There's a mark on the floor. I put a rug over it.",
+			"next": "home_6",
+			"picture": "home_rug"
+		},
+		"home_6": {
+			"speaker": "Derrick",
+			"text": "It's come through the rug.",
+			"next": "home_7",
+			"picture": "damp_floor"
+		},
+		"home_7": {
+			"speaker": "Derrick",
+			"text": "Damp, probably."
+		}
+	}
+}

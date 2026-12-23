@@ -1,0 +1,58 @@
+{
+	"id": "end_bullet",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "Thirty-one stairs. By the top, I'm whistling.",
+			"next": "l0_1",
+			"picture": "black"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "She's stood in front of my desk. She's on the exact spot. I ought to know.",
+			"next": "l0_2",
+			"picture": "vera_gun"
+		},
+		"l0_2": {
+			"speaker": "Inspector",
+			"text": "They took this off me at the gate, eleven years ago.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Inspector",
+			"text": "It was in Mr. Pell's bottom drawer. He'd put a label on it. He'd spelled my name right.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Inspector",
+			"text": "I went to see Mr. Rook. He was sat up on his step, with the lamp on. I said good evening to him, before I saw.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Inspector",
+			"text": "I told you I'd wait. I've been stood here, trying to think what I was waiting for.",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Derrick",
+			"text": "There's a thing I say. There's always a thing I say.",
+			"next": "l0_7"
+		},
+		"l0_7": {
+			"speaker": "Derrick",
+			"text": "I put my hand out.",
+			"next": "l0_8",
+			"picture": "last_door"
+		},
+		"l0_8": {
+			"speaker": "Derrick",
+			"text": "They were so polite, I say. They only wanted to know one thing.",
+			"next": "l0_9"
+		},
+		"l0_9": {
+			"speaker": "Derrick",
+			"text": "They asked me who"
+		}
+	}
+}

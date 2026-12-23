@@ -6,7 +6,7 @@ extends "res://tests/test_runner.gd"
 
 ## Parts can run side by side: city (the rules, or city1 to city4), evening, pell, favour
 ## night, funeral, visit, brother, lair, chair, cough, desk, friday, hour, stand,
-## step and spare (played).
+## step, spare, last and ends (played).
 func _part() -> String:
 	var args := OS.get_cmdline_user_args()
 	return args[0] if args.size() > 0 else "city_all"
@@ -49,6 +49,10 @@ func _run(part: String) -> void:
 		await _test_step_played()
 	if part in ["spare", "city_all"]:
 		await _test_spare_played()
+	if part in ["last", "city_all"]:
+		await _test_last_played()
+	if part in ["ends", "city_all"]:
+		await _test_ends_played()
 
 
 ## All the rules, or one quarter of them (city1 to city4).
@@ -73,6 +77,8 @@ func _test_rules(quarter := 0) -> void:
 		_test_hour,
 		_test_stand,
 		_test_step,
+		_test_last_night,
+		_test_endings,
 		_test_reminders,
 		_test_profiles,
 		_test_questions,
@@ -124,6 +130,8 @@ func _test_story_data() -> void:
 				for id in fx.get("give", []) + fx.get("take", []) + [needs.get("item"), needs.get("no_item")]:
 					if id != null and Inventory.get_item(id).is_empty():
 						bad.append("%s/%s: item %s" % [file, key, id])
+			if n.has("picture") and not PictureLayer.exists(n.picture):
+				bad.append("%s/%s: picture %s" % [file, key, n.picture])
 			if n.has("choices"):
 				var free := false
 				for c in n.choices:
@@ -1503,13 +1511,23 @@ func _test_night_played() -> void:
 	_press(KEY_SPACE)
 	await _seconds(0.1)
 	await _talk_through()
+	var seen: Array = []
+	var look := func(id: String): seen.append(id)
+	DialogueManager.picture_changed.connect(look)
 	for part in ["pell_inside", "pell_back", "pell_shot"]:
+		if part == "pell_shot":  # between the two, without a word
+			await _until(func(): return GameUI.pictures.current == "bell_tomas", 3.0)
+			seen.append(GameUI.pictures.current)
+			await _until(func(): return GameUI.pictures.current == "pell_gun", 3.0)
+			seen.append(GameUI.pictures.current)
 		await _until(func(): return DialogueManager.is_active(), 12.0)
 		check(DialogueManager.current_id() == part, part)
 		check(office.oak_open.visible == (part == "pell_back"), "the oak door")
 		await _talk_through()
-	await _until(func(): return GameState.can_move(), 3.0)
-	check(GameState.get_flag("pell_dead") == true and office.tracks.visible and not office.flash.visible and GameState.can_move(), "over")
+	DialogueManager.picture_changed.disconnect(look)
+	check(seen == ["coat_gun", "pell_back", "bell_tomas", "pell_gun", "black", "oak_tracks", "pell_hand"], "shown as it happens: %s" % [seen])
+	await _until(func(): return GameState.can_move() and GameUI.pictures.current == "", 3.0)
+	check(GameState.get_flag("pell_dead") == true and office.tracks.visible and GameUI.pictures.current == "" and GameState.can_move(), "over")
 	SaveManager.load_game()
 	check(GameState.get_flag("pell_dead") == true and Inventory.has("golden_revolver"), "saved")
 	await _go(ScenePaths.APPOINTMENTS)
@@ -2507,7 +2525,7 @@ func _test_stand_played() -> void:
 	await _talk_through()
 	await _through("stand_pell")
 	await _until(func(): return DialogueManager.current_id() == "stand_hand", 9.0)
-	check(vera.sheet == office.HAND_OUT and vera.visible and not office.get_node("World/PellAgain").visible, "her hand, not his")
+	check(vera.sheet == office.HAND_OUT and vera.visible and GameUI.pictures.current == "vera_hand", "her hand, not his")
 	await _to_choice()
 	_press(KEY_S)
 	_press(KEY_SPACE)    # It was me
@@ -2618,15 +2636,16 @@ func _step_through(alive: bool, by_rook: bool, took: String, ending: String) -> 
 	check(_opens_at("motel_bed") != "onstep" and _opens_at("tallow_third_door") == "empty", "nobody in")
 	check(_say("motel_after_step", []) and _question("Who hired me?").back.contains("this spring"), "why he bought a new name")
 	check(_say("motel_wake_step", []) and GameState.get_flag("rook_woke") == true and Investigation.knows("h_settle"), "a card in two hands")
-	check(Questions.recap().last.contains("both of them") and _opens_at("motel_bed") == "last", "where next: tomorrow")
+	check(Questions.recap().last.contains("both of them") and _opens_at("motel_bed") == "last" and Questions.recap().next.contains("main doors"), "where next: tonight, the main doors")
 	var seen := {"shot": "registered"}
 	check(_opens_at("tallow_third_door") == ("lit" if GameState.get_flag("rook_back") else seen.get(ending, "empty")), "his door: " + case)
 	check(_opens_at("city_columns") == ("swept" if ending == "shot" else ("bare" if alive else "here")), "his step: " + case)
 	if ending == "shot":
+		check((GameState.get_flag("vera_waiting") == true and GameState.get_flag("vera_heard") == true) == alive, "the Inspector's about, if she can be")
 		if not alive:
 			check(_opens_at("tallow_pim") == "late" and _say("tallow_pim", ["She's gone home"]), "she's two people short")
 		check(_opens_at("tallow_pim") == "rook" and _say("tallow_pim", []) and _opens_at("tallow_pim") != "rook" and _profile("Rook").back.contains("In the diary"), "Pim's noticed")
-		check(_opens_at("tallow_pim") == ("late_still" if not alive else _opens_at("tallow_pim")) and _profile("Sallow").back.contains("I don't know" if alive else "Under the oak door"), "and so has the Inspector" if alive else "and nobody else")
+		check(_opens_at("tallow_pim") == "last" and _profile("Sallow").back.contains("I don't know" if alive else "Under the oak door"), "and so has the Inspector" if alive else "and nobody else")
 		if alive:
 			check(_question("What does the Inspector know?").text.contains("second one") and _profile("Sallow").back.contains("I don't know"), "she heard that one")
 	elif alive:
@@ -2636,6 +2655,189 @@ func _step_through(alive: bool, by_rook: bool, took: String, ending: String) -> 
 		check(GameState.get_flag("rook_back") == true and GameState.get_flag("rook_reading") != true and _profile("Rook").back.contains("new bottle") and _question("What's wrong with Rook?").text.contains("forgotten it again"), "a new bottle")
 	else:
 		check(GameState.get_flag("rook_reading") == true and _say("rook_names", []) and _opens_at("rook_names") == "again" and _profile("Rook").back.contains("reading"), "turning the pages")
+
+
+## The evening after the step, by the way it went: "shot", "told" (she's
+## alive) or "pen" (she isn't), or "tired".
+func _after_the_step(alive: bool, by_rook: bool, ending: String, took := "took_odile") -> void:
+	_before_the_step(alive, by_rook, took)
+	_say("city_step", [])
+	_say("step_bottle", ["Why drink"])
+	_say("step_page", [])
+	_say("step_reads", ["They'll send"])
+	if ending == "shot":
+		_say("step_hand", ["Shoot"])
+		_say("step_shot", [])
+		_say("step_book", [])
+	else:
+		_say("step_hand", ["Let go"])
+		_say("step_let_go", [])
+		_say("step_spared", ["Yes"])
+		_say("step_mill", [])
+		_say("step_pen", [{"told": "Go on", "pen": "Give him", "tired": "You're tired"}[ending]])
+		_say("step_gone", [])
+	_say("motel_after_step", [])
+	_say("motel_wake_step", [])
+
+
+const GLOVES := "The one with the gloves"
+const COUGH := "The one with the cough"
+
+## Which ending he has earned: who is left alive first, then what he did
+## down there. Every way there is.
+func _test_last_night() -> void:
+	print("The last night")
+	var met := {}
+	var wrong: Array = []
+	for alive in [true, false]:
+		for by_rook in [true, false]:
+			for step in ["shot", "told" if alive else "pen", "tired"]:
+				_after_the_step(alive, by_rook, step)
+				var before: Dictionary = GameState.flags.duplicate(true)
+				var forgets: bool = step == "tired" and not alive and not by_rook
+				check(_opens_at("city_front_doors") == "tonight" and _say("city_front_doors", ["Go in"]) and _opens_at("app_door") == "both" and _follow("office_last").has("book" if step == "shot" or forgets else "bare"), "the main doors, %s, %s" % ["alive" if alive else "gone", step])
+				for who in [GLOVES, COUGH, "Both of you"]:
+					for mask in ["Put it on", "Take the money"] if who == "Both of you" and step == "shot" and not alive else [""]:
+						GameState.flags = before.duplicate(true)
+						_say("last_who", [who])
+						if mask != "":
+							_say("last_mask_left", [mask])
+						var expected := "paid"
+						if alive:
+							expected = "bullet" if step == "shot" else "witness"
+						elif step != "shot":
+							expected = "marrow" if forgets else "appointment"
+						elif who == "Both of you":
+							expected = "president" if mask == "Put it on" else "high_water"
+						var got: String = Endings.current().id
+						met[got] = true
+						if got != expected:
+							wrong.append([alive, by_rook, step, who, mask, got, expected])
+	check(wrong.is_empty(), "each way leads where it should %s" % str(wrong))
+	check(met.size() == Endings.all().size(), "and all of them can be reached: %s" % str(met.keys()))
+
+	_after_the_step(true, true, "told", "took_tomas")
+	for f in ["desk_after", "hal_after", "lair_done"]:  # what they had to say first
+		GameState.set_flag(f)
+	var them := Profiles.cards().filter(func(c): return c.title == "Harlequin")
+	check(them.size() == 2 and them.all(func(c): return c.back.contains("Tonight, in the last hour")), "both of their pages say when")
+	for d in ["tallow_osk", "tallow_pim", "bar_odile", "tallow_halloran"]:
+		check(_opens_at(d).begins_with("last"), "good evening: " + d)
+	check(_say("tallow_pim", []) and _opens_at("tallow_pim") == "last_again" and _profile("Pim").back.contains("case under the bed"), "she's packed")
+	_say("office_last", [])
+	check(Questions.recap().next.contains("oak door"), "where next: down")
+	check(_opens_at("office_chair") == "last_bare" and _opens_at("app_diary") == "last", "Rook's got the book")
+	for asked in [["fri_told", "told"], ["fri_lied", "lied"], ["", "price"]]:
+		for f in ["fri_told", "fri_lied"]:
+			GameState.flags.erase(f)
+		if asked[0] != "":
+			GameState.set_flag(asked[0])
+		check(_follow("last_table").has(asked[1]), "what he told them on Friday: " + asked[1])
+	# The account: what he never took isn't on it, and what he took is.
+	var taken := {"pay_60": "ac_60", "deal_money": "ac_car", "fri_told": "ac_fri", "letter_gloves": "ac_let", "letter_cough": "ac_rec", "vail_paid": "ac_vail", "coat_robbed": "ac_coat", "gifts_kept": "ac_ring"}
+	for f in taken.keys() + ["coat_letter", "name_vail"]:
+		GameState.flags.erase(f)
+	var bill := _follow("last_table")
+	check(bill.has("ac_30") and bill.has("sum") and not taken.values().any(func(n): return bill.has(n)), "an honest account is a short one")
+	for f in taken:
+		GameState.set_flag(f)
+		check(_follow("last_table").has(taken[f]), "on the account: " + f)
+		if f == "letter_gloves":  # it only went to one of them
+			GameState.flags.erase(f)
+	GameState.set_flag("name_vail")
+	check(_follow("last_table").has("ac_vail2"), "on the account: his money, and then his name")
+	var paid := {"ac_30": "chair_30", "ac_60": "chair_60", "ac_car": "cough_down", "ac_fri": "friday_told", "ac_let": "friday_letter", "ac_vail": "vail", "ac_coat": "coat"}
+	var in_words := {20: "Twenty", 30: "Thirty", 40: "Forty", 50: "Fifty", 60: "Sixty", 100: "A hundred", 120: "A hundred and twenty"}
+	var said: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/dialogue/last_table.json")).nodes
+	check(paid.keys().all(func(n): return str(said[n].text).begins_with(in_words.get(Wallet.wage(paid[n]), "?"))), "the same sums as he was paid, to the mark")
+	check(_say("last_who", ["What if", "Both"]) and GameState.get_flag("last_both") == true, "nobody isn't an answer")
+	for f in ["last_gloves", "last_cough", "last_both"]:
+		for g in ["last_gloves", "last_cough", "last_both"]:
+			GameState.flags.erase(g)
+		GameState.set_flag(f)
+		check(_opens_at("last_aim") == "g" if f == "last_gloves" else _opens_at("last_aim") == ("c" if f == "last_cough" else "b"), "which one: " + f)
+		check(_follow("last_left").has({"last_gloves": "c", "last_cough": "g", "last_both": "n"}[f]), "who's left: " + f)
+		check(_follow("end_witness").has({"last_gloves": "left_c", "last_cough": "left_g", "last_both": "left_n"}[f]) and _follow("end_witness").has("tomas"), "and who comes up behind him")
+	GameState.reset()
+
+
+## The list of endings, what each one needs, and the card at the end.
+func _test_endings() -> void:
+	print("Endings")
+	GameState.reset()
+	var source := ""
+	for file in DirAccess.get_files_at("res://data/dialogue"):
+		source += FileAccess.get_file_as_string("res://data/dialogue/" + file)
+	var tracks: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/audio/music.json")).tracks
+	var bad: Array = []
+	for e in Endings.all():
+		for f in e.get("requires", {}):
+			if not source.contains('"%s": true' % f):
+				bad.append("%s: flag never set: %s" % [e.id, f])
+		var said := false
+		for act: Dictionary in e.acts + e.get("encore", []):
+			said = said or act.has("talk")
+			if act.has("talk") and not FileAccess.file_exists("res://data/dialogue/%s.json" % act.talk):
+				bad.append("%s: no conversation %s" % [e.id, act.talk])
+			if act.has("music") and act.music != "" and not tracks.has(act.music):
+				bad.append("%s: no track %s" % [e.id, act.music])
+			if act.has("picture") and not PictureLayer.exists(act.picture):
+				bad.append("%s: no picture %s" % [e.id, act.picture])
+			for key in act:
+				if key not in ["talk", "music", "picture", "shot", "wait"]:
+					bad.append("%s: what is %s?" % [e.id, key])
+		if not said:
+			bad.append(e.id + ": nobody speaks")
+	check(Endings.all().size() == 7 and bad.is_empty(), "all of them can be played %s" % str(bad))
+	check(not Endings.all().back().has("requires") and not Endings.current().is_empty(), "there is always one")
+
+	check(Endings.found().is_empty(), "none found yet")
+	Endings.mark("paid")
+	Endings.mark("marrow")
+	Endings.mark("paid")
+	Endings.mark("no_such_ending")
+	check(Endings.found() == ["paid", "marrow"], "each counts once %s" % str(Endings.found()))
+	GameState.reset()
+	check(Endings.found().size() == 2, "a new game doesn't forget them")
+	var f := FileAccess.open(Endings.found_path, FileAccess.WRITE)
+	f.store_string("{ not a list")
+	f.close()
+	check(Endings.found().is_empty(), "a broken file is only an empty one")
+	DirAccess.remove_absolute(Endings.found_path)
+
+	var credits: Array = JSON.parse_string(FileAccess.get_file_as_string(EndCard.CREDITS)).pages
+	for rows: Array in credits:
+		if rows.is_empty():
+			bad.append("an empty page")
+		for row: Dictionary in rows:
+			if row.has("role") != row.has("names") or row.get("names", ["-"]).is_empty() or not (row.has("title") or row.has("role") or row.has("text")):
+				bad.append("a row with nobody in it: %s" % str(row))
+	check(credits.size() > 1 and bad.is_empty(), "everybody is credited for something %s" % str(bad))
+
+	var was := Fonts.body_size
+	for size_name in Fonts.TEXT_SIZES:
+		Fonts.body_size = Fonts.TEXT_SIZES[size_name]
+		for e in Endings.all():
+			var card := EndCard.new()
+			add_child(card)
+			card.show_ending(e.title, 6, 7)
+			for p in card._pages:
+				var under := 0.0
+				for l: Label in p.get_children():
+					var needed := l.get_minimum_size()
+					var top := p.position.y + l.position.y
+					if needed.x > 312 or top < under or top + needed.y > card._hint.position.y:
+						bad.append("%s, %s: %s" % [size_name, e.id, l.text])
+					under = top + needed.y
+			for i in credits.size():
+				var shown: Array = card._pages[i + 1].get_children().map(func(l): return l.text) if i + 1 < card._pages.size() else []
+				for row: Dictionary in credits[i]:
+					for words: String in [row.get("title", ""), row.get("role", "").to_upper(), row.get("text", "")] + row.get("names", []):
+						if words != "" and words not in shown:
+							bad.append("not on page %d: %s" % [i + 1, words])
+			card.free()
+	Fonts.body_size = was
+	check(bad.is_empty(), "the card and the credits fit %s" % str(bad))
 
 
 ## Everything seen on the way, then the block, with a lamp on the step.
@@ -2686,7 +2888,7 @@ func _test_step_played() -> void:
 	check(DialogueManager.current_id() == "step_still", "he doesn't get up")
 	await _talk_through()
 	await _seconds(0.3)
-	check(GameState.can_move() and not DialogueManager.is_active() and block.get_children().filter(func(n): return n is CanvasLayer and n.layer == 5).is_empty(), "it isn't played twice")
+	check(GameState.can_move() and not DialogueManager.is_active() and GameUI.pictures.current == "", "it isn't played twice")
 	SaveManager.load_game()
 	check(GameState.get_flag("rook_shot") == true and GameState.get_flag("rook_scene") == true, "saved, once it's over")
 	await _go(GameState.current_scene)
@@ -2756,6 +2958,201 @@ func _test_spare_played() -> void:
 	await _talk_through()
 	check(GameState.get_flag("bottle_new") == true, "he's very well")
 	SaveManager.delete_save()
+
+
+## Down the stairs, up to the question.
+func _down_to_them() -> Lair:
+	await _use(Vector2(130, 74), Vector2.UP)
+	check(DialogueManager.current_id() == "app_door", "the oak door")
+	await _to_choice()
+	_press(KEY_SPACE)    # Go down
+	await _through("last_arrive")
+	var lair: Lair = get_tree().current_scene
+	check(lair.get_node("World/TidyDesk").position == Lair.PUSHED.TidyDesk and lair.get_node("World/TableThings").visible and lair.has_node("World/GlovesSits") and lair.has_node("World/CoughSits"), "one table, and both of them at it")
+	await _until(func(): return DialogueManager.current_id() == "last_table", 14.0)
+	check(lair.player.get_global_transform_with_canvas().origin.y <= GameUI.dialogue_box.box.position.y, "he's in front of them, and the words don't cover him")
+	await _through("last_table", 14.0)
+	check(GameUI.pictures.current == "last_table", "it stays up between two conversations")
+	await _through("last_glove")
+	await _until(func(): return DialogueManager.current_id() == "last_who", 6.0)
+	await _to_choice()
+	return lair
+
+
+func _last_evening() -> void:
+	_after_the_step(false, false, "shot")
+	for f in ["motel_entered", "prep_started", "prep_done", "app_seen", "city_arrived", "tallow_seen", "lead_walk", "bar_seen", "steps_seen", "funeral_thoughts", "brother_thoughts", "lair_thoughts", "chair_thoughts", "car_thoughts", "desk_thoughts", "rook_secretary", "overheard_stair", "respect_seen", "night_one_done", "lair_seen", "lair_left", "lair_right", "lair_blood", "lair_done", "pim_met", "pim_safe", "pim_asked"]:
+		GameState.set_flag(f)
+
+
+func _test_last_played() -> void:
+	print("The last night, played")
+	_take_over_current_scene()
+	await get_tree().process_frame
+	_last_evening()
+	GameState.player_position = Vector2.ZERO
+	GameState.spawn_point = "west"
+	await _go(ScenePaths.TALLOW_STREET)
+	check(not get_tree().current_scene.has_node("World/Vera") and not get_tree().current_scene.has_node("Interactables/HerLamp"), "nobody by the paper box")
+	GameState.player_position = Vector2.ZERO
+	await _into_the_office()
+	await _through("office_last")
+	await _until(func(): return GameState.can_move(), 3.0)
+	var office: AppointmentsOffice = get_tree().current_scene
+	check(office.oak_open.visible and not office.has_node("World/SecretaryRook") and not office.has_node("World/Guard1") and not office.has_node("World/PetitionerA"), "nobody, and the oak door open")
+	await _use(Vector2(160, 118), Vector2.UP)
+	check(DialogueManager.current_id() == "office_chair", "his own desk")
+	await _talk_through()
+	await _use(Vector2(130, 74), Vector2.UP)
+	await _to_choice()
+	_press(KEY_S)
+	_press(KEY_SPACE)    # Not yet
+	await _seconds(0.2)
+	check(_scene_name() == "Appointments" and GameState.can_move(), "not yet")
+
+	var lair := await _down_to_them()
+	check(DialogueManager.get_visible_choices().size() == 4, "who?")
+	var kept: Dictionary = SaveManager._read().state
+	check(kept.current_scene == ScenePaths.APPOINTMENTS and kept.flags.get("last_seen") == true and not Lair.PICKS.any(func(p): return kept.flags.has(p)), "until he says, Continue is upstairs, and nothing decided")
+	for i in 3:
+		_press(KEY_S)
+	_press(KEY_SPACE)    # What if I say nobody?
+	await _seconds(0.1)
+	await _to_choice()
+	check(DialogueManager.get_visible_choices().size() == 3, "that isn't one of the answers")
+	_press(KEY_S)
+	_press(KEY_S)
+	_press(KEY_SPACE)    # Both of you
+	await _seconds(0.1)
+	await _talk_through()
+	await _through("last_aim")
+	await _until(func(): return DialogueManager.current_id() == "last_left", 9.0)
+	check(is_instance_valid(lair) and GameUI.pictures.current in ["black", "left_none"], "in the dark, like the others")
+	await _talk_through()
+	await _until(func(): return DialogueManager.current_id() == "last_mask_left", 6.0)
+	await _to_choice()
+	check(DialogueManager.get_visible_choices().size() == 2 and GameUI.pictures.current == "mask_hand", "a mask, and nobody in it")
+	_press(KEY_SPACE)    # Put it on
+	await _until(func(): return _scene_name() == "Ending", 6.0)
+	await _through("end_president")
+	var end := get_tree().current_scene
+	check(end.ending.id == "president" and GameState.mode == GameState.Mode.CUTSCENE, "The President")
+	check(SaveManager.load_game() and GameState.current_scene == ScenePaths.ENDING and Endings.current().id == "president", "his answer stands: Continue is this ending, not another go")
+	var card: EndCard = end.card
+	await _until(func(): return card.page == 0, 8.0)
+	var words: Array = card._pages[0].get_children().map(func(l): return l.text)
+	check(words == ["The President", "1 OF 7 ENDINGS FOUND", "To find another, start a new game."], "the card %s" % str(words))
+	check(Endings.found() == ["president"] and not SaveManager.has_save(), "he's found one, and that game is over")
+	_press(KEY_SPACE)
+	await get_tree().process_frame
+	check(card.page == 0, "not by accident")
+	await _seconds(1.0)
+	_press(KEY_SPACE)
+	await get_tree().process_frame
+	check(card.page == 1 and card._pages.size() > 2, "the credits")
+	await _seconds(1.0)
+	_press(KEY_ESCAPE)    # past the rest of them
+	await _until(func(): return GameUI.pictures.current == "next_one", 4.0)
+	check(GameUI.pictures.current == "next_one", "and somebody else has read the contract")
+	await _through("end_bounty")
+	await _until(func(): return _scene_name() == "MainMenu", 8.0)
+	await _wait_router()
+	check(_scene_name() == "MainMenu" and GameState.mode == GameState.Mode.MENU and GameUI.pictures.current == "" and not GameUI.pictures.keep, "back at the start")
+
+	var menu := get_tree().current_scene
+	check(not menu._menu.is_item_enabled(menu.Item.CONTINUE) and menu._menu.selected == menu.Item.NEW_GAME, "nothing to continue: another ending is another game")
+
+	_last_evening()       # the whole of it again, as far as here
+	GameState.player_position = Vector2.ZERO
+	await _into_the_office()
+	await _through("office_last")
+	await _until(func(): return GameState.can_move(), 3.0)
+	check(SaveManager.load_game() and GameState.current_scene == ScenePaths.APPOINTMENTS, "Continue, on the last night")
+	await _go(GameState.current_scene)
+	await _until(func(): return GameState.can_move(), 4.0)
+	office = get_tree().current_scene
+	check(not DialogueManager.is_active() and office.oak_open.visible and not office.has_node("World/SecretaryRook"), "as he left it")
+	await _down_to_them()
+	_press(KEY_SPACE)    # The one with the gloves
+	await _seconds(0.1)
+	await _talk_through()
+	await _through("last_aim")
+	await _through("last_left")
+	await _until(func(): return _scene_name() == "Ending", 6.0)
+	check(get_tree().current_scene.ending.id == "paid", "another answer, another ending")
+	await _through("end_paid")
+	card = get_tree().current_scene.card
+	await _until(func(): return card.page == 0, 8.0)
+	check(card._pages[0].get_child(1).text == "2 OF 7 ENDINGS FOUND" and not SaveManager.has_save(), "that makes two")
+
+
+const ENDS := {
+	"witness": ["vera_knows", "rook_told_vera", "rook_knows", "last_gloves"],
+	"bullet": ["vera_knows", "rook_shot", "last_cough"],
+	"appointment": ["vera_gone", "rook_knows", "last_both"],
+	"marrow": ["vera_gone", "rook_forgets", "last_both"],
+	"president": ["vera_gone", "rook_shot", "last_both", "last_mask"],
+	"high_water": ["vera_gone", "rook_shot", "last_both"],
+	"paid": ["vera_gone", "rook_shot", "last_gloves"],
+}
+
+## Every one of them from its first line to the main menu, at three times
+## the speed.
+func _test_ends_played() -> void:
+	print("Every ending, played")
+	_take_over_current_scene()
+	await get_tree().process_frame
+	Engine.time_scale = 3.0
+	var found := 0
+	for id in ENDS:
+		found += 1
+		GameState.reset()
+		for f in ENDS[id]:
+			GameState.set_flag(f)
+		await _go(ScenePaths.ENDING)
+		var end := get_tree().current_scene
+		check(end.ending.id == id, end.ending.title)
+		for act in end.ending.acts:
+			if act.has("talk"):
+				await _through(act.talk)
+		await _to_the_menu(end, found)
+		if end.ending.has("encore"):
+			await _through("end_bounty")
+		await _until(func(): return _scene_name() == "MainMenu", 8.0)
+		await _wait_router()
+		check(_scene_name() == "MainMenu" and GameUI.pictures.current == "" and not SaveManager.has_save(), "and the main menu")
+	check(Endings.found().size() == Endings.all().size(), "all seven")
+
+	GameState.reset()
+	for f in ENDS.witness:
+		GameState.set_flag(f)
+	await _go(ScenePaths.ENDING)
+	await _until(func(): return DialogueManager.is_active(), 4.0)
+	await _hold_confirm(1.3)
+	var again := get_tree().current_scene
+	check(not DialogueManager.is_active() and again.name == "Ending", "holding confirm skips it, but not the card")
+	await _until(func(): return again.card.page == 0, 8.0)
+	check(again.card._pages[0].get_child(1).text == "7 OF 7 ENDINGS FOUND", "seen twice, counted once")
+	Engine.time_scale = 1.0
+
+
+func _to_the_menu(end: Node, found: int) -> void:
+	var card: EndCard = end.card
+	await _until(func(): return card.page == 0, 12.0)
+	check(card.page == 0 and card._pages[0].get_child(0).text == end.ending.title and card._pages[0].get_child(1).text == "%d OF 7 ENDINGS FOUND" % found, "its name, and how many")
+	check(GameUI.pictures.current == "black" and card.get_parent().layer > GameUI.layer, "on black, on top")
+	check(card._pages[0].get_child_count() == (3 if found < 7 else 2) and not SaveManager.has_save(), "how to find another, while there is one")
+	await _seconds(1.0)
+	_click(Vector2(160, 90))
+	await get_tree().process_frame
+	check(card.page == 1, "a click goes on too")
+	for i in card._pages.size() - 2:
+		await _seconds(1.0)
+		_press(KEY_SPACE)
+	await get_tree().process_frame
+	check(card.page == card._pages.size() - 1 and card._pages.back().get_child(-1).text == "Thank you for playing.", "a page at a time, to the last")
+	await _seconds(1.0)
+	_press(KEY_SPACE)
 
 
 func _test_friday_played() -> void:

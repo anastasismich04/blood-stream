@@ -15,6 +15,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	SaveManager.save_path = "user://capture_save_%s_%d.json" % [name, OS.get_process_id()]
 	InputManager.settings_path = "user://capture_settings_%s_%d.cfg" % [name, OS.get_process_id()]  # never touch the real settings
+	Endings.found_path = "user://capture_endings_%s_%d.json" % [name, OS.get_process_id()]
 	InputManager.reset_to_defaults()
 	GameState.reset()
 	for id in ["contract_harlequin", "golden_revolver", "fake_id"]:
@@ -24,6 +25,8 @@ func _ready() -> void:
 
 	DirAccess.remove_absolute(SaveManager.save_path)
 	DirAccess.remove_absolute(InputManager.settings_path)
+	if FileAccess.file_exists(Endings.found_path):
+		DirAccess.remove_absolute(Endings.found_path)
 	get_tree().quit()
 
 

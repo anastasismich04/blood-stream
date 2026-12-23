@@ -1,0 +1,72 @@
+{
+	"pages": [
+		[
+			{
+				"title": "Blood Stream"
+			},
+			{
+				"role": "Created and directed by",
+				"names": [
+					"Michailidis Anastasios"
+				]
+			}
+		],
+		[
+			{
+				"role": "Story",
+				"names": [
+					"Michailidis Anastasios"
+				]
+			},
+			{
+				"role": "Script",
+				"names": [
+					"Michailidis Anastasios"
+				]
+			},
+			{
+				"role": "Co-author of the script",
+				"names": [
+					"Nintsios Symeon"
+				]
+			}
+		],
+		[
+			{
+				"role": "Game design",
+				"names": [
+					"Michailidis Anastasios"
+				]
+			},
+			{
+				"role": "Programming",
+				"names": [
+					"Michailidis Anastasios"
+				]
+			},
+			{
+				"role": "Art",
+				"names": [
+					"Michailidis Anastasios"
+				]
+			},
+			{
+				"role": "Music and sound",
+				"names": [
+					"Michailidis Anastasios"
+				]
+			}
+		],
+		[
+			{
+				"text": "Made with Godot Engine"
+			},
+			{
+				"text": "Lettering: Jersey 10, Silkscreen, Jacquarda Bastarda 9"
+			},
+			{
+				"text": "Thank you for playing."
+			}
+		]
+	]
+}

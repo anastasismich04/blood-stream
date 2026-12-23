@@ -1,0 +1,294 @@
+{
+	"id": "last_table",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "It's one of the red ones, for waiting in. It's an inch lower than theirs.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "I stay on my feet.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "There's a mask on the join, and an envelope on each side of it.",
+			"next": "l0_3",
+			"picture": "last_table"
+		},
+		"l0_3": {
+			"speaker": "Gloves",
+			"text": "We've been comparing notes.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Cough",
+			"text": "He came over to borrow some string. He's never crossed the line before.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Gloves",
+			"text": "He asked you to kill me. I asked you to kill him.",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Cough",
+			"text": "We were both rather hurt.",
+			"next": "l0_7"
+		},
+		"l0_7": {
+			"speaker": "Gloves",
+			"text": "And then we laughed. We hadn't for some time.",
+			"next": "l0_8"
+		},
+		"l0_8": {
+			"speaker": "Derrick",
+			"text": "Thirty years on one staircase, and I'm the first thing they've ever had in common.",
+			"next": "r"
+		},
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"fri_told": true
+					},
+					"next": "told"
+				},
+				{
+					"requires": {
+						"fri_lied": true
+					},
+					"next": "lied"
+				}
+			],
+			"next": "price"
+		},
+		"told": {
+			"speaker": "Gloves",
+			"text": "You told me he wanted me dead.",
+			"next": "light"
+		},
+		"lied": {
+			"speaker": "Gloves",
+			"text": "You told me that nobody had touched my sum.",
+			"next": "light"
+		},
+		"price": {
+			"speaker": "Gloves",
+			"text": "You told me it was a lot of money, for one old man.",
+			"next": "light"
+		},
+		"light": {
+			"speaker": "Cough",
+			"text": "You told me the light was bad.",
+			"next": "light_1"
+		},
+		"light_1": {
+			"speaker": "Derrick",
+			"text": "It was, I say.",
+			"next": "light_2"
+		},
+		"light_2": {
+			"speaker": "Gloves",
+			"text": "We've drawn up an account. It's only fair to you.",
+			"next": "a_chair"
+		},
+		"a_chair": {
+			"branches": [
+				{
+					"requires": {
+						"pay_60": true
+					},
+					"next": "ac_60"
+				}
+			],
+			"next": "ac_30"
+		},
+		"ac_60": {
+			"speaker": "Gloves",
+			"text": "Sixty marks a night, for the chair.",
+			"next": "a_car"
+		},
+		"ac_30": {
+			"speaker": "Gloves",
+			"text": "Thirty marks a night, for the chair. You never asked for more. We did wonder.",
+			"next": "a_car"
+		},
+		"a_car": {
+			"branches": [
+				{
+					"requires": {
+						"deal_money": true
+					},
+					"next": "ac_car"
+				}
+			],
+			"next": "a_fri"
+		},
+		"ac_car": {
+			"speaker": "Cough",
+			"text": "Fifty, in the car. It was all I had on me.",
+			"next": "a_fri"
+		},
+		"a_fri": {
+			"branches": [
+				{
+					"requires": {
+						"fri_told": true
+					},
+					"next": "ac_fri"
+				}
+			],
+			"next": "a_let"
+		},
+		"ac_fri": {
+			"speaker": "Gloves",
+			"text": "A hundred on the Friday, for telling me about him.",
+			"next": "ac_fri_1"
+		},
+		"ac_fri_1": {
+			"speaker": "Cough",
+			"text": "Only a hundred?",
+			"next": "a_let"
+		},
+		"a_let": {
+			"branches": [
+				{
+					"requires": {
+						"letter_gloves": true
+					},
+					"next": "ac_let"
+				},
+				{
+					"requires": {
+						"letter_cough": true
+					},
+					"next": "ac_rec"
+				}
+			],
+			"next": "a_vail"
+		},
+		"ac_let": {
+			"speaker": "Gloves",
+			"text": "A hundred and twenty, for a letter that belonged to somebody else.",
+			"next": "a_vail"
+		},
+		"ac_rec": {
+			"speaker": "Cough",
+			"text": "One receipt, burned. I've put that down as paid.",
+			"next": "a_vail"
+		},
+		"a_vail": {
+			"branches": [
+				{
+					"requires": {
+						"vail_paid": true,
+						"name_vail": true
+					},
+					"next": "ac_vail2"
+				},
+				{
+					"requires": {
+						"vail_paid": true
+					},
+					"next": "ac_vail"
+				}
+			],
+			"next": "a_coat"
+		},
+		"ac_vail2": {
+			"speaker": "Gloves",
+			"text": "Forty from Mr. Vail, so that you wouldn't write his name. And then his name.",
+			"next": "a_coat"
+		},
+		"ac_vail": {
+			"speaker": "Gloves",
+			"text": "Forty, from Mr. Vail. He sends his regards.",
+			"next": "a_coat"
+		},
+		"a_coat": {
+			"branches": [
+				{
+					"requires": {
+						"coat_robbed": true
+					},
+					"next": "ac_coat"
+				},
+				{
+					"requires": {
+						"coat_letter": true
+					},
+					"next": "ac_coat"
+				}
+			],
+			"next": "a_ring"
+		},
+		"ac_coat": {
+			"speaker": "Cough",
+			"text": "Twenty, out of a coat.",
+			"next": "a_ring"
+		},
+		"a_ring": {
+			"branches": [
+				{
+					"requires": {
+						"gifts_kept": true
+					},
+					"next": "ac_ring"
+				}
+			],
+			"next": "sum"
+		},
+		"ac_ring": {
+			"speaker": "Gloves",
+			"text": "And a ring. It suits you.",
+			"next": "sum"
+		},
+		"sum": {
+			"speaker": "Derrick",
+			"text": "They've got it down to the mark. I couldn't have told you myself.",
+			"next": "sum_1"
+		},
+		"sum_1": {
+			"speaker": "Gloves",
+			"text": "And in all that time, you haven't done either of us the slightest harm.",
+			"next": "sum_2"
+		},
+		"sum_2": {
+			"speaker": "Cough",
+			"text": "I'd started to look forward to it.",
+			"next": "deal"
+		},
+		"deal": {
+			"speaker": "Gloves",
+			"text": "So we've agreed on something. We never have before.",
+			"next": "deal_1"
+		},
+		"deal_1": {
+			"speaker": "Cough",
+			"text": "One of us wants to go on, and one of us wants to stop. You can't do both. We've tried.",
+			"next": "deal_2"
+		},
+		"deal_2": {
+			"speaker": "Gloves",
+			"text": "One of us ought to go. We can't settle which.",
+			"next": "deal_3"
+		},
+		"deal_3": {
+			"speaker": "Cough",
+			"text": "We tossed for it. Neither of us would look at the coin.",
+			"next": "deal_4"
+		},
+		"deal_4": {
+			"speaker": "Gloves",
+			"text": "So we thought we'd ask somebody who doesn't mind.",
+			"next": "deal_5"
+		},
+		"deal_5": {
+			"speaker": "Derrick",
+			"text": "They both look at me. It isn't an insult. They mean it as a reference."
+		}
+	}
+}

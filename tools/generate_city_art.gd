@@ -26,10 +26,8 @@ func _init() -> void:
 	_map()
 	_appointments()
 	_assembly()
-	_revolver_grip()
 	_lair()
 	_callers()
-	_car_inside()
 	_better_coat()
 	_diary_pages()
 	_friday()
@@ -700,71 +698,6 @@ func _assembly() -> void:
 	_save(card, ICONS + "card_black.png")
 
 
-## The revolver on the desk at noon, near enough to read the grip.
-func _revolver_grip() -> void:
-	DirAccess.make_dir_recursive_absolute("res://assets/ui/closeups")
-	var im := _img(320, 180)
-	for y in 180:
-		_r(im, 0, y, 320, 1, Color("1a100c").lerp(Color("0c0708"), y / 180.0))
-	for y in range(8, 180, 22):                               # the desk's boards
-		_r(im, 0, y, 320, 1, Color("0a0606"))
-		_r(im, 0, y + 1, 320, 1, Color("22160f"))
-	for y in range(6, 134):                                   # the rag
-		var wob := int(3.0 * sin(y * 0.23) + 2.0 * sin(y * 0.61))
-		_r(im, 40 + wob, y, 236 - wob * 2, 1, Color("3a3634") if y % 9 else Color("322e2d"))
-	var gold := [Color("6a4818"), Color("a87828"), Color("d8a83c"), Color("f4d880")]
-	# barrel, off the left edge
-	for y in range(32, 54):
-		var t := (y - 32) / 22.0
-		_r(im, 0, y, 128, 1, gold[3] if t < 0.12 else gold[2] if t < 0.45 else gold[1] if t < 0.8 else gold[0])
-	_r(im, 0, 58, 104, 7, gold[1])
-	_r(im, 0, 58, 104, 1, gold[2])
-	_r(im, 0, 64, 104, 1, gold[0])
-	# frame and cylinder
-	_r(im, 112, 26, 82, 52, gold[1])
-	_r(im, 112, 26, 82, 3, gold[3])
-	_r(im, 112, 74, 82, 4, gold[0])
-	for y in range(30, 72):
-		var t := absf((y - 48) / 24.0)
-		_r(im, 122, y, 50, 1, gold[3] if t < 0.1 else gold[2] if t < 0.5 else gold[1] if t < 0.8 else gold[0])
-	for y in [36, 50, 63]:                                    # flutes
-		_r(im, 128, y, 30, 4, gold[0])
-		_r(im, 128, y + 4, 30, 1, gold[3])
-	_r(im, 121, 30, 1, 42, Color("3a260c"))
-	_r(im, 172, 30, 1, 42, Color("3a260c"))
-	# hammer
-	for i in 14:
-		_r(im, 184 + i, 26 - i, 9, 2, gold[2] if i % 4 else gold[1])
-	# trigger guard
-	for a in range(0, 181, 2):
-		var at := Vector2(150, 78) + Vector2(cos(deg_to_rad(a)) * 24.0, sin(deg_to_rad(a)) * 22.0)
-		_r(im, int(at.x), int(at.y), 3, 3, gold[1])
-	_r(im, 152, 78, 3, 12, gold[2])
-	# grip: dark wood, falling away to the right
-	for y in range(40, 128):
-		var t := (y - 40) / 88.0
-		var x := int(182.0 + 46.0 * t + 6.0 * sin(t * PI))
-		var w := int(44.0 + 8.0 * t)
-		_r(im, x, y, w, 1, Color("4a2618"))
-		_r(im, x, y, 3, 1, gold[1])
-		_r(im, x + w - 4, y, 4, 1, gold[0])
-		_r(im, x + 5, y, 4, 1, Color("6a3a24"))
-		if y % 7 == 0:
-			_r(im, x + 12, y, w - 22, 1, Color("402014"))
-	# T. L., scratched with a nail
-	var cut := Color("d8b48c")
-	_r(im, 218, 76, 13, 1, cut)
-	_r(im, 224, 76, 1, 15, cut)
-	_p(im, 231, 75, cut)
-	_p(im, 225, 91, cut)
-	_p(im, 230, 90, cut)
-	_r(im, 236, 77, 1, 15, cut)
-	_r(im, 236, 92, 9, 1, cut)
-	_p(im, 245, 91, cut)
-	_p(im, 248, 92, cut)
-	_save(im, "res://assets/ui/closeups/revolver_grip.png")
-
-
 ## Behind the oak door: one cellar, two offices, a stair between them.
 func _lair() -> void:
 	var im := _img(480, 180)
@@ -848,6 +781,35 @@ func _lair() -> void:
 	for i in 3:
 		_r(hatch, 6, 4 + i * 4, 24, 2, Color("4a1016").darkened(i * 0.28))
 	_save(hatch, PROPS + "hatch_open.png")
+
+	var things := _img(36, 10)                               # two envelopes, a mask between them
+	for x in [0, 25]:
+		_r(things, x, 4, 11, 6, Color("e4dcc4"))
+		_r(things, x, 9, 11, 1, Color("a89c80"))
+		for i in 5:
+			_p(things, x + 1 + i, 4 + i / 2, Color("b8ac90"))
+			_p(things, x + 9 - i, 4 + i / 2, Color("b8ac90"))
+	_r(things, 15, 0, 6, 10, Color("ece8de"))
+	_r(things, 14, 1, 8, 7, Color("ece8de"))
+	_r(things, 20, 2, 1, 7, Color("b8b2a6"))
+	_r(things, 15, 4, 2, 1, Color("141014"))
+	_r(things, 19, 4, 2, 1, Color("141014"))
+	_save(things, PROPS + "table_things.png")
+
+	var back := _img(16, 20)                                 # a waiting chair, from behind
+	_r(back, 1, 0, 14, 2, Color("5a3a2c"))
+	_r(back, 1, 2, 14, 8, Color("5e2028"))
+	_r(back, 1, 9, 14, 1, Color("3e141a"))
+	_r(back, 1, 10, 14, 3, Color("74303a"))
+	for x in [1, 13]:
+		_r(back, x, 0, 2, 20, Color("3e261a"))
+	_save(back, PROPS + "waiting_chair_back.png")
+
+	var end := _img(2, 5)                                    # stood up on its end
+	_r(end, 0, 0, 2, 1, Color("8a8680"))
+	_r(end, 0, 1, 2, 2, Color("e8e4da"))
+	_r(end, 0, 3, 2, 2, Color("b87a48"))
+	_save(end, PROPS + "cigarette_end.png")
 
 	var chair := _img(18, 38)
 	_r(chair, 2, 0, 14, 28, Color("d0ccc4"))
@@ -941,69 +903,6 @@ func _callers() -> void:
 			_p(im2, x, 14 + b, Color("a8947a"))
 		_p(im2, 11, 22 + b, Color("e0c060"))
 		_r(im2, 7, 16 + b, 1, 7, Color("c8a860")))
-
-
-## From the driver's seat, on the right: a passenger, and a clock that works.
-func _car_inside() -> void:
-	var im := _img(320, 180)
-	var disc := func(cx: int, cy: int, rx: float, ry: float, c: Color):
-		for y in range(int(cy - ry), int(cy + ry) + 1):
-			var w := rx * sqrt(maxf(0.0, 1.0 - pow((y - cy) / ry, 2.0)))
-			_r(im, int(cx - w), y, int(w * 2.0) + 1, 1, c)
-	_r(im, 0, 0, 320, 180, Color("0c0a0c"))
-	for y in range(14, 98):                                   # windscreen, misted
-		var lean := int((98 - y) * 0.16)
-		_r(im, 14 + lean, y, 292 - lean * 2, 1, Color("1c1a28").lerp(Color("2c2838"), y / 98.0))
-	for g in [[92, 34, 24, Color("4a2230")], [92, 34, 14, Color("6e2a36")], [226, 40, 22, Color("3a2c50")], [226, 40, 11, Color("5a4478")], [280, 60, 9, Color("4a3e34")]]:
-		disc.call(g[0], g[1], g[2], g[2], g[3])               # neon and lamps through the wet
-	for i in 40:
-		var x := 36 + (i * 53) % 250
-		_r(im, x, 20 + (i * 29) % 60, 1, 3 + i % 6, Color("4a465a"))
-	_r(im, 158, 4, 4, 12, Color("141114"))                    # mirror
-	_r(im, 138, 12, 44, 11, Color("1c181a"))
-	_r(im, 140, 14, 40, 7, Color("34303e"))
-	for y in range(98, 180):                                  # dashboard
-		_r(im, 0, y, 320, 1, Color("2e2018").lerp(Color("120c0a"), (y - 98) / 60.0))
-	_r(im, 0, 98, 320, 2, Color("4a3426"))
-	disc.call(162, 118, 15, 15, Color("6a4a2c"))              # the clock
-	disc.call(162, 118, 13, 13, Color("e8c47c"))
-	disc.call(162, 118, 11, 11, Color("f4dca4"))
-	for a in 12:
-		var t := Vector2.UP.rotated(a * TAU / 12.0) * 10.0
-		_p(im, 162 + int(round(t.x)), 118 + int(round(t.y)), Color("5a3a1c"))
-	for i in 7:                                               # eleven minutes past four
-		var h := Vector2.UP.rotated(TAU * (4.0 + 11.0 / 60.0) / 12.0) * i * 0.85
-		_p(im, 162 + int(round(h.x)), 118 + int(round(h.y)), Color("2a1408"))
-		_p(im, 163 + int(round(h.x)), 118 + int(round(h.y)), Color("2a1408"))
-	for i in 10:
-		var m := Vector2.UP.rotated(TAU * 11.0 / 60.0) * i
-		_p(im, 162 + int(round(m.x)), 118 + int(round(m.y)), Color("2a1408"))
-	for a in range(0, 360, 1):                                # wheel, on the right
-		var w := Vector2(cos(deg_to_rad(a)) * 44.0, sin(deg_to_rad(a)) * 38.0)
-		_r(im, 248 + int(w.x), 136 + int(w.y), 4, 4, Color("0a0808") if a > 180 and a < 330 else Color("060505"))
-	_r(im, 208, 134, 82, 5, Color("0a0808"))
-	disc.call(249, 136, 9, 8, Color("1c1614"))
-	# the passenger: hat, scarf, blanket
-	disc.call(66, 156, 58, 62, Color("4e262c"))
-	for y in range(100, 180, 9):
-		var w := 58.0 * sqrt(maxf(0.0, 1.0 - pow((y - 156) / 62.0, 2.0)))
-		_r(im, int(66 - w), y, int(w * 2.0), 2, Color("8a744c"))
-	for x in range(24, 112, 14):
-		for y in range(108, 180):
-			if im.get_pixel(x, y).is_equal_approx(Color("4e262c")):
-				_p(im, x, y, Color("6a3a34"))
-	disc.call(68, 70, 20, 24, Color("0c0909"))
-	_r(im, 46, 76, 46, 24, Color("5a5648"))                   # scarf
-	for y in range(78, 100, 4):
-		_r(im, 46, y, 46, 1, Color("6e6a58"))
-	_r(im, 44, 34, 48, 22, Color("16110f"))                   # hat
-	_r(im, 46, 32, 44, 2, Color("241c18"))
-	_r(im, 44, 50, 48, 5, Color("2e2018"))
-	_r(im, 32, 55, 76, 5, Color("120e0c"))
-	_r(im, 32, 55, 76, 1, Color("2a201c"))
-	for i in 30:                                              # clock light on his near side
-		_p(im, 91, 76 + i % 24, Color("a08c58"))
-	_save(im, "res://assets/ui/closeups/car_inside.png")
 
 
 ## Derrick's own sheet, in a coat that cost something.
@@ -1141,8 +1040,6 @@ func _inspector_hour() -> void:
 		_r(im2, 1, 18 + d, 4, 5, Color("6e6c6a"))
 		_r(im2, 1, 23 + d, 4, 3, SKIN)
 		_p(im2, 0, 24 + d, SKIN))
-	_hatch_hand(tin, red, false)
-	_hatch_hand(tin, red, true)
 	_bullet()
 
 
@@ -1156,76 +1053,6 @@ func _limb(im: Image, a: Vector2, b: Vector2, ra: float, rb: float, c: Color, li
 		for y in range(int(at.y - rad), int(at.y + rad) + 1):
 			var half := sqrt(maxf(0.0, rad * rad - pow(y - at.y, 2.0)))
 			_r(im, int(at.x - half), y, int(half * 2.0) + 1, 1, lit if y < at.y - rad * 0.45 else c)
-
-
-## Looking down: a hatch, somebody on the top step, and a hand; then two.
-func _hatch_hand(tin: Array, red: Color, held: bool) -> void:
-	var im := _img(320, 180)
-	for y in 180:                                             # floor
-		_r(im, 0, y, 320, 1, Color("2e2420") if (y / 18) % 2 else Color("2a201c"))
-	for y in range(0, 180, 18):
-		_r(im, 0, y, 320, 2, Color("140d0b"))
-	for i in 12:
-		_r(im, (i * 83) % 320, i * 18, 2, 18, Color("140d0b"))
-	_r(im, 72, 0, 186, 180, Color("170f0c"))                  # frame
-	_r(im, 76, 0, 178, 180, Color("4a3324"))
-	_r(im, 76, 0, 178, 3, Color("6a4c34"))
-	_r(im, 84, 8, 162, 172, Color("060304"))
-	for i in 9:                                               # steps, going down into it
-		var t := i / 8.0
-		var w := 150.0 - 84.0 * t
-		var top := 142.0 - 116.0 * t
-		var deep := Color("3c2a22").lerp(Color("3a0a0e"), t)
-		_r(im, int(165 - w / 2.0), int(top), int(w), int(14.0 - 7.0 * t), deep)
-		_r(im, int(165 - w / 2.0), int(top), int(w), 1, deep.lightened(0.18))
-	for y in range(8, 44):                                    # and what is at the bottom
-		for x in range(132, 198):
-			var near := 1.0 - Vector2((x - 165) / 33.0, (y - 8) / 36.0).length()
-			_p(im, x, y, im.get_pixel(x, y).lerp(Color("a01418"), clampf(near, 0.0, 1.0) * 0.8))
-	for i in 22:                                              # wet
-		_r(im, 98 + (i * 37) % 132, 146 + (i * 11) % 8, 3 + i % 4, 1, Color("7a2a2c"))
-	# her bucket, on the step
-	for y in range(92, 128):
-		var inset := int((y - 92) / 7.0)
-		_r(im, 202 + inset, y, 36 - inset * 2, 1, tin[1])
-		_r(im, 203 + inset, y, 4, 1, tin[2])
-		_r(im, 234 - inset, y, 4, 1, tin[0])
-	_r(im, 200, 90, 40, 3, tin[3])
-	_r(im, 204, 92, 32, 2, Color("1a1c20"))
-	for at in [[209, 102, 2, 12], [217, 102, 2, 12], [211, 103, 1, 3], [212, 104, 1, 3], [213, 106, 2, 3], [215, 104, 1, 3], [216, 103, 1, 3],
-			[222, 102, 7, 2], [222, 102, 2, 6], [222, 107, 7, 2], [227, 107, 2, 7], [222, 112, 7, 2]]:
-		_r(im, at[0], at[1], at[2], at[3], red)
-	if not held:                                              # hers, with nothing to hold on to
-		_limb(im, Vector2(206, 200), Vector2(176, 112), 27.0, 14.0, Color("5c5a58"), Color("6e6c6a"))
-		_limb(im, Vector2(175, 109), Vector2(169, 95), 9.0, 9.0, SKIN_D, SKIN)
-		_limb(im, Vector2(168, 92), Vector2(162, 80), 11.0, 11.0, SKIN_D, SKIN)
-		for f in 4:
-			var root := Vector2(153 + f * 6, 76 - f)
-			var tip := root + Vector2(-9 + f * 5, -19 + absi(f - 1) * 2)
-			_limb(im, root, tip, 3.6, 3.0, Color("6a4234"), Color("6a4234"))
-			_limb(im, root, tip, 2.8, 2.2, SKIN_D, SKIN)
-		_limb(im, Vector2(158, 88), Vector2(143, 80), 3.8, 3.0, Color("6a4234"), Color("6a4234"))
-		_limb(im, Vector2(158, 87), Vector2(144, 79), 3.0, 2.2, SKIN_D, SKIN)
-		_save(im, "res://assets/ui/closeups/hatch_step.png")
-		return
-	# his arm, from the left: a coat that cost something
-	_limb(im, Vector2(-14, 18), Vector2(96, 58), 24.0, 17.0, Color("1c2238"), Color("2c3452"))
-	_limb(im, Vector2(98, 59), Vector2(110, 63), 14.0, 13.0, Color("d8d0c0"), Color("f0eade"))
-	_p(im, 92, 72, Color("c8a860"))
-	_r(im, 88, 70, 4, 4, Color("c8a860"))
-	# hers, from below: grey, and a bit too short in the sleeve
-	_limb(im, Vector2(206, 200), Vector2(170, 104), 27.0, 14.0, Color("5c5a58"), Color("6e6c6a"))
-	_limb(im, Vector2(169, 101), Vector2(163, 88), 9.0, 9.0, SKIN_D, SKIN)
-	_limb(im, Vector2(162, 86), Vector2(152, 76), 12.0, 11.0, SKIN_D, SKIN)
-	# his hand, over it
-	_limb(im, Vector2(116, 66), Vector2(134, 70), 11.0, 13.0, SKIN_D, SKIN)
-	for f in 4:
-		var from := Vector2(138 + f * 3, 62 + f * 6)
-		_limb(im, from, from + Vector2(24 - f * 2, 8), 3.6, 3.0, Color("6a4234"), Color("6a4234"))
-		_limb(im, from, from + Vector2(23 - f * 2, 7), 2.8, 2.2, SKIN_D, SKIN)
-	_limb(im, Vector2(150, 90), Vector2(136, 84), 3.6, 3.0, Color("6a4234"), Color("6a4234"))   # her thumb
-	_limb(im, Vector2(150, 89), Vector2(137, 83), 2.6, 2.2, SKIN_D, SKIN)
-	_save(im, "res://assets/ui/closeups/hatch_hand.png")
 
 
 ## On the desk, next to the diary, under the lamp.
@@ -1339,8 +1166,6 @@ func _on_the_step() -> void:
 		_r(im, 1, 23 + d, 4, 3, SKIN)
 		_p(im, 0, 24 + d, SKIN))
 	_winter_page()
-	_hand_to_help(false)
-	_hand_to_help(true)
 
 
 ## The diary, a long way back. One name is better written than the rest.
@@ -1394,113 +1219,3 @@ func _winter_page() -> void:
 func _tick(im: Image, x: int, y: int, c: Color) -> void:
 	for t in 9:
 		_r(im, x + t, y + (t if t < 3 else 5 - t), 1, 2, c)
-
-
-## Somebody on his feet, reaching down to help. The same picture twice: a
-## clerk at night, and somebody else in the sun.
-func _hand_to_help(sun: bool) -> void:
-	var im := _img(320, 180)
-	if sun:
-		_grad(im, 0, 0, 320, 130, Color("8cbcd8"), Color("f0e6c0"))
-		for y in 130:
-			for x in 200:
-				var near := clampf(1.0 - Vector2(x - 34, y - 20).length() / 120.0, 0.0, 1.0)
-				_p(im, x, y, im.get_pixel(x, y).lerp(Color("fffbe4"), near))
-		var hub := Vector2(66, 92)                            # the wheel
-		for a in range(0, 1440, 1):
-			var way := Vector2.from_angle(deg_to_rad(a / 4.0))
-			for r in [58.0, 59.0, 60.0, 61.0, 46.0, 47.0]:
-				var q: Vector2 = hub + way * r
-				_p(im, int(q.x), int(q.y), Color("5a4230"))
-		for i in 12:
-			var way := Vector2.from_angle(TAU * i / 12.0 + 0.1)
-			_limb(im, hub, hub + way * 58.0, 1.4, 1.0, Color("5a4230"), Color("7a5c40"))
-			_limb(im, hub + way * 54.0, hub + way * 68.0, 2.4, 2.0, Color("4a3626"), Color("8a6a48"))
-		_limb(im, hub, hub, 6.0, 6.0, Color("3c2c20"), Color("6a5038"))
-		for y in range(116, 180):                             # the bank, and it's wet
-			for x in 320:
-				var lip := 122 + int(4.0 * sin(x * 0.05) + 2.0 * sin(x * 0.17))
-				if y > lip:
-					_p(im, x, y, Color("5a7a34").lerp(Color("2e4420"), clampf((y - lip) / 40.0, 0.0, 1.0)))
-		for i in 60:
-			var gx := (i * 53 + (i * i) % 17) % 320
-			var lip := 122 + int(4.0 * sin(gx * 0.05) + 2.0 * sin(gx * 0.17))
-			_r(im, gx, lip - 2 - i % 3, 1, 5 + i % 3, Color("6e9440") if i % 3 else Color("9cbc5c"))
-	else:
-		_grad(im, 0, 0, 320, 180, Color("16151d"), Color("0c0b10"))
-		for x in [18, 92, 286]:                               # columns
-			_r(im, x, 0, 26, 180, Color("24232d"))
-			_r(im, x + 3, 0, 4, 180, Color("34323e"))
-			_r(im, x + 20, 0, 6, 180, Color("17161d"))
-		for y in 180:
-			for x in 200:                                     # the lamp on the step
-				var near := clampf(1.0 - Vector2(x - 26, y - 150).length() / 170.0, 0.0, 1.0)
-				_p(im, x, y, im.get_pixel(x, y).lerp(Color("c87c34"), near * near * 0.75))
-	var cloth := Color("d8d2c0") if sun else Color("30343a")
-	var cloth_lit := Color("fbf6e4") if sun else Color("5c5650")
-	# him, from the chest up to where the picture stops
-	_limb(im, Vector2(232, -30), Vector2(238, 220), 44.0, 40.0, cloth.darkened(0.12), cloth)
-	for y in range(0, 128):
-		if sun:                                               # braces, open collar
-			_r(im, 214 + y / 14, y, 5, 1, Color("5a3c28"))
-			_r(im, 252 - y / 18, y, 5, 1, Color("5a3c28"))
-		else:                                                 # shirt, tie, one button
-			var w := maxi(0, 16 - y / 6)
-			_r(im, 232 - w / 2, y, w, 1, Color("a8a294"))
-			if y < 78:
-				_r(im, 230, y, 4, 1, Color("26282e"))
-	if not sun:
-		for y in range(0, 92):                                # lapels
-			_r(im, 214 + y / 6, y, 7, 1, Color("282b31"))
-			_r(im, 246 - y / 8, y, 6, 1, Color("282b31"))
-		_r(im, 230, 98, 4, 4, Color("16171b"))
-		_r(im, 230, 118, 4, 4, Color("16171b"))
-		for y in range(76, 146):                              # the book, held against him
-			_r(im, 226, y, 34, 1, Color("5a2228"))
-			_r(im, 226, y, 3, 1, Color("c8bc9c"))
-		_r(im, 226, 76, 34, 2, Color("7a343a"))
-	var skin := SKIN if sun else PALE
-	var skin_d := SKIN_D if sun else PALE_D
-	var line := Color("7a4a36") if sun else Color("5a4a54")
-	# the arm: down and towards you
-	_limb(im, Vector2(206, 14), Vector2(186, 52), 21.0, 17.0, cloth, cloth_lit)
-	if sun:                                                   # rolled, above the elbow
-		_limb(im, Vector2(187, 47), Vector2(183, 55), 19.0, 18.0, Color("c2bca8"), Color("fffdf0"))
-		_limb(im, Vector2(181, 60), Vector2(158, 88), 13.0, 9.0, skin_d, skin)
-	else:
-		_limb(im, Vector2(186, 52), Vector2(164, 80), 17.0, 14.0, cloth, cloth_lit)
-		_limb(im, Vector2(162, 82), Vector2(157, 89), 11.0, 10.0, Color("8a8478"), Color("c8c0ae"))
-	_limb(im, Vector2(152, 94), Vector2(142, 102), 13.0, 13.0, line, line)     # palm, open
-	_limb(im, Vector2(152, 94), Vector2(142, 102), 12.0, 12.0, skin_d, skin)
-	for f in 4:
-		var root := Vector2(140 - f * 1.5, 94 + f * 6)
-		var tip := root + Vector2(-25 + f * 3 + absi(f - 1) * 2, 2 + f * 4)
-		_limb(im, root, tip, 4.2, 3.6, line, line)
-		_limb(im, root, tip, 3.4, 2.8, skin_d, skin)
-	_limb(im, Vector2(150, 86), Vector2(128, 80), 4.8, 3.8, line, line)       # thumb
-	_limb(im, Vector2(150, 86), Vector2(129, 80), 3.9, 3.0, skin_d, skin)
-	_limb(im, Vector2(148, 104), Vector2(140, 96), 0.9, 0.5, line, line)
-	# and yours, on the right, with the same thing in it (clear of the choices)
-	var up := Vector2(-2, -42)
-	var metal := [Color("3a3e46"), Color("6e747e"), Color("a8b0ba"), Color("e8eef2")] if sun \
-		else [Color("5e3e14"), Color("a87828"), Color("d8a83c"), Color("f4d880")]
-	if not sun:                                               # the coat, held open
-		for y in range(48, 180):
-			var x := int(268.0 - pow(y - 48, 0.72) * 2.0)
-			_r(im, x, y, 320 - x, 1, Color("2a1016"))
-			for fold in [26, 44, 61]:
-				_r(im, x + fold + (y - 48) / 9, y, 3, 1, Color("3e1820"))
-			_r(im, x, y, 12, 1, Color("1c2238"))
-			_r(im, x, y, 3, 1, Color("3a4468"))
-			_r(im, x + 12, y, 1, 1, Color("10131f"))
-	_limb(im, up + Vector2(262, 111), up + Vector2(286, 111), 4.6, 4.6, metal[0], metal[2])    # barrel
-	_r(im, 260 + int(up.x), 108 + int(up.y), 24, 1, metal[3])
-	_limb(im, up + Vector2(287, 113), up + Vector2(296, 113), 8.5, 8.5, metal[0], metal[1])
-	for y in [109, 113, 117]:
-		_r(im, 284 + int(up.x), y + int(up.y), 14, 1, metal[2])
-	_limb(im, up + Vector2(298, 118), up + Vector2(304, 126), 7.0, 7.0, Color("3a1e14"), Color("6a3a24"))
-	for f in 3:
-		_limb(im, up + Vector2(312, 118 + f * 7), up + Vector2(295, 119 + f * 7), 4.0, 3.4, Color("6a4234"), Color("6a4234"))
-		_limb(im, up + Vector2(312, 118 + f * 7), up + Vector2(296, 119 + f * 7), 3.1, 2.6, SKIN_D, SKIN)
-	_limb(im, Vector2(344, 126), up + Vector2(316, 128), 18.0, 12.0, Color("4a3a2a") if sun else Color("1c2238"), Color("7a6248") if sun else Color("2c3452"))
-	_save(im, "res://assets/ui/closeups/%s.png" % ("mill_hand" if sun else "rook_hand"))

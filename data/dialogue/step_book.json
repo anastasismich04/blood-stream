@@ -15,7 +15,8 @@
 		"l0_2": {
 			"speaker": "Derrick",
 			"text": "The diary's come open. He always said it did that.",
-			"next": "l0_3"
+			"next": "l0_3",
+			"picture": "step_book"
 		},
 		"l0_3": {
 			"speaker": "Derrick",

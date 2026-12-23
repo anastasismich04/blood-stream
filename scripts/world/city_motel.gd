@@ -1,10 +1,12 @@
 extends Location
 ## First look at the City: Derrick's car pulls up outside the motel, he
 ## gets out, takes it in, and can walk the block before going inside.
+## Later, somebody is waiting for him in that car (cough_car).
 ## From the second night on, Ansel Rook can be waited for by the columns.
 
 const PARK := Vector2(214, 150)       # the car's resting place
 const CAR_DOOR := Vector2(200, 120)   # where Derrick stands when he gets out
+const INSIDE_CAR := preload("res://assets/ui/closeups/car_inside.png")
 
 @onready var car: Node2D = $World/Car
 @onready var entrance: Interactable = $Interactables/MotelEntrance
@@ -41,6 +43,9 @@ func _on_talked(id: String) -> void:
 	elif id == "city_front_doors" and GameState.get_flag("enter_office") == true:
 		GameState.flags.erase("enter_office")
 		leave_to(ScenePaths.APPOINTMENTS, "door")
+	elif id == "city_car" and GameState.get_flag("car_get_in") == true:
+		GameState.flags.erase("car_get_in")
+		_car_meeting()
 	elif id == "rook" and GameState.get_flag("nightly_rook_gone") == true:
 		rook.depart()
 
@@ -51,6 +56,26 @@ func _rook_comes_out() -> void:
 	if not await pause(1.4):
 		return
 	await talk("rook")
+	GameState.mode = GameState.Mode.EXPLORE
+	SaveManager.save_game()
+
+
+func _car_meeting() -> void:
+	GameState.mode = GameState.Mode.CUTSCENE
+	AudioManager.sfx("door")
+	player.visible = false
+	var inside := closeup(INSIDE_CAR)
+	if not await pause(1.4):
+		return
+	await talk("cough_car")
+	if not is_inside_tree():
+		return
+	AudioManager.sfx("door")
+	var tw := create_tween()
+	tw.tween_property(inside.get_child(0), "modulate:a", 0.0, 1.0)
+	await tw.finished
+	inside.queue_free()
+	player.visible = true
 	GameState.mode = GameState.Mode.EXPLORE
 	SaveManager.save_game()
 

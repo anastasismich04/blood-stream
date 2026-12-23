@@ -5,7 +5,7 @@ extends "res://tests/test_runner.gd"
 
 
 ## Parts can run side by side: city (the rules), evening, pell, favour
-## night, funeral, visit, brother, lair and chair (played).
+## night, funeral, visit, brother, lair, chair and cough (played).
 func _part() -> String:
 	var args := OS.get_cmdline_user_args()
 	return args[0] if args.size() > 0 else "city_all"
@@ -32,6 +32,8 @@ func _run(part: String) -> void:
 		await _test_lair_played()
 	if part in ["chair", "city_all"]:
 		await _test_chair_played()
+	if part in ["cough", "city_all"]:
+		await _test_cough_played()
 
 
 func _test_rules() -> void:
@@ -48,6 +50,7 @@ func _test_rules() -> void:
 	_test_brother()
 	_test_lair()
 	_test_chair()
+	_test_respect()
 	_test_reminders()
 	_test_profiles()
 	_test_questions()
@@ -1965,7 +1968,109 @@ func _test_chair_played() -> void:
 	await _talk_through()
 	await _until(func(): return GameState.can_move(), 3.0)
 	await _go(ScenePaths.TALLOW_STREET)
+	await _until(func(): return DialogueManager.current_id() == "tallow_respect", 4.0)
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
 	await _use(Vector2(117, 90), Vector2.UP)
 	check(_used and _used.name == "ShopDoor" and DialogueManager.get_current_node_id() == "ribbon", "a ribbon on the shop")
 	await _talk_through()
+	SaveManager.delete_save()
+
+
+func _before_the_car(written := "Lisle") -> void:
+	_before_the_chair()
+	_say("chair_lisle", ["What if"])
+	_say("chair_vail", ["Take the"])
+	_say("chair_halloran", ["It'll only"])
+	_say("chair_name", [written, written] if written == "Leave it" else [written])
+	_say("chair_gloves", [])
+	_say("chair_end", [])
+	_say("motel_wake_respect", [])
+
+
+func _test_respect() -> void:
+	print("Respect, and the man in the car")
+	for w in [["Lisle", "sec_has", "lisle"], ["Vail", "sec_has", "vail"], ["Miss Halloran", "sec_gone", "l0"], ["Leave it", "sec_has", "l0"]]:
+		_before_the_car(w[0])
+		check(_opens_at("tallow_ribbons") == w[2] and _opens_at("motel_bed") == "street", "the new card: " + w[0])
+		DialogueManager.start("tallow_vera")
+		var seen: Array = []
+		while DialogueManager.is_active():
+			seen.append(DialogueManager.get_current_node_id())
+			DialogueManager.advance()
+		check(w[1] in seen and Investigation.knows("c_ledger") and _opens_at("tallow_vera") == "again", "the Inspector: " + w[1])
+	for gave in [true, false]:
+		_before_the_car()
+		GameState.set_flag("gave_odile", gave)
+		check(_opens_at("bar_odile") == ("sec_np" if gave else "sec") and _say("bar_odile", ["What do you"]) and GameState.get_flag("odile_cowed") == true and not _opens_at("bar_odile").begins_with("sec"), "Odile, once")
+	check(_say("bar_tomas", ["Charge me"]) and GameState.get_flag("tomas_sec") == true and not _opens_at("bar_tomas").begins_with("sec"), "Tomas, once")
+	check(_opens_at("tallow_maret") == "sec" and _say("tallow_maret", []) and _opens_at("tallow_maret") == "l0", "the stair")
+	check(_opens_at("city_car") == "l0" and _say("tallow_osk", []) and GameState.get_flag("car_note") == true and _opens_at("tallow_osk") != "sec", "a note under the cup")
+	check(_opens_at("motel_bed") == "car" and _profile("Harlequin").size() > 0 and _opens_at("city_car") == "in", "where next: the car")
+	check(_say("city_car", ["Not yet"]) and GameState.get_flag("car_get_in") != true, "not yet")
+	# whatever he asks or doesn't, he leaves knowing the things that matter
+	for deal in [["I want some", "deal_money", 50], ["You'll get", "deal_yes", 0], ["What if he", "deal_open", 0]]:
+		for asked in [[], ["Why me"], ["How do you get"], ["Why do you want", "Why me", "How do you get"]]:
+			_before_the_car()
+			_say("tallow_osk", [])
+			var had := GameState.money
+			check(_say("cough_car", asked + ["What does it pay", deal[0]]) and GameState.money == had + deal[2] and GameState.get_flag(deal[1]) == true and GameState.get_flag("car_met") == true, "the deal: %s, asked %d" % [deal[1], asked.size()])
+			check(["h_began", "h_me", "p_rook_room", "h_pell_early", "h_deal"].all(func(id): return Investigation.knows(id)), "nothing important missed")
+	GameState.set_flag("pell_card")
+	GameState.set_flag("prep_started")
+	check(_question("Who comes into room six?").text.contains("Rook") and _question("Who hired me?").text.contains("my own car") and _question("How did it start?").text.contains("damp"), "three answers")
+	GameState.set_flag("night_one_done")
+	check(_opens_at("city_car") == "after" and _opens_at("motel_bed") in ["done", "raised"], "and that's the night")
+	GameState.reset()
+
+
+func _test_cough_played() -> void:
+	print("Respect, and the man in the car, played")
+	_take_over_current_scene()
+	await get_tree().process_frame
+	_before_the_car()
+	for f in ["motel_entered", "prep_started", "prep_done", "app_seen", "city_arrived", "tallow_seen", "lead_walk", "bar_seen", "steps_seen", "funeral_thoughts", "brother_thoughts", "lair_thoughts", "chair_thoughts", "rook_secretary", "overheard_stair"]:
+		GameState.set_flag(f)
+	GameState.spawn_point = "west"
+	await _go(ScenePaths.TALLOW_STREET)
+	await _until(func(): return DialogueManager.current_id() == "tallow_respect", 4.0)
+	check(DialogueManager.current_id() == "tallow_respect", "the street goes quiet")
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	await _use(Vector2(236, 114), Vector2.UP)
+	check(DialogueManager.current_id() == "tallow_osk", "Osk, waving")
+	await _talk_through()
+	SaveManager.load_game()
+	check(GameState.get_flag("car_note") == true, "the note is saved")
+	GameState.player_position = Vector2.ZERO
+	GameState.spawn_point = "east"
+	await _go(ScenePaths.CITY_MOTEL)
+	await _use(Vector2(214, 120), Vector2.DOWN)
+	check(_used and _used.name == "Car", "the car")
+	await _to_choice()
+	_press(KEY_SPACE)    # get in
+	await _until(func(): return DialogueManager.current_id() == "cough_car", 5.0)
+	var block: Location = get_tree().current_scene
+	check(DialogueManager.current_id() == "cough_car" and not block.player.visible, "somebody in it")
+	await _to_choice()
+	for i in 3:
+		_press(KEY_S)
+	_press(KEY_SPACE)    # what does it pay
+	await _seconds(0.1)
+	await _to_choice()
+	_press(KEY_SPACE)    # some of it now
+	await _seconds(0.1)
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 5.0)
+	check(GameState.can_move() and block.player.visible and GameState.get_flag("deal_money") == true and Investigation.knows("h_me"), "and out again")
+	SaveManager.load_game()
+	check(GameState.get_flag("car_met") == true and GameState.get_flag("car_get_in") != true, "saved, once")
+	GameState.player_position = Vector2.ZERO
+	GameState.spawn_point = "door"
+	await _go(ScenePaths.MOTEL_ROOM)
+	await _until(func(): return DialogueManager.current_id() == "motel_after_car", 6.0)
+	check(DialogueManager.current_id() == "motel_after_car", "a receipt")
+	await _talk_through()
+	await _until(func(): return GameState.can_move(), 3.0)
+	await _sleep("")
 	SaveManager.delete_save()

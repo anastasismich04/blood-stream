@@ -251,6 +251,20 @@
 			"requires": {
 				"chair_woke": true
 			}
+		},
+		{
+			"last": "Somebody with a bad chest paid for my cup. He says he's sitting in my car.",
+			"next": "the car, outside the motel.",
+			"requires": {
+				"car_note": true
+			}
+		},
+		{
+			"last": "The one with the cough hired me to kill the other one. Not yet, he says.",
+			"next": "room six, and sleep.",
+			"requires": {
+				"car_met": true
+			}
 		}
 	]
 }

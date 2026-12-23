@@ -6,6 +6,13 @@
 			"branches": [
 				{
 					"requires": {
+						"chair_woke": true,
+						"tomas_sec": false
+					},
+					"next": "sec"
+				},
+				{
+					"requires": {
 						"funeral_done": true,
 						"alibi_tomas": true,
 						"alibi_told": false,
@@ -123,6 +130,65 @@
 				}
 			],
 			"next": "order"
+		},
+		"sec": {
+			"speaker": "Tomas",
+			"text": "Secretary.",
+			"next": "sec_1"
+		},
+		"sec_1": {
+			"speaker": "Derrick",
+			"text": "The whole bar's found something to look at in the bottom of its glass.",
+			"next": "sec_2"
+		},
+		"sec_2": {
+			"speaker": "Tomas",
+			"text": "That one's paid for.",
+			"next": "sec_3"
+		},
+		"sec_3": {
+			"speaker": "Derrick",
+			"text": "Who by?",
+			"next": "sec_4"
+		},
+		"sec_4": {
+			"speaker": "Tomas",
+			"text": "Nobody. That's how it works now, isn't it?",
+			"choices": [
+				{
+					"text": "Charge me what you charge everybody.",
+					"next": "sec_no"
+				},
+				{
+					"text": "I could get used to this.",
+					"next": "sec_yes"
+				}
+			]
+		},
+		"sec_no": {
+			"speaker": "Tomas",
+			"text": "You're not everybody. You weren't last week, either. I just hadn't worked it out.",
+			"set_flags": {
+				"tomas_sec": true
+			}
+		},
+		"sec_yes": {
+			"speaker": "Derrick",
+			"text": "He wipes the same glass three times.",
+			"next": "sec_yes_1"
+		},
+		"sec_yes_1": {
+			"speaker": "Tomas",
+			"text": "They all do.",
+			"effects": {
+				"suspicion": {
+					"tomas": 1
+				}
+			},
+			"set_flags": {
+				"tomas_sec": true,
+				"tomas_cowed": true
+			}
 		},
 		"al": {
 			"speaker": "Derrick",

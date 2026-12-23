@@ -194,6 +194,13 @@ flag `chair_sit`) and `appointments.gd` runs `_chair_night()`: three callers
 follows. The answer is one of `name_lisle`, `name_vail`, `name_halloran`, `name_none`,
 and Tallow Street reads those flags from the next evening on.
 
+### Respect, and the man in the car
+The evening after the chair (`chair_woke`), Tallow Street and the Bell treat him as the
+Secretary: one-time `sec` nodes in each person's dialogue. Osk passes on a note
+(`car_note`), and the parked car then opens `cough_car`, played over the close-up
+`car_inside.png` (`Location.closeup()`). Anything important he doesn't ask about is
+volunteered before the end.
+
 ## Questions and "Where was I?"
 The desk's QUESTIONS tab (`Questions`, `data/story/questions.json`) gathers what
 the player should know under plain questions: his conclusion on the front, clues on

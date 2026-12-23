@@ -69,6 +69,12 @@
 						"alibi_odile": true,
 						"alibi_ok": true
 					}
+				},
+				{
+					"text": "She stops writing when I sit down.",
+					"requires": {
+						"odile_sec": true
+					}
 				}
 			],
 			"loose": [
@@ -157,7 +163,8 @@
 			],
 			"known_by": [
 				"p_odile"
-			]
+			],
+			"changes": []
 		},
 		{
 			"id": "tomas",
@@ -239,6 +246,12 @@
 						"alibi_tomas": true,
 						"alibi_ok": true
 					}
+				},
+				{
+					"text": "He won't let me pay. He looks at me the way he used to look at Pell's letters.",
+					"requires": {
+						"tomas_sec": true
+					}
 				}
 			],
 			"loose": [
@@ -310,7 +323,8 @@
 						"vera_visited": false
 					}
 				}
-			]
+			],
+			"changes": []
 		},
 		{
 			"id": "rook",
@@ -423,6 +437,9 @@
 					"requires": {
 						"key_friend": true
 					}
+				},
+				{
+					"intel": "p_rook_room"
 				}
 			],
 			"loose": [
@@ -841,6 +858,9 @@
 					"requires": {
 						"brother_told": true
 					}
+				},
+				{
+					"intel": "c_ledger"
 				}
 			],
 			"loose": [
@@ -1030,8 +1050,16 @@
 						"cups_job": true,
 						"nightly_cups_paid": false
 					}
+				},
+				{
+					"text": "He's waving at me, from the cart. He's never been pleased to see me before.",
+					"requires": {
+						"respect_seen": true,
+						"car_note": false
+					}
 				}
-			]
+			],
+			"changes": []
 		},
 		{
 			"id": "pim",
@@ -1088,7 +1116,8 @@
 						"pim_safe": false
 					}
 				}
-			]
+			],
+			"changes": []
 		},
 		{
 			"id": "ilse",
@@ -1115,7 +1144,8 @@
 					}
 				}
 			],
-			"loose": []
+			"loose": [],
+			"changes": []
 		},
 		{
 			"id": "stair",
@@ -1134,7 +1164,8 @@
 					"text": "He won't talk about Harlequin under a lamp. So somebody's listening, or he thinks so."
 				}
 			],
-			"loose": []
+			"loose": [],
+			"changes": []
 		},
 		{
 			"id": "tobias",
@@ -1160,7 +1191,8 @@
 					}
 				}
 			],
-			"loose": []
+			"loose": [],
+			"changes": []
 		},
 		{
 			"id": "gloves",
@@ -1193,9 +1225,13 @@
 				},
 				{
 					"intel": "h_clocks"
+				},
+				{
+					"intel": "h_deal"
 				}
 			],
-			"loose": []
+			"loose": [],
+			"changes": []
 		},
 		{
 			"id": "cough",
@@ -1216,9 +1252,53 @@
 				},
 				{
 					"intel": "h_him_first"
+				},
+				{
+					"intel": "h_began"
+				},
+				{
+					"intel": "h_why"
+				},
+				{
+					"intel": "h_me"
+				},
+				{
+					"text": "He gave me fifty marks on account.",
+					"requires": {
+						"deal_money": true
+					}
+				},
+				{
+					"text": "I told him I'd do it. He said I was kind.",
+					"requires": {
+						"deal_yes": true
+					}
+				},
+				{
+					"text": "I asked what happens if the other one pays more. He expected it.",
+					"requires": {
+						"deal_open": true
+					}
 				}
 			],
-			"loose": []
+			"loose": [
+				{
+					"text": "He's sitting in my car, outside the motel.",
+					"requires": {
+						"car_note": true,
+						"car_met": false
+					}
+				}
+			],
+			"changes": [
+				{
+					"requires": {
+						"car_met": true
+					},
+					"mood": "Needs me",
+					"role": "The one with the cough. He hired me."
+				}
+			]
 		}
 	]
 }

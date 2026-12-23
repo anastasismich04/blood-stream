@@ -1,7 +1,22 @@
 {
 	"id": "tallow_bastian",
-	"start": "l0",
+	"start": "r",
 	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"chair_woke": true
+					},
+					"next": "sec"
+				}
+			],
+			"next": "l0"
+		},
+		"sec": {
+			"speaker": "Bastian",
+			"text": "It's a pleasant evening, Secretary. You'll find I've always said so."
+		},
 		"l0": {
 			"speaker": "Bastian",
 			"text": "It's a pleasant evening. I've nothing to add to that."

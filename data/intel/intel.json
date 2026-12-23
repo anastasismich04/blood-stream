@@ -247,6 +247,46 @@
 			"title": "Two for one",
 			"text": "I left the line empty, so nobody went down. By the next evening there were two ribbons on one step."
 		},
+		"h_began": {
+			"subject": "harlequin",
+			"title": "How it began",
+			"text": "A damp patch in a cellar, and two clerks. Somebody went down to look, and it stopped for a year. \"It was decided,\" he says. He does not say who by.",
+			"slot": "routine"
+		},
+		"h_why": {
+			"subject": "harlequin",
+			"title": "Why he wants it",
+			"text": "The one with the cough thinks it would stop if nobody was left to count. I asked what happens then. He coughed.",
+			"slot": "habits"
+		},
+		"h_me": {
+			"subject": "harlequin",
+			"title": "Why me",
+			"text": "He wanted somebody who would say yes. He has been reading about my brother. I do not know what he thinks he read.",
+			"slot": "habits"
+		},
+		"h_pell_early": {
+			"subject": "harlequin",
+			"title": "An empty chair",
+			"text": "The one with the cough had Rook write Pell in the diary before I got here. He needed the chair empty by the time I came.",
+			"slot": "security"
+		},
+		"h_deal": {
+			"subject": "harlequin",
+			"title": "Not yet",
+			"text": "The other one only comes up the stairs when the sum is wrong. I am to carry on in the chair until somebody makes it wrong.",
+			"slot": "routine"
+		},
+		"p_rook_room": {
+			"subject": "people",
+			"title": "Room six was his",
+			"text": "Rook had my room, the winter Elspeth was called in. He knows how the chain comes off. They send him up with the notes, and he does not remember."
+		},
+		"c_ledger": {
+			"subject": "city",
+			"title": "The Inspector counts",
+			"text": "Sallow is putting names to the ribbons, and looking for the ones who had an appointment first. A couple of weeks, she thinks."
+		},
 		"h_him_first": {
 			"subject": "harlequin",
 			"title": "Him first",

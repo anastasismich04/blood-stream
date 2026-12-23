@@ -33,6 +33,20 @@
 				},
 				{
 					"requires": {
+						"chair_woke": true,
+						"car_note": false
+					},
+					"next": "street"
+				},
+				{
+					"requires": {
+						"car_note": true,
+						"car_met": false
+					},
+					"next": "car"
+				},
+				{
+					"requires": {
 						"funeral_done": true,
 						"alibi_tomas": true,
 						"alibi_told": false,
@@ -137,6 +151,40 @@
 		"lair_1": {
 			"speaker": "Derrick",
 			"text": "Rook's got the key to that oak door, on a string. The main doors.",
+			"choices": [
+				{
+					"text": "Sleep.",
+					"next": "",
+					"set_flags": {
+						"sleep_now": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"street": {
+			"speaker": "Derrick",
+			"text": "There's a basket at my door, and I haven't been down Tallow Street to see who's sorry.",
+			"choices": [
+				{
+					"text": "Sleep.",
+					"next": "",
+					"set_flags": {
+						"sleep_now": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"car": {
+			"speaker": "Derrick",
+			"text": "There's a man with a bad chest sitting in my car. He'll catch his death.",
 			"choices": [
 				{
 					"text": "Sleep.",

@@ -13,6 +13,13 @@
 				},
 				{
 					"requires": {
+						"chair_woke": true,
+						"vera_sec": false
+					},
+					"next": "sec"
+				},
+				{
+					"requires": {
 						"nightly_vera": true
 					},
 					"next": "again"
@@ -43,6 +50,75 @@
 				}
 			],
 			"next": "dead"
+		},
+		"sec": {
+			"speaker": "Inspector",
+			"text": "Secretary Marrow. I had to read it twice.",
+			"next": "sec_1"
+		},
+		"sec_1": {
+			"speaker": "Inspector",
+			"text": "A wine merchant, hardly unpacked, and he's got the best chair in the City.",
+			"next": "sec_2"
+		},
+		"sec_2": {
+			"speaker": "Derrick",
+			"text": "I interview well.",
+			"next": "sec_3"
+		},
+		"sec_3": {
+			"speaker": "Inspector",
+			"text": "Somebody dies near you, and you go up in the world. I only notice because it's my job.",
+			"next": "sec_r"
+		},
+		"sec_r": {
+			"branches": [
+				{
+					"requires": {
+						"hal_gone": true
+					},
+					"next": "sec_gone"
+				}
+			],
+			"next": "sec_has"
+		},
+		"sec_gone": {
+			"speaker": "Inspector",
+			"text": "Miss Halloran sent word she'd a ledger for me. Then she had an appointment.",
+			"next": "sec_gone_1"
+		},
+		"sec_gone_1": {
+			"speaker": "Derrick",
+			"text": "I'll look into it, I say.",
+			"next": "sec_gone_2"
+		},
+		"sec_gone_2": {
+			"speaker": "Inspector",
+			"text": "I'm sure. I'll have to start it again, from the doors. It'll take me a couple of weeks.",
+			"next": "sec_end"
+		},
+		"sec_has": {
+			"speaker": "Inspector",
+			"text": "Miss Halloran's brought me a ledger. Twenty-two ribbons, with dates. It's better than anything I've got.",
+			"next": "sec_has_1"
+		},
+		"sec_has_1": {
+			"speaker": "Inspector",
+			"text": "I'm going to find out which of them had an appointment first. It'll take me a couple of weeks.",
+			"next": "sec_end"
+		},
+		"sec_end": {
+			"speaker": "Derrick",
+			"text": "A couple of weeks. She tells me that as if I'm on her side.",
+			"effects": {
+				"learn": [
+					"c_ledger"
+				]
+			},
+			"set_flags": {
+				"vera_sec": true,
+				"nightly_vera": true
+			}
 		},
 		"torn": {
 			"speaker": "Inspector",

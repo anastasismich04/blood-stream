@@ -22,6 +22,12 @@
 					"needs": {
 						"intel": "h_him_first"
 					}
+				},
+				{
+					"text": "The one with the cough. He told me so himself, in my own car. He wants the other one dead, and he wants me to wait.",
+					"needs": {
+						"intel": "h_deal"
+					}
 				}
 			],
 			"clues": [
@@ -45,6 +51,12 @@
 					"text": "A note on my nightstand, same ink. \"Him first, please. Not me.\"",
 					"needs": {
 						"intel": "h_him_first"
+					}
+				},
+				{
+					"text": "\"It's in the contract. I signed it.\"",
+					"needs": {
+						"intel": "h_deal"
 					}
 				}
 			]
@@ -284,6 +296,27 @@
 			]
 		},
 		{
+			"title": "How did it start?",
+			"show": {
+				"requires": {
+					"car_met": true
+				}
+			},
+			"answers": [
+				{
+					"text": "A damp patch, and two clerks. Somebody went down to look at it, and it stopped for a year. One of them picked who."
+				}
+			],
+			"clues": [
+				{
+					"text": "\"It was decided that somebody should.\" He said it to the dashboard."
+				},
+				{
+					"text": "His desk is covered in letters he can't finish. I'd like to see the first one."
+				}
+			]
+		},
+		{
 			"title": "What happened to the three before me?",
 			"show": {
 				"requires": {
@@ -383,6 +416,12 @@
 			"answers": [
 				{
 					"text": "Rook did, the night before I got here. He doesn't remember why."
+				},
+				{
+					"text": "Rook did, because the one with the cough asked him to. He wanted that chair empty before I came.",
+					"needs": {
+						"intel": "h_pell_early"
+					}
 				}
 			],
 			"clues": [
@@ -397,6 +436,12 @@
 					"requires": {
 						"rook_desk": true
 					}
+				},
+				{
+					"text": "They have Rook write things, and he doesn't remember. The one with the cough told me.",
+					"needs": {
+						"intel": "h_pell_early"
+					}
 				}
 			]
 		},
@@ -410,6 +455,12 @@
 			"answers": [
 				{
 					"text": "Somebody with no use for a chain."
+				},
+				{
+					"text": "Rook. They send him up with the notes, and he forgets he's been. It used to be his room.",
+					"needs": {
+						"intel": "p_rook_room"
+					}
 				}
 			],
 			"clues": [
@@ -432,6 +483,12 @@
 						"needs": {
 							"intel": "p_rook_odd"
 						}
+					}
+				},
+				{
+					"text": "The chain lifts off the wall. Rook found that out, the winter Elspeth was called in.",
+					"needs": {
+						"intel": "p_rook_room"
 					}
 				}
 			]

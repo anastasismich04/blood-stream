@@ -77,6 +77,10 @@ func _walk_in() -> void:
 		if not await pause(0.4):
 			return
 		await talk("motel_after_funeral")
+	elif GameState.get_flag("car_met") and not GameState.get_flag("car_thoughts"):
+		if not await pause(0.4):
+			return
+		await talk("motel_after_car")
 	elif GameState.get_flag("chair_one") and not GameState.get_flag("chair_thoughts"):
 		if not await pause(0.4):
 			return
@@ -127,15 +131,7 @@ func _sleepless() -> void:
 	await talk("motel_sleepless")
 	if not is_inside_tree():
 		return
-	var layer := CanvasLayer.new()
-	layer.layer = 5  # over the room, under the text box
-	var picture := TextureRect.new()
-	picture.texture = GRIP
-	picture.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	picture.modulate.a = 0.0
-	layer.add_child(picture)
-	add_child(layer)
-	create_tween().tween_property(picture, "modulate:a", 1.0, 0.8)
+	closeup(GRIP)
 	if await pause(1.0):
 		await talk("revolver_clean")
 

@@ -29,6 +29,7 @@ func _init() -> void:
 	_revolver_grip()
 	_lair()
 	_callers()
+	_car_inside()
 	print("city art written")
 	quit()
 
@@ -935,3 +936,66 @@ func _callers() -> void:
 			_p(im2, x, 14 + b, Color("a8947a"))
 		_p(im2, 11, 22 + b, Color("e0c060"))
 		_r(im2, 7, 16 + b, 1, 7, Color("c8a860")))
+
+
+## From the driver's seat, on the right: a passenger, and a clock that works.
+func _car_inside() -> void:
+	var im := _img(320, 180)
+	var disc := func(cx: int, cy: int, rx: float, ry: float, c: Color):
+		for y in range(int(cy - ry), int(cy + ry) + 1):
+			var w := rx * sqrt(maxf(0.0, 1.0 - pow((y - cy) / ry, 2.0)))
+			_r(im, int(cx - w), y, int(w * 2.0) + 1, 1, c)
+	_r(im, 0, 0, 320, 180, Color("0c0a0c"))
+	for y in range(14, 98):                                   # windscreen, misted
+		var lean := int((98 - y) * 0.16)
+		_r(im, 14 + lean, y, 292 - lean * 2, 1, Color("1c1a28").lerp(Color("2c2838"), y / 98.0))
+	for g in [[92, 34, 24, Color("4a2230")], [92, 34, 14, Color("6e2a36")], [226, 40, 22, Color("3a2c50")], [226, 40, 11, Color("5a4478")], [280, 60, 9, Color("4a3e34")]]:
+		disc.call(g[0], g[1], g[2], g[2], g[3])               # neon and lamps through the wet
+	for i in 40:
+		var x := 36 + (i * 53) % 250
+		_r(im, x, 20 + (i * 29) % 60, 1, 3 + i % 6, Color("4a465a"))
+	_r(im, 158, 4, 4, 12, Color("141114"))                    # mirror
+	_r(im, 138, 12, 44, 11, Color("1c181a"))
+	_r(im, 140, 14, 40, 7, Color("34303e"))
+	for y in range(98, 180):                                  # dashboard
+		_r(im, 0, y, 320, 1, Color("2e2018").lerp(Color("120c0a"), (y - 98) / 60.0))
+	_r(im, 0, 98, 320, 2, Color("4a3426"))
+	disc.call(162, 118, 15, 15, Color("6a4a2c"))              # the clock
+	disc.call(162, 118, 13, 13, Color("e8c47c"))
+	disc.call(162, 118, 11, 11, Color("f4dca4"))
+	for a in 12:
+		var t := Vector2.UP.rotated(a * TAU / 12.0) * 10.0
+		_p(im, 162 + int(round(t.x)), 118 + int(round(t.y)), Color("5a3a1c"))
+	for i in 7:                                               # eleven minutes past four
+		var h := Vector2.UP.rotated(TAU * (4.0 + 11.0 / 60.0) / 12.0) * i * 0.85
+		_p(im, 162 + int(round(h.x)), 118 + int(round(h.y)), Color("2a1408"))
+		_p(im, 163 + int(round(h.x)), 118 + int(round(h.y)), Color("2a1408"))
+	for i in 10:
+		var m := Vector2.UP.rotated(TAU * 11.0 / 60.0) * i
+		_p(im, 162 + int(round(m.x)), 118 + int(round(m.y)), Color("2a1408"))
+	for a in range(0, 360, 1):                                # wheel, on the right
+		var w := Vector2(cos(deg_to_rad(a)) * 44.0, sin(deg_to_rad(a)) * 38.0)
+		_r(im, 248 + int(w.x), 136 + int(w.y), 4, 4, Color("0a0808") if a > 180 and a < 330 else Color("060505"))
+	_r(im, 208, 134, 82, 5, Color("0a0808"))
+	disc.call(249, 136, 9, 8, Color("1c1614"))
+	# the passenger: hat, scarf, blanket
+	disc.call(66, 156, 58, 62, Color("4e262c"))
+	for y in range(100, 180, 9):
+		var w := 58.0 * sqrt(maxf(0.0, 1.0 - pow((y - 156) / 62.0, 2.0)))
+		_r(im, int(66 - w), y, int(w * 2.0), 2, Color("8a744c"))
+	for x in range(24, 112, 14):
+		for y in range(108, 180):
+			if im.get_pixel(x, y).is_equal_approx(Color("4e262c")):
+				_p(im, x, y, Color("6a3a34"))
+	disc.call(68, 70, 20, 24, Color("0c0909"))
+	_r(im, 46, 76, 46, 24, Color("5a5648"))                   # scarf
+	for y in range(78, 100, 4):
+		_r(im, 46, y, 46, 1, Color("6e6a58"))
+	_r(im, 44, 34, 48, 22, Color("16110f"))                   # hat
+	_r(im, 46, 32, 44, 2, Color("241c18"))
+	_r(im, 44, 50, 48, 5, Color("2e2018"))
+	_r(im, 32, 55, 76, 5, Color("120e0c"))
+	_r(im, 32, 55, 76, 1, Color("2a201c"))
+	for i in 30:                                              # clock light on his near side
+		_p(im, 91, 76 + i % 24, Color("a08c58"))
+	_save(im, "res://assets/ui/closeups/car_inside.png")

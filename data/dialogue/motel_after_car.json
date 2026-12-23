@@ -1,0 +1,28 @@
+{
+	"id": "motel_after_car",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "One of them pays me to keep it going. The other one pays me to stop him.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "It was decided, he said. I know that sort of sentence. You only use it when it was you.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "A receipt. He'd no business reading that.",
+			"set_flags": {
+				"car_thoughts": true
+			}
+		}
+	}
+}

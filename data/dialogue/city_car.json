@@ -1,13 +1,52 @@
 {
 	"id": "city_car",
-	"start": "l0",
+	"start": "r",
 	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"car_note": true,
+						"car_met": false
+					},
+					"next": "in"
+				},
+				{
+					"requires": {
+						"car_met": true
+					},
+					"next": "after"
+				}
+			],
+			"next": "l0"
+		},
+		"in": {
+			"speaker": "Derrick",
+			"text": "The windows are misted up. Somebody's wiped a hole in it, from the inside.",
+			"choices": [
+				{
+					"text": "Get in.",
+					"next": "",
+					"set_flags": {
+						"car_get_in": true
+					}
+				},
+				{
+					"text": "Not yet.",
+					"next": ""
+				}
+			]
+		},
+		"after": {
+			"speaker": "Derrick",
+			"text": "It smells of cough mixture. I've left the window down."
+		},
 		"l0": {
 			"speaker": "Derrick",
 			"text": "She'll keep. Nobody's stealing that.",
-			"next": "l1"
+			"next": "l0_1"
 		},
-		"l1": {
+		"l0_1": {
 			"speaker": "Derrick",
 			"text": "I've tried to give her away. Twice."
 		}

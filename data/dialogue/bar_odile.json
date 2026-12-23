@@ -6,6 +6,21 @@
 			"branches": [
 				{
 					"requires": {
+						"chair_woke": true,
+						"odile_sec": false,
+						"gave_odile": true
+					},
+					"next": "sec_np"
+				},
+				{
+					"requires": {
+						"chair_woke": true,
+						"odile_sec": false
+					},
+					"next": "sec"
+				},
+				{
+					"requires": {
 						"funeral_done": true,
 						"alibi_odile": true,
 						"alibi_told": false,
@@ -145,6 +160,70 @@
 				}
 			],
 			"next": "first"
+		},
+		"sec_np": {
+			"speaker": "Derrick",
+			"text": "She sees me, and her hand stops. It's the first time it's stopped since they took her paper.",
+			"next": "sec_r"
+		},
+		"sec": {
+			"speaker": "Derrick",
+			"text": "She sees me, and puts the pencil down. I've never seen her do that.",
+			"next": "sec_r"
+		},
+		"sec_r": {
+			"speaker": "Odile",
+			"text": "I sat outside that door for years. I've seen what the chair does to people.",
+			"next": "sec_r_1"
+		},
+		"sec_r_1": {
+			"speaker": "Derrick",
+			"text": "What does it do?",
+			"next": "sec_r_2"
+		},
+		"sec_r_2": {
+			"speaker": "Odile",
+			"text": "It's very comfortable.",
+			"choices": [
+				{
+					"text": "You can write that down.",
+					"next": "sec_w"
+				},
+				{
+					"text": "What do you remember about the night it rang?",
+					"next": "sec_m"
+				}
+			]
+		},
+		"sec_w": {
+			"speaker": "Odile",
+			"text": "No. I don't believe I can.",
+			"next": "sec_w_1"
+		},
+		"sec_w_1": {
+			"speaker": "Derrick",
+			"text": "She waits until I've gone before she moves. I can feel her waiting.",
+			"set_flags": {
+				"odile_sec": true
+			}
+		},
+		"sec_m": {
+			"speaker": "Odile",
+			"text": "Whatever you'd like me to, Secretary.",
+			"next": "sec_m_1"
+		},
+		"sec_m_1": {
+			"speaker": "Derrick",
+			"text": "I hadn't even asked nicely.",
+			"effects": {
+				"suspicion": {
+					"odile": 1
+				}
+			},
+			"set_flags": {
+				"odile_sec": true,
+				"odile_cowed": true
+			}
 		},
 		"al": {
 			"speaker": "Derrick",

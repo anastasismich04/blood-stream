@@ -1,7 +1,52 @@
 {
 	"id": "tallow_ribbons",
-	"start": "l0",
+	"start": "r",
 	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"name_lisle": true,
+						"chair_woke": true,
+						"ribbon_new": false
+					},
+					"next": "lisle"
+				},
+				{
+					"requires": {
+						"name_vail": true,
+						"chair_woke": true,
+						"ribbon_new": false
+					},
+					"next": "vail"
+				}
+			],
+			"next": "l0"
+		},
+		"lisle": {
+			"speaker": "Derrick",
+			"text": "There's a new card. LISLE. It's pinned over an older one, with the same name on it.",
+			"next": "lisle_1"
+		},
+		"lisle_1": {
+			"speaker": "Derrick",
+			"text": "The ribbons match.",
+			"set_flags": {
+				"ribbon_new": true
+			}
+		},
+		"vail": {
+			"speaker": "Derrick",
+			"text": "There's a new card. VAIL. The ribbon's silk.",
+			"next": "vail_1"
+		},
+		"vail_1": {
+			"speaker": "Derrick",
+			"text": "There's a smaller card under it, from Vespertine. \"Good evening.\"",
+			"set_flags": {
+				"ribbon_new": true
+			}
+		},
 		"l0": {
 			"speaker": "Derrick",
 			"text": "White ribbon on the door. Fresh. The one next to it has gone yellow.",

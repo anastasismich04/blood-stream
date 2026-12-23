@@ -1,0 +1,28 @@
+{
+	"id": "tallow_respect",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "It goes quiet one door ahead of me, all the way down the street.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Derrick",
+			"text": "A man steps off the pavement to let me by. There's room for six.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Osk",
+			"text": "Secretary! Over here, sir! It's hot!",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Derrick",
+			"text": "Osk. I don't think he's ever called anybody sir.",
+			"set_flags": {
+				"respect_seen": true
+			}
+		}
+	}
+}

@@ -1,0 +1,439 @@
+{
+	"id": "cough_car",
+	"start": "l0",
+	"nodes": {
+		"l0": {
+			"speaker": "Derrick",
+			"text": "He's in the passenger seat, under a blanket. Hat down, scarf up. He doesn't look round.",
+			"next": "l0_1"
+		},
+		"l0_1": {
+			"speaker": "Cough",
+			"text": "I hope you don't mind. It's the only clock in the City with hands.",
+			"next": "l0_2"
+		},
+		"l0_2": {
+			"speaker": "Derrick",
+			"text": "Eleven minutes past four. He can't take his eyes off it.",
+			"next": "l0_3"
+		},
+		"l0_3": {
+			"speaker": "Cough",
+			"text": "He thinks I'm asleep. You ought to know how it began, before you decide anything.",
+			"next": "l0_4"
+		},
+		"l0_4": {
+			"speaker": "Cough",
+			"text": "It was a damp patch, in a cellar. We were both clerks. Then the people on the ground floor stopped waking up.",
+			"next": "l0_5"
+		},
+		"l0_5": {
+			"speaker": "Cough",
+			"text": "Somebody went down to look, and it stopped. For a whole year.",
+			"next": "l0_6"
+		},
+		"l0_6": {
+			"speaker": "Derrick",
+			"text": "Somebody.",
+			"next": "l0_7"
+		},
+		"l0_7": {
+			"speaker": "Cough",
+			"text": "It was decided that somebody should.",
+			"next": "l0_8"
+		},
+		"l0_8": {
+			"speaker": "Derrick",
+			"text": "It was decided. He says it to the dashboard.",
+			"next": "l0_9"
+		},
+		"l0_9": {
+			"speaker": "Cough",
+			"text": "The second year, it was easier to decide.",
+			"choices": [
+				{
+					"text": "Why do you want him dead?",
+					"next": "why",
+					"requires": {
+						"c_why": false
+					}
+				},
+				{
+					"text": "Why me?",
+					"next": "me",
+					"requires": {
+						"c_me": false
+					}
+				},
+				{
+					"text": "How do you get past my chain?",
+					"next": "chain",
+					"requires": {
+						"c_chain": false
+					}
+				},
+				{
+					"text": "What does it pay?",
+					"next": "pay"
+				}
+			],
+			"effects": {
+				"learn": [
+					"h_began"
+				]
+			}
+		},
+		"why": {
+			"speaker": "Cough",
+			"text": "Because he's right. Every night, he's right, and it goes on. If there was nobody left to count, we'd have to stop.",
+			"next": "why_1"
+		},
+		"why_1": {
+			"speaker": "Derrick",
+			"text": "And when you've stopped?",
+			"next": "why_2"
+		},
+		"why_2": {
+			"speaker": "Cough",
+			"text": "......",
+			"next": "why_3"
+		},
+		"why_3": {
+			"speaker": "Derrick",
+			"text": "He coughs until the question's gone away.",
+			"next": "more",
+			"effects": {
+				"learn": [
+					"h_why"
+				]
+			},
+			"set_flags": {
+				"c_why": true
+			}
+		},
+		"me": {
+			"speaker": "Cough",
+			"text": "I asked three others first. They had principles. He offers everybody the chair, you see, and they said no, and...",
+			"next": "me_1"
+		},
+		"me_1": {
+			"speaker": "Derrick",
+			"text": "I've seen the coats.",
+			"next": "me_2"
+		},
+		"me_2": {
+			"speaker": "Cough",
+			"text": "So I looked for somebody who'd say yes. I read about your brother.",
+			"next": "me_3"
+		},
+		"me_3": {
+			"speaker": "Derrick",
+			"text": "Vampires got him.",
+			"next": "me_4"
+		},
+		"me_4": {
+			"speaker": "Cough",
+			"text": "Yes. That's what it says in the report.",
+			"next": "me_5"
+		},
+		"me_5": {
+			"speaker": "Cough",
+			"text": "There was a receipt, as well.",
+			"next": "me_6"
+		},
+		"me_6": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "me_7"
+		},
+		"me_7": {
+			"speaker": "Derrick",
+			"text": "I ask him if he's warm enough.",
+			"next": "more",
+			"effects": {
+				"learn": [
+					"h_me"
+				]
+			},
+			"set_flags": {
+				"c_me": true
+			}
+		},
+		"chain": {
+			"speaker": "Cough",
+			"text": "I don't. The clerk does it. He's a very gentle tread.",
+			"next": "chain_1"
+		},
+		"chain_1": {
+			"speaker": "Derrick",
+			"text": "Rook.",
+			"next": "chain_2"
+		},
+		"chain_2": {
+			"speaker": "Cough",
+			"text": "That was his room, the winter his wife was called in. The chain lifts off the wall. He found that out.",
+			"next": "chain_3"
+		},
+		"chain_3": {
+			"speaker": "Cough",
+			"text": "He won't remember. He never remembers what we have him write, either. Mr. Pell's name, for instance. I needed that chair empty by the time you came.",
+			"next": "chain_4"
+		},
+		"chain_4": {
+			"speaker": "Derrick",
+			"text": "And I thought I'd had the idea myself.",
+			"next": "more",
+			"effects": {
+				"learn": [
+					"p_rook_room",
+					"h_pell_early"
+				]
+			},
+			"set_flags": {
+				"c_chain": true
+			}
+		},
+		"more": {
+			"speaker": "Derrick",
+			"text": "He looks at the clock again. So do I. It's catching.",
+			"choices": [
+				{
+					"text": "Why do you want him dead?",
+					"next": "why",
+					"requires": {
+						"c_why": false
+					}
+				},
+				{
+					"text": "Why me?",
+					"next": "me",
+					"requires": {
+						"c_me": false
+					}
+				},
+				{
+					"text": "How do you get past my chain?",
+					"next": "chain",
+					"requires": {
+						"c_chain": false
+					}
+				},
+				{
+					"text": "What does it pay?",
+					"next": "pay"
+				}
+			]
+		},
+		"pay": {
+			"speaker": "Cough",
+			"text": "Two million. It's in the contract. I signed it.",
+			"next": "pay_1"
+		},
+		"pay_1": {
+			"speaker": "Derrick",
+			"text": "It doesn't say which Harlequin.",
+			"next": "pay_2"
+		},
+		"pay_2": {
+			"speaker": "Cough",
+			"text": "No. I did notice that, afterwards.",
+			"choices": [
+				{
+					"text": "I want some of it now.",
+					"next": "now"
+				},
+				{
+					"text": "You'll get him.",
+					"next": "yes"
+				},
+				{
+					"text": "What if he pays more?",
+					"next": "open"
+				}
+			]
+		},
+		"now": {
+			"speaker": "Cough",
+			"text": "It's all I have on me.",
+			"next": "now_1"
+		},
+		"now_1": {
+			"speaker": "Derrick",
+			"text": "Fifty marks. They're warm. He's been sitting on them.",
+			"next": "r_chain",
+			"effects": {
+				"earn": "cough_down"
+			},
+			"set_flags": {
+				"deal_money": true
+			}
+		},
+		"yes": {
+			"speaker": "Cough",
+			"text": "Thank you. People don't usually say it so kindly.",
+			"next": "yes_1"
+		},
+		"yes_1": {
+			"speaker": "Derrick",
+			"text": "I didn't say it kindly. That's just how he heard it.",
+			"next": "r_chain",
+			"set_flags": {
+				"deal_yes": true
+			}
+		},
+		"open": {
+			"speaker": "Cough",
+			"text": "He will. He pays for everything.",
+			"next": "open_1"
+		},
+		"open_1": {
+			"speaker": "Derrick",
+			"text": "He isn't even insulted. It takes the fun out of it.",
+			"next": "r_chain",
+			"set_flags": {
+				"deal_open": true
+			}
+		},
+		"r_chain": {
+			"branches": [
+				{
+					"requires": {
+						"c_chain": false
+					},
+					"next": "t_chain"
+				}
+			],
+			"next": "r_me"
+		},
+		"t_chain": {
+			"speaker": "Cough",
+			"text": "You haven't asked how I get past your chain.",
+			"next": "t_chain_1"
+		},
+		"t_chain_1": {
+			"speaker": "Cough",
+			"text": "I don't. The clerk does it. He's a very gentle tread.",
+			"next": "t_chain_2"
+		},
+		"t_chain_2": {
+			"speaker": "Derrick",
+			"text": "Rook.",
+			"next": "t_chain_3"
+		},
+		"t_chain_3": {
+			"speaker": "Cough",
+			"text": "That was his room, the winter his wife was called in. The chain lifts off the wall. He found that out.",
+			"next": "t_chain_4"
+		},
+		"t_chain_4": {
+			"speaker": "Cough",
+			"text": "He won't remember. He never remembers what we have him write, either. Mr. Pell's name, for instance. I needed that chair empty by the time you came.",
+			"next": "t_chain_5"
+		},
+		"t_chain_5": {
+			"speaker": "Derrick",
+			"text": "And I thought I'd had the idea myself.",
+			"next": "r_me",
+			"effects": {
+				"learn": [
+					"p_rook_room",
+					"h_pell_early"
+				]
+			},
+			"set_flags": {
+				"c_chain": true
+			}
+		},
+		"r_me": {
+			"branches": [
+				{
+					"requires": {
+						"c_me": false
+					},
+					"next": "t_me"
+				}
+			],
+			"next": "end"
+		},
+		"t_me": {
+			"speaker": "Cough",
+			"text": "And you haven't asked why it's you.",
+			"next": "t_me_1"
+		},
+		"t_me_1": {
+			"speaker": "Cough",
+			"text": "I asked three others first. They had principles. He offers everybody the chair, you see, and they said no, and...",
+			"next": "t_me_2"
+		},
+		"t_me_2": {
+			"speaker": "Derrick",
+			"text": "I've seen the coats.",
+			"next": "t_me_3"
+		},
+		"t_me_3": {
+			"speaker": "Cough",
+			"text": "So I looked for somebody who'd say yes. I read about your brother.",
+			"next": "t_me_4"
+		},
+		"t_me_4": {
+			"speaker": "Derrick",
+			"text": "Vampires got him.",
+			"next": "t_me_5"
+		},
+		"t_me_5": {
+			"speaker": "Cough",
+			"text": "Yes. That's what it says in the report.",
+			"next": "t_me_6"
+		},
+		"t_me_6": {
+			"speaker": "Cough",
+			"text": "There was a receipt, as well.",
+			"next": "t_me_7"
+		},
+		"t_me_7": {
+			"speaker": "Derrick",
+			"text": "......",
+			"next": "t_me_8"
+		},
+		"t_me_8": {
+			"speaker": "Derrick",
+			"text": "I ask him if he's warm enough.",
+			"next": "end",
+			"effects": {
+				"learn": [
+					"h_me"
+				]
+			},
+			"set_flags": {
+				"c_me": true
+			}
+		},
+		"end": {
+			"speaker": "Cough",
+			"text": "Don't do it yet. He only comes up the stairs when there's something wrong with the sum. I'll have to find something wrong with it.",
+			"next": "end_1"
+		},
+		"end_1": {
+			"speaker": "Cough",
+			"text": "Until then, go on as you are. He has to think you're happy in that chair.",
+			"next": "end_2"
+		},
+		"end_2": {
+			"speaker": "Derrick",
+			"text": "I'll manage.",
+			"next": "end_3"
+		},
+		"end_3": {
+			"speaker": "Derrick",
+			"text": "Twenty-six minutes past. He looks at the clock once more, the way you'd look at a photograph. Then he gets out.",
+			"effects": {
+				"learn": [
+					"h_deal"
+				]
+			},
+			"set_flags": {
+				"car_met": true
+			}
+		}
+	}
+}

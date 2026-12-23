@@ -21,6 +21,8 @@ func _arrive(_from_save: bool, _spawn: String) -> void:
 		_think("tallow_arrive")
 	elif GameState.get_flag("lead_rook") and not GameState.get_flag("lead_walk"):
 		_think("tallow_after_lead")
+	elif GameState.get_flag("chair_woke") and not GameState.get_flag("respect_seen"):
+		_think("tallow_respect")
 
 
 func _use_bar_door() -> void:

@@ -6,6 +6,13 @@
 			"branches": [
 				{
 					"requires": {
+						"chair_woke": true,
+						"car_note": false
+					},
+					"next": "sec"
+				},
+				{
+					"requires": {
 						"nightly_cup_1": true,
 						"nightly_cup_2": true,
 						"nightly_cup_3": true,
@@ -29,6 +36,33 @@
 				}
 			],
 			"next": "l0"
+		},
+		"sec": {
+			"speaker": "Osk",
+			"text": "It's on the house, sir. All of it.",
+			"next": "sec_1"
+		},
+		"sec_1": {
+			"speaker": "Derrick",
+			"text": "He won't take a mark. I've never seen that hurt anybody so much.",
+			"next": "sec_2"
+		},
+		"sec_2": {
+			"speaker": "Derrick",
+			"text": "There's something written on the bottom of the cup. Brown ink.",
+			"next": "sec_3"
+		},
+		"sec_3": {
+			"speaker": "Derrick",
+			"text": "\"Your motor car. I have let myself in. Please don't be alarmed. I am only cold.\"",
+			"next": "sec_4"
+		},
+		"sec_4": {
+			"speaker": "Osk",
+			"text": "A gentleman paid for it. Bad chest. I didn't see his face, sir. I was very careful not to.",
+			"set_flags": {
+				"car_note": true
+			}
 		},
 		"l0": {
 			"speaker": "Osk",

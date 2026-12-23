@@ -1,6 +1,6 @@
 extends "res://tests/capture_world.gd"
 ## Dev tool: screenshots of the first evening (desk, Tallow Street, bar).
-##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral | visit | brother | lair | lair2 | chair | questions]  (no part = all; run them side by side)
+##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral | visit | brother | lair | lair2 | chair | cough | questions]  (no part = all; run them side by side)
 
 
 const SEEN := ["odile_met", "had_drink", "rook_met", "rook_gave", "rook_kind", "pell_met", "pell_card", "halloran_met", "osk_met", "pim_met", "ilse_met", "overheard_stair"]
@@ -24,6 +24,8 @@ func _shots() -> void:
 		await _brother_shots()
 	if part in ["", "questions"]:
 		await _question_shots()
+	if part in ["", "cough"]:
+		await _cough_shots()
 	if part in ["", "chair"]:
 		await _chair_shots()
 	if part in ["", "lair"]:
@@ -487,3 +489,41 @@ func _chair_shots() -> void:
 	_skip_talk()
 	await _wait(0.6)
 	await _shot("c_8_after")
+
+
+func _cough_shots() -> void:
+	for f in SEEN + ["pell_dead", "rook_secretary", "vera_visited", "brother_told", "lair_done", "chair_card", "chair_one", "name_lisle", "chair_woke", "tallow_seen", "lead_walk", "overheard_stair", "city_arrived"]:
+		GameState.set_flag(f)
+	GameState.spawn_point = "west"
+	await _load(ScenePaths.TALLOW_STREET)
+	await _until_talk()
+	await _wait(0.8)
+	await _shot("d_1_quiet")
+	_skip_talk()
+	await _wait(0.4)
+	get_tree().current_scene.player.global_position = Vector2(236, 114)
+	DialogueManager.start("tallow_osk")
+	for i in 3:
+		DialogueManager.advance()
+	await _wait(1.2)
+	await _shot("d_2_cup")
+	_skip_talk()
+	GameState.spawn_point = "east"
+	await _load(ScenePaths.CITY_MOTEL)
+	get_tree().current_scene._car_meeting()
+	await _until_talk()
+	await _wait(1.0)
+	await _shot("d_3_car")
+	await _to_choices("d_4_ask")
+	DialogueManager.choose(3)
+	await _to_choices("d_5_deal")
+	DialogueManager.stop()
+	DialogueManager.start("bar_odile")
+	await _wait(0.2)
+	DialogueManager.stop()
+	GameState.set_flag("car_met")
+	GameState.mode = GameState.Mode.EXPLORE
+	GameUI.open_prep()
+	GameUI.prep_screen.open_section("questions")
+	await _wait(0.2)
+	await _shot("d_6_question")

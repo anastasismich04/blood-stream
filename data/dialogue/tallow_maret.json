@@ -1,7 +1,41 @@
 {
 	"id": "tallow_maret",
-	"start": "l0",
+	"start": "r",
 	"nodes": {
+		"r": {
+			"branches": [
+				{
+					"requires": {
+						"chair_woke": true,
+						"stair_sec": false
+					},
+					"next": "sec"
+				}
+			],
+			"next": "l0"
+		},
+		"sec": {
+			"speaker": "Maret",
+			"text": "We were only saying how nice the street looks.",
+			"next": "sec_1"
+		},
+		"sec_1": {
+			"speaker": "Bastian",
+			"text": "Very nice.",
+			"next": "sec_2"
+		},
+		"sec_2": {
+			"speaker": "Derrick",
+			"text": "They weren't saying anything. They stopped when they saw my coat.",
+			"next": "sec_3"
+		},
+		"sec_3": {
+			"speaker": "Maret",
+			"text": "It wasn't us, sir. If anybody's told you it was us.",
+			"set_flags": {
+				"stair_sec": true
+			}
+		},
 		"l0": {
 			"speaker": "Maret",
 			"text": "Do you live on our stair? No? Then you'll sleep fine."

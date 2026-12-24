@@ -75,7 +75,8 @@ scripts/cinematics/ apple cinematic, blood stream, narration scene, ending
 tools/              generate_placeholders.gd (office/opening art),
                     generate_world_art.gd (street, car, NPCs, road, City, motel),
                     generate_city_art.gd (Tallow Street, bar, townspeople, map),
-                    generate_cutscenes.gd (cutscene pictures);
+                    generate_cutscenes.gd (cutscene pictures),
+                    generate_icon.gd (the game's icon);
                     pixel_art.gd and cutscene_art.gd hold the helpers they share,
                     hand_art.gd draws every hand and arm_art.gd every sleeve
 data/dialogue/      conversations (Derrick's lines, examine text)

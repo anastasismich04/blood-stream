@@ -3,24 +3,25 @@
 [ext_resource type="Script" path="res://scripts/world/street.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/street_outside_office.png" id="2"]
 [ext_resource type="FontFile" path="res://assets/fonts/Silkscreen-Regular.ttf" id="3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/props/world/street_door_open.png" id="4"]
-[ext_resource type="Script" path="res://scripts/world/prop.gd" id="5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/props/world/street_lamp_notices.png" id="6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/props/world/street_lamp.png" id="7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/props/world/newsstand.png" id="8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/props/world/street_bin.png" id="9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/props/world/car_side.png" id="10"]
-[ext_resource type="Script" path="res://scripts/world/npc.gd" id="11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_nell.png" id="12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_wes.png" id="13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_corwin.png" id="14"]
-[ext_resource type="Script" path="res://scripts/world/window_rain.gd" id="15"]
-[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="16"]
-[ext_resource type="Script" path="res://scripts/world/trigger_zone.gd" id="17"]
-[ext_resource type="Script" path="res://scripts/world/flicker_light.gd" id="18"]
-[ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="19"]
-[ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="20"]
-[ext_resource type="Script" path="res://scripts/audio/ambience.gd" id="21"]
+[ext_resource type="Script" path="res://scripts/world/doorway.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/world/street_door_open.png" id="5"]
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/world/street_lamp_notices.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/world/street_lamp.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/world/newsstand.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/world/street_bin.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/world/car_side.png" id="11"]
+[ext_resource type="Script" path="res://scripts/world/npc.gd" id="12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_nell.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_wes.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_corwin.png" id="15"]
+[ext_resource type="Script" path="res://scripts/world/window_rain.gd" id="16"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="17"]
+[ext_resource type="Script" path="res://scripts/world/trigger_zone.gd" id="18"]
+[ext_resource type="Script" path="res://scripts/world/flicker_light.gd" id="19"]
+[ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="20"]
+[ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="21"]
+[ext_resource type="Script" path="res://scripts/audio/ambience.gd" id="22"]
 
 [sub_resource type="Gradient" id="light_grad"]
 offsets = PackedFloat32Array(0, 1)
@@ -52,113 +53,113 @@ theme_override_fonts/font = ExtResource("3")
 theme_override_font_sizes/font_size = 8
 text = "EZRA'S PAWN"
 
-[node name="DoorOpen" type="Sprite2D" parent="."]
-visible = false
+[node name="Doorway" type="Node2D" parent="."]
 position = Vector2(78, 30)
-texture = ExtResource("4")
-centered = false
+script = ExtResource("4")
+inside = ExtResource("5")
+spawn = "office_door"
 
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
 
 [node name="LampNotices" type="StaticBody2D" parent="World"]
 position = Vector2(124, 110)
-script = ExtResource("5")
-texture = ExtResource("6")
+script = ExtResource("6")
+texture = ExtResource("7")
 footprint = Vector2(4, 3)
 
 [node name="Lamp" type="StaticBody2D" parent="World"]
 position = Vector2(360, 110)
-script = ExtResource("5")
-texture = ExtResource("7")
+script = ExtResource("6")
+texture = ExtResource("8")
 footprint = Vector2(4, 3)
 
 [node name="Newsstand" type="StaticBody2D" parent="World"]
 position = Vector2(336, 92)
-script = ExtResource("5")
-texture = ExtResource("8")
+script = ExtResource("6")
+texture = ExtResource("9")
 footprint = Vector2(32, 6)
 
 [node name="Bin" type="StaticBody2D" parent="World"]
 position = Vector2(226, 72)
-script = ExtResource("5")
-texture = ExtResource("9")
+script = ExtResource("6")
+texture = ExtResource("10")
 footprint = Vector2(8, 4)
 
 [node name="Car" type="StaticBody2D" parent="World"]
 position = Vector2(420, 150)
-script = ExtResource("5")
-texture = ExtResource("10")
+script = ExtResource("6")
+texture = ExtResource("11")
 footprint = Vector2(56, 10)
 
 [node name="Nell" type="StaticBody2D" parent="World"]
 position = Vector2(264, 92)
-script = ExtResource("11")
-sheet = ExtResource("12")
+script = ExtResource("12")
+sheet = ExtResource("13")
 dialogue_id = "street_nell"
 
 [node name="Wes" type="StaticBody2D" parent="World"]
 position = Vector2(282, 84)
-script = ExtResource("11")
-sheet = ExtResource("13")
+script = ExtResource("12")
+sheet = ExtResource("14")
 dialogue_id = "street_wes"
 
 [node name="Corwin" type="StaticBody2D" parent="World"]
 position = Vector2(306, 94)
-script = ExtResource("11")
-sheet = ExtResource("14")
+script = ExtResource("12")
+sheet = ExtResource("15")
 dialogue_id = "street_corwin"
 
 [node name="Rain" type="Node2D" parent="."]
-script = ExtResource("15")
+script = ExtResource("16")
 pane = Rect2(0, 0, 480, 180)
 drops = 110
 
 [node name="Spawns" type="Node2D" parent="."]
 
 [node name="office_door" type="Marker2D" parent="Spawns"]
-position = Vector2(87, 64)
+position = Vector2(87, 80)
 
 [node name="Interactables" type="Node2D" parent="."]
 
 [node name="OfficeDoor" type="Area2D" parent="Interactables"]
 position = Vector2(87, 58)
-script = ExtResource("16")
+script = ExtResource("17")
 prompt = "Go back in"
 dialogue_id = ""
 size = Vector2(18, 8)
 
 [node name="Notices" type="Area2D" parent="Interactables"]
 position = Vector2(124, 100)
-script = ExtResource("16")
+script = ExtResource("17")
 prompt = "Examine"
 dialogue_id = "street_notices"
 size = Vector2(12, 14)
 
 [node name="Pawn" type="Area2D" parent="Interactables"]
 position = Vector2(185, 58)
-script = ExtResource("16")
+script = ExtResource("17")
 prompt = "Look"
 dialogue_id = "street_pawn"
 size = Vector2(60, 8)
 
 [node name="Newsstand" type="Area2D" parent="Interactables"]
 position = Vector2(336, 86)
-script = ExtResource("16")
+script = ExtResource("17")
 prompt = "Examine"
 dialogue_id = "street_newsstand"
 size = Vector2(30, 10)
 
 [node name="Lamp" type="Area2D" parent="Interactables"]
 position = Vector2(360, 100)
-script = ExtResource("16")
+script = ExtResource("17")
 prompt = "Examine"
 dialogue_id = "street_lamp"
 size = Vector2(8, 12)
 
 [node name="CarDoor" type="Area2D" parent="Interactables"]
 position = Vector2(408, 126)
-script = ExtResource("16")
+script = ExtResource("17")
 prompt = "Get in"
 dialogue_id = ""
 size = Vector2(16, 8)
@@ -167,7 +168,7 @@ size = Vector2(16, 8)
 
 [node name="Overhear" type="Area2D" parent="Triggers"]
 position = Vector2(214, 118)
-script = ExtResource("17")
+script = ExtResource("18")
 size = Vector2(16, 110)
 done_flag = "overheard_deaths"
 
@@ -184,7 +185,7 @@ color = Color(1, 0.82, 0.55, 1)
 energy = 0.9
 texture = SubResource("light_tex")
 texture_scale = 2.0
-script = ExtResource("18")
+script = ExtResource("19")
 steady = 0.55
 
 [node name="PawnLight" type="PointLight2D" parent="."]
@@ -208,18 +209,18 @@ energy = 0.45
 texture = SubResource("light_tex")
 texture_scale = 0.8
 
-[node name="Derrick" parent="World" instance=ExtResource("19")]
+[node name="Derrick" parent="World" instance=ExtResource("20")]
 position = Vector2(87, 80)
 
 [node name="Bounds" type="StaticBody2D" parent="."]
-script = ExtResource("20")
+script = ExtResource("21")
 walk_rect = Rect2(6, 64, 468, 108)
 
 [node name="Gloom" type="CanvasModulate" parent="."]
 color = Color(0.36, 0.38, 0.48, 1)
 
 [node name="Ambience" type="AudioStreamPlayer" parent="."]
-script = ExtResource("21")
+script = ExtResource("22")
 wind = 0.45
 drone = 0.15
 hum = 0.08

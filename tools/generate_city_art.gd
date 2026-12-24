@@ -342,9 +342,21 @@ func _bar() -> void:
 
 	var door := _img(24, 43)
 	_r(door, 0, 0, 24, 43, Color("0a0c0e"))
-	_r(door, 0, 0, 3, 43, Color("4a3420"))
-	_r(door, 21, 0, 3, 43, Color("4a3420"))
+	for y in range(20, 43):                                        # the street, at night
+		_r(door, 0, y, 24, 1, Color("0a0c0e").lerp(Color("28243a"), (y - 20) / 23.0))
 	_save(door, PROPS + "bar_door_open.png")
+
+	var bell := _img(18, 31)                                       # and from the street, the other way
+	_r(bell, 0, 0, 18, 31, Color("2c4a3a"))
+	_r(bell, 0, 0, 18, 5, Color("1a2c24"))
+	_r(bell, 2, 11, 14, 1, Color("6a4a2c"))
+	for i in 5:
+		_r(bell, 3 + i * 3, 8, 1, 3, [Color("8a3a30"), Color("a08040"), Color("4a7a5a")][i % 3])
+	_r(bell, 8, 3, 2, 3, Color("f0d890"))
+	_r(bell, 1, 17, 16, 7, Color("4a3020"))
+	_r(bell, 1, 17, 16, 1, Color("8a6038"))
+	_r(bell, 0, 24, 18, 7, Color("30241a"))
+	_save(bell, PROPS + "bell_inside.png")
 
 
 func _bar_props() -> void:
@@ -473,10 +485,6 @@ func _appointments() -> void:
 	# the oak door standing open, and the only prints that come back
 	var oak := _img(44, 58)
 	_r(oak, 0, 0, 44, 58, Color("060406"))
-	_r(oak, 0, 0, 5, 58, Color("3a2214"))
-	_r(oak, 39, 0, 5, 58, Color("3a2214"))
-	_r(oak, 5, 0, 1, 58, Color("724a2c"))
-	_r(oak, 38, 0, 1, 58, Color("724a2c"))
 	_r(oak, 14, 54, 16, 4, Color("241014"))
 	_save(oak, PROPS + "oak_open.png")
 	var tracks := _img(20, 22)

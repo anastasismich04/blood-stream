@@ -28,7 +28,7 @@ const CALLERS := {"PetitionerA": "chair_lisle", "Vail": "chair_vail", "Halloran"
 const NAMES := {"name_lisle": "PetitionerA", "name_vail": "Vail", "name_halloran": "Halloran"}
 
 @onready var pell: NPC = get_node_or_null("World/Pell")
-@onready var oak_open: Sprite2D = $OakOpen
+@onready var oak: Doorway = $Oak
 @onready var tracks: Sprite2D = $Tracks
 
 
@@ -108,21 +108,14 @@ func _on_talk_ended(id: String) -> void:
 
 func _go_down() -> void:
 	GameState.mode = GameState.Mode.CUTSCENE
-	_oak(true, not oak_open.visible)
-	await walk(AT_DOOR, 1.5)
-	if is_inside_tree():
-		player.visible = false
-		leave_to(ScenePaths.LAIR, "", 1.2)
+	leave_by(oak, ScenePaths.LAIR, "", 1.2)
 
 
 func _last_hour() -> void:
 	GameState.mode = GameState.Mode.CUTSCENE
 	AudioManager.play_music("", 2.5)
 	pell.interactable.enabled = false
-	player.global_position = entry_from
-	player.face(Vector2.DOWN)
-	if not await pause(0.6):
-		return
+	await come_through(doorway, entry_to)
 	await walk(Vector2(entry_to.x, STAND.y), 2.5)
 	await walk(STAND, 4.0)
 	if not is_inside_tree():
@@ -179,9 +172,10 @@ func _shot() -> void:
 
 
 func _oak(open: bool, sound := true) -> void:
-	oak_open.visible = open
 	if sound:
-		AudioManager.sfx("door")
+		oak.swing(open)
+	else:
+		oak.snap(open)
 
 
 ## Three callers, one line in the diary, and a visitor.
@@ -238,14 +232,7 @@ func _chair_night() -> void:
 func _gloves_upstairs() -> void:
 	GameState.mode = GameState.Mode.CUTSCENE
 	AudioManager.play_music("", 2.5)
-	player.global_position = entry_from
-	player.face(Vector2.DOWN)
-	door_open.visible = true
-	AudioManager.sfx("door")
-	if not await pause(0.4):
-		return
-	await walk(entry_to, 1.5)
-	door_open.visible = false
+	await come_through(doorway, entry_to)
 	if not await pause(0.6):
 		return
 	await walk(Vector2(entry_to.x, STAND.y), 2.5)
@@ -283,14 +270,7 @@ func _gloves_goes_down() -> void:
 func _last_night() -> void:
 	GameState.mode = GameState.Mode.CUTSCENE
 	AudioManager.play_music("", 2.5)
-	player.global_position = entry_from
-	player.face(Vector2.DOWN)
-	door_open.visible = true
-	AudioManager.sfx("door")
-	if not await pause(0.4):
-		return
-	await walk(entry_to, 1.5)
-	door_open.visible = false
+	await come_through(doorway, entry_to)
 	if not await pause(0.8):
 		return
 	await talk("office_last")
@@ -325,17 +305,13 @@ func _stand() -> void:
 	var vera: NPC = $World/VeraStands
 	vera.collision_layer = 0
 	vera.interactable.enabled = false
-	player.global_position = entry_from
-	player.face(Vector2.DOWN)
-	door_open.visible = true
-	AudioManager.sfx("door")
-	if not await pause(0.4):
+	await come_through(doorway, entry_to, 0.35, false)
+	if not is_inside_tree():
 		return
-	await walk(entry_to, 1.5)
 	await walk(Vector2(92, 118), 3.0)
 	player.face(Vector2.LEFT)
 	await _appear(vera)
-	door_open.visible = false
+	doorway.swing(false, false)
 	await _move(vera, Vector2(62, 104), 1.4)
 	if not await pause(0.4):
 		return

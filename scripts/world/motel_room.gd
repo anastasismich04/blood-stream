@@ -2,7 +2,6 @@ extends Location
 ## Room six: Derrick's base in the City for now. The desk opens the
 ## preparation screen (PrepScreen); the first time, he reads the contract.
 
-const ENTRY_FROM := Vector2(274, 61)
 const ENTRY_TO := Vector2(274, 86)
 ## The Inspector, from the door to the end of the bed.
 const VISITOR_PATH := [Vector2(274, 64), Vector2(262, 104), Vector2(112, 114)]
@@ -11,7 +10,7 @@ const VISITOR_PATH := [Vector2(274, 64), Vector2(262, 104), Vector2(112, 114)]
 const WEEKS := {"weeks_1": "diary_1", "weeks_2": "diary_2", "weeks_3": "diary_3"}
 const WEEKS_NIGHTS := 14
 
-@onready var door_open: Sprite2D = $DoorOpen
+@onready var doorway: Doorway = $Doorway
 @onready var door: Interactable = $Interactables/Door
 @onready var bed: Interactable = $Interactables/Bed
 @onready var desk: Interactable = $Interactables/Desk
@@ -41,15 +40,9 @@ func _arrive(_from_save: bool, spawn: String) -> void:
 
 
 func _walk_in() -> void:
-	GameState.mode = GameState.Mode.CUTSCENE
-	player.global_position = ENTRY_FROM
-	player.face(Vector2.DOWN)
-	door_open.visible = true
-	AudioManager.sfx("door")
-	if not await pause(0.5):
+	await come_through(doorway, ENTRY_TO)
+	if not is_inside_tree():
 		return
-	await walk(ENTRY_TO, 1.5)
-	door_open.visible = false
 	if not GameState.get_flag("motel_entered"):
 		if not await pause(0.4):
 			return
@@ -290,8 +283,7 @@ func _visit() -> void:
 
 
 func _door(open: bool) -> void:
-	door_open.visible = open
-	AudioManager.sfx("door")
+	doorway.swing(open)
 
 
 func _walk_vera(path: Array) -> void:
@@ -332,11 +324,4 @@ func _use_desk() -> void:
 
 
 func _leave() -> void:
-	GameState.mode = GameState.Mode.CUTSCENE
-	door_open.visible = true
-	AudioManager.sfx("door")
-	player.face(Vector2.UP)
-	await walk(ENTRY_FROM, 1.5)
-	if is_inside_tree():
-		player.visible = false
-		leave_to(ScenePaths.CITY_MOTEL, "motel_door")
+	leave_by(doorway, ScenePaths.CITY_MOTEL, "motel_door")

@@ -1,6 +1,6 @@
 extends "res://tests/capture_world.gd"
 ## Dev tool: screenshots of the first evening (desk, Tallow Street, bar).
-##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral | visit | brother | lair | lair2 | chair | cough | desk2 | friday | hour | stand | step | spare | last | last2 | ends | ends2 | questions]  (no part = all; run them side by side)
+##   godot --path . res://tests/capture_city.tscn -- <output_dir> [desk | city | favour | night | funeral | visit | brother | lair | lair2 | chair | cough | desk2 | friday | hour | stand | step | spare | last | last2 | doors | ends | ends2 | questions]  (no part = all; run them side by side)
 
 
 const UP_TO_THE_STEP := ["pell_dead", "rook_secretary", "vera_visited", "gun_cleaned", "brother_told", "lair_done", "woman_gone", "chair_card", "chair_one", "name_lisle", "chair_woke", "car_met", "pay_60", "motel_entered", "app_seen", "city_arrived", "coat_new", "desk_done", "line_done", "line_self", "friday", "vera_friday", "fri_gloves", "fri_cough", "friday_done", "friday_woke", "letter_cough", "took_odile", "vera_gone", "vera_lined", "vera_thoughts", "bottle_empty", "rook_lamp"]
@@ -37,6 +37,8 @@ func _shots() -> void:
 		await _last_shots()
 	if part in ["", "last2"]:
 		await _last_two_shots()
+	if part in ["", "doors"]:
+		await _door_shots()
 	if part in ["", "ends"]:
 		await _ends_shots(["witness", "bullet", "appointment", "marrow"])
 	if part in ["", "ends2"]:
@@ -53,6 +55,43 @@ func _shots() -> void:
 		await _lair_shots("hid_left")
 	if part in ["", "lair2"]:
 		await _lair_shots("hid_right")
+
+
+## Every door while it swings, coming and going, and a street crossing.
+func _door_shots() -> void:
+	for f in ["tallow_seen", "motel_entered", "night_one_done", "bar_seen", "street_entered", "app_seen"]:
+		GameState.set_flag(f)
+	for way in [[ScenePaths.CITY_MOTEL, "motel_door", "MotelDoor"], [ScenePaths.CITY_MOTEL, "front_doors", "MainDoors"],
+			[ScenePaths.TALLOW_STREET, "bar_door", "BellDoor"], [ScenePaths.STREET, "office_door", "Doorway"],
+			[ScenePaths.BAR, "door", "Doorway"], [ScenePaths.MOTEL_ROOM, "door", "Doorway"], [ScenePaths.APPOINTMENTS, "door", "Doorway"]]:
+		GameState.spawn_point = way[1]
+		_hand_over()
+		SceneRouter.change_scene(way[0], 0.0)
+		await _wait(0.2)
+		var place: Location = get_tree().current_scene
+		var door: Doorway = place.get_node(way[2])
+		while door.openness < 0.45:
+			await get_tree().process_frame
+		await _shot("%s_a_opening" % place.name + way[2])
+		while not place.player.visible or place.player.modulate.r < 0.3:
+			await get_tree().process_frame
+		await _shot("%s_b_out" % place.name + way[2])
+		await _wait(1.2)
+		DialogueManager.stop()
+		await _shot("%s_c_shut" % place.name + way[2])
+	var office: Location = get_tree().current_scene
+	office.oak.swing(true)
+	await _wait(0.4)
+	await _shot("oak_open")
+	GameState.player_position = Vector2.ZERO
+	GameState.crossing_y = 150.0
+	GameState.spawn_point = "west"
+	_hand_over()
+	SceneRouter.change_scene(ScenePaths.TALLOW_STREET, 0.0)
+	await _wait(0.25)
+	await _shot("x_crossing")
+	await _wait(0.8)
+	await _shot("x_crossing_there")
 
 
 func _desk_shots() -> void:

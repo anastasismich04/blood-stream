@@ -18,6 +18,9 @@ var player_position: Vector2 = Vector2.ZERO
 ## Where to put Derrick in the next location ("office_door", "arrival"...).
 ## Set by the location he leaves; not saved (a save stores his position).
 var spawn_point: String = ""
+## How far down the street he was when he walked off the edge of it, so he
+## walks into the next one at the same height. NAN = he came another way.
+var crossing_y := NAN
 var playtime_seconds: float = 0.0
 ## Item ids. Managed through the Inventory autoload; stored here so it saves.
 var inventory: Array = []
@@ -64,6 +67,7 @@ func reset() -> void:
 	current_scene = ""
 	player_position = Vector2.ZERO
 	spawn_point = ""
+	crossing_y = NAN
 	playtime_seconds = 0.0
 	inventory.clear()
 	money = Wallet.start_money()

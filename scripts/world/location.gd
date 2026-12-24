@@ -5,10 +5,14 @@ extends Node2D
 ##  - stores Derrick's position when the game saves
 ##  - places him: at his saved position after loading, otherwise at the
 ##    Marker2D under "Spawns" named by GameState.spawn_point
+##  - walks him in: off the street he came from, or out of the Doorway
+##    that belongs to that spawn point
 ##  - places wider than the screen get a camera that follows him
 ## Subclasses override _arrive() to run their own entry (cutscene or not).
 
 const VIEW := Vector2(320, 180)
+## Somebody standing in an unlit doorway.
+const DARK := Color(0.16, 0.14, 0.18)
 
 ## Full size of the place in pixels. Wider/taller than VIEW = camera.
 @export var room_size := Vector2(320, 180)
@@ -17,6 +21,8 @@ const VIEW := Vector2(320, 180)
 
 var player: Player
 var camera: Camera2D
+## Still walking in from wherever he was; _arrive() comes after.
+var entering := false
 
 
 func _ready() -> void:
@@ -33,8 +39,20 @@ func _ready() -> void:
 	# used up: later scene changes must not reuse them
 	GameState.player_position = Vector2.ZERO
 	GameState.spawn_point = ""
+	var height := GameState.crossing_y
+	GameState.crossing_y = NAN
 	if room_size.x > VIEW.x or room_size.y > VIEW.y:
 		_make_camera()
+	if not from_save and has_node("Spawns/" + spawn):
+		var way_in := _doorway(spawn)
+		entering = way_in != null or not is_nan(height)
+		if way_in:
+			await come_through(way_in, player.global_position)
+		elif entering:
+			await _walk_on(height)
+		if not is_inside_tree():
+			return
+		entering = false
 	_arrive(from_save, spawn)
 
 
@@ -61,6 +79,81 @@ func leave_to(path: String, spawn: String, fade := SceneRouter.DEFAULT_FADE) -> 
 	GameState.player_position = Vector2.ZERO
 	GameState.spawn_point = spawn
 	SceneRouter.change_scene(path, fade)
+
+
+## Off the edge of the street, still walking when the screen goes dark.
+func walk_off(path: String, spawn: String, way: float) -> void:
+	GameState.crossing_y = player.global_position.y
+	player.through_walls = true
+	player.walk_to(player.global_position + Vector2(way * 60.0, 0))
+	leave_to(path, spawn)
+
+
+## And into the next one, from the same side and at the same height.
+func _walk_on(height: float) -> void:
+	GameState.mode = GameState.Mode.CUTSCENE
+	var floor_area: Rect2 = $Bounds.walk_rect
+	var to := Vector2(player.global_position.x, clampf(height, floor_area.position.y + 5.0, floor_area.end.y - 1.0))
+	player.global_position = Vector2(-10.0 if to.x < room_size.x / 2.0 else room_size.x + 10.0, to.y)
+	player.through_walls = true
+	await walk(to, 1.5)
+	player.through_walls = false
+
+
+func _doorway(spawn: String) -> Doorway:
+	for n in get_children():
+		if n is Doorway and n.spawn != "" and n.spawn == spawn:
+			return n
+	return null
+
+
+## Out: the door opens, he goes through it into the dark, and it shuts
+## behind him while the screen fades.
+func leave_by(way: Doorway, path: String, spawn: String, fade := SceneRouter.DEFAULT_FADE) -> void:
+	GameState.mode = GameState.Mode.CUTSCENE
+	var sill := way.sill()
+	player.through_walls = true
+	if way.is_open:
+		await walk(sill + Vector2(0, 8), 1.5)
+	else:
+		way.swing(true)
+		await walk(Vector2(sill.x, clampf(player.global_position.y, sill.y + 4.0, sill.y + 14.0)), 0.6)
+		player.face(Vector2.UP)
+		while is_inside_tree() and way.openness < 1.0:
+			await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	create_tween().tween_property(player, "modulate", DARK, 0.25)
+	await walk(sill, 1.5)
+	if not is_inside_tree():
+		return
+	player.visible = false
+	way.swing(false, false)
+	leave_to(path, spawn, fade)
+
+
+## In: the same thing from the other side. `shut`: false to hold it open
+## for whoever is behind him.
+func come_through(way: Doorway, to: Vector2, wait := 0.35, shut := true) -> void:
+	GameState.mode = GameState.Mode.CUTSCENE
+	player.visible = false
+	player.global_position = way.sill()
+	player.face(Vector2.DOWN)
+	if not await pause(wait):
+		return
+	await way.swing(true)
+	if not is_inside_tree():
+		return
+	player.modulate = DARK
+	player.visible = true
+	player.through_walls = true
+	create_tween().tween_property(player, "modulate", Color.WHITE, 0.3)
+	await walk(to, 1.5)
+	if not is_inside_tree():
+		return
+	player.through_walls = false
+	if shut:
+		way.swing(false, false)
 
 
 ## The thing the camera follows. Derrick, unless a cutscene says otherwise.

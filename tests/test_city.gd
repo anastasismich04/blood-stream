@@ -6,7 +6,7 @@ extends "res://tests/test_runner.gd"
 
 ## Parts can run side by side: city (the rules, or city1 to city4), evening, pell, favour
 ## night, funeral, visit, brother, lair, chair, cough, desk, friday, hour, stand,
-## step, spare, last and ends (played).
+## step, spare, last, ends, cross and doorways (played).
 func _part() -> String:
 	var args := OS.get_cmdline_user_args()
 	return args[0] if args.size() > 0 else "city_all"
@@ -17,6 +17,10 @@ func _run(part: String) -> void:
 		_test_rules()
 	if part in ["city1", "city2", "city3", "city4"]:
 		_test_rules(int(part.right(1)))
+	if part in ["cross", "city_all"]:
+		await _test_crossings()
+	if part in ["doorways", "city_all"]:
+		await _test_doorways()
 	if part in ["evening", "city_all"]:
 		await _test_evening()
 	if part in ["pell", "city_all"]:
@@ -1101,6 +1105,83 @@ func _to_choice() -> void:
 		guard += 1
 
 
+## Walking from one street to the next keeps him at the same height.
+func _test_crossings() -> void:
+	print("From street to street")
+	_take_over_current_scene()
+	GameState.reset()
+	for f in ["motel_entered", "night_one_done", "night_two", "tallow_seen", "funeral_card", "prep_done"]:
+		GameState.set_flag(f)
+	# from, start x, key, to, spawn, x he stops at
+	var ways := [
+		[ScenePaths.CITY_MOTEL, 452.0, "move_right", "TallowStreet", "west"],
+		[ScenePaths.TALLOW_STREET, 26.0, "move_left", "CityMotel", "east"],
+		[ScenePaths.TALLOW_STREET, 614.0, "move_right", "Assembly", "west"],
+		[ScenePaths.ASSEMBLY, 26.0, "move_left", "TallowStreet", "east"],
+	]
+	for way in ways:
+		for y in [60.0, 96.0, 121.0, 150.0, 178.0]:  # the first and last: against the wall and the kerb
+			GameState.spawn_point = "west" if way[2] == "move_left" else "east"
+			await _go(way[0])
+			var place: Location = get_tree().current_scene
+			var area: Rect2 = place.get_node("Bounds").walk_rect
+			place.player.global_position = Vector2(way[1], clampf(y, area.position.y + 8, area.end.y - 4))
+			var along := "move_up" if y < 70.0 else "move_down"
+			if y < 70.0 or y > 170.0:
+				Input.action_press(along)
+				await _seconds(0.3)
+				Input.action_release(along)
+			Input.action_press(way[2])
+			await _until(func(): return SceneRouter.is_busy(), 3.0)
+			Input.action_release(way[2])
+			var left_at := place.player.global_position.y
+			await _enter(way[3])
+			var there: Location = get_tree().current_scene
+			var at := there.player.global_position
+			var top: float = there.get_node("Bounds").walk_rect.position.y + 5.0  # one pavement starts a little lower
+			check(absf(at.y - maxf(left_at, top)) < 1.0, "%s: left at %.1f, came in at %.1f" % [way[3], left_at, at.y])
+			check(absf(at.x - (there.get_node("Spawns/" + way[4]) as Node2D).position.x) < 1.0, "far enough in")
+			check(there.player.collision_mask == 1 and not there.player.test_move(there.player.global_transform, Vector2.ZERO), "on solid ground, not in anything")
+			check(GameState.can_move() and is_nan(GameState.crossing_y), "and he can move")
+	GameState.reset()
+
+
+## Every door opens for him, both ways, and shuts again.
+func _test_doorways() -> void:
+	print("Doors")
+	_take_over_current_scene()
+	for way in [[ScenePaths.CITY_MOTEL, "motel_door", "MotelDoor"], [ScenePaths.CITY_MOTEL, "front_doors", "MainDoors"],
+			[ScenePaths.TALLOW_STREET, "bar_door", "BellDoor"], [ScenePaths.STREET, "office_door", "Doorway"],
+			[ScenePaths.BAR, "door", "Doorway"], [ScenePaths.MOTEL_ROOM, "door", "Doorway"], [ScenePaths.APPOINTMENTS, "door", "Doorway"]]:
+		GameState.reset()
+		for f in ["tallow_seen", "motel_entered", "night_one_done", "bar_seen", "street_entered", "app_seen"]:
+			GameState.set_flag(f)
+		GameState.spawn_point = way[1]
+		SceneRouter.change_scene(way[0], 0.05)
+		await get_tree().process_frame
+		await _until(func(): return get_tree().current_scene is Location and get_tree().current_scene.scene_file_path == way[0], 3.0)
+		var place: Location = get_tree().current_scene
+		var door: Doorway = place.get_node(way[2])
+		check(not place.player.visible and door.openness == 0.0, "%s: shut, nobody there yet" % way[2])
+		await _until(func(): return door.openness >= 1.0, 2.0)
+		check(door.openness >= 1.0, "it opens")
+		await _until(func(): return place.player.visible, 1.0)
+		await _until(func(): return not door.is_open and door.openness == 0.0, 3.0)
+		check(place.player.visible and door.openness == 0.0, "he's out, and it shuts behind him")
+		await _seconds(0.2)
+		check(place.player.collision_mask == 1 and place.player.modulate.is_equal_approx(Color.WHITE), "himself again")
+		if place.has_node("Spawns/" + way[1]) and door.spawn != "":
+			check(place.player.global_position.distance_to((place.get_node("Spawns/" + way[1]) as Node2D).position) < 1.0, "in front of it")
+		DialogueManager.stop()
+		place.leave_by(door, ScenePaths.ASSEMBLY, "west")  # none of these is there
+		await _until(func(): return door.openness >= 1.0, 2.0)
+		check(door.openness >= 1.0 and place.player.visible, "it opens for him to leave")
+		await _until(func(): return SceneRouter.is_busy(), 2.0)
+		check(SceneRouter.is_busy() and not place.player.visible and not door.is_open, "through it, and it shuts")
+		await _enter("Assembly")
+	GameState.reset()
+
+
 func _test_evening() -> void:
 	print("First evening")
 	_take_over_current_scene()
@@ -1522,7 +1603,7 @@ func _test_night_played() -> void:
 			seen.append(GameUI.pictures.current)
 		await _until(func(): return DialogueManager.is_active(), 12.0)
 		check(DialogueManager.current_id() == part, part)
-		check(office.oak_open.visible == (part == "pell_back"), "the oak door")
+		check(office.oak.is_open == (part == "pell_back"), "the oak door")
 		await _talk_through()
 	DialogueManager.picture_changed.disconnect(look)
 	check(seen == ["coat_gun", "pell_back", "bell_tomas", "pell_gun", "black", "oak_tracks", "pell_hand"], "shown as it happens: %s" % [seen])
@@ -1677,7 +1758,7 @@ func _test_visit_played() -> void:
 	await _seconds(0.1)
 	await _talk_through()
 	await _until(func(): return DialogueManager.is_active(), 10.0)
-	check(DialogueManager.current_id() == "vera_visit_after" and not room.door_open.visible, "gone, and he thinks about it")
+	check(DialogueManager.current_id() == "vera_visit_after" and not room.doorway.is_open, "gone, and he thinks about it")
 	await _talk_through()
 	await _until(func(): return GameState.can_move(), 3.0)
 	check(GameState.get_flag("vera_gloves") == true and GameState.get_flag("gun_board") == true and GameState.can_move(), "answers given with real keys")
@@ -1985,7 +2066,7 @@ func _test_chair_played() -> void:
 	await _until(func(): return DialogueManager.current_id() == "chair_called", 4.0)
 	await _talk_through()
 	await _until(func(): return DialogueManager.current_id() == "chair_gloves", 12.0)
-	check(DialogueManager.current_id() == "chair_gloves" and not office.has_node("World/Halloran") and office.has_node("World/PetitionerA") and office.oak_open.visible, "she went in, and somebody looks out")
+	check(DialogueManager.current_id() == "chair_gloves" and not office.has_node("World/Halloran") and office.has_node("World/PetitionerA") and office.oak.is_open, "she went in, and somebody looks out")
 	await _talk_through()
 	await _until(func(): return DialogueManager.current_id() == "chair_end", 6.0)
 	await _talk_through()
@@ -2521,7 +2602,7 @@ func _test_stand_played() -> void:
 	check(GameUI.dialogue_box.current_text().begins_with("From there"), "not there")
 	await _talk_through()
 	await _until(func(): return DialogueManager.current_id() == "stand_door", 9.0)
-	check(office.oak_open.visible and office.player.global_position.distance_to(office.STAND) < 3.0, "there")
+	check(office.oak.is_open and office.player.global_position.distance_to(office.STAND) < 3.0, "there")
 	await _talk_through()
 	await _through("stand_pell")
 	await _until(func(): return DialogueManager.current_id() == "stand_hand", 9.0)
@@ -2539,7 +2620,7 @@ func _test_stand_played() -> void:
 	await _through("stand_end")
 	await _through("stand_after")
 	await _until(func(): return GameState.can_move(), 3.0)
-	check(GameState.get_flag("vera_confessed") == true and not office.oak_open.visible, "the door's shut again")
+	check(GameState.get_flag("vera_confessed") == true and not office.oak.is_open, "the door's shut again")
 	SaveManager.load_game()
 	check(GameState.get_flag("vera_knows") == true and GameState.get_flag("vera_go") != true, "saved")
 	GameState.player_position = Vector2.ZERO
@@ -2999,7 +3080,7 @@ func _test_last_played() -> void:
 	await _through("office_last")
 	await _until(func(): return GameState.can_move(), 3.0)
 	var office: AppointmentsOffice = get_tree().current_scene
-	check(office.oak_open.visible and not office.has_node("World/SecretaryRook") and not office.has_node("World/Guard1") and not office.has_node("World/PetitionerA"), "nobody, and the oak door open")
+	check(office.oak.is_open and not office.has_node("World/SecretaryRook") and not office.has_node("World/Guard1") and not office.has_node("World/PetitionerA"), "nobody, and the oak door open")
 	await _use(Vector2(160, 118), Vector2.UP)
 	check(DialogueManager.current_id() == "office_chair", "his own desk")
 	await _talk_through()
@@ -3071,7 +3152,7 @@ func _test_last_played() -> void:
 	await _go(GameState.current_scene)
 	await _until(func(): return GameState.can_move(), 4.0)
 	office = get_tree().current_scene
-	check(not DialogueManager.is_active() and office.oak_open.visible and not office.has_node("World/SecretaryRook"), "as he left it")
+	check(not DialogueManager.is_active() and office.oak.is_open and not office.has_node("World/SecretaryRook"), "as he left it")
 	await _down_to_them()
 	_press(KEY_SPACE)    # The one with the gloves
 	await _seconds(0.1)

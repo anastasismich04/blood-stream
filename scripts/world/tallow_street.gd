@@ -41,7 +41,7 @@ func _use_bar_door() -> void:
 	if GameState.get_flag("at_funeral"):
 		DialogueManager.start("bar_closed")
 	else:
-		leave_to(ScenePaths.BAR, "door")
+		leave_by($BellDoor, ScenePaths.BAR, "door")
 
 
 func _think(dialogue_id: String) -> void:

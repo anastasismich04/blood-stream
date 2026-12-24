@@ -989,7 +989,7 @@ func _test_door_while_fading_in() -> void:
 	print("A door used while the screen is still fading in")
 	GameState.reset()
 	GameState.set_flag("tallow_seen")  # no first-visit thought to wait for
-	GameState.spawn_point = "motel_door"
+	GameState.spawn_point = "east"  # placed there, not walking in
 	SceneRouter.change_scene(ScenePaths.CITY_MOTEL, 0.4)
 	while _scene_name() != "CityMotel" or not GameState.can_move():
 		await get_tree().process_frame
@@ -1003,8 +1003,14 @@ func _test_door_while_fading_in() -> void:
 
 func _wait_router() -> void:
 	await get_tree().process_frame
-	while SceneRouter.is_busy():
+	while SceneRouter.is_busy() or _walking_in():
 		await get_tree().process_frame
+
+
+## Through a door, or in off the street, before anything else happens there.
+func _walking_in() -> bool:
+	var place := get_tree().current_scene as Location
+	return place != null and place.entering
 
 
 func _scene_name() -> String:

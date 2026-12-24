@@ -2,12 +2,35 @@
 
 Godot 4.8 project. Standalone desktop game.
 
-## Play (Windows)
-Download `BloodStream-Windows.zip` from the
-[Releases page](https://github.com/anastasismich04/blood-stream/releases/latest),
-extract it and open `BloodStream.exe`. Nothing to install.
-Windows may warn about an unknown publisher, because the game isn't signed:
-click More info, then Run anyway.
+## How to download and play
+You need a Windows PC. There is nothing to install, and you don't need Godot
+or a GitHub account.
+
+1. **[Download BloodStream-Windows.zip](https://github.com/anastasismich04/blood-stream/releases/latest/download/BloodStream-Windows.zip)**
+2. Open your Downloads folder, right-click the zip and choose **Extract All**.
+3. In the folder that opens, double-click **BloodStream.exe**.
+
+**"Windows protected your PC"?** That shows up because the game isn't signed.
+Click **More info**, then **Run anyway**.
+
+**Don't use the green Code button** at the top of this page: that downloads the
+source files, not the game.
+
+**Updating:** download the zip again and replace the old folder. Your save is
+kept somewhere else, so you won't lose it.
+
+| Key | |
+|---|---|
+| W A S D | Walk |
+| E | Use, talk, open doors |
+| Space | Next line, choose |
+| I | What you're carrying |
+| Esc | Pause |
+| F11 | Full screen |
+
+The mouse works in menus too, and you can change the keys in Settings.
+Older versions are on the
+[Releases page](https://github.com/anastasismich04/blood-stream/releases).
 
 ## Run from source
 Import `project.godot` in Godot 4.8 and press F5. Tests:
@@ -44,7 +67,8 @@ scripts/ui/         palette, fonts, heartbeat, menu list, dialogue box, cutscene
 scripts/player/     movement + animation, interaction reach
 scripts/world/      Location (base for every place: save position, spawn points,
                     follow camera), Prop, Interactable, NPC, TriggerZone,
-                    RoomBounds, StreetExit, FlickerLight, FogLayer, Walker, NeonSign,
+                    RoomBounds, StreetExit,
+                    Doorway (a door that swings), FlickerLight, FogLayer, Walker, NeonSign,
                     one script per place
 scripts/audio/      ambience.gd: synthesised wind/drone/engine/hum per place
 scripts/cinematics/ apple cinematic, blood stream, narration scene, ending

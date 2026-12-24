@@ -98,16 +98,21 @@ func _skip_talk() -> void:
 
 
 func _load(path: String) -> void:
+	_hand_over()
+	SceneRouter.change_scene(path, 0.05)
+	await get_tree().process_frame
+	while SceneRouter.is_busy() or (get_tree().current_scene is Location and get_tree().current_scene.entering):
+		await get_tree().process_frame
+
+
+## So a scene change doesn't free this runner.
+func _hand_over() -> void:
 	var old := get_tree().current_scene
 	if old and old != self:
 		old.queue_free()
 	var dummy := Node.new()
 	get_tree().root.add_child(dummy)
 	get_tree().current_scene = dummy
-	SceneRouter.change_scene(path, 0.05)
-	await get_tree().process_frame
-	while SceneRouter.is_busy():
-		await get_tree().process_frame
 
 
 func _wait(s: float) -> void:

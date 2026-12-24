@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/props/office/contract_envelope.png" id="19"]
 [ext_resource type="PackedScene" path="res://scenes/player/derrick.tscn" id="20"]
 [ext_resource type="Script" path="res://scripts/world/room_bounds.gd" id="21"]
+[ext_resource type="Script" path="res://scripts/world/doorway.gd" id="90"]
 [ext_resource type="Script" path="res://scripts/world/interactable.gd" id="22"]
 
 [sub_resource type="Gradient" id="light_grad"]
@@ -82,11 +83,11 @@ position = Vector2(266, 58)
 texture = ExtResource("7")
 centered = false
 
-[node name="DoorOpen" type="Sprite2D" parent="."]
-visible = false
+[node name="Doorway" type="Node2D" parent="."]
 position = Vector2(262, 16)
-texture = ExtResource("8")
-centered = false
+script = ExtResource("90")
+inside = ExtResource("8")
+hinge_left = false
 
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true

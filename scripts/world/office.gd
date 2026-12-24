@@ -6,13 +6,12 @@ extends Location
 ## the golden revolver from the desk drawer. The door won't let him go
 ## without both.
 
-const ENTRY_FROM := Vector2(274, 61)
 const ENTRY_TO := Vector2(274, 88)
 const CONTRACT_ID := "contract_harlequin"
 const FAKE_ID := "fake_id"
 const REVOLVER := "golden_revolver"
 
-@onready var door_open: Sprite2D = $DoorOpen
+@onready var doorway: Doorway = $Doorway
 @onready var contract_sprite: Sprite2D = $World/Desk/Contract
 @onready var desk_spot: Interactable = $Interactables/Desk
 @onready var coat_spot: Interactable = $Interactables/CoatRack
@@ -38,26 +37,14 @@ func _arrive(_from_save: bool, spawn: String) -> void:
 
 ## Coming back in from the street: through the door, a step inside.
 func _back_from_street() -> void:
-	GameState.mode = GameState.Mode.CUTSCENE
-	player.global_position = ENTRY_FROM
-	player.face(Vector2.DOWN)
-	door_open.visible = true
-	AudioManager.sfx("door")
-	await walk(ENTRY_TO + Vector2(0, -12), 1.5)
-	door_open.visible = false
+	await come_through(doorway, ENTRY_TO + Vector2(0, -12))
+	if not is_inside_tree():
+		return
 	GameState.mode = GameState.Mode.EXPLORE
 
 
 func _enter() -> void:
-	GameState.mode = GameState.Mode.CUTSCENE
-	player.global_position = ENTRY_FROM
-	player.face(Vector2.DOWN)
-	door_open.visible = true
-	AudioManager.sfx("door")
-	if not await pause(1.2):  # let the fade-in finish
-		return
-	await walk(ENTRY_TO)
-	door_open.visible = false
+	await come_through(doorway, ENTRY_TO, 1.0)  # let the fade-in finish
 	if not await pause(0.5):
 		return
 	await talk("office_arrive")
@@ -119,16 +106,7 @@ func _on_door(_by: Node) -> void:
 
 ## Out through the door, down to the street.
 func _leave() -> void:
-	GameState.mode = GameState.Mode.CUTSCENE
-	door_open.visible = true
-	AudioManager.sfx("door")
-	player.face(Vector2.UP)
-	await walk(ENTRY_TO + Vector2(0, -12), 1.5)
-	await walk(ENTRY_FROM, 1.5)
-	if not is_inside_tree():
-		return
-	player.visible = false
-	leave_to(ScenePaths.STREET, "office_door")
+	leave_by(doorway, ScenePaths.STREET, "office_door")
 
 
 func _refresh_desk() -> void:

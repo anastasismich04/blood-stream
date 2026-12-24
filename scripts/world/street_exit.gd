@@ -49,7 +49,7 @@ func _physics_process(_delta: float) -> void:
 func _use(player: Player) -> void:
 	var place := owner as Location
 	if needs_flag == "" or GameState.get_flag(needs_flag) == true:
-		place.leave_to(target, spawn)
+		place.walk_off(target, spawn, -signf(push_back.x))
 		return
 	GameState.mode = GameState.Mode.CUTSCENE
 	await place.talk(blocked_dialogue)

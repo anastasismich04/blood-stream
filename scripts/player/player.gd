@@ -19,6 +19,11 @@ const ROWS := ["down", "left", "right", "up"]
 
 var facing := Vector2.DOWN
 var _sprite: AnimatedSprite2D
+## Scripted walks through doors and off the edge of a street.
+var through_walls := false:
+	set(v):
+		through_walls = v
+		collision_mask = 0 if v else 1
 var _target = null  # Vector2 while walking a script path
 
 

@@ -22,12 +22,15 @@ const STILL := preload("res://assets/sprites/characters/npc_rook_still.png")
 @onready var waiting: NPC = $World/RookWaits
 @onready var step_lamp: Sprite2D = $World/StepLamp
 @onready var step_light: PointLight2D = $StepLight
+## Asked before he walks in: people who aren't here are gone by then.
+var _expected := false
 
 
 func _ready() -> void:
-	entrance.interacted.connect(func(_by): leave_to(ScenePaths.MOTEL_ROOM, "door"))
+	entrance.interacted.connect(func(_by): leave_by($MotelDoor, ScenePaths.MOTEL_ROOM, "door"))
 	DialogueManager.dialogue_ended.connect(_on_talked)
-	if waiting.is_here():
+	_expected = waiting.is_here()
+	if _expected:
 		waiting.interactable.interacted.connect(func(_by): _on_the_step())
 	var lit: bool = [waiting, $World/RookStill, $World/RookReads].any(func(who): return who.is_here())
 	_light_step(lit)
@@ -51,7 +54,7 @@ func _arrive(_from_save: bool, spawn: String) -> void:
 		_arrival()
 	elif spawn == "columns":
 		_rook_comes_out()
-	elif waiting.is_here() and not GameState.get_flag("step_seen"):
+	elif _expected and not GameState.get_flag("step_seen"):
 		_light_on_the_step()
 	else:
 		GameState.mode = GameState.Mode.EXPLORE
@@ -69,13 +72,13 @@ func _on_talked(id: String) -> void:
 		leave_to(ScenePaths.CITY_MOTEL, "columns", 1.2)  # hours go by
 	elif id == "city_front_doors" and GameState.get_flag("enter_office") == true:
 		GameState.flags.erase("enter_office")
-		leave_to(ScenePaths.APPOINTMENTS, "door")
+		leave_by($MainDoors, ScenePaths.APPOINTMENTS, "door")
 	elif id == "vera_steps" and GameState.get_flag("vera_go") == true:
 		GameState.flags.erase("vera_go")
 		if GameState.get_flag("vera_stand"):
-			leave_to(ScenePaths.APPOINTMENTS, "stand", 1.2)
+			leave_by($MainDoors, ScenePaths.APPOINTMENTS, "stand", 1.2)
 		else:
-			leave_to(ScenePaths.LAIR, "", 1.4)
+			leave_by($MainDoors, ScenePaths.LAIR, "", 1.4)
 	elif id == "vera_steps" and not _she_comes_first():
 		front_doors.dialogue_id = "city_front_doors"
 	elif id == "city_car" and GameState.get_flag("car_get_in") == true:

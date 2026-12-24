@@ -97,7 +97,8 @@ func _street() -> void:
 
 	var door := _img(18, 32)  # the building door, open
 	_r(door, 0, 0, 18, 32, Color("08070a"))
-	_r(door, 0, 0, 3, 32, Color("3a2a21"))
+	for y in range(14, 32):
+		_r(door, 2, y, 14, 1, Color("08070a").lerp(Color("241c1a"), (y - 14) / 18.0))
 	_save(door, PROP_DIR + "street_door_open.png")
 
 
@@ -360,12 +361,19 @@ func _city() -> void:
 		_r(im, dx + 5, 50, 4, 3, Color("b0a080"))  # number plate
 		_p(im, dx + 10, 60, Color("8a7a4e"))
 		_r(im, dx + 16, 48, 6, 8, Color("12101a"))  # window
-	_r(im, 228, 42, 30, 30, Color("1a1412"))   # office, lit glass door
-	_r(im, 230, 44, 26, 28, Color("4a3a24"))
-	_r(im, 232, 46, 22, 16, Color("8a6a38"))
-	_r(im, 238, 50, 8, 8, Color("5a4426"))     # the clerk, not looking up
-	_r(im, 240, 48, 4, 3, Color("3a2c1c"))
-	_r(im, 230, 62, 26, 1, Color("2a2016"))
+	_r(im, 229, 38, 28, 34, Color("1a1412"))   # office, lit glass doors
+	for dx in [231, 243]:
+		_r(im, dx, 40, 12, 31, Color("5a3c26"))
+		_r(im, dx, 40, 12, 1, Color("7a5434"))
+		_r(im, dx + 2, 43, 8, 20, Color("8a6a38"))
+		_r(im, dx + 2, 43, 8, 5, Color("a07c44"))
+		_r(im, dx + 2, 65, 8, 4, Color("4a301e"))
+	_r(im, 240, 51, 1, 8, Color("5a4426"))     # the clerk, not looking up
+	_r(im, 245, 51, 3, 8, Color("5a4426"))
+	_r(im, 246, 49, 2, 2, Color("3a2c1c"))
+	_r(im, 243, 40, 1, 31, Color("24180f"))
+	_r(im, 241, 55, 1, 4, Color("d0b070"))
+	_r(im, 245, 55, 1, 4, Color("d0b070"))
 	_r(im, 238, 18, 2, 18, Color("1a1a1c"))    # sign pole (neon added in scene)
 	# right: something official with columns, all windows dark
 	_r(im, 336, 30, 144, 42, Color("24222a"))
@@ -384,6 +392,28 @@ func _city() -> void:
 	for x0 in range(260, 320, 8):  # crosswalk
 		_r(im, x0, 118, 4, 58, Color("3a3834"))
 	_save(im, STREET_DIR + "city_motel.png")
+
+	var lobby := _img(24, 31)                  # what's behind the motel's doors
+	_r(lobby, 0, 0, 24, 31, Color("8a6a38"))
+	_r(lobby, 0, 0, 24, 3, Color("5a4426"))
+	for kx in range(3, 21, 3):
+		_r(lobby, kx, 6, 2, 3, Color("5a4426"))   # keys
+		_p(lobby, kx, 7, Color("d0b070"))
+	_r(lobby, 10, 11, 4, 4, Color("3a2c1c"))
+	_r(lobby, 8, 15, 8, 5, Color("4a3622"))
+	_r(lobby, 3, 19, 18, 7, Color("4a301e"))
+	_r(lobby, 3, 19, 18, 1, Color("a07c44"))
+	_r(lobby, 0, 26, 24, 5, Color("3c2c1e"))
+	_save(lobby, PROP_DIR + "motel_lobby.png")
+
+	var hall := _img(18, 34)                   # and behind the main ones
+	_r(hall, 0, 0, 18, 34, Color("4c4a50"))
+	_r(hall, 4, 5, 10, 21, Color("3a383e"))
+	_r(hall, 6, 8, 6, 18, Color("28262c"))
+	_r(hall, 0, 26, 18, 8, Color("57555a"))
+	for y in 8:
+		_r(hall, 7 - y / 3, 26 + y, 4 + y / 3 * 2, 1, Color("5a1a20"))
+	_save(hall, PROP_DIR + "main_hall.png")
 
 
 func _city_props() -> void:
@@ -453,7 +483,8 @@ func _motel_room() -> void:
 
 	var door := _img(24, 41)
 	_r(door, 0, 0, 24, 41, Color("0a0808"))
-	_r(door, 0, 0, 3, 41, Color("4a2e26"))
+	for y in range(18, 41):                    # the street, at night
+		_r(door, 0, y, 24, 1, Color("0a0808").lerp(Color("2a2034"), (y - 18) / 23.0))
 	_save(door, PROP_DIR + "motel_door_open.png")
 
 
